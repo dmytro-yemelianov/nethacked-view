@@ -2,7 +2,7 @@
 
 use crate::palette::{map, KEY};
 use crate::render::Frame;
-use crate::texture::TexId;
+use crate::texture::{hash, TexId};
 use nethacked_scene::{Cell, Feature, Pos, Scene, Terrain, Trap};
 
 pub struct Ground<'a> {
@@ -10,6 +10,7 @@ pub struct Ground<'a> {
     cell: Option<&'a Cell>,
     floor: TexId,
     ceil: TexId,
+    var: usize,
     glow: bool,
     decals: [Option<(TexId, u8)>; 3],
 }
@@ -59,6 +60,7 @@ impl<'a> Ground<'a> {
             cell: None,
             floor: TexId::Corridor,
             ceil: TexId::Rock,
+            var: 0,
             glow: false,
             decals: [None; 3],
         }
@@ -77,6 +79,7 @@ impl<'a> Ground<'a> {
         let t = cell.terrain.unwrap_or(Terrain::Floor);
         g.floor = floor_tex(t, scene);
         g.ceil = ceil_tex(t, scene);
+        g.var = (hash(x, y, 79) & 3) as usize;
         g.glow = t == Terrain::Lava;
         if matches!(cell.feature, Some(Feature::Stairs { up: false, .. })) {
             g.decals[0] = Some((TexId::DecalStairs, 255));
@@ -103,7 +106,9 @@ impl<'a> Ground<'a> {
             return 0;
         }
         let phase = fr.phase(120) & 15;
-        let tex = fr.assets.tex(if ceil { self.ceil } else { self.floor });
+        let tex = fr
+            .assets
+            .tex_var(if ceil { self.ceil } else { self.floor }, self.var);
         let mut idx = tex.at_t(tu, tv, phase);
         if !ceil {
             for (id, ramp) in self.decals.iter().flatten() {
