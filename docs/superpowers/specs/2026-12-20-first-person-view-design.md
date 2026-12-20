@@ -98,7 +98,9 @@ it.
       compass and the small map.
     - The page draws messages and status lines in HTML, so every script
       (Ukrainian too) works with no bitmap font of ours.
-    - The engine carries a digit font only.
+    - The engine carries one small ASCII bitmap font (public domain), for
+      the fallback symbols and the HUD's numbers. A symbol outside ASCII
+      is drawn as a plain marker.
 
 ## The contract: `nethacked-scene`, version 1
 
@@ -299,7 +301,7 @@ They stand on the floor at the scale their art gives.
 
 The engine draws:
 
-- the bars and numbers from `vitals`, in its digit font;
+- the bars and numbers from `vitals`, in its ASCII font;
 - a compass with the facing;
 - a small map in a corner, drawn from the scene's known squares, with the
   hero as an arrow.
