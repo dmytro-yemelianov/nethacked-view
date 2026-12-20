@@ -1,5 +1,5 @@
 //! `nethacked-view-snap <sketch|json> [--facing N] [--size 640x400] [--scale 1]
-//! --out a.png`: renders a scene headless. With `--json` it writes the
+//! [--assets DIR] --out a.png`: renders a scene headless. With `--json` it writes the
 //! scene's JSON to `--out` (or stdout) instead.
 //!
 //! `--tick MS` advances the view's clock first, to catch an effect midway.
@@ -57,7 +57,7 @@ fn write_png(
 fn run() -> Result<(), String> {
     let mut it = std::env::args().skip(1);
     let (mut input, mut out, mut face, mut json) = (None, None, Dir8::N, false);
-    let mut tick = 0u32;
+    let (mut tick, mut assets_dir) = (0u32, None::<String>);
     let (mut size, mut scale) = (nethacked_view::DEFAULT_SIZE, 1usize);
     while let Some(a) = it.next() {
         let mut val = || it.next().ok_or(format!("{a} needs a value"));
@@ -72,6 +72,7 @@ fn run() -> Result<(), String> {
                 );
             }
             "--scale" => scale = val()?.parse().map_err(|_| "bad scale")?,
+            "--assets" => assets_dir = Some(val()?),
             "--out" => out = Some(val()?),
             "--json" => json = true,
             "--tick" => tick = val()?.parse().map_err(|_| "bad tick")?,
@@ -91,7 +92,11 @@ fn run() -> Result<(), String> {
         };
     }
     let out = out.ok_or("--out is needed")?;
-    let mut view = View::new(Assets::builtin());
+    let mut assets = Assets::builtin();
+    if let Some(dir) = assets_dir {
+        assets.load_dir(std::path::Path::new(&dir))?;
+    }
+    let mut view = View::new(assets);
     view.take(scene).map_err(|e| format!("{e:?}"))?;
     view.set_facing(face);
     view.tick(tick);

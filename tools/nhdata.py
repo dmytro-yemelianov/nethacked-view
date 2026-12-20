@@ -43,6 +43,8 @@ def toml_value(v):
         return "true" if v else "false"
     if isinstance(v, int):
         return str(v)
+    if isinstance(v, float):
+        return f"{v:.4f}".rstrip("0").rstrip(".") or "0" if v != int(v) else f"{v:.1f}"
     if isinstance(v, str):
         return q(v)
     if isinstance(v, list):
