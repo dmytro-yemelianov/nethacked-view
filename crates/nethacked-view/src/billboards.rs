@@ -1,0 +1,219 @@
+//! What the scene puts on billboards: things, creatures, furniture, traps.
+
+use crate::assets::Assets;
+use crate::font;
+use crate::palette::{map, KEY};
+use crate::render::Frame;
+use crate::texture::{TexId, Texture};
+use nethacked_scene::{Feature, Look, LookKind, Pos, Sense, Trap};
+
+#[derive(Copy, Clone)]
+pub enum Src<'a> {
+    Art(&'a Texture),
+    /// The look's fallback symbol, in a palette index.
+    Glyph(char, u8),
+    /// A soft disc of one palette index.
+    Disc(u8),
+}
+
+#[derive(Copy, Clone, Debug)]
+pub enum Tint {
+    /// Lit as the square `Pos` is.
+    At(Pos),
+    Fixed(usize),
+    Bright,
+}
+
+#[derive(Copy, Clone)]
+pub struct Sprite<'a> {
+    pub x: f32,
+    pub y: f32,
+    pub w: f32,
+    pub h: f32,
+    pub float: f32,
+    pub src: Src<'a>,
+    pub tint: Tint,
+    /// Laid on its side.
+    pub lying: bool,
+    /// Drawn through walls.
+    pub nodepth: bool,
+    pub dither: bool,
+}
+
+impl<'a> Sprite<'a> {
+    fn new(x: f32, y: f32, size: f32, src: Src<'a>, tint: Tint) -> Sprite<'a> {
+        Sprite {
+            x,
+            y,
+            w: size,
+            h: size,
+            float: 0.0,
+            src,
+            tint,
+            lying: false,
+            nodepth: false,
+            dither: false,
+        }
+    }
+
+    /// The raw index at (u, v), or the key colour.
+    pub fn sample(&self, u: f32, v: f32, time: u32) -> u8 {
+        match self.src {
+            Src::Art(t) => t.at((u * 64.0) as i32, (v * 64.0) as i32),
+            Src::Glyph(ch, c) => match font::sample(ch, u, v) {
+                1 => c,
+                2 => 0,
+                _ => KEY,
+            },
+            Src::Disc(c) => {
+                let r = ((u - 0.5).powi(2) + (v - 0.5).powi(2)).sqrt() * 2.0;
+                let _ = time;
+                let halo = ((u * 64.0) as i32 + (v * 64.0) as i32) & 1 == 0;
+                if r < 0.45 || (r < 1.0 && halo) {
+                    c
+                } else {
+                    KEY
+                }
+            }
+        }
+    }
+}
+
+fn tex<'a>(a: &'a Assets, id: TexId) -> Src<'a> {
+    Src::Art(a.tex(id))
+}
+
+fn look_sprite<'a>(a: &'a Assets, look: &Look, x: f32, y: f32, tint: Tint) -> Sprite<'a> {
+    let color = a.c16[look.color.min(15) as usize];
+    let glyph = match a.art_for(look) {
+        Some(t) => Src::Art(t),
+        None => Src::Glyph(look.ch, color),
+    };
+    match look.kind() {
+        Some(LookKind::Monster(_)) | None => Sprite::new(x, y, 0.8, glyph, tint),
+        Some(LookKind::Statue(_)) => Sprite::new(x, y, 0.8, glyph, Tint::Fixed(map::STONE)),
+        Some(LookKind::Body(_)) => {
+            let mut s = Sprite::new(x, y, 0.7, glyph, Tint::Fixed(map::DARK));
+            s.h = 0.28;
+            s.lying = true;
+            s
+        }
+        Some(LookKind::Object {
+            appearance: "boulder",
+            ..
+        }) => Sprite::new(x, y, 0.9, tex(a, TexId::Boulder), tint),
+        Some(LookKind::Object { .. }) => Sprite::new(x, y, 0.35, glyph, tint),
+    }
+}
+
+fn furniture<'a>(a: &'a Assets, f: Feature, x: f32, y: f32, tint: Tint) -> Option<Sprite<'a>> {
+    let (id, size) = match f {
+        Feature::Stairs { up: true, .. } => (TexId::StairsUp, 1.0),
+        Feature::Stairs { .. } => return None,
+        Feature::Ladder { .. } => (TexId::Ladder, 1.0),
+        Feature::Altar { align } => (TexId::Altar(align), 0.7),
+        Feature::Grave => (TexId::Grave, 0.6),
+        Feature::Throne => (TexId::Throne, 0.8),
+        Feature::Sink => (TexId::Sink, 0.6),
+        Feature::Fountain => (TexId::Fountain, 0.8),
+    };
+    Some(Sprite::new(x, y, size, tex(a, id), tint))
+}
+
+fn creature<'a>(fr: &Frame<'a>, i: usize, out: &mut Vec<Sprite<'a>>) {
+    let a = fr.assets;
+    let c = &fr.scene.creatures[i];
+    if c.ridden {
+        return;
+    }
+    let (x, y) = fr
+        .cam
+        .glide
+        .iter()
+        .find(|g| g.0 == i)
+        .map_or((c.at.x as f32 + 0.5, c.at.y as f32 + 0.5), |g| (g.1, g.2));
+    match (c.sense, &c.look) {
+        (Sense::Seen, Some(look)) => {
+            out.push(look_sprite(a, look, x, y, Tint::At(c.at)));
+            if c.pet {
+                let mut m = Sprite::new(x, y, 0.16, Src::Glyph('\u{2665}', a.c16[1]), Tint::Bright);
+                m.float = 0.85;
+                out.push(m);
+            }
+        }
+        (Sense::Detected, Some(look)) => {
+            let mut s = look_sprite(a, look, x, y, Tint::Fixed(map::SENSED));
+            s.tint = Tint::Fixed(map::SENSED);
+            s.nodepth = true;
+            out.push(s);
+        }
+        (Sense::Warning { level }, _) => {
+            const COL: [usize; 6] = [7, 12, 14, 11, 9, 1];
+            let col = a.c16[COL[(level as usize).min(5)]];
+            let pulse = 0.04 * (((fr.time / 90) & 3) as f32);
+            let mut s = Sprite::new(x, y, 0.22 + pulse, Src::Disc(col), Tint::Bright);
+            s.float = 0.35;
+            out.push(s);
+        }
+        (Sense::Unseen, _) => {
+            let mut s = Sprite::new(
+                x,
+                y,
+                0.7,
+                Src::Glyph('I', a.c16[7]),
+                Tint::Fixed(map::SENSED),
+            );
+            s.dither = true;
+            out.push(s);
+        }
+        _ => {}
+    }
+}
+
+fn square<'a>(fr: &Frame<'a>, p: Pos, out: &mut Vec<Sprite<'a>>) {
+    let a = fr.assets;
+    let Some(c) = fr.scene.cell(p) else { return };
+    let (x, y) = (p.x as f32 + 0.5, p.y as f32 + 0.5);
+    let tint = Tint::At(p);
+    if let Some(f) = c.feature.filter(|_| c.terrain.is_some()) {
+        out.extend(furniture(a, f, x, y, tint));
+    }
+    match c.trap {
+        Some(Trap::Web) => out.push(Sprite::new(x, y, 1.0, tex(a, TexId::Web), tint)),
+        Some(Trap::MagicPortal) => out.push(Sprite::new(x, y, 1.0, tex(a, TexId::Portal), tint)),
+        _ => {}
+    }
+    if let Some(o) = &c.objects {
+        let boulder = o.top.key.ends_with(":boulder");
+        if o.pile && !boulder {
+            out.push(look_sprite(a, &o.top, x + 0.2, y + 0.15, tint));
+        }
+        out.push(look_sprite(a, &o.top, x, y, tint));
+    }
+}
+
+/// All the billboards of a frame, not yet sorted.
+pub fn gather<'a>(fr: &Frame<'a>) -> Vec<Sprite<'a>> {
+    let mut out = Vec::new();
+    let s = fr.scene;
+    for y in 0..s.level.height {
+        for x in 0..s.level.width {
+            let p = Pos::new(x, y);
+            let c = &s.cells[y as usize * s.level.width as usize + x as usize];
+            let open = c.terrain.is_some_and(|t| !t.blocks_sight());
+            if open || c.objects.is_some() || c.trap.is_some() {
+                square(fr, p, &mut out);
+            }
+        }
+    }
+    for i in 0..s.creatures.len() {
+        creature(fr, i, &mut out);
+    }
+    for f in &fr.cam.fx {
+        let mut sp = Sprite::new(f.x, f.y, f.size, Src::Disc(f.color), Tint::Bright);
+        sp.float = f.float - f.size / 2.0;
+        sp.dither = f.spark;
+        out.push(sp);
+    }
+    out
+}

@@ -1,0 +1,13 @@
+# A ray of cold that bounces off the east wall and hits a creature.
+map
+############
+#..........#
+#..........#
+#..........#
+#...@......#
+#..........#
+############
+end
+mon 5 4 mon:newt : 3
+beam cold 5,3 6,3 7,3 8,3 9,3 10,3 10,3 9,3 8,3 7,3 6,3 5,3
+vitals 10 10 5 5 7 1 2 0

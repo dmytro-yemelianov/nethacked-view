@@ -1,0 +1,24 @@
+# A shop full of things, the shopkeeper at the door.
+map
+###########
+#.........#
+#.........#
+#.........#
+#.........#
+#....@....#
+####=######
+end
+mon 4 5 mon:shopkeeper @ 15
+obj 2 1 obj:potion:ruby ! 1 pile
+obj 4 1 obj:scroll:ELBIB_YLOH ? 15
+obj 6 1 obj:armor:plate_mail [ 6
+obj 8 1 obj:food:apple % 1
+obj 2 2 obj:wand:oak / 3
+obj 4 2 obj:ring:jade = 2 pile
+obj 6 2 obj:potion:ruby ! 1 pile
+obj 8 2 obj:scroll:ELBIB_YLOH ? 15
+obj 2 3 obj:armor:plate_mail [ 6
+obj 4 3 obj:food:apple % 1
+obj 6 3 obj:wand:oak / 3
+obj 8 3 obj:ring:jade = 2 pile
+vitals 20 20 4 4 5 4 3 300

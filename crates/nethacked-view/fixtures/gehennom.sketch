@@ -1,0 +1,15 @@
+# Gehennom: lava, a lava wall, imps.
+theme gehennom
+map
+###########
+#.....L...#
+#..LLLL...#
+#....LL.@.#
+#.W.......#
+#.W..>....#
+###########
+end
+mon 4 4 mon:imp i 1
+mon 9 1 mon:hell_hound d 9
+trap 6 5 fire_trap
+vitals 30 40 10 10 2 12 28 900

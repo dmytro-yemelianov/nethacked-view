@@ -1,0 +1,11 @@
+# Engulfed by a purple worm.
+map
+#########
+#.......#
+#...@...#
+#.......#
+#########
+end
+engulfed mon:purple_worm w 5
+vitals 30 40 8 8 4 9 20 500
+message The purple worm swallows you whole!

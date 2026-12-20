@@ -1,0 +1,13 @@
+# A temple: a lawful altar and its priest, a closed door.
+map
+#############
+#...........#
+#.....A.....#
+#...........#
+#....@......#
+#...........#
+######-######
+end
+mon 7 2 mon:aligned_priest @ 15
+mon 3 3 mon:acolyte @ 7
+vitals 18 18 6 6 4 5 6 200

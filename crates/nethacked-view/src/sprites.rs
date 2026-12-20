@@ -1,0 +1,106 @@
+//! Drawing billboards: sorted far to near, clipped by each column's depth.
+
+use crate::billboards::{gather, Sprite, Tint};
+use crate::palette::{map, KEY};
+use crate::raycast::Hit;
+use crate::render::{draw_hit, Canvas, Frame};
+
+struct Placed<'a> {
+    s: Sprite<'a>,
+    /// Depth and the lateral coordinate (-1 left, +1 right).
+    ty: f32,
+    cx: f32,
+}
+
+fn project<'a>(fr: &Frame, s: Sprite<'a>) -> Option<Placed<'a>> {
+    let b = &fr.basis;
+    let (dx, dy) = (s.x - b.px, s.y - b.py);
+    let inv = 1.0 / (b.plane.0 * b.dir.1 - b.dir.0 * b.plane.1);
+    let tx = inv * (b.dir.1 * dx - b.dir.0 * dy);
+    let ty = inv * (-b.plane.1 * dx + b.plane.0 * dy);
+    (ty > 0.1).then(|| Placed { s, ty, cx: tx / ty })
+}
+
+fn tint_map(fr: &Frame, t: Tint, ty: f32) -> Option<usize> {
+    match t {
+        Tint::At(p) => Some(fr.lit.thing_map(p, ty)),
+        Tint::Fixed(m) => Some(m),
+        Tint::Bright => None,
+    }
+}
+
+fn draw_one(fr: &Frame, canvas: &mut Canvas, zbuf: &[f32], masked: &mut Masked, p: &Placed) {
+    let s = &p.s;
+    let k = fr.proj / p.ty;
+    let (wpx, hpx) = (s.w * k, s.h * k);
+    let sx = fr.w as f32 / 2.0 * (1.0 + p.cx);
+    let bottom = fr.horizon + (fr.cam.eye - s.float) * k;
+    let top = bottom - hpx;
+    let (x0, y0) = (sx - wpx / 2.0, top);
+    let table = tint_map(fr, s.tint, p.ty).map(|m| &fr.assets.maps[m]);
+    let xa = x0.max(0.0) as usize;
+    let xb = ((x0 + wpx).max(0.0) as usize).min(fr.w);
+    for (x, &zx) in zbuf.iter().enumerate().take(xb).skip(xa) {
+        if !s.nodepth && p.ty >= zx {
+            continue;
+        }
+        masked.flush(fr, canvas, x, if s.nodepth { 0.0 } else { p.ty });
+        let su = (x as f32 + 0.5 - x0) / wpx;
+        let ya = y0.max(0.0) as usize;
+        let yb = (bottom.max(0.0) as usize).min(fr.h);
+        for y in ya..yb {
+            let sv = (y as f32 + 0.5 - y0) / hpx;
+            let (u, v) = if s.lying { (sv, 1.0 - su) } else { (su, sv) };
+            let px = s.sample(u, v, fr.time);
+            if px == KEY || (s.dither && (x + y + (fr.time / 160) as usize) & 1 == 0) {
+                continue;
+            }
+            canvas.pixels[y * fr.w + x] = table.map_or(px, |t| t[px as usize]);
+        }
+    }
+}
+
+struct Masked {
+    hits: Vec<Vec<Hit>>,
+    cursor: Vec<usize>,
+}
+
+impl Masked {
+    /// Draws the column's bars that lie farther than `ty`.
+    fn flush(&mut self, fr: &Frame, canvas: &mut Canvas, x: usize, ty: f32) {
+        while let Some(h) = self.hits[x].get(self.cursor[x]) {
+            if h.dist <= ty {
+                break;
+            }
+            let h = *h;
+            draw_hit(fr, canvas, x, &h, true);
+            self.cursor[x] += 1;
+        }
+    }
+}
+
+/// Draws every billboard and the bars among them.
+pub fn draw_all(fr: &Frame, canvas: &mut Canvas, zbuf: &[f32], hits: Vec<Vec<Hit>>) {
+    let mut masked = Masked {
+        cursor: vec![0; hits.len()],
+        hits,
+    };
+    let mut placed: Vec<Placed> = gather(fr)
+        .into_iter()
+        .filter_map(|s| project(fr, s))
+        .collect();
+    placed.sort_by(|a, b| {
+        a.s.nodepth
+            .cmp(&b.s.nodepth)
+            .then(b.ty.total_cmp(&a.ty))
+            .then(a.s.x.total_cmp(&b.s.x))
+            .then(a.s.y.total_cmp(&b.s.y))
+    });
+    for p in &placed {
+        draw_one(fr, canvas, zbuf, &mut masked, p);
+    }
+    for x in 0..fr.w {
+        masked.flush(fr, canvas, x, 0.0);
+    }
+    let _ = map::BLACK;
+}

@@ -1,0 +1,12 @@
+# The Plane of Water: an air bubble in a wall of water.
+map
+wwwwwwwwwwww
+wwwwaaaawwww
+wwwaaaaaawww
+wwaaa@aaaaww
+wwwaaaaaaaww
+wwwwaaaawwww
+wwwwwwwwwwww
+end
+mon 8 3 mon:giant_eel ; 4
+vitals 40 50 20 20 -2 14 -1 1200

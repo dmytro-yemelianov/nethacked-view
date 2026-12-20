@@ -1,0 +1,17 @@
+# Sokoban: boulders and holes.
+theme sokoban
+map
+##########
+#........#
+#.@......#
+#........#
+#...<....#
+##########
+end
+obj 3 2 obj:rock:boulder 0 7
+obj 5 3 obj:rock:boulder 0 7
+obj 6 1 obj:rock:boulder 0 7
+trap 8 1 hole
+trap 8 2 hole
+trap 8 3 pit
+vitals 12 12 2 2 8 1 6 0

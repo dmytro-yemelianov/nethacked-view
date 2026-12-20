@@ -1,0 +1,13 @@
+# A fiery explosion three squares ahead.
+map
+############
+#..........#
+#..........#
+#..........#
+#...@......#
+#..........#
+############
+end
+explosion fiery 5 2
+mon 3 2 mon:gnome G 3
+vitals 10 10 5 5 7 1 2 0

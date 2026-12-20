@@ -1,0 +1,28 @@
+//! The first-person view of NetHackED: a grid raycaster over a
+//! [`nethacked_scene::Scene`].
+//!
+//! The engine draws into an indexed buffer (a 256-colour palette, 32 light
+//! levels as colour maps). It has no clock and no random source: time enters
+//! through arguments, and noise comes from hashes of coordinates, so the same
+//! input gives the same pixels everywhere. It depends on the contract and on
+//! small pure crates only, never on the game.
+
+mod art;
+mod assets;
+mod billboards;
+pub mod font;
+mod ground;
+mod light;
+pub mod palette;
+mod raycast;
+mod render;
+pub mod sketch;
+mod sprites;
+mod states;
+pub mod texture;
+
+pub use assets::Assets;
+pub use render::{render, Camera, Canvas, Fx, HALF_FOV};
+
+/// The engine's default picture size.
+pub const DEFAULT_SIZE: (usize, usize) = (640, 400);

@@ -1,0 +1,28 @@
+# A lit room: furniture, things, a pile, a statue, a corpse, a boulder, a pet.
+theme main
+map
+####################
+#..................#
+#..................#
+#...{..........>...#
+#..................#
+o.......@..........|
+#..................#
+#...<..........A...#
+#..................#
+#..................#
+####################
+end
+mon 12 4 mon:gnome G 3
+mon 7 6 mon:kitten f 15 pet track 5
+obj 6 3 obj:weapon:long_sword ) 6
+obj 10 7 obj:potion:ruby ! 1 pile
+obj 16 2 statue:newt : 3
+obj 4 6 body:newt % 3
+obj 15 9 obj:rock:boulder 0 7
+trap 14 6 pit
+trap 17 4 teleportation_trap
+engraving 3 8
+vitals 14 18 5 5 6 3 4 120
+message You see here a long sword.
+status Dlvl:4 $:120 HP:14(18) Pw:5(5) AC:6 Xp:3

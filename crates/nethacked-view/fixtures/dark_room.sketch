@@ -1,0 +1,14 @@
+# A dark room and its corridor: torch light, remembered squares, unknown beyond.
+map
+         #########
+         #,,,,,,,#
+         #,,,,,,,#
+kkkccccccc[,,@,,,,#
+         #,,,,,,,#
+         #mmmmmmm#
+         #########
+end
+mon 14 2 mon:jackal d 3
+obj 15 4 obj:gem:ruby * 1
+vitals 9 12 2 2 7 2 3 40
+message It is dark here.
