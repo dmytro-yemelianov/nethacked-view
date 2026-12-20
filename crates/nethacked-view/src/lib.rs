@@ -8,6 +8,7 @@
 //! small pure crates only, never on the game.
 
 mod art;
+pub mod art_proc;
 mod assets;
 mod billboards;
 mod effects;

@@ -197,3 +197,80 @@ fn committed_manifest_loads_cleanly() {
     assert!(a.art.contains_key("mon:dwarf#f"));
     assert!(a.art.contains_key("obj:potion:ruby"));
 }
+
+#[test]
+fn sprite_postprocess_keys_trims_fits_bottom_center_and_is_deterministic() {
+    use nethacked_view::art_proc::process_sprite;
+    let (w, h) = (128u32, 128u32);
+    let mut rgba = vec![0u8; (w * h * 4) as usize];
+    for y in 0..h {
+        for x in 0..w {
+            let o = ((y * w + x) * 4) as usize;
+            // Flat magenta background.
+            rgba[o..o + 4].copy_from_slice(&[255, 0, 255, 255]);
+            // Off-centre tall rectangle (20x80) with an enclosed magenta pocket.
+            let body = (16..36).contains(&x) && (12..92).contains(&y);
+            let pocket = (22..30).contains(&x) && (40..50).contains(&y);
+            if body && !pocket {
+                rgba[o..o + 4].copy_from_slice(&[60, 140, 220, 255]);
+            }
+        }
+    }
+    let out1 = process_sprite(w, h, &rgba, 64, 75);
+    let out2 = process_sprite(w, h, &rgba, 64, 75);
+    assert_eq!(out1, out2);
+    assert_eq!(out1.len(), 64 * 64 * 4);
+    // Corners transparent.
+    for &(x, y) in &[(0, 0), (63, 0), (0, 63), (63, 63)] {
+        assert_eq!(out1[((y * 64 + x) * 4 + 3) as usize], 0, "corner ({x},{y})");
+    }
+    // No magenta left anywhere (including inside the enclosed pocket).
+    for px in out1.chunks_exact(4) {
+        if px[3] >= 128 {
+            assert!(
+                !(px[0] > 180 && px[1] < 80 && px[2] > 180),
+                "leftover magenta {px:?}"
+            );
+        }
+    }
+    // Feet touch the bottom row and sit horizontally centred around x=32.
+    let bottom_xs: Vec<u32> = (0..64)
+        .filter(|&x| out1[((63 * 64 + x) * 4 + 3) as usize] >= 128)
+        .collect();
+    assert!(!bottom_xs.is_empty(), "feet should touch row 63");
+    let mid = (*bottom_xs.first().unwrap() + *bottom_xs.last().unwrap()) as i32 / 2;
+    assert!(
+        (mid - 31).abs() <= 2,
+        "expected centred feet, got mid={mid}"
+    );
+}
+
+#[test]
+fn texture_postprocess_tiles_seamlessly_and_is_deterministic() {
+    use nethacked_view::art_proc::{process_texture, seam_metrics};
+    let (w, h) = (128u32, 128u32);
+    let mut rgba = vec![0u8; (w * h * 4) as usize];
+    for y in 0..h {
+        for x in 0..w {
+            let o = ((y * w + x) * 4) as usize;
+            // Strong linear gradient creates a large wraparound seam.
+            rgba[o] = (x * 2).min(255) as u8;
+            rgba[o + 1] = (y * 2).min(255) as u8;
+            rgba[o + 2] = 90;
+            rgba[o + 3] = 255;
+        }
+    }
+    let raw_m = seam_metrics(w, &rgba);
+    let (out1, m1) = process_texture(w, h, &rgba, 64);
+    let (out2, m2) = process_texture(w, h, &rgba, 64);
+    assert_eq!(out1, out2);
+    assert_eq!(m1, m2);
+    assert_eq!(out1.len(), 64 * 64 * 4);
+    assert!(out1.chunks_exact(4).all(|px| px[3] == 255));
+    assert!(
+        m1.seam_diff < raw_m.seam_diff * 0.25,
+        "expected lower seam_diff: raw={}, tiled={}",
+        raw_m.seam_diff,
+        m1.seam_diff
+    );
+}

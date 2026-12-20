@@ -23,3 +23,8 @@ snap = ["dep:png"]
 name = "nethacked-view-snap"
 path = "src/bin/snap.rs"
 required-features = ["snap"]
+
+[[bin]]
+name = "nethacked-view-art"
+path = "src/bin/art.rs"
+required-features = ["snap"]
