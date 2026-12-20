@@ -38,3 +38,28 @@ fn the_page_has_no_fixture_without_a_sketch_and_lists_them_all() {
     assert_eq!(listed, names, "index.json lists the sketches, in order");
     assert_eq!(index.trim_end(), serde_json::to_string(&names).unwrap());
 }
+
+#[test]
+fn the_page_maps_are_the_maps_copied() {
+    let src = format!("{}/../../maps", env!("CARGO_MANIFEST_DIR"));
+    let dst = format!("{}/../../web/view/maps", env!("CARGO_MANIFEST_DIR"));
+    let list = |d: &str| {
+        let mut v: Vec<String> = std::fs::read_dir(d)
+            .unwrap_or_else(|e| panic!("{d}: {e}; run scripts/view-maps.sh"))
+            .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
+            .filter(|n| n.ends_with(".json"))
+            .collect();
+        v.sort();
+        v
+    };
+    let names = list(&src);
+    assert_eq!(names, list(&dst), "run scripts/view-maps.sh");
+    for n in &names {
+        let a = std::fs::read(format!("{src}/{n}")).unwrap();
+        let b = std::fs::read(format!("{dst}/{n}")).unwrap();
+        assert!(
+            a == b,
+            "{n} is stale in web/view/maps; run scripts/view-maps.sh"
+        );
+    }
+}

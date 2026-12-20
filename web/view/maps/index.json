@@ -1,0 +1,1335 @@
+{
+ "about": "Square (x, y) of a scene is map square (x - 1, y - 1) of the des.map: a ring of rock one square wide surrounds it.",
+ "maps": [
+  {
+   "name": "Arc-goal",
+   "source": "dat/Arc-goal.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    39,
+    11
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Arc-loca",
+   "source": "dat/Arc-loca.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    4,
+    18
+   ],
+   "skipped": {
+    "altar: alignment random or relative, drawn unaligned": 3
+   }
+  },
+  {
+   "name": "Arc-strt",
+   "source": "dat/Arc-strt.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    1,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Bar-goal",
+   "source": "dat/Bar-goal.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    37,
+    6
+   ],
+   "skipped": {
+    "altar: alignment random or relative, drawn unaligned": 1
+   }
+  },
+  {
+   "name": "Bar-loca",
+   "source": "dat/Bar-loca.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    6,
+    3
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Bar-strt",
+   "source": "dat/Bar-strt.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    1,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Cav-goal",
+   "source": "dat/Cav-goal.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    27,
+    2
+   ],
+   "skipped": {
+    "stair: coordinates not literal": 1
+   }
+  },
+  {
+   "name": "Cav-loca",
+   "source": "dat/Cav-loca.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    5,
+    4
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Cav-strt",
+   "source": "dat/Cav-strt.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    3,
+    2
+   ],
+   "skipped": {
+    "altar: alignment random or relative, drawn unaligned": 1
+   }
+  },
+  {
+   "name": "Hea-goal",
+   "source": "dat/Hea-goal.lua",
+   "theme": "main",
+   "width": 43,
+   "height": 14,
+   "hero": [
+    40,
+    11
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Hea-loca",
+   "source": "dat/Hea-loca.lua",
+   "theme": "main",
+   "width": 33,
+   "height": 12,
+   "hero": [
+    5,
+    5
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Hea-strt",
+   "source": "dat/Hea-strt.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    5,
+    2
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Kni-goal",
+   "source": "dat/Kni-goal.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    4,
+    9
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Kni-loca",
+   "source": "dat/Kni-loca.lua",
+   "theme": "main",
+   "width": 42,
+   "height": 14,
+   "hero": [
+    39,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Kni-strt",
+   "source": "dat/Kni-strt.lua",
+   "theme": "main",
+   "width": 52,
+   "height": 18,
+   "hero": [
+    1,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Mon-goal",
+   "source": "dat/Mon-goal.lua",
+   "theme": "main",
+   "width": 28,
+   "height": 13,
+   "hero": [
+    21,
+    6
+   ],
+   "skipped": {
+    "altar: coordinates not literal": 1
+   }
+  },
+  {
+   "name": "Mon-loca",
+   "source": "dat/Mon-loca.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 23,
+   "hero": [
+    15,
+    2
+   ],
+   "skipped": {
+    "stair: coordinates not literal": 2
+   }
+  },
+  {
+   "name": "Mon-strt",
+   "source": "dat/Mon-strt.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    1,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Pri-goal",
+   "source": "dat/Pri-goal.lua",
+   "theme": "main",
+   "width": 28,
+   "height": 13,
+   "hero": [
+    21,
+    6
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Pri-loca",
+   "source": "dat/Pri-loca.lua",
+   "theme": "main",
+   "width": 42,
+   "height": 16,
+   "hero": [
+    1,
+    1
+   ],
+   "skipped": {
+    "stair: outside the map": 1
+   }
+  },
+  {
+   "name": "Pri-strt",
+   "source": "dat/Pri-strt.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    1,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Ran-goal",
+   "source": "dat/Ran-goal.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    20,
+    11
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Ran-loca",
+   "source": "dat/Ran-loca.lua",
+   "theme": "main",
+   "width": 57,
+   "height": 22,
+   "hero": [
+    26,
+    6
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Ran-strt",
+   "source": "dat/Ran-strt.lua",
+   "theme": "main",
+   "width": 43,
+   "height": 23,
+   "hero": [
+    4,
+    2
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Rog-goal",
+   "source": "dat/Rog-goal.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 23,
+   "hero": [
+    19,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Rog-loca",
+   "source": "dat/Rog-loca.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 23,
+   "hero": [
+    15,
+    2
+   ],
+   "skipped": {
+    "stair: coordinates not literal": 2
+   }
+  },
+  {
+   "name": "Rog-strt",
+   "source": "dat/Rog-strt.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 23,
+   "hero": [
+    34,
+    1
+   ],
+   "skipped": {
+    "stair: coordinates not literal": 1
+   }
+  },
+  {
+   "name": "Sam-filb",
+   "source": "dat/Sam-filb.lua",
+   "theme": "main",
+   "width": 62,
+   "height": 18,
+   "hero": [
+    2,
+    2
+   ],
+   "skipped": {
+    "stair: coordinates not literal": 2
+   }
+  },
+  {
+   "name": "Sam-goal",
+   "source": "dat/Sam-goal.lua",
+   "theme": "main",
+   "width": 47,
+   "height": 22,
+   "hero": [
+    12,
+    2
+   ],
+   "skipped": {
+    "stair: coordinates not literal": 1
+   }
+  },
+  {
+   "name": "Sam-loca",
+   "source": "dat/Sam-loca.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    11,
+    11
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Sam-strt",
+   "source": "dat/Sam-strt.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    1,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Tou-goal",
+   "source": "dat/Tou-goal.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    71,
+    9
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Tou-loca",
+   "source": "dat/Tou-loca.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    11,
+    5
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Tou-strt",
+   "source": "dat/Tou-strt.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    1,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Val-goal",
+   "source": "dat/Val-goal.lua",
+   "theme": "main",
+   "width": 37,
+   "height": 19,
+   "hero": [
+    7,
+    1
+   ],
+   "skipped": {
+    "stair: outside the map": 1
+   }
+  },
+  {
+   "name": "Val-loca",
+   "source": "dat/Val-loca.lua",
+   "theme": "main",
+   "width": 42,
+   "height": 15,
+   "hero": [
+    8,
+    3
+   ],
+   "skipped": {
+    "stair: outside the map": 1
+   }
+  },
+  {
+   "name": "Val-strt",
+   "source": "dat/Val-strt.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    18,
+    2
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "Wiz-goal",
+   "source": "dat/Wiz-goal.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    56,
+    6
+   ],
+   "skipped": {
+    "altar: alignment random or relative, drawn unaligned": 1
+   }
+  },
+  {
+   "name": "Wiz-loca",
+   "source": "dat/Wiz-loca.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 23,
+   "hero": [
+    4,
+    18
+   ],
+   "skipped": {
+    "door: coordinates not literal": 5
+   }
+  },
+  {
+   "name": "Wiz-strt",
+   "source": "dat/Wiz-strt.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    1,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "air",
+   "source": "dat/air.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    1,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "asmodeus-1",
+   "source": "dat/asmodeus.lua",
+   "theme": "gehennom",
+   "width": 23,
+   "height": 14,
+   "hero": [
+    2,
+    2
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "asmodeus-2",
+   "source": "dat/asmodeus.lua",
+   "theme": "gehennom",
+   "width": 35,
+   "height": 7,
+   "hero": [
+    1,
+    2
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "astral",
+   "source": "dat/astral.lua",
+   "theme": "main",
+   "width": 77,
+   "height": 22,
+   "hero": [
+    32,
+    2
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "baalz",
+   "source": "dat/baalz.lua",
+   "theme": "gehennom",
+   "width": 51,
+   "height": 15,
+   "hero": [
+    28,
+    4
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "bigrm-1",
+   "source": "dat/bigrm-1.lua",
+   "theme": "main",
+   "width": 77,
+   "height": 20,
+   "hero": [
+    2,
+    2
+   ],
+   "skipped": {
+    "stair: coordinates not literal": 2
+   }
+  },
+  {
+   "name": "bigrm-10",
+   "source": "dat/bigrm-10.lua",
+   "theme": "main",
+   "width": 73,
+   "height": 21,
+   "hero": [
+    1,
+    1
+   ],
+   "skipped": {
+    "stair: coordinates not literal": 1
+   }
+  },
+  {
+   "name": "bigrm-12",
+   "source": "dat/bigrm-12.lua",
+   "theme": "main",
+   "width": 77,
+   "height": 21,
+   "hero": [
+    10,
+    2
+   ],
+   "skipped": {
+    "stair: coordinates not literal": 2
+   }
+  },
+  {
+   "name": "bigrm-13-1",
+   "source": "dat/bigrm-13.lua",
+   "theme": "main",
+   "width": 77,
+   "height": 21,
+   "hero": [
+    2,
+    2
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "bigrm-2",
+   "source": "dat/bigrm-2.lua",
+   "theme": "main",
+   "width": 77,
+   "height": 20,
+   "hero": [
+    2,
+    2
+   ],
+   "skipped": {
+    "stair: coordinates not literal": 2
+   }
+  },
+  {
+   "name": "bigrm-3",
+   "source": "dat/bigrm-3.lua",
+   "theme": "main",
+   "width": 77,
+   "height": 20,
+   "hero": [
+    2,
+    2
+   ],
+   "skipped": {
+    "stair: coordinates not literal": 2
+   }
+  },
+  {
+   "name": "bigrm-4",
+   "source": "dat/bigrm-4.lua",
+   "theme": "main",
+   "width": 77,
+   "height": 20,
+   "hero": [
+    2,
+    2
+   ],
+   "skipped": {
+    "stair: coordinates not literal": 2
+   }
+  },
+  {
+   "name": "bigrm-5",
+   "source": "dat/bigrm-5.lua",
+   "theme": "main",
+   "width": 76,
+   "height": 21,
+   "hero": [
+    30,
+    2
+   ],
+   "skipped": {
+    "stair: coordinates not literal": 2
+   }
+  },
+  {
+   "name": "bigrm-6",
+   "source": "dat/bigrm-6.lua",
+   "theme": "main",
+   "width": 75,
+   "height": 21,
+   "hero": [
+    7,
+    2
+   ],
+   "skipped": {
+    "stair: coordinates not literal": 2
+   }
+  },
+  {
+   "name": "bigrm-7",
+   "source": "dat/bigrm-7.lua",
+   "theme": "main",
+   "width": 77,
+   "height": 21,
+   "hero": [
+    58,
+    2
+   ],
+   "skipped": {
+    "stair: coordinates not literal": 2
+   }
+  },
+  {
+   "name": "bigrm-8",
+   "source": "dat/bigrm-8.lua",
+   "theme": "main",
+   "width": 77,
+   "height": 20,
+   "hero": [
+    2,
+    2
+   ],
+   "skipped": {
+    "stair: coordinates not literal": 2
+   }
+  },
+  {
+   "name": "bigrm-9",
+   "source": "dat/bigrm-9.lua",
+   "theme": "main",
+   "width": 76,
+   "height": 21,
+   "hero": [
+    30,
+    2
+   ],
+   "skipped": {
+    "stair: coordinates not literal": 2
+   }
+  },
+  {
+   "name": "castle",
+   "source": "dat/castle.lua",
+   "theme": "main",
+   "width": 65,
+   "height": 19,
+   "hero": [
+    10,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "earth",
+   "source": "dat/earth.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    3,
+    2
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "fakewiz1",
+   "source": "dat/fakewiz1.lua",
+   "theme": "gehennom",
+   "width": 11,
+   "height": 11,
+   "hero": [
+    1,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "fakewiz2",
+   "source": "dat/fakewiz2.lua",
+   "theme": "gehennom",
+   "width": 11,
+   "height": 11,
+   "hero": [
+    1,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "fire",
+   "source": "dat/fire.lua",
+   "theme": "main",
+   "width": 81,
+   "height": 23,
+   "hero": [
+    3,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "hellfill-1",
+   "source": "dat/hellfill.lua",
+   "theme": "gehennom",
+   "width": 8,
+   "height": 18,
+   "hero": [
+    1,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "hellfill-2",
+   "source": "dat/hellfill.lua",
+   "theme": "gehennom",
+   "width": 19,
+   "height": 19,
+   "hero": [
+    7,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "hellfill-3",
+   "source": "dat/hellfill.lua",
+   "theme": "gehennom",
+   "width": 15,
+   "height": 13,
+   "hero": [
+    7,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "hellfill-4",
+   "source": "dat/hellfill.lua",
+   "theme": "gehennom",
+   "width": 64,
+   "height": 7,
+   "hero": [
+    1,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "hellfill-5",
+   "source": "dat/hellfill.lua",
+   "theme": "gehennom",
+   "width": 9,
+   "height": 9,
+   "hero": [
+    2,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "hellfill-6",
+   "source": "dat/hellfill.lua",
+   "theme": "gehennom",
+   "width": 9,
+   "height": 9,
+   "hero": [
+    2,
+    2
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "hellfill-7",
+   "source": "dat/hellfill.lua",
+   "theme": "gehennom",
+   "width": 12,
+   "height": 12,
+   "hero": [
+    1,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "hellfill-8",
+   "source": "dat/hellfill.lua",
+   "theme": "gehennom",
+   "width": 11,
+   "height": 11,
+   "hero": [
+    1,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "juiblex-1",
+   "source": "dat/juiblex.lua",
+   "theme": "gehennom",
+   "width": 10,
+   "height": 7,
+   "hero": [
+    3,
+    2
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "juiblex-2",
+   "source": "dat/juiblex.lua",
+   "theme": "gehennom",
+   "width": 10,
+   "height": 7,
+   "hero": [
+    5,
+    2
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "juiblex-3",
+   "source": "dat/juiblex.lua",
+   "theme": "gehennom",
+   "width": 53,
+   "height": 20,
+   "hero": [
+    5,
+    2
+   ],
+   "skipped": {
+    "feature: coordinates not literal": 1
+   }
+  },
+  {
+   "name": "knox",
+   "source": "dat/knox.lua",
+   "theme": "knox",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    4,
+    2
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "medusa-1",
+   "source": "dat/medusa-1.lua",
+   "theme": "main",
+   "width": 77,
+   "height": 22,
+   "hero": [
+    6,
+    15
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "medusa-2",
+   "source": "dat/medusa-2.lua",
+   "theme": "main",
+   "width": 77,
+   "height": 22,
+   "hero": [
+    5,
+    10
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "medusa-3",
+   "source": "dat/medusa-3.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    11,
+    2
+   ],
+   "skipped": {
+    "stair: coordinates not literal": 1,
+    "feature: coordinates not literal": 1
+   }
+  },
+  {
+   "name": "medusa-4",
+   "source": "dat/medusa-4.lua",
+   "theme": "main",
+   "width": 78,
+   "height": 23,
+   "hero": [
+    15,
+    2
+   ],
+   "skipped": {
+    "stair: coordinates not literal": 1
+   }
+  },
+  {
+   "name": "minend-1",
+   "source": "dat/minend-1.lua",
+   "theme": "mines",
+   "width": 77,
+   "height": 20,
+   "hero": [
+    37,
+    5
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "minend-2",
+   "source": "dat/minend-2.lua",
+   "theme": "mines",
+   "width": 77,
+   "height": 20,
+   "hero": [
+    37,
+    5
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "minend-3",
+   "source": "dat/minend-3.lua",
+   "theme": "mines",
+   "width": 78,
+   "height": 19,
+   "hero": [
+    43,
+    9
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "minetn-1",
+   "source": "dat/minetn-1.lua",
+   "theme": "mines",
+   "width": 39,
+   "height": 21,
+   "hero": [
+    1,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "minetn-5",
+   "source": "dat/minetn-5.lua",
+   "theme": "mines",
+   "width": 77,
+   "height": 23,
+   "hero": [
+    2,
+    2
+   ],
+   "skipped": {
+    "altar: alignment random or relative, drawn unaligned": 1
+   }
+  },
+  {
+   "name": "minetn-6",
+   "source": "dat/minetn-6.lua",
+   "theme": "mines",
+   "width": 42,
+   "height": 22,
+   "hero": [
+    1,
+    3
+   ],
+   "skipped": {
+    "altar: alignment random or relative, drawn unaligned": 1
+   }
+  },
+  {
+   "name": "orcus",
+   "source": "dat/orcus.lua",
+   "theme": "gehennom",
+   "width": 47,
+   "height": 19,
+   "hero": [
+    1,
+    1
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "sanctum",
+   "source": "dat/sanctum.lua",
+   "theme": "gehennom",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    64,
+    16
+   ],
+   "skipped": {
+    "door: coordinates not literal": 1
+   }
+  },
+  {
+   "name": "soko1-1",
+   "source": "dat/soko1-1.lua",
+   "theme": "sokoban",
+   "width": 28,
+   "height": 20,
+   "hero": [
+    2,
+    2
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "soko1-2",
+   "source": "dat/soko1-2.lua",
+   "theme": "sokoban",
+   "width": 28,
+   "height": 19,
+   "hero": [
+    4,
+    2
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "soko2-1",
+   "source": "dat/soko2-1.lua",
+   "theme": "sokoban",
+   "width": 22,
+   "height": 14,
+   "hero": [
+    17,
+    5
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "soko2-2",
+   "source": "dat/soko2-2.lua",
+   "theme": "sokoban",
+   "width": 24,
+   "height": 15,
+   "hero": [
+    16,
+    7
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "soko3-1",
+   "source": "dat/soko3-1.lua",
+   "theme": "sokoban",
+   "width": 31,
+   "height": 14,
+   "hero": [
+    24,
+    5
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "soko3-2",
+   "source": "dat/soko3-2.lua",
+   "theme": "sokoban",
+   "width": 28,
+   "height": 16,
+   "hero": [
+    21,
+    5
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "soko4-1",
+   "source": "dat/soko4-1.lua",
+   "theme": "sokoban",
+   "width": 16,
+   "height": 15,
+   "hero": [
+    7,
+    7
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "soko4-2",
+   "source": "dat/soko4-2.lua",
+   "theme": "sokoban",
+   "width": 17,
+   "height": 13,
+   "hero": [
+    2,
+    2
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "tower1",
+   "source": "dat/tower1.lua",
+   "theme": "main",
+   "width": 17,
+   "height": 13,
+   "hero": [
+    4,
+    2
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "tower2",
+   "source": "dat/tower2.lua",
+   "theme": "main",
+   "width": 17,
+   "height": 13,
+   "hero": [
+    12,
+    6
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "tower3",
+   "source": "dat/tower3.lua",
+   "theme": "main",
+   "width": 21,
+   "height": 15,
+   "hero": [
+    6,
+    8
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "tut-1",
+   "source": "dat/tut-1.lua",
+   "theme": "main",
+   "width": 77,
+   "height": 20,
+   "hero": [
+    3,
+    2
+   ],
+   "skipped": {
+    "door: state not literal": 3,
+    "door: not on a wall": 1
+   }
+  },
+  {
+   "name": "tut-2",
+   "source": "dat/tut-2.lua",
+   "theme": "main",
+   "width": 16,
+   "height": 10,
+   "hero": [
+    3,
+    3
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "valley",
+   "source": "dat/valley.lua",
+   "theme": "gehennom",
+   "width": 78,
+   "height": 22,
+   "hero": [
+    2,
+    2
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "wizard1",
+   "source": "dat/wizard1.lua",
+   "theme": "gehennom",
+   "width": 31,
+   "height": 15,
+   "hero": [
+    2,
+    2
+   ],
+   "skipped": {
+    "door: coordinates not literal": 1
+   }
+  },
+  {
+   "name": "wizard2",
+   "source": "dat/wizard2.lua",
+   "theme": "gehennom",
+   "width": 31,
+   "height": 15,
+   "hero": [
+    13,
+    2
+   ],
+   "skipped": {}
+  },
+  {
+   "name": "wizard3",
+   "source": "dat/wizard3.lua",
+   "theme": "gehennom",
+   "width": 31,
+   "height": 15,
+   "hero": [
+    12,
+    8
+   ],
+   "skipped": {
+    "door: coordinates not literal": 1
+   }
+  }
+ ],
+ "not_written": [
+  {
+   "file": "bigrm-13-2",
+   "reason": "the map is a Lua variable or built by code"
+  },
+  {
+   "file": "hellfill-9",
+   "reason": "the map is a Lua variable or built by code"
+  },
+  {
+   "file": "hellfill-10",
+   "reason": "the map is a Lua variable or built by code"
+  },
+  {
+   "file": "themerms",
+   "reason": "19 themed rooms drawn into a random room by Lua code"
+  },
+  {
+   "file": "water",
+   "reason": "no square to stand on"
+  }
+ ]
+}
