@@ -1,0 +1,20 @@
+[sprite]
+Single creature, front view, full body, standing, centered.
+Painted pixel-art sprite for a 1990s first-person dungeon crawler.
+Hard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.
+Plain flat solid magenta background (#FF00FF), completely empty behind the subject.
+No text, no labels, no frame, no border, no floor, no cast shadow on the background.
+Drawn non-sexually: clothed or covered as its nature allows, neutral ready stance, no suggestive pose.
+
+[object]
+Single item, front view, centered, floating cleanly with clear silhouette.
+Painted pixel-art sprite for a 1990s first-person dungeon crawler.
+Hard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.
+Plain flat solid magenta background (#FF00FF), completely empty behind the subject.
+No text, no labels, no frame, no border, no pedestal, no cast shadow on the background.
+
+[texture]
+Seamless tileable square texture, top down, flat orthographic view, even lighting, no perspective.
+Painted pixel-art surface for a 1990s first-person dungeon crawler.
+Hard crisp edges, limited muted palette, subtle hand-painted wear and cracks.
+Fills the entire square edge to edge with no border, no frame, no vignette, no text, no objects.
