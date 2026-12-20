@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NetHackED: art gallery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { background: #141418; color: #ddd; font: 13px/1.4 monospace; margin: 0; padding: 12px; }
+  a { color: #8cf; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; }
+  button.tab { background: #262630; color: #ddd; border: 1px solid #444; padding: 6px 12px; font: inherit; cursor: pointer; }
+  button.tab.active { background: #3c4d66; border-color: #8cf; color: #fff; }
+  .hidden { display: none !important; }
+  #tab-generated { display: grid; grid-template-columns: repeat(auto-fill, minmax(600px, 1fr)); gap: 12px; }
+  .card { background: #1d1d24; border: 1px solid #353542; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .card-head { display: flex; justify-content: space-between; gap: 8px; font-weight: bold; color: #fff; }
+  .card-head .model { color: #9c9; font-weight: normal; }
+  .media { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+  .shot { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #aaa; }
+  .px { image-rendering: pixelated; border: 1px solid #444; }
+  .checker { background: repeating-conic-gradient(#303038 0% 25%, #23232a 0% 50%) 50% / 16px 16px; }
+  .gen-img { width: 256px; height: 256px; }
+  .tile-img { width: 64px; height: 64px; }
+  .scene-cv { width: 240px; height: 150px; background: #000; }
+  .prompt { margin: 0; white-space: pre-wrap; color: #bbb; font-size: 11px; max-height: 110px; overflow: auto; background: #131318; padding: 6px; border: 1px solid #2b2b36; }
+  #tab-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+  .tile-card { background: #1d1d24; border: 1px solid #30303c; padding: 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font-size: 10px; word-break: break-word; }
+  pre#result, pre#bench { margin: 10px 0 0; color: #999; font-size: 11px; }
+</style>
+</head>
+<body>
+<header>
+  <strong>NetHackED art gallery</strong>
+  <a href="index.html">Back to view</a>
+  <button id="btn-gen" class="tab active" type="button">Generated</button>
+  <button id="btn-tiles" class="tab" type="button">C tiles</button>
+</header>
+<div id="tab-generated"></div>
+<div id="tab-tiles" class="hidden"></div>
+<pre id="result">pending</pre>
+<pre id="bench"></pre>
+<script type="module" src="gallery.js"></script>
+</body>
+</html>

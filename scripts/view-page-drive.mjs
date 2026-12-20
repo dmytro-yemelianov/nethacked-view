@@ -1,14 +1,14 @@
 // Drives headless Chrome over the DevTools protocol for scripts/check-view-page.sh:
 // opens the URL, waits for the page's verdict in #result, prints the bench lines and
 // the console errors, writes a screenshot. Real time, no visible window.
-// Usage: node view-page-drive.mjs <chrome> <url> <screenshot.png>
+// Usage: node view-page-drive.mjs <chrome> <url> <screenshot.png> [--full]
 // Exit 0: VIEW-OK. 1: VIEW-FAIL, a JS error, or no verdict in 90 s.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const [chrome, url, shot] = process.argv.slice(2);
+const [chrome, url, shot, flag] = process.argv.slice(2);
 const profile = mkdtempSync(join(tmpdir(), 'view-page-'));
 const proc = spawn(chrome, [
   '--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0',
@@ -60,7 +60,7 @@ for (let i = 0; i < 900; i++) {
 }
 const bench = await text('bench');
 if (bench) console.log(bench);
-const png = await send('Page.captureScreenshot', { format: 'png' });
+const png = await send('Page.captureScreenshot', flag === '--full' ? { format: 'png', captureBeyondViewport: true } : { format: 'png' });
 writeFileSync(shot, Buffer.from(png.result.data, 'base64'));
 for (const p of problems) console.log(`console: ${p}`);
 if (verdict === 'VIEW-OK' && problems.length === 0) { console.log('VIEW-OK'); done(0); }

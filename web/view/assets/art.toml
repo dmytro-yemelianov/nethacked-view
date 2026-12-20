@@ -1,0 +1,2 @@
+# Ledger of generated art images (tools/sprites/generate.py).
+# One [[art]] row per generated image: key, file, model, date, prompt, raw_sha256.

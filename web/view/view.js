@@ -16,6 +16,76 @@ async function loadScene(name) {
   return r.json();
 }
 
+async function decodeRgba(url, cache) {
+  if (cache.has(url)) return cache.get(url);
+  const resp = await fetch(url);
+  if (!resp.ok) throw new Error(`art ${url}: ${resp.status}`);
+  const bitmap = await createImageBitmap(await resp.blob());
+  const cv = document.createElement('canvas');
+  cv.width = bitmap.width;
+  cv.height = bitmap.height;
+  const cx = cv.getContext('2d');
+  cx.drawImage(bitmap, 0, 0);
+  const img = cx.getImageData(0, 0, bitmap.width, bitmap.height);
+  if (bitmap.close) bitmap.close();
+  const entry = { width: img.width, height: img.height, data: new Uint8Array(img.data.buffer) };
+  cache.set(url, entry);
+  return entry;
+}
+
+function sceneKeys(scene) {
+  const keys = new Set();
+  const addLook = (look) => {
+    if (!look) return;
+    if (look.female) keys.add(`${look.key}#f`);
+    keys.add(look.key);
+    if (look.key.startsWith('statue:')) {
+      const m = `mon:${look.key.slice(7)}`;
+      if (look.female) keys.add(`${m}#f`);
+      keys.add(m);
+    }
+  };
+  for (const c of scene.creatures || []) addLook(c.look);
+  for (const cell of scene.cells || []) if (cell.objects) addLook(cell.objects.top);
+  if (scene.hero) addLook(scene.hero.engulfed);
+  return keys;
+}
+
+class ArtStore {
+  constructor() { this.looks = ''; this.manifest = ''; this.files = {}; this.rgba = new Map(); }
+
+  async init() {
+    const [looksResp, manResp] = await Promise.all([
+      fetch('glyphs/looks.toml'),
+      fetch('assets/manifest.toml'),
+    ]);
+    if (!looksResp.ok) throw new Error(`looks.toml: ${looksResp.status}`);
+    if (!manResp.ok) throw new Error(`manifest.toml: ${manResp.status}`);
+    this.looks = await looksResp.text();
+    this.manifest = await manResp.text();
+  }
+
+  async attach(page) {
+    page.load_looks(this.looks);
+    this.files = JSON.parse(page.load_manifest(this.manifest));
+    const texKeys = Object.keys(this.files).filter((k) => k.startsWith('tex:'));
+    await this.uploadKeys(page, texKeys, new Set());
+  }
+
+  async uploadKeys(page, keys, uploaded) {
+    const todo = [];
+    for (const k of keys) {
+      if (uploaded.has(k) || !(k in this.files)) continue;
+      todo.push(k);
+    }
+    await Promise.all(todo.map(async (k) => {
+      const img = await decodeRgba(this.files[k], this.rgba);
+      page.add_art(k, img.width, img.height, img.data);
+      uploaded.add(k);
+    }));
+  }
+}
+
 // Ground the walker may step on: C's `test_move` in outline.
 function passable(scene, x, y) {
   if (x < 0 || y < 0 || x >= scene.level.width || y >= scene.level.height) return false;
@@ -27,13 +97,13 @@ function passable(scene, x, y) {
 }
 
 class Walker {
-  constructor(page) { this.page = page; this.scene = null; }
+  constructor(page, art) { this.page = page; this.art = art; this.scene = null; this.uploaded = new Set(); }
 
   async load(name) {
     const scene = await loadScene(name);
-    if (this.page) this.page.free();
+    await this.art.uploadKeys(this.page, sceneKeys(scene), this.uploaded);
     this.scene = scene;
-    this.page = new ViewPage(W, H);
+    this.page.reset();
     this.page.take(JSON.stringify(this.scene));
     this.showWords();
   }
@@ -91,16 +161,20 @@ function frameMs(clock, now) {
 
 // Starts the page. Returns what the self-test needs to drive it.
 async function interactive() {
+  const art = new ArtStore();
+  await art.init();
+  const page = new ViewPage(W, H);
+  await art.attach(page);
   // Option values are paths without the extension: 'fixtures/shop', 'maps/soko1-1'.
   const fixtures = (await (await fetch('fixtures/index.json')).json()).map((n) => `fixtures/${n}`);
   const maps = (await (await fetch('maps/index.json')).json()).maps.map((m) => `maps/${m.name}`);
   const names = [...fixtures, ...maps];
   const picker = $('picker');
   for (const n of names) picker.add(new Option(n.startsWith('maps/') ? `map: ${n.slice(5)}` : n.slice(9), n));
-  const walker = new Walker(null);
+  const walker = new Walker(page, art);
   await walker.load(names[0]);
   const ctx = $('c').getContext('2d');
-  const app = { names, walker, picker, ctx, frames: 0, loading: Promise.resolve() };
+  const app = { names, walker, art, picker, ctx, frames: 0, loading: Promise.resolve() };
   picker.onchange = () => {
     // The keys are the walker's, not the select's type-ahead.
     picker.blur();
@@ -149,9 +223,11 @@ const press = (target, key, code) => target.dispatchEvent(
 
 function expect(cond, why) { if (!cond) throw new Error(why); }
 
-async function bench(name) {
+async function bench(art, name) {
   const json = await (await fetch(`${name}.json`)).text();
   const page = new ViewPage(W, H);
+  await art.attach(page);
+  await art.uploadKeys(page, sceneKeys(JSON.parse(json)), new Set());
   page.take(json);
   page.render(false);
   const n = 30, t0 = performance.now();
@@ -167,7 +243,7 @@ async function bench(name) {
 async function selftest() {
   await init();
   const app = await interactive();
-  const { walker, picker } = app;
+  const { walker, picker, art } = app;
   const c = { last: null, carry: 0 };
   const ms = [10, 26.7, 20, 5, 400].map((t) => frameMs(c, t));
   expect(ms.join() === '0,16,0,0,100', `frame times ${ms}`);
@@ -212,7 +288,7 @@ async function selftest() {
   }
   expect(errors.length === 0, errors.join('; '));
   const lines = [];
-  for (const n of ['fixtures/lit_room', 'fixtures/shop']) lines.push(`BENCH ${n} ${W}x${H} ${(await bench(n)).toFixed(2)} ms/frame`);
+  for (const n of ['fixtures/lit_room', 'fixtures/shop']) lines.push(`BENCH ${n} ${W}x${H} ${(await bench(art, n)).toFixed(2)} ms/frame`);
   $('bench').textContent = lines.join('\n');
   $('result').textContent = 'VIEW-OK';
 }

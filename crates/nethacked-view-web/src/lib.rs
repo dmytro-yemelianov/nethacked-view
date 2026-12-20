@@ -27,6 +27,12 @@ fn rel(name: &str) -> Option<Rel> {
     })
 }
 
+/// Converts a TOML document to JSON for the browser.
+#[wasm_bindgen]
+pub fn toml_to_json(input: &str) -> Result<String, String> {
+    nethacked_view::manifest::toml_to_json(input)
+}
+
 #[wasm_bindgen]
 impl ViewPage {
     #[wasm_bindgen(constructor)]
@@ -37,6 +43,40 @@ impl ViewPage {
             height,
             buf: vec![0; width * height],
         }
+    }
+
+    /// Clears the active scene, facing and tweens while keeping loaded art.
+    pub fn reset(&mut self) {
+        self.view.reset();
+    }
+
+    /// Loads `glyphs/looks.toml` into the engine for creature scales and flight.
+    pub fn load_looks(&mut self, toml: &str) -> Result<(), String> {
+        self.view.assets_mut().load_looks_toml(toml)
+    }
+
+    /// Validates `assets/manifest.toml`, stores its metadata, and returns a JSON
+    /// object mapping each key to its relative image file path.
+    pub fn load_manifest(&mut self, toml: &str) -> Result<String, String> {
+        let m = self.view.assets_mut().load_manifest_meta(toml)?;
+        let mut map = serde_json::Map::new();
+        for e in m.entries {
+            if let Some(f) = e.file {
+                map.insert(e.key, serde_json::Value::String(f));
+            }
+        }
+        serde_json::to_string(&map).map_err(|e| e.to_string())
+    }
+
+    /// Uploads an RGBA image decoded by the browser and matches it to the palette once.
+    pub fn add_art(
+        &mut self,
+        key: &str,
+        width: u32,
+        height: u32,
+        rgba: &[u8],
+    ) -> Result<(), String> {
+        self.view.assets_mut().add_art(key, width, height, rgba)
     }
 
     pub fn width(&self) -> usize {
@@ -159,5 +199,27 @@ mod tests {
         assert!(p
             .take(&SCENE.replace("\"contract\":1", "\"contract\":7"))
             .is_err());
+    }
+
+    #[test]
+    fn art_loading_and_reset_keep_assets() {
+        let json = toml_to_json("[[art]]\nkey = \"mon:jackal\"\n").unwrap();
+        assert!(json.contains("mon:jackal"));
+        let mut p = ViewPage::new(64, 40);
+        p.load_looks("[[look]]\nkey = \"mon:jackal\"\nsize = \"small\"\nflies = false\n")
+            .unwrap();
+        let files = p
+            .load_manifest(
+                "[[entry]]\nkey = \"mon:jackal\"\nfile = \"glyphs/tiles/mon-jackal.png\"\nsource = \"c-tile\"\n",
+            )
+            .unwrap();
+        assert!(files.contains("mon-jackal.png"));
+        p.add_art("mon:jackal", 2, 2, &[0, 255, 0, 255].repeat(4))
+            .unwrap();
+        p.take(SCENE).unwrap();
+        p.reset();
+        p.take(SCENE).unwrap();
+        assert!(p.view.assets().art.contains_key("mon:jackal"));
+        assert!(p.add_art("bad:key", 1, 1, &[0, 0, 0, 255]).is_err());
     }
 }
