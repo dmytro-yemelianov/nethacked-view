@@ -1,7 +1,9 @@
 //! `nethacked-view-art [--mode sprite|texture] [--size 64] [--tolerance 75]
 //! <in.png> --out <out.png>`: deterministic art post-processor.
 
-use nethacked_view::art_proc::{process_sprite, process_texture, write_rgba_png};
+use nethacked_view::art_proc::{
+    palette_color_count, process_sprite, process_texture, sprite_metrics, write_rgba_png,
+};
 use nethacked_view::manifest::decode_png_rgba;
 use std::path::Path;
 
@@ -25,12 +27,21 @@ fn run() -> Result<(), String> {
     let out = out.ok_or("--out is needed")?;
     let (w, h, rgba) = decode_png_rgba(Path::new(&input))?;
     let processed = match mode.as_str() {
-        "sprite" => process_sprite(w, h, &rgba, size, tol),
+        "sprite" => {
+            let px = process_sprite(w, h, &rgba, size, tol);
+            let m = sprite_metrics(size, &px);
+            println!(
+                "metrics: opaque_pct={:.1} bbox={}x{} magenta_residual={} palette_colors={}",
+                m.opaque_pct, m.bbox_w, m.bbox_h, m.magenta_residual, m.palette_colors
+            );
+            px
+        }
         "texture" => {
             let (px, m) = process_texture(w, h, &rgba, size);
+            let pal = palette_color_count(size, size, &px);
             println!(
-                "seams: seam_diff={:.2} interior_diff={:.2} ratio={:.2}",
-                m.seam_diff, m.interior_diff, m.ratio
+                "seams: seam_diff={:.2} interior_diff={:.2} ratio={:.2} palette_colors={}",
+                m.seam_diff, m.interior_diff, m.ratio, pal
             );
             px
         }

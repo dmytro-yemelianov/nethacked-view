@@ -200,7 +200,7 @@ fn committed_manifest_loads_cleanly() {
 
 #[test]
 fn sprite_postprocess_keys_trims_fits_bottom_center_and_is_deterministic() {
-    use nethacked_view::art_proc::process_sprite;
+    use nethacked_view::art_proc::{process_sprite, sprite_metrics};
     let (w, h) = (128u32, 128u32);
     let mut rgba = vec![0u8; (w * h * 4) as usize];
     for y in 0..h {
@@ -220,6 +220,12 @@ fn sprite_postprocess_keys_trims_fits_bottom_center_and_is_deterministic() {
     let out2 = process_sprite(w, h, &rgba, 64, 75);
     assert_eq!(out1, out2);
     assert_eq!(out1.len(), 64 * 64 * 4);
+    let m = sprite_metrics(64, &out1);
+    assert_eq!(m.magenta_residual, 0);
+    assert_eq!(m.bbox_h, 64);
+    assert!(m.bbox_w > 0 && m.bbox_w < 32);
+    assert!(m.opaque_pct > 10.0 && m.opaque_pct < 50.0);
+    assert!(m.palette_colors >= 1);
     // Corners transparent.
     for &(x, y) in &[(0, 0), (63, 0), (0, 63), (63, 63)] {
         assert_eq!(out1[((y * 64 + x) * 4 + 3) as usize], 0, "corner ({x},{y})");

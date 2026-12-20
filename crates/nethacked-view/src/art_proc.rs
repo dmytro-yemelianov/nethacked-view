@@ -11,6 +11,62 @@ pub struct SeamMetrics {
     pub ratio: f32,
 }
 
+/// Quality metrics for a processed square sprite.
+#[derive(Copy, Clone, Debug, PartialEq)]
+pub struct SpriteMetrics {
+    pub opaque_pct: f32,
+    pub bbox_w: u32,
+    pub bbox_h: u32,
+    pub magenta_residual: u32,
+    pub palette_colors: u32,
+}
+
+/// Counts unique non-key engine palette indices used by opaque pixels.
+pub fn palette_color_count(w: u32, h: u32, rgba: &[u8]) -> u32 {
+    let pal = crate::palette::palette();
+    let Ok(tex) = crate::assets::rgba_to_texture(&pal, w, h, rgba) else {
+        return 0;
+    };
+    let mut seen = [false; 256];
+    let mut count = 0u32;
+    for &idx in &tex.px {
+        if idx != crate::palette::KEY && !seen[idx as usize] {
+            seen[idx as usize] = true;
+            count += 1;
+        }
+    }
+    count
+}
+
+/// Computes fill ratio, tight opaque bounds, leftover magenta count, and palette usage.
+pub fn sprite_metrics(size: u32, rgba: &[u8]) -> SpriteMetrics {
+    let total = (size * size) as usize;
+    let mut opaque = 0u32;
+    let mut magenta_residual = 0u32;
+    for px in rgba.chunks_exact(4).take(total) {
+        if px[3] >= 128 {
+            opaque += 1;
+            if is_magenta([px[0], px[1], px[2]]) {
+                magenta_residual += 1;
+            }
+        }
+    }
+    let (bbox_w, bbox_h) =
+        content_bounds(size, size, rgba).map_or((0, 0), |(x0, y0, x1, y1)| (x1 - x0, y1 - y0));
+    let opaque_pct = if total > 0 {
+        opaque as f32 * 100.0 / total as f32
+    } else {
+        0.0
+    };
+    SpriteMetrics {
+        opaque_pct,
+        bbox_w,
+        bbox_h,
+        magenta_residual,
+        palette_colors: palette_color_count(size, size, rgba),
+    }
+}
+
 fn dist_sq(a: [u8; 3], b: [u8; 3]) -> u32 {
     let dr = a[0] as i32 - b[0] as i32;
     let dg = a[1] as i32 - b[1] as i32;

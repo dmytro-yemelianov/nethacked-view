@@ -116,6 +116,20 @@ function canvasLit(cv) {
   return false;
 }
 
+function formatMetrics(row) {
+  const parts = [];
+  if (row.raw_size) parts.push(`raw ${row.raw_size}`);
+  if (row.out_bytes !== undefined) parts.push(`${row.out_bytes} B`);
+  if (row.palette_colors !== undefined) parts.push(`${row.palette_colors} pal`);
+  if (row.opaque_pct !== undefined) parts.push(`fill ${Number(row.opaque_pct).toFixed(1)}%`);
+  if (row.bbox) parts.push(`bbox ${row.bbox}`);
+  if (row.magenta_residual !== undefined) parts.push(`magenta ${row.magenta_residual}`);
+  if (row.seam_diff !== undefined) parts.push(`seam ${Number(row.seam_diff).toFixed(2)}`);
+  if (row.interior_diff !== undefined) parts.push(`int ${Number(row.interior_diff).toFixed(2)}`);
+  if (row.seam_ratio !== undefined) parts.push(`ratio ${Number(row.seam_ratio).toFixed(2)}`);
+  return parts.join(' | ');
+}
+
 const errors = [];
 const fail = (why) => { errors.push(why); $('result').textContent = `VIEW-FAIL: ${why}`; };
 window.addEventListener('error', (e) => fail(e.message));
@@ -203,10 +217,18 @@ async function run() {
     sceneShot.append(cv, document.createTextNode('In scene'));
 
     media.append(genShot, tileShot, sceneShot);
+    const metricsText = formatMetrics(row);
     const prompt = document.createElement('pre');
     prompt.className = 'prompt';
     prompt.textContent = row.prompt;
-    card.append(head, media, prompt);
+    if (metricsText) {
+      const mDiv = document.createElement('div');
+      mDiv.className = 'metrics';
+      mDiv.textContent = metricsText;
+      card.append(head, media, mDiv, prompt);
+    } else {
+      card.append(head, media, prompt);
+    }
     root.append(card);
   }
   await Promise.all(wait);

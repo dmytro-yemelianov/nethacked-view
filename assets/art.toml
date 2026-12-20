@@ -1,2 +1,47 @@
 # Ledger of generated art images (tools/sprites/generate.py).
 # One [[art]] row per generated image: key, file, model, date, prompt, raw_sha256.
+
+[[art]]
+key = "mon:gnome leader"
+file = "assets/art/mon-gnome-leader.png"
+model = "nano-banana"
+date = "2026-12-20"
+prompt = "A gnome leader (small blue gnome). Features: humanoid build. Lore hint: And then a gnome came by, carrying a bundle, an old fellow three times as large as an imp and wearing clothes of a sort, especially a hat.\n\nSingle creature, front view, full body, standing, centered.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no floor, no cast shadow on the background.\nDrawn non-sexually: clothed or covered as its nature allows, neutral ready stance, no suggestive pose."
+raw_sha256 = "a9b8d7db8d1cde05d3626b4b439eec12e357930b15c498e3648c43ea91b19820"
+raw_size = "1024x1024"
+raw_bytes = 1244616
+out_bytes = 6992
+opaque_pct = 35.9
+bbox = "40x64"
+magenta_residual = 0
+palette_colors = 57
+
+[[art]]
+key = "mon:jackal"
+file = "assets/art/mon-jackal.png"
+model = "nano-banana"
+date = "2026-12-20"
+prompt = "A jackal (small brown dog). Features: no hands.\n\nSingle creature, front view, full body, standing, centered.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no floor, no cast shadow on the background.\nDrawn non-sexually: clothed or covered as its nature allows, neutral ready stance, no suggestive pose."
+raw_sha256 = "e5cfab46f2b73c2f53156a1f9836c8162bb7153a24902e9008ed110e482efed5"
+raw_size = "1024x1024"
+raw_bytes = 1167277
+out_bytes = 6178
+opaque_pct = 26.8
+bbox = "29x64"
+magenta_residual = 0
+palette_colors = 42
+
+[[art]]
+key = "tex:floor:main"
+file = "assets/art/tex-floor-main.png"
+model = "nano-banana"
+date = "2026-12-20"
+prompt = "Worn grey dungeon flagstone floor tiles, slightly uneven square stone slabs with dark dusty grout lines, fine cracks and light scuffing.\n\nSeamless tileable square texture, top down, flat orthographic view, even lighting, no perspective.\nPainted pixel-art surface for a 1990s first-person dungeon crawler.\nHard crisp edges, limited muted palette, subtle hand-painted wear and cracks.\nFills the entire square edge to edge with no border, no frame, no vignette, no text, no objects."
+raw_sha256 = "986dd9d8d11d21bbdd07268e7cad8563b205094c8556fbd98894a9e4605da0de"
+raw_size = "1024x1024"
+raw_bytes = 1489351
+out_bytes = 10890
+seam_diff = 4.86
+interior_diff = 9.81
+seam_ratio = 0.49
+palette_colors = 6
