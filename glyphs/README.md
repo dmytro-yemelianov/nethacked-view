@@ -33,8 +33,9 @@ Notes on the data:
   symbol, and the second tile pair is `[unmatched]`.
 - Altars have one symbol (`S_altar`); the five rows differ by `display.c`'s `altarcolors`.
   Rays and blasts have four and nine symbols and one colour each (`zapcolors`, `explodecolors`).
-- NetHackED's tables lack 11 species and 2 objects that 5.0's tiles have (shimmering dragon,
-  vampire mage, Cerberus, ...); their tiles are `[unmatched]`.
+- 5.0's tiles include 11 monsters and 2 objects that C compiles out (shimmering dragon,
+  vampire mage, Cerberus, ...); `win/share/tilemap.c`'s `conditionals[]` lists them. NetHackED's
+  tables rightly lack them, and their tiles are `[unmatched]`.
 
 ## Regenerate
 

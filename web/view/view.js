@@ -201,7 +201,9 @@ async function selftest() {
     press(picker, 'a', 'KeyA');
     press(window, 's', 'KeyS');
     expect(picker.value === name, `${name}: a key changed the fixture`);
-    for (let f = 0; f < 8; f++) {
+    // A fixture at all eight facings; a map once; tests/maps.rs renders every map at eight.
+    const facings = name.startsWith('maps/') ? 1 : 8;
+    for (let f = 0; f < facings; f++) {
       walker.page.set_facing(f);
       walker.page.tick(500);
       await nextFrames(app, 1);
