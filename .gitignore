@@ -1,0 +1,5 @@
+/target/
+/web/view/pkg/
+/.reports/
+.DS_Store
+__pycache__/

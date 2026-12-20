@@ -1,0 +1,10 @@
+[workspace]
+members = [
+    "crates/nethacked-scene",
+    "crates/nethacked-view",
+    "crates/nethacked-view-web",
+]
+resolver = "2"
+
+[profile.release]
+opt-level = 3

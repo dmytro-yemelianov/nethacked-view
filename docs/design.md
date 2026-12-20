@@ -1,10 +1,18 @@
 # First-person view: the contract and the engine
 
-Status: design, 2026-12-20, at the owner's request. A track beside M5c, on
-branch `feat/view`. The contract is built: crate `nethacked-scene`,
-`CONTRACT` 1, 19 tests. The engine side is cards W1 to W4 below. The game
-side, a translator from the engine's state to a scene, is card T1. It
-comes after the engine and after v0.10.0.
+Status: design, 2026-12-20, at the owner's request. Since 2026-12-20 it
+lives in its own repository, `nethacked-view`, split from NetHackED with its
+history (the owner's answer 4).
+
+- The contract is built: crate `nethacked-scene`, `CONTRACT` 1.
+- The engine side is cards W1 to W4 below; W1 to W3 are built and reviewed.
+- The game side is card T1: a translator from the engine's state to a
+  scene. It lives in NetHackED and depends on this repository's
+  `nethacked-scene` by a tag. It comes after v0.10.0.
+
+C references (`display.h:499`, `vision.c:153`) are into NetHack 5.0's
+source. Paths under `crates/nethacked-sim` and `scripts/` that this
+repository lacks are NetHackED's.
 
 ## Intent
 
@@ -412,8 +420,7 @@ merge.
 
 ## Exit
 
-- `cargo test -p nethacked-scene -p nethacked-view` passes, and
-  `bash scripts/check-all.sh` passes.
+- `cargo test --workspace` passes, and so does this repository's CI.
 - Each fixture renders at the eight facings, against golden hashes.
 - The page walks the fixtures. A headless Chrome shot of it is not blank,
   and the console shows no errors.
@@ -424,15 +431,18 @@ merge.
 
 ## Done when
 
-The exit holds and the review's confirmed findings are fixed. `feat/view`
-then merges to `main` with the page live beside `play/`, walking fixtures.
-The game is not behind it until T1.
+The exit holds and the review's confirmed findings are fixed. The page
+is live on this repository's GitHub Pages, walking fixtures and example
+maps. The game is not behind it until T1.
 
 ## Risks
 
 - **The contract may miss what the translator needs.** Then `CONTRACT`
-  goes to 2, and both sides change in one pull request. T1 lists the gaps
-  first.
+  goes to 2.
+  - The contract changes here first, under a new tag.
+  - NetHackED moves its pin to that tag in one pull request with the
+    translator's change.
+  - T1 lists the gaps first.
 - **Darkness may look wrong in dark rooms.** Call 6 may not survive real
   scenes. It is one function in the raycaster.
 - **Generated art drifts.** About 930 images in one style is the hard
@@ -447,23 +457,21 @@ The game is not behind it until T1.
 
 1. **The art: the owner's key, read from the environment.**
    - The generator reads the key from the environment at run time.
-   - On 2026-12-20 the orchestrator's session had no `GEMINI_API_KEY` and
-     no `GOOGLE_API_KEY`. gcloud has an account and application default
-     credentials, but no default project. W4 needs one of them set where
-     it runs.
+   - If `GEMINI_API_KEY` is unset, it falls back to the macOS Keychain
+     item `gemini-api-key`, which holds the owner's key since 2026-12-20.
    - The model is chosen in W4 from Gemini's current documentation, and
      its id is recorded with each image.
 2. **Sprites are 64 × 64.**
 3. **The engine draws at 640 × 400.**
    - The exit's times are set for it.
    - The wasm fallback is to halve the floor casting's rows.
-4. **`feat/view` merges as soon as W3 and the review are green**, before
-   the translator.
-   - The owner offered a repository of its own instead. It stays here for
-     now: the contract and the translator must change in one pull request
-     (the first risk), and one CI checks both sides.
-   - A split later is a `git subtree split` of `crates/nethacked-scene`,
-     the engine's crates and the new page.
+4. **A repository of its own** (the owner, 2026-12-20, after W3 and the
+   review).
+   - It holds the contract, the engine and the page, with their history.
+   - It also holds the glyph catalogue (every look key, from NetHack's
+     data, with C's tiles as the fallback art) and example maps.
+   - NetHackED keeps the translator (T1) and pins this repository's
+     contract by a tag.
 5. **Two pictures where C has two:** the contract's `Look.female`.
 
 ## Left to the builder
