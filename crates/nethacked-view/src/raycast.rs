@@ -2,7 +2,7 @@
 
 use crate::light::Lit;
 use crate::palette::map;
-use crate::texture::TexId;
+use crate::texture::{hash, TexId};
 use nethacked_scene::trig;
 use nethacked_scene::{Axis, Cell, Pos, Scene, Terrain};
 
@@ -43,13 +43,14 @@ pub enum Surf {
     Black,
 }
 
-/// A wall hit: depth, the texture column (0 to 1), the surface, the map.
+/// A wall hit: depth, the texture column (0 to 1), the surface, the map, variant.
 #[derive(Copy, Clone, Debug)]
 pub struct Hit {
     pub dist: f32,
     pub u: f32,
     pub surf: Surf,
     pub map: usize,
+    pub var: u8,
 }
 
 pub struct Column {
@@ -213,13 +214,16 @@ impl Entry<'_> {
             u: w,
             surf: Surf::Tex(TexId::Door),
             map,
+            var: (hash(m.0, m.1, 77) & 3) as u8,
         })
     }
 
     /// A block face (opaque or bars) at depth `t`.
+    #[allow(clippy::too_many_arguments)]
     fn face(
         &self,
         tex: TexId,
+        m: (i32, i32),
         cell: &Cell,
         from: Option<&Cell>,
         t: f32,
@@ -232,6 +236,7 @@ impl Entry<'_> {
             u: face_u(self.b, self.r, t, x_face),
             surf: Surf::Tex(tex),
             map,
+            var: (hash(m.0, m.1, 77) & 3) as u8,
         }
     }
 }
@@ -254,6 +259,7 @@ pub fn cast(scene: &Scene, lit: &Lit, b: &Basis, doors: &[(Pos, f32)], cx: f32) 
         u: 0.0,
         surf: Surf::Black,
         map: map::BLACK,
+        var: 0,
     };
     for _ in 0..96 {
         let (t, x_face) = d.advance();
@@ -272,10 +278,20 @@ pub fn cast(scene: &Scene, lit: &Lit, b: &Basis, doors: &[(Pos, f32)], cx: f32) 
                     return Column::new(h, masked);
                 }
             }
-            Terrain::Bars => masked.push(e.face(TexId::Bars, cell, from, t, x_face, false)),
+            Terrain::Bars => {
+                masked.push(e.face(TexId::Bars, (mx, my), cell, from, t, x_face, false))
+            }
             _ if terrain.blocks_sight() => {
                 let tex = block_tex(terrain, e.scene);
-                let h = e.face(tex, cell, from, t, x_face, terrain == Terrain::LavaWall);
+                let h = e.face(
+                    tex,
+                    (mx, my),
+                    cell,
+                    from,
+                    t,
+                    x_face,
+                    terrain == Terrain::LavaWall,
+                );
                 return Column::new(h, masked);
             }
             _ => {}

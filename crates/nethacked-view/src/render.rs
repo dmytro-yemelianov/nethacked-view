@@ -152,7 +152,7 @@ pub fn draw_hit(fr: &Frame, canvas: &mut Canvas, x: usize, hit: &Hit, masked: bo
         }
         return;
     };
-    let tex = fr.assets.tex(id);
+    let tex = fr.assets.tex_var(id, hit.var as usize);
     let table = &fr.assets.maps[hit.map];
     let tu = (hit.u * 64.0) as i32;
     let phase = fr.phase(120) & 15;

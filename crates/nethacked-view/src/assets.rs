@@ -2,7 +2,7 @@
 
 use crate::manifest::{self, ArtMeta, LookMeta, Manifest, ScaleSettings, DEFAULT_SCALES};
 use crate::palette::{self, map, KEY};
-use crate::texture::{self, TexId, Texture, SIZE, TEX_COUNT, THEMES};
+use crate::texture::{self, TexId, Texture, SIZE, TEX_COUNT, THEMES, VARIANTS};
 use nethacked_scene::{AltarAlign, Look, LookKind};
 use std::collections::BTreeMap;
 
@@ -13,7 +13,7 @@ pub struct Assets {
     pub maps: Vec<[u8; 256]>,
     /// C's sixteen colours as palette indices.
     pub c16: [u8; 16],
-    tex: Vec<Texture>,
+    tex: Vec<[Texture; VARIANTS]>,
     /// Art by look key, in key order. A female look tries `<key>#f` first,
     /// then the plain key.
     pub art: BTreeMap<String, Texture>,
@@ -111,9 +111,10 @@ impl Assets {
         let palette = palette::palette();
         let maps = palette::build_maps(&palette);
         let c16 = palette::c16(&palette);
-        let mut tex: Vec<Option<Texture>> = vec![None; TEX_COUNT];
+        let mut tex: Vec<Option<[Texture; VARIANTS]>> = vec![None; TEX_COUNT];
         for id in all_ids() {
-            tex[id.index()] = Some(texture::build(id));
+            let vars = std::array::from_fn(|v| texture::build_variant(id, v));
+            tex[id.index()] = Some(vars);
         }
         let tex = tex.into_iter().map(|t| t.expect("a texture")).collect();
         Assets {
@@ -144,7 +145,7 @@ impl Assets {
 
     fn install_texture(&mut self, key: &str, tex: Texture) {
         if let Some(id) = manifest::tex_id_from_name(key) {
-            self.tex[id.index()] = tex;
+            self.tex[id.index()] = std::array::from_fn(|_| tex.clone());
         } else {
             self.art.insert(key.to_string(), tex);
         }
@@ -228,7 +229,12 @@ impl Assets {
     }
 
     pub fn tex(&self, id: TexId) -> &Texture {
-        &self.tex[id.index()]
+        &self.tex[id.index()][0]
+    }
+
+    /// Returns variant `variant` (modulo `VARIANTS`) of `id`.
+    pub fn tex_var(&self, id: TexId, variant: usize) -> &Texture {
+        &self.tex[id.index()][variant & (VARIANTS - 1)]
     }
 
     /// The map that lights an index at `level` (0 to 31).
@@ -256,11 +262,43 @@ mod tests {
     #[test]
     fn walls_have_no_key_pixels_and_bars_do() {
         let a = Assets::builtin();
-        assert!(a
-            .tex(TexId::Wall(nethacked_scene::Theme::Main))
-            .px
-            .iter()
-            .all(|&p| p != 255));
+        for v in 0..VARIANTS {
+            assert!(a
+                .tex_var(TexId::Wall(nethacked_scene::Theme::Main), v)
+                .px
+                .iter()
+                .all(|&p| p != 255));
+        }
         assert!(a.tex(TexId::Bars).px.contains(&255));
+    }
+
+    #[test]
+    fn procedural_variants_differ_and_gehennom_cycles_only_lava() {
+        let a = Assets::builtin();
+        let w0 = a.tex_var(TexId::Wall(nethacked_scene::Theme::Main), 0);
+        let w1 = a.tex_var(TexId::Wall(nethacked_scene::Theme::Main), 1);
+        assert_ne!(w0.px, w1.px);
+        let gw = a.tex_var(TexId::Wall(nethacked_scene::Theme::Gehennom), 0);
+        assert!(gw.cycle);
+        let mut lava_changed = false;
+        let mut rock_steady = true;
+        for y in 0..64 {
+            for x in 0..64 {
+                let p0 = gw.at_t(x, y, 0);
+                let p1 = gw.at_t(x, y, 5);
+                if (p0 >> 4) == palette::RAMP_LAVA {
+                    if p0 != p1 {
+                        lava_changed = true;
+                    }
+                } else if p0 != p1 {
+                    rock_steady = false;
+                }
+            }
+        }
+        assert!(
+            lava_changed,
+            "expected animated lava veins in Gehennom wall"
+        );
+        assert!(rock_steady, "expected static rock pixels in Gehennom wall");
     }
 }

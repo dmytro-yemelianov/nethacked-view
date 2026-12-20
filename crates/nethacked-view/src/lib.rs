@@ -18,6 +18,7 @@ mod hud;
 mod light;
 pub mod manifest;
 pub mod palette;
+mod proc_tex;
 mod raycast;
 mod render;
 pub mod sketch;
