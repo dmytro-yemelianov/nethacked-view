@@ -1,5 +1,65 @@
 # Ledger of generated art images (tools/sprites/generate.py).
-# One [[art]] row per generated image: key, file, model, date, prompt, raw_sha256.
+# One [[art]] row per generated image: key, file, model, date, prompt, raw_sha256, metrics.
+
+[[art]]
+key = "mon:dwarf"
+file = "assets/art/mon-dwarf.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "A dwarf (medium red humanoid). Features: humanoid build. Lore hint: Dwarfs have faces like men (ugly men, with wrinkled, leathery skins), but are generally either flat-footed, duck-footed, or have feet pointing backwards.\n\nSingle creature, front view, full body, standing, centered.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no floor, no cast shadow on the background.\nDrawn non-sexually: clothed or covered as its nature allows, neutral ready stance, no suggestive pose."
+raw_sha256 = "535133631363fb31f74b1136c55b289d9a6cf942250414d28687fb6939f9fb90"
+raw_size = "512x512"
+raw_bytes = 238493
+out_bytes = 5589
+opaque_pct = 32.9
+bbox = "36x64"
+magenta_residual = 0
+palette_colors = 45
+
+[[art]]
+key = "mon:dwarf#f"
+file = "assets/art/mon-dwarf.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "A female dwarf (medium red humanoid). Features: humanoid build. Clearly female proportions and face, fully clothed and armored.\n\nSingle creature, front view, full body, standing, centered.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no floor, no cast shadow on the background.\nDrawn non-sexually: clothed or covered as its nature allows, neutral ready stance, no suggestive pose."
+raw_sha256 = "ba8e70c72006ccc1beab170435401cafd2967639d5561adf71de4b6aa3497721"
+raw_size = "512x512"
+raw_bytes = 241684
+out_bytes = 5095
+opaque_pct = 27.9
+bbox = "28x64"
+magenta_residual = 0
+palette_colors = 53
+
+[[art]]
+key = "mon:floating eye"
+file = "assets/art/mon-floating-eye.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "A floating eye (small blue eye). Features: winged or hovering, flies in the air, amphibious, no limbs, no separate head. Lore hint: Floating eyes, not surprisingly, are large, floating eyeballs which drift about the dungeon.\n\nSingle creature, front view, full body, standing, centered.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no floor, no cast shadow on the background.\nDrawn non-sexually: clothed or covered as its nature allows, neutral ready stance, no suggestive pose."
+raw_sha256 = "99e74be2bcff2cbda91473adfd29136fbb9a488d08e6c4c480be205af67effb3"
+raw_size = "512x512"
+raw_bytes = 206303
+out_bytes = 4463
+opaque_pct = 22.4
+bbox = "64x47"
+magenta_residual = 0
+palette_colors = 47
+
+[[art]]
+key = "mon:giant ant"
+file = "assets/art/mon-giant-ant.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "A giant ant (tiny brown ant). Features: no hands. Lore hint: This giant variety of the ordinary ant will fight just as fiercely as its small, distant cousin. Various varieties exist, and they are known and feared for their relentless persecution of their victims.\n\nSingle creature, front view, full body, standing, centered.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no floor, no cast shadow on the background.\nDrawn non-sexually: clothed or covered as its nature allows, neutral ready stance, no suggestive pose."
+raw_sha256 = "52496b55fd74148bc6a8b754444816cdc2c2b17d3bde8ef6e49798ff20d3af4f"
+raw_size = "512x512"
+raw_bytes = 222189
+out_bytes = 5308
+opaque_pct = 17.8
+bbox = "49x64"
+magenta_residual = 0
+palette_colors = 44
 
 [[art]]
 key = "mon:gnome leader"
@@ -32,6 +92,66 @@ magenta_residual = 0
 palette_colors = 42
 
 [[art]]
+key = "mon:red dragon"
+file = "assets/art/mon-red-dragon.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "A red dragon (gigantic red dragon). Features: winged or hovering, flies in the air, thick armored hide, no hands. Lore hint: In the West the dragon was the natural enemy of man. Although preferring to live in bleak and desolate regions, whenever it was seen among men it left in its wake a trail of destruction and disease.\n\nSingle creature, front view, full body, standing, centered.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no floor, no cast shadow on the background.\nDrawn non-sexually: clothed or covered as its nature allows, neutral ready stance, no suggestive pose."
+raw_sha256 = "c5c6c3a642b18e4aa18cf1876c871cab00abd3bbd4795bdc3a5639995b33f100"
+raw_size = "512x512"
+raw_bytes = 329931
+out_bytes = 8508
+opaque_pct = 38.2
+bbox = "56x64"
+magenta_residual = 0
+palette_colors = 38
+
+[[art]]
+key = "mon:wood nymph"
+file = "assets/art/mon-wood-nymph.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "A wood nymph (medium green nymph). Features: humanoid build. Wearing a modest full-length green woven forest tunic, leafy woodland cloak, and leather boots, completely clothed from shoulders to knees. Lore hint: A female creature from Roman and Greek mythology, the nymph occupied rivers, forests, ponds, etc.\n\nSingle creature, front view, full body, standing, centered.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no floor, no cast shadow on the background.\nDrawn non-sexually: clothed or covered as its nature allows, neutral ready stance, no suggestive pose."
+raw_sha256 = "733fcd3c32e0aaa15d1ce2ca7b5f40e801db5bd56fbc052dd48c3258145321fd"
+raw_size = "512x512"
+raw_bytes = 236837
+out_bytes = 5083
+opaque_pct = 23.8
+bbox = "28x64"
+magenta_residual = 0
+palette_colors = 65
+
+[[art]]
+key = "obj:potion:ruby"
+file = "assets/art/obj-potion-ruby.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "A red ruby potion inside a corked glass dungeon flask.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "e334ea38018f40dd30fa7f2845e1460536cece92f58e4ebff7fbbfca5ef37066"
+raw_size = "512x512"
+raw_bytes = 193209
+out_bytes = 4634
+opaque_pct = 32.6
+bbox = "36x64"
+magenta_residual = 0
+palette_colors = 54
+
+[[art]]
+key = "obj:weapon:long sword"
+file = "assets/art/obj-weapon-long-sword.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "A long sword, a cyan iron medieval fantasy weapon, vertical upright view.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "727d45d1444dd9a14429fc43f92d5b99a1267d3ca985c12f0c91d14f725ebd04"
+raw_size = "512x512"
+raw_bytes = 165767
+out_bytes = 2339
+opaque_pct = 5.6
+bbox = "11x64"
+magenta_residual = 0
+palette_colors = 24
+
+[[art]]
 key = "tex:floor:main"
 file = "assets/art/tex-floor-main.png"
 model = "nano-banana"
@@ -45,3 +165,18 @@ seam_diff = 4.86
 interior_diff = 9.81
 seam_ratio = 0.49
 palette_colors = 6
+
+[[art]]
+key = "tex:wall:main"
+file = "assets/art/tex-wall-main.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Dressed grey-slate dungeon stone wall masonry, courses of weathered rectangular blocks with recessed mortar joints, subtle moss and damp soot stains.\n\nSeamless tileable square texture, front-on flat orthographic view, even lighting, no perspective.\nPainted pixel-art surface for a 1990s first-person dungeon crawler.\nHard crisp edges, limited muted palette, subtle hand-painted wear and cracks.\nFills the entire square edge to edge with no border, no frame, no vignette, no text, no objects."
+raw_sha256 = "ef9894667485109be61b05fe0696d4d6ca3bacb1d0616a324c9fbe1adc7112e4"
+raw_size = "512x512"
+raw_bytes = 519028
+out_bytes = 12604
+seam_diff = 37.92
+interior_diff = 26.03
+seam_ratio = 1.46
+palette_colors = 39

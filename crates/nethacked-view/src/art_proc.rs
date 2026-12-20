@@ -117,8 +117,16 @@ fn corner_background(w: u32, h: u32, rgba: &[u8], tolerance: u32) -> [u8; 3] {
     }
 }
 
+fn is_key_bg(c: [u8; 3]) -> bool {
+    c[0] > 135
+        && c[1] < 85
+        && c[2] > 55
+        && c[0] > c[1].saturating_add(75)
+        && c[2] > c[1].saturating_add(25)
+}
+
 fn is_magenta(c: [u8; 3]) -> bool {
-    c[0] > 180 && c[1] < 80 && c[2] > 180
+    c[0] > 170 && c[1] < 80 && c[2] > 95 && c[2] > c[1].saturating_add(30)
 }
 
 fn flood_key_background(w: u32, h: u32, rgba: &mut [u8], bg: [u8; 3], tolerance: u32) {
@@ -167,7 +175,8 @@ fn clean_magenta_pockets_and_fringe(w: u32, h: u32, rgba: &mut [u8], bg: [u8; 3]
     let inner_tol = tolerance / 2;
     let inner_sq = inner_tol.saturating_mul(inner_tol);
     for px in rgba.chunks_exact_mut(4) {
-        if px[3] >= 128 && dist_sq([px[0], px[1], px[2]], bg) <= inner_sq {
+        let is_pinkish = px[2] > px[1].saturating_add(25);
+        if px[3] >= 128 && is_pinkish && dist_sq([px[0], px[1], px[2]], bg) <= inner_sq {
             px[3] = 0;
         }
     }
@@ -188,7 +197,7 @@ fn clean_magenta_pockets_and_fringe(w: u32, h: u32, rgba: &mut [u8], bg: [u8; 3]
                 continue;
             }
             let [r, g, b] = [rgba[o], rgba[o + 1], rgba[o + 2]];
-            let tinted = r > g.saturating_add(45) && b > g.saturating_add(45);
+            let tinted = r > g.saturating_add(45) && b > g.saturating_add(25);
             if tinted && dist_sq([r, g, b], bg) <= fringe_sq {
                 clear.push(o + 3);
             }
@@ -273,7 +282,7 @@ pub fn process_sprite(w: u32, h: u32, rgba: &[u8], out_size: u32, tolerance: u32
     let mut img = rgba.to_vec();
     let bg = corner_background(w, h, &img, tolerance);
     flood_key_background(w, h, &mut img, bg, tolerance);
-    if is_magenta(bg) {
+    if is_key_bg(bg) {
         clean_magenta_pockets_and_fringe(w, h, &mut img, bg, tolerance);
     }
     let Some((x0, y0, x1, y1)) = content_bounds(w, h, &img) else {

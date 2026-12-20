@@ -11,22 +11,31 @@ mode = "block"
 source = "nano-banana:d559800bf580"
 
 [[entry]]
+key = "tex:wall:main"
+file = "assets/art/tex-wall-main.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:df1547933f12"
+
+[[entry]]
 key = "mon:giant ant"
-file = "glyphs/tiles/mon-giant-ant.png"
+file = "assets/art/mon-giant-ant.png"
 anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:793a6028d6d0"
 
 [[entry]]
 key = "statue:giant ant"
-file = "glyphs/tiles/mon-giant-ant.png"
+file = "assets/art/mon-giant-ant.png"
 anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:793a6028d6d0"
 
 [[entry]]
 key = "mon:giant ant#f"
@@ -1020,21 +1029,21 @@ source = "c-tile"
 
 [[entry]]
 key = "mon:floating eye"
-file = "glyphs/tiles/mon-floating-eye.png"
+file = "assets/art/mon-floating-eye.png"
 anchor = "bottom_center"
 scale = 0.5
 float = 0.22
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:13b200d5da99"
 
 [[entry]]
 key = "statue:floating eye"
-file = "glyphs/tiles/mon-floating-eye.png"
+file = "assets/art/mon-floating-eye.png"
 anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:13b200d5da99"
 
 [[entry]]
 key = "mon:floating eye#f"
@@ -1596,39 +1605,39 @@ source = "c-tile"
 
 [[entry]]
 key = "mon:dwarf"
-file = "glyphs/tiles/mon-dwarf.png"
+file = "assets/art/mon-dwarf.png"
 anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:f9110498dcaa"
 
 [[entry]]
 key = "statue:dwarf"
-file = "glyphs/tiles/mon-dwarf.png"
+file = "assets/art/mon-dwarf.png"
 anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:f9110498dcaa"
 
 [[entry]]
 key = "mon:dwarf#f"
-file = "glyphs/tiles/mon-dwarf.f.png"
+file = "assets/art/mon-dwarf.f.png"
 anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:240659c688e0"
 
 [[entry]]
 key = "statue:dwarf#f"
-file = "glyphs/tiles/mon-dwarf.f.png"
+file = "assets/art/mon-dwarf.f.png"
 anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:240659c688e0"
 
 [[entry]]
 key = "mon:bugbear"
@@ -2424,21 +2433,21 @@ source = "c-tile"
 
 [[entry]]
 key = "mon:wood nymph"
-file = "glyphs/tiles/mon-wood-nymph.png"
+file = "assets/art/mon-wood-nymph.png"
 anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:506cd5009ea5"
 
 [[entry]]
 key = "statue:wood nymph"
-file = "glyphs/tiles/mon-wood-nymph.png"
+file = "assets/art/mon-wood-nymph.png"
 anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:506cd5009ea5"
 
 [[entry]]
 key = "mon:wood nymph#f"
@@ -5268,21 +5277,21 @@ source = "c-tile"
 
 [[entry]]
 key = "mon:red dragon"
-file = "glyphs/tiles/mon-red-dragon.png"
+file = "assets/art/mon-red-dragon.png"
 anchor = "bottom_center"
 scale = 1.4
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:c5630296aa5a"
 
 [[entry]]
 key = "statue:red dragon"
-file = "glyphs/tiles/mon-red-dragon.png"
+file = "assets/art/mon-red-dragon.png"
 anchor = "bottom_center"
 scale = 1.4
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:c5630296aa5a"
 
 [[entry]]
 key = "mon:red dragon#f"
@@ -14160,12 +14169,12 @@ source = "c-tile"
 
 [[entry]]
 key = "obj:weapon:long sword"
-file = "glyphs/tiles/obj-long-sword.png"
+file = "assets/art/obj-weapon-long-sword.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:8464090d43a6"
 
 [[entry]]
 key = "obj:weapon:two-handed sword"
@@ -20775,12 +20784,12 @@ source = "c-tile"
 
 [[entry]]
 key = "obj:potion:ruby"
-file = "glyphs/tiles/obj-ruby-gain-ability.png"
+file = "assets/art/obj-potion-ruby.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:0dc2c6f02156"
 
 [[entry]]
 key = "obj:potion:restore ability"

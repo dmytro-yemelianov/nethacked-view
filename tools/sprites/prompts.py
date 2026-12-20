@@ -178,6 +178,11 @@ def monster_subject(key, mon, db_entries):
         parts.append("Features: " + ", ".join(traits) + ".")
     if female and "humanoid" in flags:
         parts.append("Clearly female proportions and face, fully clothed and armored.")
+    if mclass == "nymph":
+        parts.append(
+            "Wearing a modest full-length green woven forest tunic, leafy woodland cloak, "
+            "and leather boots, completely clothed from shoulders to knees."
+        )
     hint = "" if key in SKIP_HINT_KEYS else lookup_data_base(db_entries, name)
     if hint and name != "jackal" and not (female and name == "dwarf"):
         parts.append(f"Lore hint: {hint}")

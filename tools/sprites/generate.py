@@ -155,6 +155,8 @@ def find_mflux_bin():
 
 def call_mflux(model, prompt, out_path, args, seed):
     bin_path = find_mflux_bin()
+    # mflux-generate appends _1 instead of overwriting an existing output file.
+    Path(out_path).unlink(missing_ok=True)
     cmd = [
         bin_path,
         "--model", model,
