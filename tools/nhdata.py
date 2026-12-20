@@ -9,9 +9,10 @@ import sys
 import tomllib
 from pathlib import Path
 
-DEFAULT_DATA = "/Users/dmytro/github/NetRust/data/nethack-5.0"
-DEFAULT_SRC = "/Users/dmytro/github/NetRust/NetHack-5.0.0"
 ROOT = Path(__file__).resolve().parent.parent
+# Relative to the repository root, resolved from this file, not from the current directory.
+DEFAULT_DATA = str((ROOT / "../NetRust/data/nethack-5.0").resolve())
+DEFAULT_SRC = str((ROOT / "../NetRust/NetHack-5.0.0").resolve())
 
 
 def arg_parser(doc):

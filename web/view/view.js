@@ -11,7 +11,7 @@ const KEY_CODES = { KeyW: 'w', KeyS: 's', KeyA: 'a', KeyD: 'd', KeyQ: 'q', KeyE:
 const $ = (id) => document.getElementById(id);
 
 async function loadScene(name) {
-  const r = await fetch(`fixtures/${name}.json`);
+  const r = await fetch(`${name}.json`);
   if (!r.ok) throw new Error(`fixture ${name}: ${r.status}`);
   return r.json();
 }
@@ -91,9 +91,12 @@ function frameMs(clock, now) {
 
 // Starts the page. Returns what the self-test needs to drive it.
 async function interactive() {
-  const names = await (await fetch('fixtures/index.json')).json();
+  // Option values are paths without the extension: 'fixtures/shop', 'maps/soko1-1'.
+  const fixtures = (await (await fetch('fixtures/index.json')).json()).map((n) => `fixtures/${n}`);
+  const maps = (await (await fetch('maps/index.json')).json()).maps.map((m) => `maps/${m.name}`);
+  const names = [...fixtures, ...maps];
   const picker = $('picker');
-  for (const n of names) picker.add(new Option(n, n));
+  for (const n of names) picker.add(new Option(n.startsWith('maps/') ? `map: ${n.slice(5)}` : n.slice(9), n));
   const walker = new Walker(null);
   await walker.load(names[0]);
   const ctx = $('c').getContext('2d');
@@ -147,7 +150,7 @@ const press = (target, key, code) => target.dispatchEvent(
 function expect(cond, why) { if (!cond) throw new Error(why); }
 
 async function bench(name) {
-  const json = await (await fetch(`fixtures/${name}.json`)).text();
+  const json = await (await fetch(`${name}.json`)).text();
   const page = new ViewPage(W, H);
   page.take(json);
   page.render(false);
@@ -207,7 +210,7 @@ async function selftest() {
   }
   expect(errors.length === 0, errors.join('; '));
   const lines = [];
-  for (const n of ['lit_room', 'shop']) lines.push(`BENCH ${n} ${W}x${H} ${(await bench(n)).toFixed(2)} ms/frame`);
+  for (const n of ['fixtures/lit_room', 'fixtures/shop']) lines.push(`BENCH ${n} ${W}x${H} ${(await bench(n)).toFixed(2)} ms/frame`);
   $('bench').textContent = lines.join('\n');
   $('result').textContent = 'VIEW-OK';
 }
