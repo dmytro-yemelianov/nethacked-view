@@ -46,6 +46,8 @@ in terms of screen cells or characters.
 | W3 | The page: `nethacked-view-web` (wasm-bindgen), `web/view/`, and a headless page check | `23e4094` |
 | Review | A find-then-refute review found 33 defects. Two were refuted; the other 31 are fixed, each with a test (`docs/reports/RV.md`) | `0386a20` → `43f22b3` |
 | Repository | Moved here with its history; workspace, NGPL, CI, Pages | `3c23d02` |
+| G1 | The glyph catalogue: `glyphs/looks.toml` (1,098 look keys), `glyphs/terrain.toml` (79 rows), 1,515 of C's tiles as PNG with `glyphs/tiles.toml` | see `docs/reports/G1-M1.md` |
+| M1 | 103 example maps from 94 of C's special levels, as scenes in `maps/`, in the page's picker, with five shots | the same |
 
 Frame times at 640 × 400:
 
@@ -59,17 +61,12 @@ CI is green, and the page is live at
 
 ### In flight
 
-- **G1 and M1** (`docs/cards/G1-M1.md`), on branch `feat/glyphs-maps`:
-  - G1 is the glyph catalogue: `glyphs/looks.toml` has every look key,
-    and `glyphs/tiles/` has C's 16 × 16 tiles as PNG.
-  - M1 is the example maps: C's special levels as scenes in `maps/`.
-  - A Claude worker is building them. Leave `glyphs/`, `maps/` and
-    `tools/` alone until the branch is in `main`.
+Nothing.
 
 ### Next
 
-- **W4, the art** (`docs/cards/W4.md`): the manifest, art loading, and the
-  Gemini pipeline, then a twelve-image pilot. It needs G1 in `main`.
+- **W4, the art** (`docs/cards/W4.md`): the manifest with C's tiles first,
+  art loading, and the Gemini pipeline, then a twelve-image pilot.
 
 ### Later, and not in this repository
 
@@ -87,6 +84,18 @@ These come from the W1 to W3 report.
 - **Sprite scale.** It goes by the key's namespace until W4 brings
   `glyphs/looks.toml` sizes in.
 - **Drawbridges** have two states only, open or raised.
+
+These come from the G1 and M1 report.
+
+- **Doors** cannot be locked in the contract, so a locked door is drawn
+  closed.
+- **No looks for some tiles.** The contract has no look for engulfing,
+  boomerangs or "valid position", so their tiles are `[unmatched]`.
+- **Maps are cropped.** A map scene is the map plus a ring of rock, not
+  the whole 80 × 21 level. So map square (x, y) is scene square
+  (x + 1, y + 1).
+- **No surroundings.** Where C sets a map into a random fill (Minetown,
+  Medusa), the scene shows rock around it.
 
 ## What not to break
 
