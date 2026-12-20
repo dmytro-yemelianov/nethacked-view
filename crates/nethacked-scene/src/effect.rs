@@ -1,0 +1,100 @@
+//! Effects and the words round the picture.
+
+use serde::{Deserialize, Serialize};
+
+use crate::look::Look;
+use crate::scene::Pos;
+
+/// The kinds of ray: zap.c:45-52 (`ZT_MAGIC_MISSILE` to `ZT_ACID`). A
+/// wand's, a spell's and a breath's ray of one kind look alike (C picks the
+/// glyph by `type % 10`).
+#[derive(Copy, Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Ray {
+    MagicMissile,
+    Fire,
+    Cold,
+    Sleep,
+    /// Death; a breath's is disintegration (zap.c:49).
+    Death,
+    Lightning,
+    PoisonGas,
+    Acid,
+}
+
+/// The kinds of explosion: display.h:316-322 (`EXPL_DARK` to `EXPL_FROSTY`).
+#[derive(Copy, Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Blast {
+    Dark,
+    Noxious,
+    Muddy,
+    Wet,
+    Magical,
+    Fiery,
+    Frosty,
+}
+
+/// Something that played out between two scenes. A path lists the squares
+/// in the order the thing passed them; each is next to the one before, or
+/// the same square again where a ray bounced.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum Effect {
+    /// A ray of a wand, a spell or a breath (`S_vbeam` to `S_rslant`).
+    Beam { ray: Ray, path: Vec<Pos> },
+    /// A thrown, fired or kicked object in flight, a boomerang too.
+    Flight { look: Look, path: Vec<Pos> },
+    /// An explosion over the 3 × 3 squares round `at` (explode.c:214
+    /// `explmask[3][3]`).
+    Explosion { blast: Blast, at: Pos },
+    /// A wand of digging's beam (`S_digbeam`).
+    Dig { path: Vec<Pos> },
+    /// A camera's flash (`S_flashbeam`).
+    Flash { path: Vec<Pos> },
+    /// A resistance's sparkle on a square (`S_ss1` to `S_ss4`, `shieldeff`).
+    Shield { at: Pos },
+}
+
+impl Effect {
+    /// Every square the effect names.
+    pub fn squares(&self) -> Vec<Pos> {
+        match self {
+            Effect::Beam { path, .. }
+            | Effect::Flight { path, .. }
+            | Effect::Dig { path }
+            | Effect::Flash { path } => path.clone(),
+            Effect::Explosion { at, .. } | Effect::Shield { at } => vec![*at],
+        }
+    }
+}
+
+/// The words round the picture.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Hud {
+    /// The messages since the last scene, oldest first.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub messages: Vec<String>,
+    /// The status lines, as the game words them.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub status: Vec<String>,
+    /// The numbers a view draws as bars and counters.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vitals: Option<Vitals>,
+}
+
+/// The hero's numbers (C's status fields, botl.h `BL_HP` and the rest).
+#[derive(Copy, Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Vitals {
+    pub hp: i32,
+    pub hp_max: i32,
+    pub pw: i32,
+    pub pw_max: i32,
+    pub ac: i32,
+    /// Experience level.
+    pub xl: i32,
+    /// The dungeon level's depth (C `depth()`).
+    pub depth: i32,
+    pub gold: i64,
+}

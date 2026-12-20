@@ -1,0 +1,179 @@
+//! Looks, creatures and the hero.
+
+use serde::{Deserialize, Serialize};
+
+use crate::scene::{is_false, Pos};
+
+/// How a thing looks to the hero: a key into the view's art, and a symbol
+/// to draw when the view has no art for the key.
+///
+/// The key's grammar (checked by [`Look::check_key`]):
+///
+/// - `mon:<name>`: a monster, by C's `mname` ("gnome lord");
+/// - `body:<name>`: that monster's corpse;
+/// - `statue:<name>`: a statue of it;
+/// - `obj:<class>:<appearance>`: an object of that class
+///   (defsym.h:466-484, the class's basename in lower case: `weapon`,
+///   `armor`, `ring`, `amulet`, `tool`, `food`, `potion`, `scroll`,
+///   `spbook`, `wand`, `coin`, `gem`, `rock`, `ball`, `chain`, `venom`,
+///   `illobj`) as the hero sees it: its description when it has one
+///   ("ruby", "ELBIB YLOH"), else its name ("long sword").
+///
+/// The key says what the hero sees, never what the thing is: two objects
+/// that look alike in the game have the same key. A hallucinating hero's
+/// looks come already hallucinated.
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct Look {
+    pub key: String,
+    /// The fallback symbol.
+    pub ch: char,
+    /// The fallback colour, one of C's sixteen (`CLR_BLACK` 0 to `CLR_WHITE` 15).
+    pub color: u8,
+}
+
+/// The object classes of a `obj:` key: defsym.h:466-484, in C's order.
+pub const OBJECT_CLASSES: [&str; 17] = [
+    "illobj", "weapon", "armor", "ring", "amulet", "tool", "food", "potion", "scroll", "spbook",
+    "wand", "coin", "gem", "rock", "ball", "chain", "venom",
+];
+
+/// The namespace of a [`Look`] key.
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub enum LookKind<'a> {
+    Monster(&'a str),
+    Body(&'a str),
+    Statue(&'a str),
+    Object { class: &'a str, appearance: &'a str },
+}
+
+impl Look {
+    pub fn new(key: impl Into<String>, ch: char, color: u8) -> Look {
+        Look {
+            key: key.into(),
+            ch,
+            color,
+        }
+    }
+
+    /// The key, parsed; `None` when it breaks the grammar.
+    pub fn kind(&self) -> Option<LookKind<'_>> {
+        let (ns, rest) = self.key.split_once(':')?;
+        let named = |s: &'_ str| !s.is_empty() && s.trim() == s;
+        match ns {
+            "mon" if named(rest) => Some(LookKind::Monster(rest)),
+            "body" if named(rest) => Some(LookKind::Body(rest)),
+            "statue" if named(rest) => Some(LookKind::Statue(rest)),
+            "obj" => {
+                let (class, appearance) = rest.split_once(':')?;
+                (OBJECT_CLASSES.contains(&class) && named(appearance))
+                    .then_some(LookKind::Object { class, appearance })
+            }
+            _ => None,
+        }
+    }
+
+    /// Why this look breaks the contract, if it does.
+    pub fn check_key(&self) -> Option<String> {
+        if self.kind().is_none() {
+            return Some(format!("look key {:?} breaks the grammar", self.key));
+        }
+        if self.color > 15 {
+            return Some(format!(
+                "look {:?}: colour {} is not one of C's sixteen",
+                self.key, self.color
+            ));
+        }
+        if self.ch.is_control() {
+            return Some(format!(
+                "look {:?}: fallback symbol is a control character",
+                self.key
+            ));
+        }
+        None
+    }
+}
+
+/// The objects the hero knows of on a square.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Objects {
+    /// The one on top: the one C shows.
+    pub top: Look,
+    /// More than one object lies here.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub pile: bool,
+}
+
+/// How the hero knows of a creature.
+#[derive(Copy, Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Sense {
+    /// Seen with the eyes.
+    Seen,
+    /// Sensed without sight: telepathy, detection, an amulet of ESP
+    /// (C's `GLYPH_DETECT_OFF`).
+    Detected,
+    /// Only a warning of its danger, level 0 to 5 (sym.h:174, `WARNCOUNT` 6).
+    Warning { level: u8 },
+    /// The hero remembers an unseen creature here (C's `GLYPH_INVISIBLE`, "I").
+    Unseen,
+}
+
+/// A creature the hero knows of.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Creature {
+    pub at: Pos,
+    pub sense: Sense,
+    /// Present when `Seen` or `Detected`, absent otherwise.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub look: Option<Look>,
+    /// The hero's pet (C's `GLYPH_PET_OFF`).
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub pet: bool,
+    /// The hero's steed, on the hero's square (C's `GLYPH_RIDDEN_OFF`).
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub ridden: bool,
+    /// The same `track` in two scenes in a row is the same creature, known
+    /// in both. The game never gives a creature back a track once the hero
+    /// lost it, so a track carries no knowledge the hero lacks. The view
+    /// moves a creature smoothly only between two squares of one track.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub track: Option<u32>,
+}
+
+/// The hero, as the view needs to know them. The hero's facing is the
+/// view's own: the game has none.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Hero {
+    pub at: Pos,
+    /// Inside a creature (C `u.uswallow`): the view shows its inside and
+    /// nothing of the map.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub engulfed: Option<Look>,
+    /// Under water (C `Underwater`): the hero sees only the next squares.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub underwater: bool,
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub blind: bool,
+    /// The looks in the scene are already hallucinated; this is for the
+    /// view's own colour play only.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub hallucinating: bool,
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub levitating: bool,
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub riding: bool,
+}
+
+impl Hero {
+    pub fn at(at: Pos) -> Hero {
+        Hero {
+            at,
+            engulfed: None,
+            underwater: false,
+            blind: false,
+            hallucinating: false,
+            levitating: false,
+            riding: false,
+        }
+    }
+}

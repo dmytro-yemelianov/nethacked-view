@@ -1,0 +1,37 @@
+//! The contract between NetHackED and its first-person view.
+//!
+//! A [`Scene`] is what the hero knows at one moment, said in the words a 3D
+//! view needs: the ground, the furniture, the things and the creatures of
+//! every square, and the effects that played out since the last scene. It
+//! carries no glyph numbers, no screen characters and no screen colours,
+//! save the fallback symbol of a [`Look`].
+//!
+//! Two sides meet here and neither reads the other:
+//!
+//! - the game side (a translator over the engine) makes scenes;
+//! - the view side (`nethacked-view`) only reads them.
+//!
+//! A scene tells only what the hero knows. A square the hero never saw has no
+//! ground; a monster the hero cannot see is not in the list; an object keeps
+//! its appearance, never its identity. The view may not guess beyond it.
+//!
+//! The rules one scene keeps are [`Scene::check`]; the ones between two
+//! scenes in a row are [`check_pair`]. The wire form is serde (JSON for the
+//! fixtures and the page); the field names are part of the contract.
+//!
+//! The vocabulary comes from NetHack 5.0's C source, cited at each type.
+
+mod check;
+mod dir;
+mod effect;
+mod look;
+mod scene;
+
+pub use check::check_pair;
+pub use dir::Dir8;
+pub use effect::*;
+pub use look::*;
+pub use scene::*;
+
+/// The contract's version. A scene with another number is refused.
+pub const CONTRACT: u32 = 1;

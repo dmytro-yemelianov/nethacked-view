@@ -1,0 +1,15 @@
+[package]
+name = "nethacked-scene"
+license = "NGPL"
+version = "0.9.0"
+authors = ["Dmytro Yemelianov (Emelyanov)"]
+edition = "2021"
+description = "The contract between NetHackED and its first-person view: what the hero knows, square by square"
+
+# This crate is the contract alone. It depends on nothing of the game and
+# nothing of the view, so either side can be rebuilt without the other.
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1.0"
