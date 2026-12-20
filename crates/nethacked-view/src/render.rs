@@ -29,6 +29,8 @@ pub struct Fx {
     pub color: u8,
     /// Drawn as dither: a spark and not a glow.
     pub spark: bool,
+    /// Drawn as this symbol instead of a disc (a thing in flight).
+    pub glyph: Option<char>,
 }
 
 /// Where the eye is. Positions are in squares: square (x, y) spans

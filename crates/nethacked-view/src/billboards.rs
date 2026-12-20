@@ -210,7 +210,10 @@ pub fn gather<'a>(fr: &Frame<'a>) -> Vec<Sprite<'a>> {
         creature(fr, i, &mut out);
     }
     for f in &fr.cam.fx {
-        let mut sp = Sprite::new(f.x, f.y, f.size, Src::Disc(f.color), Tint::Bright);
+        let src = f
+            .glyph
+            .map_or(Src::Disc(f.color), |ch| Src::Glyph(ch, f.color));
+        let mut sp = Sprite::new(f.x, f.y, f.size, src, Tint::Bright);
         sp.float = f.float - f.size / 2.0;
         sp.dither = f.spark;
         out.push(sp);

@@ -2,11 +2,13 @@
 //! --out a.png`: renders a scene headless. With `--json` it writes the
 //! scene's JSON to `--out` (or stdout) instead.
 //!
+//! `--tick MS` advances the view's clock first, to catch an effect midway.
+//!
 //! `--facing` is a direction name (`n`, `se`, ...) or C's index 0 to 7
 //! (W, NW, N, NE, E, SE, S, SW).
 
 use nethacked_scene::{Dir8, Scene};
-use nethacked_view::{Assets, Camera, Canvas};
+use nethacked_view::{Assets, Canvas, View};
 use std::io::Write;
 
 fn facing(s: &str) -> Result<Dir8, String> {
@@ -55,6 +57,7 @@ fn write_png(
 fn run() -> Result<(), String> {
     let mut it = std::env::args().skip(1);
     let (mut input, mut out, mut face, mut json) = (None, None, Dir8::N, false);
+    let mut tick = 0u32;
     let (mut size, mut scale) = (nethacked_view::DEFAULT_SIZE, 1usize);
     while let Some(a) = it.next() {
         let mut val = || it.next().ok_or(format!("{a} needs a value"));
@@ -71,6 +74,7 @@ fn run() -> Result<(), String> {
             "--scale" => scale = val()?.parse().map_err(|_| "bad scale")?,
             "--out" => out = Some(val()?),
             "--json" => json = true,
+            "--tick" => tick = val()?.parse().map_err(|_| "bad tick")?,
             s if !s.starts_with("--") => input = Some(s.to_string()),
             s => return Err(format!("unknown option {s}")),
         }
@@ -87,16 +91,18 @@ fn run() -> Result<(), String> {
         };
     }
     let out = out.ok_or("--out is needed")?;
-    let assets = Assets::builtin();
-    let cam = Camera::at(&scene, face);
+    let mut view = View::new(Assets::builtin());
+    view.take(scene).map_err(|e| format!("{e:?}"))?;
+    view.set_facing(face);
+    view.tick(tick);
     let mut px = vec![0u8; size.0 * size.1];
     let mut canvas = Canvas {
         width: size.0,
         height: size.1,
         pixels: &mut px,
     };
-    nethacked_view::render(&scene, &cam, &assets, 0, &mut canvas);
-    write_png(&out, &assets.palette, &px, size.0, size.1, scale)
+    view.render(&mut canvas);
+    write_png(&out, view.palette(), &px, size.0, size.1, scale)
 }
 
 fn main() {
