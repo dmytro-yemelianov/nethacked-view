@@ -44,8 +44,10 @@ for _ in $(seq 1 50); do
 done
 
 url="http://127.0.0.1:$port/view/index.html?selftest=1"
+gallery_url="http://127.0.0.1:$port/view/gallery.html?selftest=1"
 mkdir -p .reports
-if node scripts/view-page-drive.mjs "$chrome" "$url" .reports/view-page.png; then
+if node scripts/view-page-drive.mjs "$chrome" "$url" .reports/view-page.png \
+  && node scripts/view-page-drive.mjs "$chrome" "$gallery_url" .reports/gallery.png --full; then
   echo "check-view-page: ok"
   exit 0
 fi

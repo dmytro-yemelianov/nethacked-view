@@ -375,10 +375,12 @@ following sketches:
     downscale away). C's 16 × 16 tiles are too small to stand a square
     high.
   - A species C draws as both sexes gets two pictures (answer 5). From
-    monsters.h's `MON(` entries: 394, of which 42 are neuter (`M2_NEUTER`)
-    and 56 one sex (`M2_MALE`, `M2_FEMALE`), so about 300 female pictures
-    come on top. Statues reuse them; a view with no female picture draws
-    the male one.
+    NetHackED's extraction of `monsters.h`: 383 species, of which 41 are
+    neuter (`M2_NEUTER`), 50 of one sex (36 `M2_MALE`, 14 `M2_FEMALE`) and
+    292 of both, so 292 female pictures come on top. (`glyphs/looks.toml`
+    has 380 monster rows and 289 `both` because the three were-creatures
+    each merge two species under one name.) Statues reuse them; a view
+    with no female picture draws the male one.
   - Wall, floor and ceiling textures are 64 × 64.
 - **The Gemini pipeline** (W4, run by the owner with their own key),
   new under `scripts/sprites/`:

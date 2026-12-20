@@ -63,3 +63,43 @@ fn the_page_maps_are_the_maps_copied() {
         );
     }
 }
+
+#[test]
+fn the_page_assets_and_glyphs_are_copied() {
+    let root = format!("{}/../..", env!("CARGO_MANIFEST_DIR"));
+    for rel in [
+        "assets/manifest.toml",
+        "assets/art.toml",
+        "glyphs/looks.toml",
+        "glyphs/tiles.toml",
+    ] {
+        let src = std::fs::read(format!("{root}/{rel}")).unwrap();
+        let dst = std::fs::read(format!("{root}/web/view/{rel}"))
+            .unwrap_or_else(|e| panic!("web/view/{rel}: {e}; run scripts/view-maps.sh"));
+        assert!(
+            src == dst,
+            "web/view/{rel} is stale; run scripts/view-maps.sh"
+        );
+    }
+    let art_src = format!("{root}/assets/art");
+    if std::path::Path::new(&art_src).is_dir() {
+        for e in std::fs::read_dir(&art_src).unwrap() {
+            let p = e.unwrap().path();
+            if p.extension().is_some_and(|x| x == "png") {
+                let name = p.file_name().unwrap().to_string_lossy();
+                let dst = format!("{root}/web/view/assets/art/{name}");
+                assert!(
+                    std::fs::read(&p).unwrap() == std::fs::read(&dst).unwrap(),
+                    "{dst} is stale; run scripts/view-maps.sh"
+                );
+            }
+        }
+    }
+    let tile_count = std::fs::read_dir(format!("{root}/web/view/glyphs/tiles"))
+        .expect("run scripts/view-maps.sh")
+        .count();
+    let src_tile_count = std::fs::read_dir(format!("{root}/glyphs/tiles"))
+        .unwrap()
+        .count();
+    assert_eq!(tile_count, src_tile_count, "run scripts/view-maps.sh");
+}

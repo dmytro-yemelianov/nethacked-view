@@ -392,4 +392,24 @@ impl View {
     pub fn assets(&self) -> &Assets {
         &self.assets
     }
+
+    pub fn assets_mut(&mut self) -> &mut Assets {
+        &mut self.assets
+    }
+
+    /// Clears the active scene, pending effects, facing and tweens while
+    /// keeping the loaded assets.
+    pub fn reset(&mut self) {
+        self.scene = None;
+        self.pending = None;
+        self.queue = Queue::default();
+        self.facing = Dir8::N;
+        self.angle = Glide::at(Dir8::N.angle());
+        self.hero = (Glide::at(0.0), Glide::at(0.0));
+        self.hero_path.clear();
+        self.creatures.clear();
+        self.doors.clear();
+        self.clock = 0;
+        self.pal = self.assets.palette;
+    }
 }

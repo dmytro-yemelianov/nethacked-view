@@ -11,6 +11,7 @@ description = "The first-person view of NetHackED: a grid raycaster over a netha
 nethacked-scene = { path = "../nethacked-scene" }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
+toml = "0.8"
 png = { version = "0.17", optional = true }
 
 [features]
@@ -23,5 +24,7 @@ name = "nethacked-view-snap"
 path = "src/bin/snap.rs"
 required-features = ["snap"]
 
-[dev-dependencies]
-toml = "0.8"
+[[bin]]
+name = "nethacked-view-art"
+path = "src/bin/art.rs"
+required-features = ["snap"]

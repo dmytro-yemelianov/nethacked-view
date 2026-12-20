@@ -8,6 +8,7 @@
 //! small pure crates only, never on the game.
 
 mod art;
+pub mod art_proc;
 mod assets;
 mod billboards;
 mod effects;
@@ -15,6 +16,7 @@ pub mod font;
 mod ground;
 mod hud;
 mod light;
+pub mod manifest;
 pub mod palette;
 mod raycast;
 mod render;
@@ -26,6 +28,7 @@ mod tween;
 mod view;
 
 pub use assets::Assets;
+pub use manifest::{ScaleSettings, DEFAULT_SCALES};
 pub use render::{render, Camera, Canvas, Fx, HALF_FOV};
 pub use view::{Rel, View};
 

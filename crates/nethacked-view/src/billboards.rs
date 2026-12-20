@@ -3,6 +3,7 @@
 use crate::assets::Assets;
 use crate::font;
 use crate::ground::trap_decal;
+use crate::manifest::Anchor;
 use crate::palette::{map, KEY};
 use crate::render::Frame;
 use crate::texture::{TexId, Texture};
@@ -43,6 +44,8 @@ pub struct Sprite<'a> {
     /// still let this sprite show: it stands inside a block (unknown ground,
     /// a wall) whose near face is in front of it.
     pub slack: f32,
+    pub anchor: Anchor,
+    pub clip_ceil: bool,
 }
 
 impl<'a> Sprite<'a> {
@@ -59,6 +62,8 @@ impl<'a> Sprite<'a> {
             nodepth: false,
             dither: false,
             slack: 0.0,
+            anchor: Anchor::BottomCenter,
+            clip_ceil: false,
         }
     }
 
@@ -89,27 +94,74 @@ fn tex<'a>(a: &'a Assets, id: TexId) -> Src<'a> {
     Src::Art(a.tex(id))
 }
 
+fn look_scale(a: &Assets, name: &str, default: f32) -> (f32, bool) {
+    let key = format!("mon:{name}");
+    match a.looks.get(&key) {
+        Some(m) => {
+            let s = m.size.map_or(default, |sz| a.scales.height(sz));
+            (s, m.flies)
+        }
+        None => (default, false),
+    }
+}
+
 fn look_sprite<'a>(a: &'a Assets, look: &Look, x: f32, y: f32, tint: Tint) -> Sprite<'a> {
     let color = a.c16[look.color.min(15) as usize];
-    let glyph = match a.art_for(look) {
-        Some(t) => Src::Art(t),
-        None => Src::Glyph(look.ch, color),
-    };
-    match look.kind() {
-        Some(LookKind::Monster(_)) | None => Sprite::new(x, y, 0.8, glyph, tint),
-        Some(LookKind::Statue(_)) => Sprite::new(x, y, 0.8, glyph, Tint::Fixed(map::STONE)),
+    let loaded = a.art_for(look).map(Src::Art);
+    let glyph = loaded.unwrap_or(Src::Glyph(look.ch, color));
+    let meta = a.meta_for(look);
+    let anchor = meta.map_or(Anchor::BottomCenter, |m| m.anchor);
+    let mut s = match look.kind() {
+        Some(LookKind::Monster(name)) => {
+            let (sz, flies) = look_scale(a, name, 0.8);
+            let scale = meta.and_then(|m| m.scale).unwrap_or(sz);
+            let default_float = if flies {
+                a.scales
+                    .flier_float
+                    .min((a.scales.ceiling - scale).max(0.0))
+            } else {
+                0.0
+            };
+            let mut sp = Sprite::new(x, y, scale, glyph, tint);
+            sp.float = meta.and_then(|m| m.float).unwrap_or(default_float);
+            sp
+        }
+        None => Sprite::new(x, y, meta.and_then(|m| m.scale).unwrap_or(0.8), glyph, tint),
+        Some(LookKind::Statue(name)) => {
+            let (sz, _) = look_scale(a, name, 0.8);
+            let scale = meta.and_then(|m| m.scale).unwrap_or(sz);
+            let mut sp = Sprite::new(x, y, scale, glyph, Tint::Fixed(map::STONE));
+            sp.float = meta.and_then(|m| m.float).unwrap_or(0.0);
+            sp
+        }
         Some(LookKind::Body(_)) => {
-            let mut s = Sprite::new(x, y, 0.7, glyph, Tint::Fixed(map::DARK));
-            s.h = 0.28;
-            s.lying = true;
-            s
+            let w = meta.and_then(|m| m.scale).unwrap_or(0.7);
+            let mut sp = Sprite::new(x, y, w, glyph, Tint::Fixed(map::DARK));
+            sp.h = 0.28;
+            sp.float = meta.and_then(|m| m.float).unwrap_or(0.0);
+            sp.lying = true;
+            sp
         }
         Some(LookKind::Object {
             appearance: "boulder",
             ..
-        }) => Sprite::new(x, y, 0.9, tex(a, TexId::Boulder), tint),
-        Some(LookKind::Object { .. }) => Sprite::new(x, y, 0.35, glyph, tint),
-    }
+        }) => {
+            let src = loaded.unwrap_or_else(|| tex(a, TexId::Boulder));
+            let scale = meta.and_then(|m| m.scale).unwrap_or(0.9);
+            let mut sp = Sprite::new(x, y, scale, src, tint);
+            sp.float = meta.and_then(|m| m.float).unwrap_or(0.0);
+            sp
+        }
+        Some(LookKind::Object { .. }) => {
+            let scale = meta.and_then(|m| m.scale).unwrap_or(0.35);
+            let mut sp = Sprite::new(x, y, scale, glyph, tint);
+            sp.float = meta.and_then(|m| m.float).unwrap_or(0.0);
+            sp
+        }
+    };
+    s.anchor = anchor;
+    s.clip_ceil = true;
+    s
 }
 
 fn furniture<'a>(a: &'a Assets, f: Feature, x: f32, y: f32, tint: Tint) -> Option<Sprite<'a>> {

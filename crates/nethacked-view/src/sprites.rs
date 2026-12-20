@@ -1,6 +1,7 @@
 //! Drawing billboards: sorted far to near, clipped by each column's depth.
 
 use crate::billboards::{gather, Sprite, Tint};
+use crate::manifest::Anchor;
 use crate::palette::{map, KEY};
 use crate::raycast::Hit;
 use crate::render::{draw_hit, Canvas, Frame};
@@ -44,9 +45,26 @@ fn draw_one(fr: &Frame, canvas: &mut Canvas, zbuf: &[f32], masked: &mut Masked, 
     let k = fr.proj / p.ty;
     let (wpx, hpx) = (s.w * k, s.h * k);
     let sx = fr.w as f32 / 2.0 * (1.0 + p.cx);
-    let bottom = fr.horizon + (fr.cam.eye - s.float) * k;
-    let top = bottom - hpx;
+    let (top, bottom) = match s.anchor {
+        Anchor::BottomCenter => {
+            let b = fr.horizon + (fr.cam.eye - s.float) * k;
+            (b - hpx, b)
+        }
+        Anchor::Center => {
+            let mid = fr.horizon + (fr.cam.eye - s.float - s.h * 0.5) * k;
+            (mid - hpx * 0.5, mid + hpx * 0.5)
+        }
+        Anchor::TopCenter => {
+            let t = fr.horizon + (fr.cam.eye - s.float - s.h) * k;
+            (t, t + hpx)
+        }
+    };
     let (x0, y0) = (sx - wpx / 2.0, top);
+    let ceil_clip = if s.clip_ceil {
+        fr.horizon - (fr.assets.scales.ceiling - fr.cam.eye) * k
+    } else {
+        0.0
+    };
     let table = tint_map(fr, s.tint, p.ty).map(|m| &fr.assets.maps[m]);
     let fog = fog_map(fr, s.tint, p.ty).map(|m| &fr.assets.maps[m]);
     let xa = x0.max(0.0) as usize;
@@ -57,7 +75,7 @@ fn draw_one(fr: &Frame, canvas: &mut Canvas, zbuf: &[f32], masked: &mut Masked, 
         }
         masked.flush(fr, canvas, x, if s.nodepth { 0.0 } else { p.ty });
         let su = (x as f32 + 0.5 - x0) / wpx;
-        let ya = y0.max(0.0) as usize;
+        let ya = y0.max(ceil_clip).max(0.0) as usize;
         let yb = (bottom.max(0.0) as usize).min(fr.h);
         for y in ya..yb {
             let sv = (y as f32 + 0.5 - y0) / hpx;
