@@ -22,3 +22,6 @@ snap = ["dep:png"]
 name = "nethacked-view-snap"
 path = "src/bin/snap.rs"
 required-features = ["snap"]
+
+[dev-dependencies]
+toml = "0.8"
