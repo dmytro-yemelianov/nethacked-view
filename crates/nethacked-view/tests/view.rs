@@ -211,13 +211,22 @@ fn a_scene_that_breaks_the_rules_is_refused() {
 #[test]
 fn the_hud_draws_bars_a_compass_and_a_map() {
     let mut v = view_of(fixture("lit_room"));
+    let shot = |v: &View, hud: bool| {
+        let mut px = vec![0u8; 640 * 400];
+        let mut c = Canvas {
+            width: 640,
+            height: 400,
+            pixels: &mut px,
+        };
+        if hud {
+            v.render(&mut c);
+        } else {
+            v.render_world(&mut c);
+        }
+        px
+    };
     v.set_facing(Dir8::E);
-    let mut px = vec![0u8; 640 * 400];
-    v.render(&mut Canvas {
-        width: 640,
-        height: 400,
-        pixels: &mut px,
-    });
+    let px = shot(&v, true);
     // The HP bar's label sits at the bottom left: white pixels there.
     let white = v.assets().c16[15];
     assert!((380..400).any(|y| (0..120).any(|x| px[y * 640 + x] == white)));
@@ -225,4 +234,181 @@ fn the_hud_draws_bars_a_compass_and_a_map() {
         (0..20).any(|y| (200..440).any(|x| px[y * 640 + x] == white)),
         "compass"
     );
+    // The map: the top right corner, 21 cells of 6 pixels. It differs from
+    // the bare world all over, and its middle holds the white arrow.
+    let world = shot(&v, false);
+    let area = |p: &[u8]| -> Vec<u8> {
+        (6..132)
+            .flat_map(|y| (508..634).map(move |x| (y, x)))
+            .map(|(y, x)| p[y * 640 + x])
+            .collect()
+    };
+    let diff = area(&px)
+        .iter()
+        .zip(area(&world))
+        .filter(|(a, b)| **a != *b)
+        .count();
+    assert!(diff > 5000, "the minimap covers {diff} pixels");
+    let (cx, cy) = (571usize, 69usize);
+    let arrow = |p: &[u8]| {
+        (cy - 8..cy + 8)
+            .flat_map(|y| (cx - 8..cx + 8).map(move |x| (y, x)))
+            .filter(|&(y, x)| p[y * 640 + x] == white)
+            .count()
+    };
+    assert!(arrow(&px) > 10, "the hero's arrow");
+    // Turning turns the arrow: the pixels differ between two facings.
+    v.set_facing(Dir8::N);
+    let n = shot(&v, true);
+    let hud_only = |p: &[u8]| {
+        (cy - 8..cy + 8)
+            .flat_map(|y| (cx - 8..cx + 8).map(move |x| p[y * 640 + x] == white))
+            .collect::<Vec<bool>>()
+    };
+    assert_ne!(hud_only(&px), hud_only(&n));
+}
+
+fn blocked(s: &Scene, x: i32, y: i32) -> bool {
+    x < 0
+        || y < 0
+        || s.cell(Pos::new(x as u16, y as u16))
+            .and_then(|c| c.terrain)
+            .is_none_or(|t| t.blocks_sight())
+}
+
+/// A walk of `n` steps over open squares, from the hero, by a fixed sequence.
+fn walk(s: &Scene, n: usize) -> Vec<Pos> {
+    let (mut x, mut y) = (s.hero.at.x as i32, s.hero.at.y as i32);
+    let (mut out, mut r) = (Vec::new(), 12345u32);
+    while out.len() < n {
+        r = r.wrapping_mul(1664525).wrapping_add(1013904223);
+        let d = Dir8::ALL[(r >> 24) as usize % 8].delta();
+        let (nx, ny) = (x + d.0, y + d.1);
+        if !blocked(s, nx, ny) && !blocked(s, x + d.0, y) && !blocked(s, x, y + d.1) {
+            (x, y) = (nx, ny);
+            out.push(Pos::new(x as u16, y as u16));
+        }
+    }
+    out
+}
+
+#[test]
+fn a_held_key_keeps_the_eye_on_the_hero_s_way() {
+    for name in ["lit_room", "mines"] {
+        for gap in [33u32, 40, 60] {
+            let a = fixture(name);
+            let mut v = view_of(a.clone());
+            let mut cur = a.clone();
+            for p in walk(&a, 40) {
+                cur = next(&cur);
+                cur.hero.at = p;
+                v.take(cur.clone()).unwrap();
+                let mut t = 0;
+                while t < gap {
+                    v.tick(16.min(gap - t));
+                    t += 16;
+                    let (ex, ey, _) = v.eye();
+                    assert!(
+                        !blocked(&a, ex.floor() as i32, ey.floor() as i32),
+                        "{name} at {gap} ms: the eye is in a wall at ({ex}, {ey}), hero {p:?}"
+                    );
+                    let lag = (ex - (p.x as f32 + 0.5))
+                        .abs()
+                        .max((ey - (p.y as f32 + 0.5)).abs());
+                    assert!(
+                        lag < 4.0,
+                        "{name} at {gap} ms: the eye is {lag} squares behind"
+                    );
+                }
+            }
+            v.tick(2000);
+            assert!(!v.busy());
+            let (ex, ey, _) = v.eye();
+            assert_eq!(
+                (ex, ey),
+                (cur.hero.at.x as f32 + 0.5, cur.hero.at.y as f32 + 0.5)
+            );
+        }
+    }
+}
+
+#[test]
+fn a_scene_where_the_hero_stays_keeps_the_glides_running() {
+    let a = fixture("mines");
+    let kitten = |s: &mut Scene, at: Pos| {
+        s.creatures.clear();
+        s.creatures.push(nethacked_scene::Creature {
+            at,
+            sense: nethacked_scene::Sense::Seen,
+            look: Some(nethacked_scene::Look::new("mon:kitten", 'f', 7)),
+            pet: true,
+            ridden: false,
+            track: Some(5),
+        });
+    };
+    let mut b = next(&a);
+    kitten(&mut b, Pos::new(5, 5));
+    let mut v = view_of(b.clone());
+    let mut c = next(&b);
+    c.hero.at = Pos::new(b.hero.at.x + 1, b.hero.at.y);
+    kitten(&mut c, Pos::new(6, 5));
+    v.take(c.clone()).unwrap();
+    v.tick(30);
+    let mid = v.eye().0;
+    assert!(mid > b.hero.at.x as f32 + 0.5 && mid < c.hero.at.x as f32 + 0.5);
+    // A search: nothing moves, a scene comes.
+    let mut d = next(&c);
+    kitten(&mut d, Pos::new(6, 5));
+    v.take(d.clone()).unwrap();
+    assert!(v.busy(), "the glides go on");
+    assert_eq!(v.eye().0, mid, "no jump");
+    v.tick(120);
+    assert!(!v.busy());
+    assert_eq!(v.eye().0, d.hero.at.x as f32 + 0.5);
+}
+
+#[test]
+fn a_long_effect_list_still_takes_at_most_a_second_and_a_half() {
+    let a = fixture("lit_room");
+    for n in [100usize, 1500, 3000, 6000] {
+        let mut b = next(&a);
+        b.effects = vec![Effect::Shield { at: a.hero.at }; n];
+        let mut v = view_of(a.clone());
+        v.take(b).unwrap();
+        let mut ms = 0;
+        while v.busy() {
+            v.tick(1);
+            ms += 1;
+            assert!(ms <= 1500, "{n} effects play over {ms} ms");
+        }
+    }
+}
+
+#[test]
+fn a_huge_tick_neither_panics_nor_rewinds() {
+    let a = fixture("lit_room");
+    let mut b = next(&a);
+    b.hero.at = Pos::new(a.hero.at.x + 1, a.hero.at.y);
+    let mut v = view_of(a);
+    v.take(b.clone()).unwrap();
+    v.tick(10);
+    v.tick(u32::MAX - 3);
+    assert!(!v.busy());
+    assert_eq!(v.eye().0, b.hero.at.x as f32 + 0.5);
+    let mut v = view_of(fixture("bouncing_ray"));
+    v.tick(10);
+    v.tick(u32::MAX - 3);
+    assert!(!v.busy(), "the effect ended");
+}
+
+#[test]
+fn a_canvas_too_small_is_left_alone() {
+    let v = view_of(fixture("lit_room"));
+    let mut px = [7u8; 100];
+    v.render(&mut Canvas {
+        width: 640,
+        height: 400,
+        pixels: &mut px,
+    });
+    assert!(px.iter().all(|&p| p == 7));
 }

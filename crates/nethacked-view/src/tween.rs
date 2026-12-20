@@ -6,6 +6,8 @@ pub struct Glide {
     pub to: f32,
     pub t: u32,
     pub dur: u32,
+    /// Straight, not eased: for a glide that follows another.
+    pub linear: bool,
 }
 
 impl Glide {
@@ -15,6 +17,7 @@ impl Glide {
             to: v,
             t: 0,
             dur: 0,
+            linear: false,
         }
     }
 
@@ -24,6 +27,15 @@ impl Glide {
             to,
             t: 0,
             dur,
+            linear: false,
+        }
+    }
+
+    /// Like [`Glide::to`], with no ease at either end.
+    pub fn linear(from: f32, to: f32, dur: u32) -> Glide {
+        Glide {
+            linear: true,
+            ..Glide::to(from, to, dur)
         }
     }
 
@@ -32,7 +44,7 @@ impl Glide {
     }
 
     pub fn advance(&mut self, ms: u32) {
-        self.t = (self.t + ms).min(self.dur);
+        self.t = self.t.saturating_add(ms).min(self.dur);
     }
 
     /// The value now, eased at both ends.
@@ -41,7 +53,11 @@ impl Glide {
             return self.to;
         }
         let f = (self.t as f32 / self.dur as f32).clamp(0.0, 1.0);
-        let e = f * f * (3.0 - 2.0 * f);
+        let e = if self.linear {
+            f
+        } else {
+            f * f * (3.0 - 2.0 * f)
+        };
         self.from + (self.to - self.from) * e
     }
 }

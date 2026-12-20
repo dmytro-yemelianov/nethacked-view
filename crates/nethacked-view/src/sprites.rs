@@ -29,6 +29,16 @@ fn tint_map(fr: &Frame, t: Tint, ty: f32) -> Option<usize> {
     }
 }
 
+/// The water's fog for a sprite whose tint does not carry it: `Tint::At`
+/// goes through `Lit::map_for`, the others are darkened here.
+fn fog_map(fr: &Frame, t: Tint, ty: f32) -> Option<usize> {
+    if !fr.lit.fog || matches!(t, Tint::At(_)) || ty <= 1.0 {
+        return None;
+    }
+    let level = (31.0 - (ty - 1.0) * 9.0).max(0.0);
+    Some(map::LIGHT + level as usize)
+}
+
 fn draw_one(fr: &Frame, canvas: &mut Canvas, zbuf: &[f32], masked: &mut Masked, p: &Placed) {
     let s = &p.s;
     let k = fr.proj / p.ty;
@@ -38,10 +48,11 @@ fn draw_one(fr: &Frame, canvas: &mut Canvas, zbuf: &[f32], masked: &mut Masked, 
     let top = bottom - hpx;
     let (x0, y0) = (sx - wpx / 2.0, top);
     let table = tint_map(fr, s.tint, p.ty).map(|m| &fr.assets.maps[m]);
+    let fog = fog_map(fr, s.tint, p.ty).map(|m| &fr.assets.maps[m]);
     let xa = x0.max(0.0) as usize;
     let xb = ((x0 + wpx).max(0.0) as usize).min(fr.w);
     for (x, &zx) in zbuf.iter().enumerate().take(xb).skip(xa) {
-        if !s.nodepth && p.ty >= zx {
+        if !s.nodepth && p.ty >= zx + s.slack {
             continue;
         }
         masked.flush(fr, canvas, x, if s.nodepth { 0.0 } else { p.ty });
@@ -55,7 +66,8 @@ fn draw_one(fr: &Frame, canvas: &mut Canvas, zbuf: &[f32], masked: &mut Masked, 
             if px == KEY || (s.dither && (x + y + (fr.time / 160) as usize) & 1 == 0) {
                 continue;
             }
-            canvas.pixels[y * fr.w + x] = table.map_or(px, |t| t[px as usize]);
+            let px = table.map_or(px, |t| t[px as usize]);
+            canvas.pixels[y * fr.w + x] = fog.map_or(px, |t| t[px as usize]);
         }
     }
 }

@@ -7,6 +7,7 @@ use crate::palette::{map, KEY};
 use crate::raycast::{cast, Basis, Column, Hit, Surf};
 use crate::sprites;
 use crate::states;
+use nethacked_scene::trig;
 use nethacked_scene::{Dir8, Pos, Scene};
 
 /// An indexed picture to draw into.
@@ -96,7 +97,7 @@ impl<'a> Frame<'a> {
         h: usize,
     ) -> Frame<'a> {
         let basis = Basis::new(cam.x, cam.y, cam.angle, HALF_FOV);
-        let proj = (w as f32 / 2.0) / HALF_FOV.tan();
+        let proj = (w as f32 / 2.0) / trig::tan(HALF_FOV);
         let horizon = (h / 2) as f32;
         let floor_d = (0..h)
             .map(|y| cam.eye * proj / (y as f32 + 0.5 - horizon).max(0.01))

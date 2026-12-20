@@ -95,15 +95,146 @@ fn the_same_input_gives_the_same_pixels_twice() {
     assert_eq!(draw(&sc, Dir8::NE, &a), draw(&sc, Dir8::NE, &a));
 }
 
+/// Every package a crate declares, of any kind, for any target, renamed or
+/// not, as `cargo metadata` reports it.
+fn declared(manifest_dir: &str) -> Vec<String> {
+    let cargo = std::env::var("CARGO").unwrap_or_else(|_| "cargo".into());
+    let out = std::process::Command::new(cargo)
+        .args([
+            "metadata",
+            "--no-deps",
+            "--offline",
+            "--format-version",
+            "1",
+        ])
+        .arg("--manifest-path")
+        .arg(format!("{manifest_dir}/Cargo.toml"))
+        .output()
+        .unwrap();
+    assert!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let v: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    let me = std::fs::canonicalize(manifest_dir).unwrap();
+    let pkg = v["packages"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|p| {
+            let m = p["manifest_path"].as_str().unwrap();
+            std::fs::canonicalize(m).unwrap().parent().unwrap() == me
+        })
+        .unwrap();
+    pkg["dependencies"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|d| d["name"].as_str().unwrap().to_string())
+        .collect()
+}
+
 #[test]
 fn the_view_depends_on_no_crate_of_the_game() {
-    let text = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/Cargo.toml")).unwrap();
-    let deps = text.split("[dependencies]").nth(1).unwrap();
-    let deps = deps.split("\n[").next().unwrap();
-    for line in deps.lines() {
-        let name = line.split('=').next().unwrap().trim();
-        if name.starts_with("nethacked-") {
-            assert_eq!(name, "nethacked-scene", "forbidden dependency {name}");
+    let root = concat!(env!("CARGO_MANIFEST_DIR"), "/..");
+    for (krate, allowed) in [
+        ("nethacked-view", vec!["nethacked-scene"]),
+        (
+            "nethacked-view-web",
+            vec!["nethacked-scene", "nethacked-view"],
+        ),
+        ("nethacked-scene", vec![]),
+    ] {
+        for name in declared(&format!("{root}/{krate}")) {
+            if name.contains("nethacked") {
+                assert!(
+                    allowed.contains(&name.as_str()),
+                    "{krate}: forbidden dependency {name}"
+                );
+            }
         }
     }
+}
+
+fn rust_files(dir: &std::path::Path, out: &mut Vec<std::path::PathBuf>) {
+    for e in std::fs::read_dir(dir).unwrap() {
+        let p = e.unwrap().path();
+        if p.is_dir() {
+            rust_files(&p, out);
+        } else if p.extension().is_some_and(|x| x == "rs") {
+            out.push(p);
+        }
+    }
+}
+
+/// The platform's libm gives other last bits on other machines, so nothing
+/// that draws may call it: `nethacked_scene::trig` is the one place.
+#[test]
+fn no_drawing_code_calls_libm() {
+    const BANNED: [&str; 28] = [
+        ".sin(",
+        ".cos(",
+        ".tan(",
+        ".asin(",
+        ".acos(",
+        ".atan(",
+        ".atan2(",
+        ".sinh(",
+        ".cosh(",
+        ".tanh(",
+        ".asinh(",
+        ".acosh(",
+        ".atanh(",
+        ".sin_cos(",
+        ".exp(",
+        ".exp2(",
+        ".exp_m1(",
+        ".ln(",
+        ".ln_1p(",
+        ".log(",
+        ".log2(",
+        ".log10(",
+        ".powf(",
+        ".powi(",
+        ".hypot(",
+        ".cbrt(",
+        ".mul_add(",
+        ".to_degrees(",
+    ];
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let mut files = Vec::new();
+    for krate in ["nethacked-scene", "nethacked-view", "nethacked-view-web"] {
+        rust_files(&root.join(krate).join("src"), &mut files);
+    }
+    assert!(files.len() > 20);
+    let mut seen_trig = false;
+    for f in files {
+        if f.file_name().unwrap() == "trig.rs" {
+            seen_trig = true;
+            continue;
+        }
+        for (n, line) in std::fs::read_to_string(&f).unwrap().lines().enumerate() {
+            let code = line.split("//").next().unwrap();
+            for b in BANNED {
+                assert!(
+                    !code.contains(b),
+                    "{}:{}: {b} (use nethacked_scene::trig)",
+                    f.display(),
+                    n + 1
+                );
+            }
+            for fname in ["sin", "cos", "tan", "atan2", "powf", "exp", "ln"] {
+                for ty in ["f32", "f64"] {
+                    assert!(
+                        !code.contains(&format!("{ty}::{fname}(")),
+                        "{}:{}: {ty}::{fname}",
+                        f.display(),
+                        n + 1
+                    );
+                }
+            }
+        }
+    }
+    assert!(seen_trig);
 }

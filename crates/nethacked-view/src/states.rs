@@ -4,13 +4,14 @@ use crate::assets::Assets;
 use crate::palette::map;
 use crate::render::{Canvas, Frame};
 use crate::texture::{fbm, hash};
+use nethacked_scene::trig;
 use nethacked_scene::Look;
 
 /// The inside of a creature: a pulsing wall of its colour.
 pub fn engulfed(look: &Look, a: &Assets, time: u32, canvas: &mut Canvas) {
     let base = a.c16[look.color.min(15) as usize];
     let ramp = base >> 4;
-    let pulse = ((time as f32 / 400.0).sin() * 0.5 + 0.5) * 0.25;
+    let pulse = (trig::sin(time as f32 / 400.0) * 0.5 + 0.5) * 0.25;
     let (w, h) = (canvas.width, canvas.height);
     for y in 0..h {
         for x in 0..w {
@@ -59,7 +60,7 @@ pub fn finish(fr: &Frame, canvas: &mut Canvas) {
     if fr.scene.hero.underwater {
         let mut row = vec![0u8; w];
         for y in 0..h {
-            let sh = (((y as f32) * 0.15 + fr.time as f32 * 0.004).sin() * 2.0).round() as i32;
+            let sh = (trig::sin((y as f32) * 0.15 + fr.time as f32 * 0.004) * 2.0).round() as i32;
             let line = &mut canvas.pixels[y * w..(y + 1) * w];
             for (x, r) in row.iter_mut().enumerate() {
                 *r = line[(x as i32 + sh).clamp(0, w as i32 - 1) as usize];

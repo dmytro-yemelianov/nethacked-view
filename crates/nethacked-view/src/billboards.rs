@@ -2,6 +2,7 @@
 
 use crate::assets::Assets;
 use crate::font;
+use crate::ground::trap_decal;
 use crate::palette::{map, KEY};
 use crate::render::Frame;
 use crate::texture::{TexId, Texture};
@@ -38,6 +39,10 @@ pub struct Sprite<'a> {
     /// Drawn through walls.
     pub nodepth: bool,
     pub dither: bool,
+    /// How much nearer than its own centre a column's depth may be and
+    /// still let this sprite show: it stands inside a block (unknown ground,
+    /// a wall) whose near face is in front of it.
+    pub slack: f32,
 }
 
 impl<'a> Sprite<'a> {
@@ -53,6 +58,7 @@ impl<'a> Sprite<'a> {
             lying: false,
             nodepth: false,
             dither: false,
+            slack: 0.0,
         }
     }
 
@@ -66,7 +72,7 @@ impl<'a> Sprite<'a> {
                 _ => KEY,
             },
             Src::Disc(c) => {
-                let r = ((u - 0.5).powi(2) + (v - 0.5).powi(2)).sqrt() * 2.0;
+                let r = ((u - 0.5) * (u - 0.5) + (v - 0.5) * (v - 0.5)).sqrt() * 2.0;
                 let _ = time;
                 let halo = ((u * 64.0) as i32 + (v * 64.0) as i32) & 1 == 0;
                 if r < 0.45 || (r < 1.0 && halo) {
@@ -126,6 +132,8 @@ fn creature<'a>(fr: &Frame<'a>, i: usize, out: &mut Vec<Sprite<'a>>) {
     if c.ridden {
         return;
     }
+    let slack = own_block(fr, c.at);
+    let from = out.len();
     let (x, y) = fr
         .cam
         .glide
@@ -153,6 +161,9 @@ fn creature<'a>(fr: &Frame<'a>, i: usize, out: &mut Vec<Sprite<'a>>) {
             let pulse = 0.04 * (((fr.time / 90) & 3) as f32);
             let mut s = Sprite::new(x, y, 0.22 + pulse, Src::Disc(col), Tint::Bright);
             s.float = 0.35;
+            // C shows a warning exactly where the hero cannot see the
+            // monster (display.c:1039-1056): through walls, no depth test.
+            s.nodepth = true;
             out.push(s);
         }
         (Sense::Unseen, _) => {
@@ -168,6 +179,19 @@ fn creature<'a>(fr: &Frame<'a>, i: usize, out: &mut Vec<Sprite<'a>>) {
         }
         _ => {}
     }
+    for sp in &mut out[from..] {
+        sp.slack = slack;
+    }
+}
+
+/// Slack for sprites on `p`: a block (unknown ground or a sight blocker)
+/// shows its near face in front of whatever stands inside it.
+fn own_block(fr: &Frame, p: Pos) -> f32 {
+    match fr.scene.cell(p).map(|c| c.terrain) {
+        Some(None) => 0.75,
+        Some(Some(t)) if t.blocks_sight() => 0.75,
+        _ => 0.0,
+    }
 }
 
 fn square<'a>(fr: &Frame<'a>, p: Pos, out: &mut Vec<Sprite<'a>>) {
@@ -175,6 +199,7 @@ fn square<'a>(fr: &Frame<'a>, p: Pos, out: &mut Vec<Sprite<'a>>) {
     let Some(c) = fr.scene.cell(p) else { return };
     let (x, y) = (p.x as f32 + 0.5, p.y as f32 + 0.5);
     let tint = Tint::At(p);
+    let from = out.len();
     if let Some(f) = c.feature.filter(|_| c.terrain.is_some()) {
         out.extend(furniture(a, f, x, y, tint));
     }
@@ -190,6 +215,19 @@ fn square<'a>(fr: &Frame<'a>, p: Pos, out: &mut Vec<Sprite<'a>>) {
         }
         out.push(look_sprite(a, &o.top, x, y, tint));
     }
+    // A trap detected on unknown ground has no floor to lie on: it stands as
+    // a marker in the block.
+    if let (None, Some((id, _))) = (c.terrain, c.trap.and_then(trap_decal)) {
+        out.push(Sprite::new(x, y, 0.8, tex(a, id), tint));
+    }
+    let slack = own_block(fr, p);
+    let unknown = c.terrain.is_none();
+    for sp in &mut out[from..] {
+        sp.slack = slack;
+        // What is detected on unknown ground shows through: the unknown
+        // squares in front of it are black blocks too.
+        sp.nodepth |= unknown;
+    }
 }
 
 /// All the billboards of a frame, not yet sorted.
@@ -199,7 +237,7 @@ pub fn gather<'a>(fr: &Frame<'a>) -> Vec<Sprite<'a>> {
     for y in 0..s.level.height {
         for x in 0..s.level.width {
             let p = Pos::new(x, y);
-            let c = &s.cells[y as usize * s.level.width as usize + x as usize];
+            let Some(c) = s.cell(p) else { continue };
             let open = c.terrain.is_some_and(|t| !t.blocks_sight());
             if open || c.objects.is_some() || c.trap.is_some() {
                 square(fr, p, &mut out);

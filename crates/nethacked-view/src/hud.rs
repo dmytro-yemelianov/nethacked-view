@@ -7,6 +7,7 @@ use crate::assets::Assets;
 use crate::font;
 use crate::palette::map;
 use crate::render::Canvas;
+use nethacked_scene::trig;
 use nethacked_scene::{Dir8, Scene, Terrain, Vitals};
 
 struct Pen<'a, 'b> {
@@ -179,15 +180,20 @@ fn minimap(p: &mut Pen, sc: &Scene, angle: f32, pos: (f32, f32)) {
     );
 }
 
-/// The hero: an arrow in the facing, centred at `at`, `size` long.
+/// The hero: an arrow in the facing, centred at `at`, `size` long. A head
+/// that widens behind its tip and a thin shaft, so it cannot be mistaken for
+/// a triangle turned another way.
 fn arrow(p: &mut Pen, at: (i32, i32), size: f32, angle: f32) {
-    let (s, c) = angle.sin_cos();
-    let r = size as i32;
+    let (s, c) = (trig::sin(angle), trig::cos(angle));
+    let r = size as i32 + 1;
+    let half = size * 0.5;
     for dy in -r..=r {
         for dx in -r..=r {
             let fwd = dx as f32 * c + dy as f32 * s;
-            let side = -(dx as f32) * s + dy as f32 * c;
-            if fwd > -size * 0.5 && fwd < size * 0.5 && side.abs() <= (size * 0.5 - fwd) * 0.55 {
+            let side = (-(dx as f32) * s + dy as f32 * c).abs();
+            let head = fwd >= -0.1 * size && fwd <= half && side <= (half - fwd) * 0.8 + 0.3;
+            let shaft = fwd >= -0.3 * size && fwd < -0.1 * size && side <= (0.12 * size).max(0.6);
+            if head || shaft {
                 p.rect(at.0 + dx, at.1 + dy, 1, 1, p.a.c16[15]);
             }
         }
@@ -207,5 +213,58 @@ pub fn draw(canvas: &mut Canvas, a: &Assets, sc: &Scene, angle: f32, pos: (f32, 
         bar(&mut p, 2 * u, y - 11 * u, "HP", v.hp, v.hp_max, a.c16[1]);
         bar(&mut p, 2 * u, y, "PW", v.pw, v.pw_max, a.c16[12]);
         numbers(&mut p, v);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Draws the arrow for each of the eight facings: its mass lies ahead of
+    /// the centre, within a quarter-turn's half of the facing, and its tip
+    /// pixel is the farthest one along it.
+    #[test]
+    fn the_arrow_points_the_way_the_hero_faces() {
+        let a = Assets::builtin();
+        for size in [4.8f32, 9.6, 19.2] {
+            for d in Dir8::ALL {
+                let mut px = vec![0u8; 64 * 64];
+                let mut c = Canvas {
+                    width: 64,
+                    height: 64,
+                    pixels: &mut px,
+                };
+                let mut p = Pen {
+                    c: &mut c,
+                    a: &a,
+                    unit: 1,
+                };
+                arrow(&mut p, (32, 32), size, d.angle());
+                let pts: Vec<(f32, f32)> = (0..64 * 64)
+                    .filter(|&i| px[i] != 0)
+                    .map(|i| ((i % 64) as f32 - 32.0, (i / 64) as f32 - 32.0))
+                    .collect();
+                let n = pts.len() as f32;
+                let (mx, my) = pts
+                    .iter()
+                    .fold((0.0, 0.0), |s, q| (s.0 + q.0 / n, s.1 + q.1 / n));
+                let (dx, dy) = d.delta();
+                let len = ((dx * dx + dy * dy) as f32).sqrt();
+                let (fx, fy) = (dx as f32 / len, dy as f32 / len);
+                let along = mx * fx + my * fy;
+                let across = (-mx * fy + my * fx).abs();
+                assert!(
+                    along > 0.02 * size && along > across * 1.5,
+                    "{d:?} {size}: {mx},{my}"
+                );
+                // The farthest pixel along the facing is near the facing axis.
+                let tip = pts
+                    .iter()
+                    .max_by(|p, q| (p.0 * fx + p.1 * fy).total_cmp(&(q.0 * fx + q.1 * fy)))
+                    .unwrap();
+                let side = (-tip.0 * fy + tip.1 * fx).abs();
+                assert!(side <= 1.0 + size * 0.1, "{d:?} {size}: tip {tip:?}");
+            }
+        }
     }
 }

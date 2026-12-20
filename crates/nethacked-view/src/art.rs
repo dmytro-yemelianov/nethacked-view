@@ -2,6 +2,7 @@
 
 use crate::palette::*;
 use crate::texture::{fbm, rnd, TexId, Texture};
+use nethacked_scene::trig;
 use nethacked_scene::AltarAlign;
 
 /// Paints a texture from a function of (u, v), both in 0 to 1, v down.
@@ -16,7 +17,7 @@ fn inside(u: f32, v: f32, u0: f32, v0: f32, u1: f32, v1: f32) -> bool {
 }
 
 fn dist(u: f32, v: f32, cu: f32, cv: f32) -> f32 {
-    ((u - cu).powi(2) + (v - cv).powi(2)).sqrt()
+    ((u - cu) * (u - cu) + (v - cv) * (v - cv)).sqrt()
 }
 
 fn altar(a: AltarAlign) -> Texture {
@@ -146,7 +147,7 @@ fn web() -> Texture {
     paint(|u, v| {
         let (du, dv) = (u - 0.5, v - 0.5);
         let r = (du * du + dv * dv).sqrt();
-        let a = dv.atan2(du) * 8.0 / std::f32::consts::TAU;
+        let a = trig::atan2(dv, du) * 8.0 / std::f32::consts::TAU;
         let spoke = (a - a.round()).abs() * r < 0.012;
         let ring = r < 0.46 && ((r * 40.0) % 8.0) < 0.5 && r > 0.08;
         ((spoke && r < 0.47) || ring).then(|| shade(RAMP_GRAY, 0.85))
@@ -160,7 +161,7 @@ fn portal() -> Texture {
         if r > 1.0 {
             return None;
         }
-        let swirl = (dv.atan2(du) * 3.0 + r * 9.0).sin() * 0.5 + 0.5;
+        let swirl = trig::sin(trig::atan2(dv, du) * 3.0 + r * 9.0) * 0.5 + 0.5;
         if r > 0.8 {
             return Some(shade(RAMP_MAGENTA, 0.9));
         }

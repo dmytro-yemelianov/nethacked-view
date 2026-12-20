@@ -3,6 +3,7 @@
 //! No random source is used: the same call gives the same pixels everywhere.
 
 use crate::palette::*;
+use nethacked_scene::trig;
 use nethacked_scene::{AltarAlign, Theme};
 
 pub const SIZE: usize = 64;
@@ -312,8 +313,8 @@ fn tree() -> Texture {
 
 fn waves(ramp_phase: f32, seed: u32) -> Texture {
     Texture::from_fn(true, |u, v| {
-        let w = ((u as f32 / 64.0 * std::f32::consts::TAU * 2.0).sin()
-            + (v as f32 / 64.0 * std::f32::consts::TAU * 3.0).sin())
+        let w = (trig::sin(u as f32 / 64.0 * std::f32::consts::TAU * 2.0)
+            + trig::sin(v as f32 / 64.0 * std::f32::consts::TAU * 3.0))
             * 0.5
             + 3.0 * (fbm(u, v, seed) - 0.5);
         let s = ((w * 4.0 + ramp_phase) as i32).rem_euclid(16);

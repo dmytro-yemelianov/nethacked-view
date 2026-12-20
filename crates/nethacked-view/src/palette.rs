@@ -5,6 +5,8 @@
 //! animation. Index 255 is the key colour of masked art, never drawn.
 //! A colour map takes an index to an index: light, memory, stone and the rest.
 
+use nethacked_scene::trig;
+
 /// The index that means "nothing here" in masked art.
 pub const KEY: u8 = 255;
 
@@ -73,7 +75,7 @@ pub fn palette() -> [[u8; 3]; 256] {
                     *ck = BASE[ramp][k] + (to[k] - BASE[ramp][k]) * t;
                 }
             } else {
-                let f = (s as f32 / 15.0).powf(1.15);
+                let f = trig::powf(s as f32 / 15.0, 1.15);
                 for (k, ck) in c.iter_mut().enumerate() {
                     *ck = BASE[ramp][k] * f;
                 }
@@ -91,7 +93,12 @@ pub fn nearest(pal: &[[u8; 3]; 256], rgb: [f32; 3]) -> u8 {
     let mut best = 0usize;
     let mut best_d = f32::MAX;
     for (i, c) in pal.iter().enumerate().take(255) {
-        let d: f32 = (0..3).map(|k| (c[k] as f32 - rgb[k]).powi(2)).sum();
+        let d: f32 = (0..3)
+            .map(|k| {
+                let e = c[k] as f32 - rgb[k];
+                e * e
+            })
+            .sum();
         if d < best_d {
             best_d = d;
             best = i;
@@ -113,7 +120,7 @@ fn transform(m: usize, c: [f32; 3]) -> [f32; 3] {
     let l = luma(c);
     match m {
         0..=31 => {
-            let f = (m as f32 / 31.0).powf(1.1);
+            let f = trig::powf(m as f32 / 31.0, 1.1);
             scaled(c, [f, f, f])
         }
         32..=63 => {
@@ -183,7 +190,7 @@ pub fn shade(ramp: u8, b: f32) -> u8 {
 /// The palette with its hues turned by `phase` (0 to 1), for hallucination.
 pub fn hue_turned(pal: &[[u8; 3]; 256], phase: f32) -> [[u8; 3]; 256] {
     let a = phase * std::f32::consts::TAU;
-    let (s, c) = (a.sin(), a.cos());
+    let (s, c) = (trig::sin(a), trig::cos(a));
     let mut out = *pal;
     let k = 1.0 / 3.0;
     let v = (1.0 - c) * k;

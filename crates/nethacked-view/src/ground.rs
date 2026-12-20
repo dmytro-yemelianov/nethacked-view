@@ -35,7 +35,7 @@ fn ceil_tex(t: Terrain, scene: &Scene) -> TexId {
 }
 
 /// The decal of a trap and the ramp it is drawn in (255: keep the red).
-fn trap_decal(t: Trap) -> Option<(TexId, u8)> {
+pub fn trap_decal(t: Trap) -> Option<(TexId, u8)> {
     use Trap::*;
     Some(match t {
         Hole => (TexId::DecalHole, 255),

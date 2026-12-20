@@ -3,6 +3,7 @@
 use crate::light::Lit;
 use crate::palette::map;
 use crate::texture::TexId;
+use nethacked_scene::trig;
 use nethacked_scene::{Axis, Cell, Pos, Scene, Terrain};
 
 /// Where the hero's eye is and which way it looks.
@@ -16,8 +17,8 @@ pub struct Basis {
 
 impl Basis {
     pub fn new(px: f32, py: f32, angle: f32, half_fov: f32) -> Basis {
-        let dir = (angle.cos(), angle.sin());
-        let k = half_fov.tan();
+        let dir = (trig::cos(angle), trig::sin(angle));
+        let k = trig::tan(half_fov);
         Basis {
             px,
             py,

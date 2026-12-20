@@ -4,6 +4,7 @@
 //! All together they take at most [`CAP_MS`]; a longer queue is sped up.
 
 use crate::render::Fx;
+use nethacked_scene::trig;
 use nethacked_scene::{Blast, Effect, Pos, Ray};
 
 pub const CAP_MS: u32 = 1500;
@@ -39,19 +40,27 @@ pub struct Queue {
 
 impl Queue {
     pub fn new(effects: &[Effect]) -> Queue {
-        let natural: u32 = effects.iter().map(duration).sum();
-        // Over the cap, every effect runs faster by the same factor.
-        let k = if natural > CAP_MS {
-            CAP_MS as f32 / natural as f32
-        } else {
-            1.0
+        let natural: u64 = effects.iter().map(|e| duration(e) as u64).sum();
+        // Over the cap, every effect runs faster by the same factor. The
+        // boundaries are scaled in whole milliseconds, so the sum never
+        // passes the cap however many effects there are (a squeezed one may
+        // get no time at all).
+        let scale = |t: u64| {
+            if natural > CAP_MS as u64 {
+                (t * CAP_MS as u64 / natural) as u32
+            } else {
+                t as u32
+            }
         };
-        let mut at = 0;
+        let (mut cum, mut at) = (0u64, 0u32);
         let mut items = Vec::new();
         for e in effects {
-            let d = ((duration(e) as f32 * k) as u32).max(1);
-            items.push((at, d, e.clone()));
-            at += d;
+            cum += duration(e) as u64;
+            let end = scale(cum);
+            if end > at {
+                items.push((at, end - at, e.clone()));
+            }
+            at = end;
         }
         Queue {
             items,
@@ -156,7 +165,7 @@ fn shield(at: Pos, clock: u32, c16: &[u8; 16]) -> Vec<Fx> {
         .map(|k| {
             let r = a + k as f32 * std::f32::consts::FRAC_PI_2;
             fx(
-                (cx + 0.3 * r.cos(), cy + 0.3 * r.sin()),
+                (cx + 0.3 * trig::cos(r), cy + 0.3 * trig::sin(r)),
                 0.5,
                 0.12,
                 c16[14],

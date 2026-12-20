@@ -21,27 +21,32 @@ impl<'a> Lit<'a> {
         }
     }
 
-    fn map_for(&self, seen: bool, lit: bool, dist: f32) -> usize {
-        let (base, mut level) = if seen && !self.blind {
-            if lit {
-                (map::LIGHT, 31.0 - dist * 1.2)
-            } else {
-                (map::LIGHT, 28.0 - dist * 7.0)
-            }
+    /// The light level of a square in sight, 0 to 31.
+    fn seen_level(lit: bool, dist: f32) -> f32 {
+        if lit {
+            (31.0 - dist * 1.2).clamp(10.0, 31.0)
         } else {
-            (map::MEMORY, 20.0 - dist)
-        };
-        let (lo, hi) = if base == map::LIGHT && !lit {
-            (2.0, 28.0)
-        } else if base == map::LIGHT {
-            (10.0, 31.0)
-        } else {
-            (8.0, 20.0)
-        };
-        level = level.clamp(lo, hi);
-        if self.fog {
-            level = (level - (dist - 1.0).max(0.0) * 9.0).max(0.0);
+            (28.0 - dist * 7.0).clamp(4.0, 28.0)
         }
+    }
+
+    fn map_for(&self, seen: bool, lit: bool, dist: f32) -> usize {
+        let (base, level) = if seen && !self.blind {
+            (map::LIGHT, Self::seen_level(lit, dist))
+        } else {
+            // Memory is never brighter than the dimmest sight of the same
+            // square: a remembered square is darker than the same square
+            // seen, lit or dark, at every distance. (Memory's own map is
+            // dimmer than light's at the same level, so equal levels
+            // already tell them apart; one level less is a margin.)
+            let cap = Self::seen_level(false, dist) - 1.0;
+            (map::MEMORY, (20.0 - dist).min(cap).clamp(1.0, 20.0))
+        };
+        let level = if self.fog {
+            (level - (dist - 1.0).max(0.0) * 9.0).max(0.0)
+        } else {
+            level
+        };
         base + level as usize
     }
 
