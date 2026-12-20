@@ -1,0 +1,695 @@
+{
+  "dirs": [
+    "w",
+    "nw",
+    "n",
+    "ne",
+    "e",
+    "se",
+    "s",
+    "sw"
+  ],
+  "scene": {
+    "cells": [
+      {
+        "terrain": {
+          "kind": "rock"
+        }
+      },
+      {
+        "terrain": {
+          "kind": "wall"
+        }
+      },
+      {
+        "terrain": {
+          "kind": "doorway"
+        }
+      },
+      {
+        "terrain": {
+          "kind": "door",
+          "open": true,
+          "wall": "east_west"
+        }
+      },
+      {
+        "terrain": {
+          "kind": "door",
+          "open": false,
+          "wall": "north_south"
+        }
+      },
+      {
+        "terrain": {
+          "kind": "bars"
+        }
+      },
+      {
+        "terrain": {
+          "kind": "tree"
+        }
+      },
+      {
+        "terrain": {
+          "kind": "floor"
+        }
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        }
+      },
+      {
+        "terrain": {
+          "kind": "pool"
+        }
+      },
+      {
+        "terrain": {
+          "kind": "ice"
+        }
+      },
+      {
+        "terrain": {
+          "kind": "lava"
+        }
+      },
+      {
+        "terrain": {
+          "kind": "lava_wall"
+        }
+      },
+      {
+        "terrain": {
+          "kind": "drawbridge",
+          "open": true,
+          "wall": "north_south"
+        }
+      },
+      {
+        "terrain": {
+          "kind": "drawbridge",
+          "open": false,
+          "wall": "east_west"
+        }
+      },
+      {
+        "terrain": {
+          "kind": "air"
+        }
+      },
+      {
+        "terrain": {
+          "kind": "cloud"
+        }
+      },
+      {
+        "terrain": {
+          "kind": "water"
+        }
+      },
+      {
+        "feature": {
+          "branch": false,
+          "kind": "stairs",
+          "up": true
+        },
+        "terrain": {
+          "kind": "floor"
+        }
+      },
+      {
+        "feature": {
+          "branch": true,
+          "kind": "ladder",
+          "up": false
+        },
+        "terrain": {
+          "kind": "floor"
+        }
+      },
+      {
+        "feature": {
+          "align": "unaligned",
+          "kind": "altar"
+        },
+        "terrain": {
+          "kind": "floor"
+        }
+      },
+      {
+        "feature": {
+          "align": "chaotic",
+          "kind": "altar"
+        },
+        "terrain": {
+          "kind": "floor"
+        }
+      },
+      {
+        "feature": {
+          "align": "neutral",
+          "kind": "altar"
+        },
+        "terrain": {
+          "kind": "floor"
+        }
+      },
+      {
+        "feature": {
+          "align": "lawful",
+          "kind": "altar"
+        },
+        "terrain": {
+          "kind": "floor"
+        }
+      },
+      {
+        "feature": {
+          "align": "other",
+          "kind": "altar"
+        },
+        "terrain": {
+          "kind": "floor"
+        }
+      },
+      {
+        "feature": {
+          "kind": "grave"
+        },
+        "terrain": {
+          "kind": "floor"
+        }
+      },
+      {
+        "feature": {
+          "kind": "throne"
+        },
+        "terrain": {
+          "kind": "floor"
+        }
+      },
+      {
+        "feature": {
+          "kind": "sink"
+        },
+        "terrain": {
+          "kind": "floor"
+        }
+      },
+      {
+        "feature": {
+          "kind": "fountain"
+        },
+        "terrain": {
+          "kind": "floor"
+        }
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "arrow_trap"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "dart_trap"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "falling_rock_trap"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "squeaky_board"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "bear_trap"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "land_mine"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "rolling_boulder_trap"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "sleeping_gas_trap"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "rust_trap"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "fire_trap"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "pit"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "spiked_pit"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "hole"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "trap_door"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "teleportation_trap"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "level_teleporter"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "magic_portal"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "web"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "statue_trap"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "magic_trap"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "anti_magic_trap"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "polymorph_trap"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "vibrating_square"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "trapped_door"
+      },
+      {
+        "terrain": {
+          "kind": "corridor"
+        },
+        "trap": "trapped_chest"
+      },
+      {
+        "engraving": true,
+        "feature": {
+          "kind": "grave"
+        },
+        "gas": true,
+        "lit": true,
+        "objects": {
+          "pile": true,
+          "top": {
+            "ch": "*",
+            "color": 1,
+            "key": "obj:gem:red"
+          }
+        },
+        "seen": true,
+        "terrain": {
+          "kind": "floor"
+        },
+        "trap": "pit"
+      },
+      {}
+    ],
+    "contract": 1,
+    "creatures": [
+      {
+        "at": [
+          1,
+          0
+        ],
+        "look": {
+          "ch": "u",
+          "color": 3,
+          "female": true,
+          "key": "mon:pony"
+        },
+        "pet": true,
+        "ridden": true,
+        "sense": "seen",
+        "track": 2
+      },
+      {
+        "at": [
+          2,
+          0
+        ],
+        "look": {
+          "ch": ":",
+          "color": 11,
+          "key": "body:newt"
+        },
+        "sense": "detected"
+      },
+      {
+        "at": [
+          3,
+          0
+        ],
+        "sense": {
+          "warning": {
+            "level": 3
+          }
+        }
+      },
+      {
+        "at": [
+          4,
+          0
+        ],
+        "sense": "unseen"
+      }
+    ],
+    "effects": [
+      {
+        "kind": "beam",
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "ray": "magic_missile"
+      },
+      {
+        "kind": "beam",
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "ray": "fire"
+      },
+      {
+        "kind": "beam",
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "ray": "cold"
+      },
+      {
+        "kind": "beam",
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "ray": "sleep"
+      },
+      {
+        "kind": "beam",
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "ray": "death"
+      },
+      {
+        "kind": "beam",
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "ray": "lightning"
+      },
+      {
+        "kind": "beam",
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "ray": "poison_gas"
+      },
+      {
+        "kind": "beam",
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "ray": "acid"
+      },
+      {
+        "at": [
+          1,
+          0
+        ],
+        "blast": "dark",
+        "kind": "explosion"
+      },
+      {
+        "at": [
+          1,
+          0
+        ],
+        "blast": "noxious",
+        "kind": "explosion"
+      },
+      {
+        "at": [
+          1,
+          0
+        ],
+        "blast": "muddy",
+        "kind": "explosion"
+      },
+      {
+        "at": [
+          1,
+          0
+        ],
+        "blast": "wet",
+        "kind": "explosion"
+      },
+      {
+        "at": [
+          1,
+          0
+        ],
+        "blast": "magical",
+        "kind": "explosion"
+      },
+      {
+        "at": [
+          1,
+          0
+        ],
+        "blast": "fiery",
+        "kind": "explosion"
+      },
+      {
+        "at": [
+          1,
+          0
+        ],
+        "blast": "frosty",
+        "kind": "explosion"
+      },
+      {
+        "kind": "flight",
+        "look": {
+          "ch": ")",
+          "color": 6,
+          "key": "obj:weapon:dagger"
+        },
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": "dig",
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": "flash",
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "at": [
+          0,
+          0
+        ],
+        "kind": "shield"
+      }
+    ],
+    "hero": {
+      "at": [
+        1,
+        0
+      ],
+      "blind": true,
+      "engulfed": {
+        "ch": "j",
+        "color": 3,
+        "key": "mon:ochre jelly"
+      },
+      "hallucinating": true,
+      "levitating": true,
+      "riding": true,
+      "underwater": true
+    },
+    "hud": {
+      "messages": [
+        "Welcome!"
+      ],
+      "status": [
+        "Blind"
+      ],
+      "vitals": {
+        "ac": 6,
+        "depth": 3,
+        "gold": 40,
+        "hp": 12,
+        "hp_max": 14,
+        "pw": 3,
+        "pw_max": 5,
+        "xl": 2
+      }
+    },
+    "level": {
+      "height": 1,
+      "key": 9,
+      "theme": "knox",
+      "width": 56
+    },
+    "seq": 4,
+    "turn": 120
+  }
+}

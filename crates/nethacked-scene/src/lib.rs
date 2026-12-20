@@ -26,6 +26,7 @@ mod dir;
 mod effect;
 mod look;
 mod scene;
+pub mod trig;
 
 pub use check::check_pair;
 pub use dir::Dir8;

@@ -7,15 +7,22 @@ use serde::{Deserialize, Serialize};
 /// The order is C's `xdir`/`ydir` (decl.c:77-78): W, NW, N, NE, E, SE, S, SW.
 /// The view turns its own facing; the game only ever hears a `Dir8`.
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
 pub enum Dir8 {
+    #[serde(rename = "w")]
     W,
+    #[serde(rename = "nw")]
     NW,
+    #[serde(rename = "n")]
     N,
+    #[serde(rename = "ne")]
     NE,
+    #[serde(rename = "e")]
     E,
+    #[serde(rename = "se")]
     SE,
+    #[serde(rename = "s")]
     S,
+    #[serde(rename = "sw")]
     SW,
 }
 
@@ -57,12 +64,15 @@ impl Dir8 {
     /// Turned clockwise by `eighths` eighths of a turn (negative: counter-clockwise).
     pub fn turned(self, eighths: i32) -> Dir8 {
         // C's order runs clockwise (W, NW, N, ...), so a clockwise turn is +1.
-        Dir8::ALL[(self.index() as i32 + eighths).rem_euclid(8) as usize]
+        Dir8::ALL[(self.index() as i32 + eighths.rem_euclid(8)).rem_euclid(8) as usize]
     }
 
     /// The angle in radians, east 0, growing clockwise on screen (towards south).
     pub fn angle(self) -> f32 {
-        let (dx, dy) = self.delta();
-        (dy as f32).atan2(dx as f32)
+        // E is 0 and each step clockwise adds a quarter of a right angle;
+        // W (index 0) is half a turn. A table, so no libm `atan2`.
+        let k = (self.index() + 4) % 8;
+        let k = if k > 4 { k as i32 - 8 } else { k as i32 };
+        k as f32 * std::f32::consts::FRAC_PI_4
     }
 }
