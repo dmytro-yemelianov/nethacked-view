@@ -19,6 +19,9 @@ scene, lives in NetHackED and pins this contract by a tag.
 | `crates/nethacked-view-web` | WebAssembly bindings for the page. |
 | `web/view/` | The page. It walks the fixtures with W A S D, Q E, the arrows or `hjklyubn`. |
 | `docs/design.md` | The design: the contract's tables, the engine, the art, the cards. |
+| `docs/cards/` | The cards still to build, one brief each. |
+| `docs/reports/` | What each finished card reported, with screenshots. |
+| `HANDOVER.md`, `GEMINI.md` | Where the work stands, and the rules for an agent picking it up. |
 
 ## Run
 
@@ -63,8 +66,8 @@ python3 -m http.server --directory web 8000   # then open http://127.0.0.1:8000/
   holds this.
 - **Only the contract.** The engine depends on `nethacked-scene` and on
   nothing of the game; a test holds this too.
-- **Files and functions stay small.** Files are at most 500 lines and
-  functions at most 60.
+- **Files and functions stay small.** Files are at most 500 lines
+  (`scripts/check-size.sh`) and functions at most 60.
 
 ## License
 

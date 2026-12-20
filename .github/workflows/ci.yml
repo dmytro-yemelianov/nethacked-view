@@ -15,6 +15,8 @@ jobs:
           components: rustfmt, clippy
           targets: wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@v2
+      - name: File sizes
+        run: bash scripts/check-size.sh
       - name: Format
         run: cargo fmt --all --check
       - name: Lint

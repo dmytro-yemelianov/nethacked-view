@@ -410,9 +410,10 @@ following sketches:
 | W1 | `view` | Sonnet | `nethacked-view` core: palette and colour maps, procedural textures for each theme, raycaster, floors and ceilings, doors, bars, billboards, light, `sketch`, fixtures, `nethacked-view-snap` | ~1,800 lines |
 | W2 | `view` | Sonnet | `View`: facing, `Rel` to `Dir8`, tweens by track, effect queue, hero states, HUD (bars, digits, compass, small map) | ~800 lines |
 | W3 | `view` | Sonnet | new: `nethacked-view-web` and `web/view/`: fixture walker, keys, HTML text over the canvas, `scripts/check-view-page.sh` (headless Chrome), a step in `check-all.sh` | ~600 lines |
-| W4 | `view` | Sonnet, the owner runs it | new: manifest and looks table (generated from data), PNG loading, `scripts/sprites/` pipeline; no generation without the owner | ~700 lines |
-| T1 | after v0.10.0 | Opus | translator: engine state to `Scene` (vision, `lastseentyp`, remembered glyphs, tracks, effects); an oracle record of C's glyphs for each square to check it | priced when planned |
-| T2 | after T1 | Sonnet | play page: Map or First person; MCP `nethacked_render_view` (PNG for agents that see) | |
+| G1, M1 | this repository | Sonnet | the glyph catalogue (`glyphs/`: every look key, C's tiles as PNG) and example maps (`maps/`: C's special levels as scenes); card `docs/cards/G1-M1.md` | ~1,000 lines |
+| W4 | this repository | any agent | the manifest with C's tiles first, PNG loading, the `tools/sprites/` pipeline and a twelve-image pilot; the full run after the owner approves the pilot; card `docs/cards/W4.md` | ~700 lines |
+| T1 | NetHackED, after its v0.10.0 | Opus | translator: engine state to `Scene` (vision, `lastseentyp`, remembered glyphs, tracks, effects); an oracle record of C's glyphs for each square to check it | priced when planned |
+| T2 | NetHackED, after T1 | Sonnet | play page: Map or First person; MCP `nethacked_render_view` (PNG for agents that see) | |
 
 W1 to W3 run as one batch, in order, with a commit after each. A review
 Workflow (find, then refute, on Opus) reads the branch's diff before the
