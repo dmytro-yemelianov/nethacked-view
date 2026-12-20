@@ -1,8 +1,9 @@
 // The first-person view page: walks the fixtures with no game behind it.
 // ?selftest=1 runs the page's own code (init, fetch, the frame loop, key events) and reports in #result.
 import init, { ViewPage } from './pkg/nethacked_view_web.js';
+import { createPresenter } from './present.js';
 
-const W = 640, H = 400;
+let W = 640, H = 400;
 const DELTA = { h: [-1, 0], y: [-1, -1], k: [0, -1], u: [1, -1], l: [1, 0], n: [1, 1], j: [0, 1], b: [-1, 1] };
 const MOVE_KEYS = { w: 'forward', s: 'back', a: 'left', d: 'right', arrowup: 'forward', arrowdown: 'back' };
 const TURN_KEYS = { q: -1, e: 1, arrowleft: -1, arrowright: 1 };
@@ -72,6 +73,17 @@ class ArtStore {
     await this.uploadKeys(page, texKeys, new Set());
   }
 
+  async reattach(page, uploaded) {
+    page.load_looks(this.looks);
+    page.load_manifest(this.manifest);
+    const keys = [...uploaded];
+    await Promise.all(keys.map(async (k) => {
+      if (!(k in this.files)) return;
+      const img = await decodeRgba(this.files[k], this.rgba);
+      page.add_art(k, img.width, img.height, img.data);
+    }));
+  }
+
   async uploadKeys(page, keys, uploaded) {
     const todo = [];
     for (const k of keys) {
@@ -129,6 +141,21 @@ class Walker {
     this.showWords();
   }
 
+  async resize(w, h) {
+    const facing = this.page.facing_key();
+    const facingIdx = ['k', 'u', 'l', 'n', 'j', 'b', 'h', 'y'].indexOf(facing);
+    const next = new ViewPage(w, h);
+    await this.art.attach(next);
+    await this.art.reattach(next, this.uploaded);
+    if (this.scene) next.take(JSON.stringify(this.scene));
+    if (facingIdx >= 0) next.set_facing(facingIdx);
+    this.page.free();
+    this.page = next;
+    W = w;
+    H = h;
+    this.showWords();
+  }
+
   key(k) {
     this.page.skip_effects();
     if (k in TURN_KEYS) this.page.turn(TURN_KEYS[k]);
@@ -139,10 +166,9 @@ class Walker {
   }
 }
 
-function paint(ctx, page) {
-  page.render(true);
-  const img = new ImageData(new Uint8ClampedArray(page.rgba()), W, H);
-  ctx.putImageData(img, 0, 0);
+function parseRes(value) {
+  const [w, h] = value.split('x').map(Number);
+  return w > 0 && h > 0 ? [w, h] : [640, 400];
 }
 
 // Time reaches the wasm as whole milliseconds, never negative (a `u32` there wraps):
@@ -170,27 +196,40 @@ async function interactive() {
   const maps = (await (await fetch('maps/index.json')).json()).maps.map((m) => `maps/${m.name}`);
   const names = [...fixtures, ...maps];
   const picker = $('picker');
+  const resSelect = $('res');
+  const fxSelect = $('fx');
   for (const n of names) picker.add(new Option(n.startsWith('maps/') ? `map: ${n.slice(5)}` : n.slice(9), n));
   const walker = new Walker(page, art);
   await walker.load(names[0]);
-  const ctx = $('c').getContext('2d');
-  const app = { names, walker, art, picker, ctx, frames: 0, loading: Promise.resolve() };
+  const presenter = createPresenter($('c'));
+  presenter.setFx(fxSelect.value);
+  const app = { names, walker, art, picker, resSelect, fxSelect, presenter, frames: 0, loading: Promise.resolve() };
   picker.onchange = () => {
     // The keys are the walker's, not the select's type-ahead.
     picker.blur();
     app.loading = walker.load(picker.value);
     return app.loading;
   };
+  resSelect.onchange = () => {
+    resSelect.blur();
+    const [w, h] = parseRes(resSelect.value);
+    app.loading = walker.resize(w, h);
+    return app.loading;
+  };
+  fxSelect.onchange = () => {
+    fxSelect.blur();
+    presenter.setFx(fxSelect.value);
+  };
   window.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = KEY_CODES[e.code] || e.key.toLowerCase();
-    if (e.target === picker) picker.blur();
+    if (e.target === picker || e.target === resSelect || e.target === fxSelect) e.target.blur();
     if (walker.key(k) !== false) e.preventDefault();
   });
   const clock = { last: null, carry: 0 };
   const frame = (now) => {
     walker.page.tick(frameMs(clock, now));
-    paint(ctx, walker.page);
+    presenter.present(walker.page, true);
     app.frames += 1;
     requestAnimationFrame(frame);
   };
@@ -211,11 +250,8 @@ const nextFrames = (app, n) => new Promise((resolve) => {
 });
 
 // How much of the canvas is not black, read back as RGB.
-function litShare() {
-  const d = $('c').getContext('2d').getImageData(0, 0, W, H).data;
-  let n = 0;
-  for (let i = 0; i < d.length; i += 4) if (d[i] | d[i + 1] | d[i + 2]) n++;
-  return n / (W * H);
+function litShare(app) {
+  return app.presenter.litShare();
 }
 
 const press = (target, key, code) => target.dispatchEvent(
@@ -223,9 +259,9 @@ const press = (target, key, code) => target.dispatchEvent(
 
 function expect(cond, why) { if (!cond) throw new Error(why); }
 
-async function bench(art, name) {
+async function bench(art, name, w, h) {
   const json = await (await fetch(`${name}.json`)).text();
-  const page = new ViewPage(W, H);
+  const page = new ViewPage(w, h);
   await art.attach(page);
   await art.uploadKeys(page, sceneKeys(JSON.parse(json)), new Set());
   page.take(json);
@@ -253,7 +289,7 @@ async function selftest() {
   await nextFrames(app, 1);
   expect(walker.page.busy(), 'the first fixture\'s ray died in the first frame');
   await nextFrames(app, 4);
-  expect(litShare() > 0.1, 'the first frame is black');
+  expect(litShare(app) > 0.1, 'the first frame is black');
 
   // Keys, by character and by physical key (a Cyrillic layout sends 'ц' for W).
   const [x0, y0] = walker.scene.hero.at;
@@ -283,12 +319,26 @@ async function selftest() {
       walker.page.set_facing(f);
       walker.page.tick(500);
       await nextFrames(app, 1);
-      expect(litShare() > 0.1, `${name} facing ${f}: a black frame`);
+      expect(litShare(app) > 0.1, `${name} facing ${f}: a black frame`);
     }
   }
   expect(errors.length === 0, errors.join('; '));
-  const lines = [];
-  for (const n of ['fixtures/lit_room', 'fixtures/shop']) lines.push(`BENCH ${n} ${W}x${H} ${(await bench(art, n)).toFixed(2)} ms/frame`);
+  // Exercise resolution and FX toggles as well.
+  app.resSelect.value = '320x200';
+  await app.resSelect.onchange();
+  app.fxSelect.value = 'crt';
+  app.fxSelect.onchange();
+  await nextFrames(app, 2);
+  expect(litShare(app) > 0.1, '320x200 crt frame is black');
+  app.resSelect.value = '640x400';
+  await app.resSelect.onchange();
+  app.fxSelect.value = 'crisp';
+  app.fxSelect.onchange();
+  const lines = [`PRESENT ${app.presenter.backend}`];
+  for (const n of ['fixtures/lit_room', 'fixtures/shop']) {
+    lines.push(`BENCH ${n} 640x400 ${(await bench(art, n, 640, 400)).toFixed(2)} ms/frame`);
+    lines.push(`BENCH ${n} 320x200 ${(await bench(art, n, 320, 200)).toFixed(2)} ms/frame`);
+  }
   $('bench').textContent = lines.join('\n');
   $('result').textContent = 'VIEW-OK';
 }
