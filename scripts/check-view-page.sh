@@ -1,19 +1,24 @@
 #!/usr/bin/env bash
 # The first-person view page, in headless Chrome: builds web/view/pkg, serves web/,
-# opens web/view/index.html?selftest=1 and greps the dumped DOM for VIEW-OK.
-# The self-test renders every fixture at eight facings (a black frame fails, so does
-# a JS error) and times a 640 x 400 frame of two fixtures in wasm (printed as BENCH).
+# opens web/view/index.html?selftest=1 and waits for its verdict, VIEW-OK.
+# The self-test runs the page's own module: init, the fixture fetches, the frame loop,
+# key handling through dispatched KeyboardEvents, the picker; it reads the canvas back as
+# RGB (a black frame fails, so does a JS error), and times a 640 x 400 frame of two
+# fixtures in wasm (printed as BENCH). scripts/view-page-drive.mjs drives Chrome over
+# the DevTools protocol in real time.
 # A screenshot goes to .reports/view-page.png.
 #
-# Exit 0: passed. Exit 77: skipped, with the reason on stdout, because `wasm-pack` or
+# Exit 0: passed. Exit 77: skipped, with the reason on stdout, because `wasm-pack`, `node` or
 # Chrome is missing. Any other: failed. Never a visible window (--headless=new).
 set -eu
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-if ! command -v wasm-pack >/dev/null 2>&1; then
-  echo "check-view-page: skipped, wasm-pack is not installed"
-  exit 77
-fi
+for tool in wasm-pack node; do
+  if ! command -v "$tool" >/dev/null 2>&1; then
+    echo "check-view-page: skipped, $tool is not installed"
+    exit 77
+  fi
+done
 chrome=""
 for c in "${CHROME:-}" "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
          google-chrome google-chrome-stable chromium chromium-browser; do
@@ -39,16 +44,10 @@ for _ in $(seq 1 50); do
 done
 
 url="http://127.0.0.1:$port/view/index.html?selftest=1"
-flags=(--headless=new --disable-gpu --no-first-run --user-data-dir="$tmp/profile" --window-size=1000,800)
-dom=$("$chrome" "${flags[@]}" --dump-dom "$url" 2>/dev/null || true)
 mkdir -p .reports
-"$chrome" "${flags[@]}" --screenshot=".reports/view-page.png" "$url" >/dev/null 2>&1 || true
-
-echo "$dom" | grep -E "BENCH" || true
-if echo "$dom" | grep -q "VIEW-OK"; then
+if node scripts/view-page-drive.mjs "$chrome" "$url" .reports/view-page.png; then
   echo "check-view-page: ok"
   exit 0
 fi
 echo "check-view-page: FAILED"
-echo "$dom" | grep -E "VIEW-FAIL|pending" || echo "(no verdict in the DOM)"
 exit 1

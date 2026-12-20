@@ -108,8 +108,11 @@ The types live in `crates/nethacked-scene/src/` (`scene.rs`, `look.rs`,
 `effect.rs`). The rules live in
 `src/check.rs`: `Scene::check` for one scene and `check_pair` for two in a row.
 The wire form is serde JSON. Its field names are part of the contract, and
-`crates/nethacked-scene/tests/contract.rs` `the_wire_form_is_fixed` pins
-them.
+`crates/nethacked-scene/tests/contract.rs` `the_wire_form_is_fixed`
+serializes one scene that sets every field and uses every variant, plus the
+eight `Dir8` names (`w nw n ne e se s sw`), and compares the bytes with the
+committed `tests/wire.json`. A renamed field or variant fails it. Changing the
+wire form on purpose means a new `CONTRACT` number and a new `wire.json`.
 
 **The scene as a whole**
 
@@ -252,7 +255,12 @@ They stand on the floor at the scale their art gives.
   - **Seen:** drawn as they are.
   - **Detected:** drawn through walls, through a sensed colour map, with no
     depth test. The hero knows where they are.
-  - **Warning:** a glowing mark, its colour rising with the level.
+  - **Warning:** a glowing mark, its colour rising with the level. Drawn
+    through walls with no depth test, like a detected creature: C shows a
+    warning exactly where the hero cannot see the monster
+    (display.c:1039-1056).
+  - **Things on unknown ground** (a detected object or trap) are drawn the
+    same way, through the black blocks in front of them.
   - **Unseen ("I"):** a faint shimmer.
   - **Pets:** a small mark.
   - **The steed:** not drawn.
