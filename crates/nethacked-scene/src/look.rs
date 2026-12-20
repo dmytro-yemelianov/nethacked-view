@@ -22,6 +22,12 @@ use crate::scene::{is_false, Pos};
 /// The key says what the hero sees, never what the thing is: two objects
 /// that look alike in the game have the same key. A hallucinating hero's
 /// looks come already hallucinated.
+///
+/// `female` picks the female picture of a monster or a statue: C draws
+/// each species twice, male and female, for monsters, pets, detected
+/// monsters, steeds and statues (display.h:499-511, :535-537), and once for
+/// corpses (`GLYPH_BODY_OFF`, display.h:508). A view with one picture only
+/// draws it for both.
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct Look {
     pub key: String,
@@ -29,6 +35,9 @@ pub struct Look {
     pub ch: char,
     /// The fallback colour, one of C's sixteen (`CLR_BLACK` 0 to `CLR_WHITE` 15).
     pub color: u8,
+    /// The female picture; only on a `mon:` or `statue:` key.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub female: bool,
 }
 
 /// The object classes of a `obj:` key: defsym.h:466-484, in C's order.
@@ -52,7 +61,14 @@ impl Look {
             key: key.into(),
             ch,
             color,
+            female: false,
         }
+    }
+
+    /// The same look, its female picture.
+    pub fn female(mut self) -> Look {
+        self.female = true;
+        self
     }
 
     /// The key, parsed; `None` when it breaks the grammar.
@@ -81,6 +97,17 @@ impl Look {
             return Some(format!(
                 "look {:?}: colour {} is not one of C's sixteen",
                 self.key, self.color
+            ));
+        }
+        if self.female
+            && !matches!(
+                self.kind(),
+                Some(LookKind::Monster(_) | LookKind::Statue(_))
+            )
+        {
+            return Some(format!(
+                "look {:?}: only a monster or a statue is female",
+                self.key
             ));
         }
         if self.ch.is_control() {

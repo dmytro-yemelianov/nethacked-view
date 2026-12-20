@@ -109,7 +109,7 @@ fn the_wire_form_is_fixed() {
         ],
         "hero": {"at": [1, 0], "riding": true},
         "creatures": [
-            {"at": [1, 0], "sense": "seen", "look": {"key": "mon:pony", "ch": "u", "color": 3},
+            {"at": [1, 0], "sense": "seen", "look": {"key": "mon:pony", "ch": "u", "color": 3, "female": true},
              "ridden": true, "track": 2},
             {"at": [2, 0], "sense": {"warning": {"level": 3}}}
         ],
@@ -141,6 +141,24 @@ fn the_wire_form_is_fixed() {
     assert_eq!(s.cells[2].trap, Some(Trap::MagicPortal));
     assert_eq!(s.creatures[1].sense, Sense::Warning { level: 3 });
     assert_eq!(s.hud.vitals.unwrap().depth, 3);
+    assert!(s.creatures[0].look.as_ref().unwrap().female);
+    assert!(!s.cells[1].objects.as_ref().unwrap().top.female);
+}
+
+#[test]
+fn only_monsters_and_statues_are_female() {
+    for (key, ok) in [
+        ("mon:wood nymph", true),
+        ("statue:wood nymph", true),
+        ("body:wood nymph", false),
+        ("obj:weapon:dagger", false),
+    ] {
+        assert_eq!(
+            Look::new(key, 'n', 2).female().check_key().is_none(),
+            ok,
+            "{key}"
+        );
+    }
 }
 
 fn broken(s: &Scene, words: &str) {

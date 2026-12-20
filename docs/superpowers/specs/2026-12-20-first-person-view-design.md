@@ -44,8 +44,8 @@ it.
    - One palette of 256 colours.
    - 32 light levels, each a table from colour to colour, as Doom's
      COLORMAP is.
-   - The engine draws into an indexed buffer at 320 × 200, which the host
-     scales up.
+   - The engine draws into an indexed buffer at 640 × 400 (the owner's
+     answer 3), which the host scales to the window.
    - pixel-ssh's framebuffer is indexed with a 256-colour palette too, so
      the play page can present through it later.
 3. **Meaning, not glyphs.**
@@ -135,7 +135,7 @@ them.
 
 | Type | What it says | C source |
 |---|---|---|
-| `Look` | `key` (grammar above), `ch`, `color` (0 to 15) | defsym.h:466-484 (object classes) |
+| `Look` | `key` (grammar above), `ch`, `color` (0 to 15), `female` (only `mon:` and `statue:`) | defsym.h:466-484 (object classes); display.h:499-511 and :535-537 (`GLYPH_MON_FEM_OFF`, `GLYPH_STATUE_FEM_OFF`) |
 | `Creature` | `at`, `sense`, `look`, `pet`, `ridden`, `track` | |
 | `Sense` | `seen`, `detected`, `warning{level 0-5}`, `unseen` ("I") | sym.h:174 |
 | `Effect` | `beam{ray, path}`, `flight{look, path}`, `explosion{blast, at}` (3 × 3), `dig{path}`, `flash{path}`, `shield{at}` | zap.c:45-52 (`ZT_MAGIC_MISSILE` to `ZT_ACID`), display.h:316-322 (`EXPL_DARK` to `EXPL_FROSTY`), explode.c:214 |
@@ -329,7 +329,7 @@ following sketches:
 
 ### Tools
 
-- `nethacked-view-snap <sketch|json> [--facing N] [--size 320x200]
+- `nethacked-view-snap <sketch|json> [--facing N] [--size 640x400]
   [--scale 2] --out a.png` renders a scene headless. It also writes the
   sketch's JSON for the page.
 - The new crate `crates/nethacked-view-web` (wasm-bindgen) and the new
@@ -355,8 +355,14 @@ following sketches:
 - **Loading.** Images are PNG. They are matched to the palette once, at
   load.
 - **Sizes.**
-  - Sprites are 64 × 64. C's 16 × 16 tiles are too small to stand a
-    square high.
+  - Sprites are 64 × 64 (the owner's answer 2; smaller is always a
+    downscale away). C's 16 × 16 tiles are too small to stand a square
+    high.
+  - A species C draws as both sexes gets two pictures (answer 5). From
+    monsters.h's `MON(` entries: 394, of which 42 are neuter (`M2_NEUTER`)
+    and 56 one sex (`M2_MALE`, `M2_FEMALE`), so about 300 female pictures
+    come on top. Statues reuse them; a view with no female picture draws
+    the male one.
   - Wall, floor and ceiling textures are 64 × 64.
 - **The Gemini pipeline** (W4, run by the owner with their own key),
   new under `scripts/sprites/`:
@@ -405,7 +411,7 @@ merge.
   and the console shows no errors.
 - `nethacked-view` depends on no crate of the game. The test of call 1 in
   "The engine" holds this.
-- A 320 × 200 frame renders in under 4 ms natively (release) and under
+- A 640 × 400 frame renders in under 8 ms natively (release) and under
   16 ms in wasm.
 
 ## Done when
@@ -429,17 +435,28 @@ The game is not behind it until T1.
 - **Gliding may make people sick.** The tween times and the field of view
   are settings.
 
-## Calls left to the owner
+## The owner's answers (2026-12-20)
 
-1. **Who generates the art, with which Gemini model?** Your key, your run
-   (recommended), with the model id recorded with each image.
-2. **The sprite size.** 64 × 64 (recommended) or 32 × 32.
-3. **The engine's resolution.** 320 × 200 (recommended, the look of the
-   era) or 640 × 400.
-4. **When `feat/view` merges.** When W3 and the review are green
-   (recommended), before the translator; or together with T1.
-5. **Female monsters.** One picture for both sexes (recommended), or two
-   wherever C's tiles have two.
+1. **The art: the owner's key, read from the environment.**
+   - The generator reads the key from the environment at run time.
+   - On 2026-12-20 the orchestrator's session had no `GEMINI_API_KEY` and
+     no `GOOGLE_API_KEY`. gcloud has an account and application default
+     credentials, but no default project. W4 needs one of them set where
+     it runs.
+   - The model is chosen in W4 from Gemini's current documentation, and
+     its id is recorded with each image.
+2. **Sprites are 64 × 64.**
+3. **The engine draws at 640 × 400.**
+   - The exit's times are set for it.
+   - The wasm fallback is to halve the floor casting's rows.
+4. **`feat/view` merges as soon as W3 and the review are green**, before
+   the translator.
+   - The owner offered a repository of its own instead. It stays here for
+     now: the contract and the translator must change in one pull request
+     (the first risk), and one CI checks both sides.
+   - A split later is a `git subtree split` of `crates/nethacked-scene`,
+     the engine's crates and the new page.
+5. **Two pictures where C has two:** the contract's `Look.female`.
 
 ## Left to the builder
 
