@@ -229,7 +229,10 @@ class PromptBuilder:
             desc = TEXTURE_DESCRIPTIONS.get(key)
             if not desc:
                 raise KeyError(f"no texture prompt description for {key}")
-            prompt = f"{desc}.\n\n{self.styles['texture']}"
+            style = self.styles["texture"]
+            if key.startswith("tex:wall:"):
+                style = style.replace("top down, flat orthographic view", "front-on flat orthographic view")
+            prompt = f"{desc}.\n\n{style}"
         elif key.startswith("mon:"):
             base = key[:-2] if key.endswith("#f") else key
             name = base[4:]

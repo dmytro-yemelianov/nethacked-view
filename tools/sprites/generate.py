@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generates sprites and textures via the Gemini image API.
+"""Generates sprites and textures via the Gemini image API or local mflux (MLX).
 
-Standard library only. Reads GEMINI_API_KEY from the environment, else from
-macOS Keychain item `gemini-api-key`. Never logs, prints, or passes the key
-in URLs or child process arguments; sends it only as `x-goog-api-key`.
+Standard library only. For --backend gemini, reads GEMINI_API_KEY from the
+environment, else from macOS Keychain item `gemini-api-key`, and sends it only
+as `x-goog-api-key`. For --backend mflux, invokes `mflux-generate` locally.
 """
 import argparse
 import base64
@@ -12,6 +12,8 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import struct
 import subprocess
 import sys
 import tomllib
@@ -27,6 +29,7 @@ from manifest import build_manifest  # noqa: E402
 from prompts import PromptBuilder  # noqa: E402
 
 DEFAULT_MODEL = "gemini-3.1-flash-image"
+DEFAULT_MFLUX_MODEL = "schnell"
 PRICE_PER_IMAGE_512 = 0.022  # USD at imageSize "512", ai.google.dev/gemini-api/docs/pricing
 PRICE_CHECKED_DATE = "2026-12-20"
 RAW_DIR = Path.home() / ".cache/nethacked-view/raw"
@@ -52,7 +55,7 @@ PILOT_KEYS = [
 
 LEDGER_HEADER = (
     "# Ledger of generated art images (tools/sprites/generate.py).\n"
-    "# One [[art]] row per generated image: key, file, model, date, prompt, raw_sha256.\n"
+    "# One [[art]] row per generated image: key, file, model, date, prompt, raw_sha256, metrics.\n"
 )
 
 
@@ -65,6 +68,12 @@ def slug_for(key):
 
 def mode_for(key):
     return "texture" if key.startswith("tex:") else "sprite"
+
+
+def seed_for(key, override=None):
+    if override is not None:
+        return override
+    return int(hashlib.sha256(key.encode("utf-8")).hexdigest()[:8], 16) & 0x7FFFFFFF
 
 
 def read_api_key():
@@ -134,6 +143,75 @@ def call_gemini(model, prompt, api_key, timeout=120):
     return extract_image_bytes(payload)
 
 
+def find_mflux_bin():
+    found = shutil.which("mflux-generate")
+    if found:
+        return found
+    fallback = Path.home() / ".local/bin/mflux-generate"
+    if fallback.exists():
+        return str(fallback)
+    raise RuntimeError("mflux-generate not found; install with: uv tool install --python 3.12 mflux")
+
+
+def call_mflux(model, prompt, out_path, args, seed):
+    bin_path = find_mflux_bin()
+    cmd = [
+        bin_path,
+        "--model", model,
+        "--quantize", str(args.quantize),
+        "--steps", str(args.steps),
+        "--seed", str(seed),
+        "--width", str(args.gen_size),
+        "--height", str(args.gen_size),
+        "--prompt", prompt,
+        "--output", str(out_path),
+    ]
+    if args.lora_path:
+        cmd.extend(["--lora", str(args.lora_path), str(args.lora_scale)])
+    res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    if res.returncode != 0:
+        detail = (res.stderr or res.stdout).strip()[-400:]
+        raise RuntimeError(f"mflux-generate failed: {detail}")
+
+
+def png_size(path):
+    data = Path(path).read_bytes()
+    if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n":
+        return ""
+    w = struct.unpack(">I", data[16:20])[0]
+    h = struct.unpack(">I", data[20:24])[0]
+    return f"{w}x{h}"
+
+
+def parse_art_metrics(stdout):
+    out = {}
+    for line in stdout.splitlines():
+        s = line.strip()
+        if s.startswith("metrics:"):
+            for tok in s.split()[1:]:
+                if "=" not in tok:
+                    continue
+                k, v = tok.split("=", 1)
+                if k == "opaque_pct":
+                    out["opaque_pct"] = float(v)
+                elif k == "bbox":
+                    out["bbox"] = v
+                elif k in ("magenta_residual", "palette_colors"):
+                    out[k] = int(v)
+        elif s.startswith("seams:"):
+            for tok in s.split()[1:]:
+                if "=" not in tok:
+                    continue
+                k, v = tok.split("=", 1)
+                if k in ("seam_diff", "interior_diff"):
+                    out[k] = float(v)
+                elif k == "ratio":
+                    out["seam_ratio"] = float(v)
+                elif k == "palette_colors":
+                    out["palette_colors"] = int(v)
+    return out
+
+
 def load_ledger(path=LEDGER_PATH):
     if not path.exists():
         return []
@@ -171,6 +249,7 @@ def post_process(bin_path, key, raw_path, out_path):
         raise RuntimeError(f"nethacked-view-art failed for {key}: {res.stderr.strip()}")
     if res.stdout.strip():
         print(f"  {res.stdout.strip()}")
+    return parse_art_metrics(res.stdout)
 
 
 def update_manifest():
@@ -182,10 +261,17 @@ def update_manifest():
 
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--backend", choices=["gemini", "mflux"], default="gemini")
     p.add_argument("--pilot", action="store_true", help="generate the fixed 12-image pilot set")
     p.add_argument("--keys", nargs="+", help="explicit look or texture keys to generate")
     p.add_argument("--max-images", type=int, help="required cap for any run other than --pilot")
-    p.add_argument("--model", default=DEFAULT_MODEL, help=f"Gemini image model (default {DEFAULT_MODEL})")
+    p.add_argument("--model", help=f"model name (default {DEFAULT_MODEL} / {DEFAULT_MFLUX_MODEL})")
+    p.add_argument("--quantize", type=int, choices=[4, 8], default=4, help="mflux quantization bits")
+    p.add_argument("--steps", type=int, default=4, help="mflux inference steps")
+    p.add_argument("--gen-size", type=int, default=512, help="mflux square generation resolution")
+    p.add_argument("--seed", type=int, help="fixed mflux seed (default: deterministic per-key hash)")
+    p.add_argument("--lora-path", help="optional local or Hugging Face LoRA path for mflux")
+    p.add_argument("--lora-scale", type=float, default=1.0, help="LoRA scale for mflux")
     p.add_argument("--force", action="store_true", help="regenerate images that already exist")
     p.add_argument("--dry-run", action="store_true", help="validate prompts and print estimate only")
     p.add_argument("--data", default=DEFAULT_DATA, help="NetHackED data/nethack-5.0 directory")
@@ -207,9 +293,28 @@ def resolve_keys(args):
     return list(args.keys)
 
 
+def ledger_model_name(args, model):
+    if args.backend == "mflux":
+        return f"mflux:{model}-q{args.quantize}"
+    return model
+
+
+def generate_one(args, model, key, prompt, raw_path, api_key):
+    if args.backend == "mflux":
+        seed = seed_for(key, args.seed)
+        call_mflux(model, prompt, raw_path, args, seed)
+        return raw_path.read_bytes()
+    img_bytes, mime = call_gemini(model, prompt, api_key)
+    if mime != "image/png":
+        print(f"  warning: received {mime} for {key}")
+    raw_path.write_bytes(img_bytes)
+    return img_bytes
+
+
 def main(argv=None):
     args = parse_args(argv)
     keys = resolve_keys(args)
+    model = args.model or (DEFAULT_MFLUX_MODEL if args.backend == "mflux" else DEFAULT_MODEL)
     builder = PromptBuilder(args.data, args.nethack_src)
     prompts = {k: builder.build(k) for k in keys}
 
@@ -217,44 +322,49 @@ def main(argv=None):
     done_keys = {r["key"] for r in ledger if (ROOT / r["file"]).exists()}
     todo = keys if args.force else [k for k in keys if k not in done_keys]
 
-    est = len(todo) * PRICE_PER_IMAGE_512
-    print(
-        f"model={args.model} requested={len(keys)} to_generate={len(todo)} "
-        f"estimated=${est:.3f} (${PRICE_PER_IMAGE_512:.3f}/image at 512, checked {PRICE_CHECKED_DATE})"
-    )
+    if args.backend == "mflux":
+        print(
+            f"backend=mflux model={model}-q{args.quantize} requested={len(keys)} "
+            f"to_generate={len(todo)} estimated=$0.000 (local mflux)"
+        )
+    else:
+        est = len(todo) * PRICE_PER_IMAGE_512
+        print(
+            f"model={model} requested={len(keys)} to_generate={len(todo)} "
+            f"estimated=${est:.3f} (${PRICE_PER_IMAGE_512:.3f}/image at 512, checked {PRICE_CHECKED_DATE})"
+        )
     if args.dry_run or not todo:
         for k in todo:
             print(f"  - {k} -> assets/art/{slug_for(k)}.png [{mode_for(k)}]")
         return 0
 
-    api_key = read_api_key()
+    api_key = read_api_key() if args.backend == "gemini" else None
     bin_path = ensure_art_bin()
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     ART_DIR.mkdir(parents=True, exist_ok=True)
     today = dt.date.today().isoformat()
+    recorded_model = ledger_model_name(args, model)
 
     for i, key in enumerate(todo, 1):
         slug = slug_for(key)
         raw_path = RAW_DIR / f"{slug}.png"
         out_path = ART_DIR / f"{slug}.png"
-        print(f"[{i}/{len(todo)}] generating {key} ...")
-        img_bytes, mime = call_gemini(args.model, prompts[key], api_key)
-        if mime != "image/png":
-            print(f"  warning: received {mime} for {key}")
-        raw_path.write_bytes(img_bytes)
-        raw_sha = hashlib.sha256(img_bytes).hexdigest()
-        post_process(bin_path, key, raw_path, out_path)
-        ledger = upsert_ledger_row(
-            ledger,
-            {
-                "key": key,
-                "file": f"assets/art/{slug}.png",
-                "model": args.model,
-                "date": today,
-                "prompt": prompts[key],
-                "raw_sha256": raw_sha,
-            },
-        )
+        print(f"[{i}/{len(todo)}] generating {key} ({recorded_model}) ...")
+        img_bytes = generate_one(args, model, key, prompts[key], raw_path, api_key)
+        metrics = post_process(bin_path, key, raw_path, out_path)
+        row = {
+            "key": key,
+            "file": f"assets/art/{slug}.png",
+            "model": recorded_model,
+            "date": today,
+            "prompt": prompts[key],
+            "raw_sha256": hashlib.sha256(img_bytes).hexdigest(),
+            "raw_size": png_size(raw_path),
+            "raw_bytes": len(img_bytes),
+            "out_bytes": out_path.stat().st_size,
+        }
+        row.update(metrics)
+        ledger = upsert_ledger_row(ledger, row)
         save_ledger(ledger)
         update_manifest()
 

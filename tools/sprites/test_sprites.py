@@ -75,6 +75,57 @@ class SpritePipelineTests(unittest.TestCase):
         self.assertNotIn(secret, cleaned)
         self.assertIn("<redacted>", cleaned)
 
+    def test_dry_run_mflux_pilot_prints_zero_cost_without_invoking(self):
+        if not Path(DEFAULT_DATA).exists() or not Path(DEFAULT_SRC).exists():
+            self.skipTest("NetHack data checkout not present")
+        buf = io.StringIO()
+        with (
+            mock.patch.object(generate, "call_gemini") as gem,
+            mock.patch.object(generate, "call_mflux") as mfl,
+            redirect_stdout(buf),
+        ):
+            rc = generate.main(["--backend", "mflux", "--pilot", "--dry-run"])
+        self.assertEqual(rc, 0)
+        gem.assert_not_called()
+        mfl.assert_not_called()
+        out = buf.getvalue()
+        self.assertIn("backend=mflux", out)
+        self.assertIn("estimated=$0.000", out)
+
+    def test_parse_art_metrics(self):
+        sp = generate.parse_art_metrics(
+            "metrics: opaque_pct=35.9 bbox=40x64 magenta_residual=0 palette_colors=57\n"
+        )
+        self.assertEqual(
+            sp,
+            {
+                "opaque_pct": 35.9,
+                "bbox": "40x64",
+                "magenta_residual": 0,
+                "palette_colors": 57,
+            },
+        )
+        tx = generate.parse_art_metrics(
+            "seams: seam_diff=4.86 interior_diff=9.81 ratio=0.49 palette_colors=6\n"
+        )
+        self.assertEqual(
+            tx,
+            {
+                "seam_diff": 4.86,
+                "interior_diff": 9.81,
+                "seam_ratio": 0.49,
+                "palette_colors": 6,
+            },
+        )
+
+    def test_seed_for_is_deterministic_and_respects_override(self):
+        s1 = generate.seed_for("mon:giant ant")
+        s2 = generate.seed_for("mon:giant ant")
+        s3 = generate.seed_for("mon:dwarf")
+        self.assertEqual(s1, s2)
+        self.assertNotEqual(s1, s3)
+        self.assertEqual(generate.seed_for("mon:dwarf", 123), 123)
+
     def test_manifest_check_passes(self):
         res = subprocess.run(
             [sys.executable, str(SPRITES_DIR / "manifest.py"), "--check"],
