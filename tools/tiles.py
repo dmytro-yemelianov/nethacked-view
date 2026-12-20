@@ -95,14 +95,27 @@ class Out:
         self.unmatched[rel] = why
 
 
+def compiled_out(share, kind):
+    """Names with a tile that C compiles out (kind MON_GLYPH or OBJ_GLYPH): tilemap.c's
+    conditionals[] lists them, as monsters.h and objects.h leave them out."""
+    text = (share / "tilemap.c").read_text()
+    body = re.search(r"conditionals\[\] = \{(.*?)\n\};", text, re.S).group(1)
+    pat = r"\{\s*" + kind + r"\s*,\s*\w+\s*,\s*\"([^\"]+)\"\s*\}"
+    return set(re.findall(pat, body))
+
+
 def do_monsters(out, share, data):
     pal, tiles = parse_tiles(share / "monsters.txt")
     names = {m["name"] for m in load_toml(data, "monsters", "monster")}
+    absent = compiled_out(share, "MON_GLYPH")
     for t in tiles:
         name, _, sex = t["desc"].rpartition(",")
         sex = sex.strip()
         rel = out.add("mon", name, pal, t["rows"], female=(sex == "female"))
         tag = f"monsters.txt tile {t['n']} ({t['desc']})"
+        if name in absent and name not in names:
+            out.drop(rel, f"{tag}: C compiles this out (win/share/tilemap.c conditionals[])")
+            continue
         if name not in names or sex not in ("male", "female"):
             out.drop(rel, f"{tag}: monsters.toml (NetHackED's extraction of 383) has no species of that name")
             continue
@@ -115,6 +128,7 @@ def do_monsters(out, share, data):
 
 def do_objects(out, share, data):
     pal, tiles = parse_tiles(share / "objects.txt")
+    absent = compiled_out(share, "OBJ_GLYPH")
     by = {}
     for o in load_toml(data, "objects", "object"):
         by.setdefault((o.get("appearance"), o.get("name")), []).append(o)
@@ -131,6 +145,9 @@ def do_objects(out, share, data):
             continue
         app, _, name = d.partition(" / ") if " / " in d else (None, "", d)
         cands = by.get((app, name)) or by.get((name, None)) or by.get((None, name))
+        if d in absent and not cands:
+            out.drop(rel, f"{tag}: C compiles this out (win/share/tilemap.c conditionals[])")
+            continue
         if not cands or "generic" in d or d == "strange object":
             out.drop(rel, f"{tag}: a generic or illegal object, or one objects.toml (463) lacks; no look key")
             continue
