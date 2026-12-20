@@ -273,14 +273,26 @@ impl View {
         cam
     }
 
-    pub fn render(&self, canvas: &mut Canvas) {
+    fn draw(&self, canvas: &mut Canvas, hud: bool) {
         let Some(sc) = &self.scene else {
             canvas.pixels.fill(0);
             return;
         };
         let cam = self.camera(sc);
         render(sc, &cam, &self.assets, self.clock, canvas);
-        hud::draw(canvas, &self.assets, sc, cam.angle, (cam.x, cam.y));
+        if hud {
+            hud::draw(canvas, &self.assets, sc, cam.angle, (cam.x, cam.y));
+        }
+    }
+
+    /// The picture and the HUD over it.
+    pub fn render(&self, canvas: &mut Canvas) {
+        self.draw(canvas, true);
+    }
+
+    /// The picture alone.
+    pub fn render_world(&self, canvas: &mut Canvas) {
+        self.draw(canvas, false);
     }
 
     pub fn palette(&self) -> &[[u8; 3]; 256] {

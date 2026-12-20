@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NetHackED: first-person view</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { background: #111; color: #ddd; font: 14px/1.4 monospace; margin: 0; padding: 8px; }
+  #stage { position: relative; display: inline-block; }
+  canvas { width: 960px; max-width: 100%; aspect-ratio: 640 / 400; image-rendering: pixelated; display: block; background: #000; }
+  #messages, #status { position: absolute; left: 8px; right: 8px; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000; pointer-events: none; }
+  #messages { top: 28px; font-size: 16px; }
+  #status { bottom: 36px; text-align: right; font-size: 13px; }
+  #bar { margin: 6px 0; }
+  pre { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div id="bar">
+  Fixture <select id="picker"></select>
+  <span id="help">W/S forward/back, A/D strafe, Q/E turn, arrows (up/down move, left/right turn), hjklyubn as in NetHack</span>
+</div>
+<div id="stage">
+  <canvas id="c" width="640" height="400" tabindex="0"></canvas>
+  <div id="messages"></div>
+  <div id="status"></div>
+</div>
+<pre id="result">pending</pre>
+<pre id="bench"></pre>
+<script type="module" src="view.js"></script>
+</body>
+</html>
