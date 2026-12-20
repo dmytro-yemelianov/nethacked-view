@@ -67,6 +67,65 @@ TEXTURE_DESCRIPTIONS = {
     ),
 }
 
+FURNITURE_DESCRIPTIONS = {
+    "tex:fountain": (
+        "A carved grey stone dungeon fountain with a circular basin filled with glowing "
+        "blue-cyan water and a slender arching central jet"
+    ),
+    "tex:throne": (
+        "An ornate medieval golden stone throne with crimson velvet cushion and high "
+        "carved gilded backrest"
+    ),
+    "tex:altar:unaligned": (
+        "A weathered grey stone sacrificial altar block draped with a plain slate-grey "
+        "cloth and a single lit wax candle on top"
+    ),
+    "tex:altar:chaotic": (
+        "A dark carved stone altar draped with a deep crimson cloth and a single lit "
+        "wax candle on top"
+    ),
+    "tex:altar:neutral": (
+        "A weathered stone altar draped with a deep blue cloth and a single lit wax "
+        "candle on top"
+    ),
+    "tex:altar:lawful": (
+        "A pale marble-grey stone altar draped with a golden-yellow cloth and a single "
+        "lit wax candle on top"
+    ),
+    "tex:altar:other": (
+        "A mysterious dark stone altar draped with a royal purple cloth and a single "
+        "lit wax candle on top"
+    ),
+    "tex:grave": (
+        "A mossy weathered grey stone rounded headstone grave marker with a faint carved "
+        "cross standing upright"
+    ),
+    "tex:sink": (
+        "An old porcelain-grey stone dungeon washbasin sink on a pedestal with a simple "
+        "curved iron faucet spout"
+    ),
+    "tex:ladder": (
+        "An upright weathered wooden dungeon ladder with two thick side rails and "
+        "horizontal tied rungs"
+    ),
+    "tex:stairs_up": (
+        "A carved grey stone dungeon staircase leading upward, stacked wide flat steps "
+        "ascending to the right"
+    ),
+    "tex:web": (
+        "A dense silver-grey tangled giant spider web stretched taut with radial spokes "
+        "and concentric silk rings"
+    ),
+    "tex:portal": (
+        "A glowing vertical oval arcane magic portal swirling with violet and bright "
+        "lavender energy rings"
+    ),
+    "tex:boulder": (
+        "A massive rugged round grey granite boulder rock with craggy facets, cracks, "
+        "and dusty stone shading"
+    ),
+}
+
 # Exact creature or appearance keys where a short lore hint from data.base is clean
 # and helpful; otherwise keep the first two sentences after stripping citations.
 SKIP_HINT_KEYS = {"obj:weapon:long sword"}
@@ -230,7 +289,9 @@ class PromptBuilder:
         self.db = parse_data_base(nethack_src)
 
     def build(self, key):
-        if key.startswith("tex:"):
+        if key in FURNITURE_DESCRIPTIONS:
+            prompt = f"{FURNITURE_DESCRIPTIONS[key]}.\n\n{self.styles['object']}"
+        elif key.startswith("tex:"):
             desc = TEXTURE_DESCRIPTIONS.get(key)
             if not desc:
                 raise KeyError(f"no texture prompt description for {key}")

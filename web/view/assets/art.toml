@@ -150,33 +150,3 @@ opaque_pct = 5.6
 bbox = "11x64"
 magenta_residual = 0
 palette_colors = 24
-
-[[art]]
-key = "tex:floor:main"
-file = "assets/art/tex-floor-main.png"
-model = "nano-banana"
-date = "2026-12-20"
-prompt = "Worn grey dungeon flagstone floor tiles, slightly uneven square stone slabs with dark dusty grout lines, fine cracks and light scuffing.\n\nSeamless tileable square texture, top down, flat orthographic view, even lighting, no perspective.\nPainted pixel-art surface for a 1990s first-person dungeon crawler.\nHard crisp edges, limited muted palette, subtle hand-painted wear and cracks.\nFills the entire square edge to edge with no border, no frame, no vignette, no text, no objects."
-raw_sha256 = "986dd9d8d11d21bbdd07268e7cad8563b205094c8556fbd98894a9e4605da0de"
-raw_size = "1024x1024"
-raw_bytes = 1489351
-out_bytes = 10890
-seam_diff = 4.86
-interior_diff = 9.81
-seam_ratio = 0.49
-palette_colors = 6
-
-[[art]]
-key = "tex:wall:main"
-file = "assets/art/tex-wall-main.png"
-model = "mflux:schnell-q4"
-date = "2026-12-21"
-prompt = "Dressed grey-slate dungeon stone wall masonry, courses of weathered rectangular blocks with recessed mortar joints, subtle moss and damp soot stains.\n\nSeamless tileable square texture, front-on flat orthographic view, even lighting, no perspective.\nPainted pixel-art surface for a 1990s first-person dungeon crawler.\nHard crisp edges, limited muted palette, subtle hand-painted wear and cracks.\nFills the entire square edge to edge with no border, no frame, no vignette, no text, no objects."
-raw_sha256 = "ef9894667485109be61b05fe0696d4d6ca3bacb1d0616a324c9fbe1adc7112e4"
-raw_size = "512x512"
-raw_bytes = 519028
-out_bytes = 12604
-seam_diff = 37.92
-interior_diff = 26.03
-seam_ratio = 1.46
-palette_colors = 39
