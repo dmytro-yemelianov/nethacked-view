@@ -126,6 +126,23 @@ class SpritePipelineTests(unittest.TestCase):
         self.assertNotEqual(s1, s3)
         self.assertEqual(generate.seed_for("mon:dwarf", 123), 123)
 
+    def test_furniture_prompts_and_modes(self):
+        import manifest
+        from prompts import FURNITURE_DESCRIPTIONS
+
+        self.assertEqual(len(FURNITURE_DESCRIPTIONS), 14)
+        self.assertEqual(set(FURNITURE_DESCRIPTIONS), set(manifest.FURNITURE_SCALES))
+        if Path(DEFAULT_DATA).exists() and Path(DEFAULT_SRC).exists():
+            builder = PromptBuilder(DEFAULT_DATA, DEFAULT_SRC)
+            for key in sorted(FURNITURE_DESCRIPTIONS):
+                prompt = builder.build(key)
+                check_prompt(prompt, key=key)
+                self.assertEqual(generate.mode_for(key), "sprite", key)
+                _, _, mode = manifest.look_defaults(key, {})
+                self.assertEqual(mode, "billboard", key)
+        self.assertEqual(generate.mode_for("tex:wall:main"), "texture")
+        self.assertEqual(generate.mode_for("tex:floor:main"), "texture")
+
     def test_manifest_check_passes(self):
         res = subprocess.run(
             [sys.executable, str(SPRITES_DIR / "manifest.py"), "--check"],

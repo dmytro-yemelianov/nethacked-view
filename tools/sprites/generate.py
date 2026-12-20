@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nhdata import DEFAULT_DATA, DEFAULT_SRC, write_rows  # noqa: E402
 from manifest import build_manifest  # noqa: E402
-from prompts import PromptBuilder  # noqa: E402
+from prompts import FURNITURE_DESCRIPTIONS, PromptBuilder  # noqa: E402
 
 DEFAULT_MODEL = "gemini-3.1-flash-image"
 DEFAULT_MFLUX_MODEL = "schnell"
@@ -67,6 +67,8 @@ def slug_for(key):
 
 
 def mode_for(key):
+    if key in FURNITURE_DESCRIPTIONS:
+        return "sprite"
     return "texture" if key.startswith("tex:") else "sprite"
 
 
