@@ -19,6 +19,7 @@
 //! blind | underwater | hallu | lev | riding | engulfed key ch color
 //! vitals hp hp_max pw pw_max ac xl depth gold
 //! message TEXT...          status TEXT...
+//! hunger NAME   burden NAME   cond NAME...   (`hungry`, `burdened`, `confused`)
 //! ```
 //!
 //! A `key` has `_` for a space (`mon:gnome_lord`). A colour is 0 to 15.
@@ -320,6 +321,13 @@ fn directive(sc: &mut Scene, line: &str) -> Result<(), String> {
         "riding" => sc.hero.riding = true,
         "engulfed" => sc.hero.engulfed = Some(look(&w, 1)?),
         "vitals" => sc.hud.vitals = Some(vitals(&w)?),
+        "hunger" => sc.hud.hunger = name(w.get(1))?,
+        "burden" => sc.hud.burden = name(w.get(1))?,
+        "cond" => {
+            for c in &w[1..] {
+                sc.hud.conditions.push(name(Some(c))?);
+            }
+        }
         "message" => sc.hud.messages.push(w[1..].join(" ")),
         "status" => sc.hud.status.push(w[1..].join(" ")),
         other => return Err(format!("unknown directive {other}")),

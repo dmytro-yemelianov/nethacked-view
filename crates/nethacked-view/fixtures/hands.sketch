@@ -1,5 +1,6 @@
 # The hero's hands: a weapon in the main hand, a shield in the off hand,
-# leather gloves. The face is for the bar's portrait.
+# leather gloves. The face, the hunger and the
+# conditions are for the bar.
 map
 #######
 #.....#
@@ -12,3 +13,6 @@ hands off obj:armor:small_shield [ 7
 hands gloves obj:armor:leather_gloves [ 7
 face hero:valkyrie:human @ 15 female
 vitals 20 20 4 4 5 4 3 300
+hunger hungry
+burden burdened
+cond confused stoning

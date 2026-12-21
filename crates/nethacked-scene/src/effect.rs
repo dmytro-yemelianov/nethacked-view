@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::look::Look;
 use crate::scene::Pos;
+use crate::status::{Burden, Condition, Hunger};
 
 /// The kinds of ray: zap.c:45-52 (`ZT_MAGIC_MISSILE` to `ZT_ACID`). A
 /// wand's, a spell's and a breath's ray of one kind look alike (C picks the
@@ -95,6 +96,16 @@ pub struct Hud {
     /// The numbers a view draws as bars and counters.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub vitals: Option<Vitals>,
+    /// C `u.uhs`.
+    #[serde(skip_serializing_if = "Hunger::is_plain")]
+    pub hunger: Hunger,
+    /// C `near_capacity()`.
+    #[serde(skip_serializing_if = "Burden::is_plain")]
+    pub burden: Burden,
+    /// The conditions the player's status line shows (C `BL_CONDITION`:
+    /// the player's options choose which), each once, in any order.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub conditions: Vec<Condition>,
     /// The hero's inventory, in C's order (the letters' order).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub inventory: Vec<InvItem>,

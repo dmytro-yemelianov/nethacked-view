@@ -10,6 +10,7 @@
 mod art;
 pub mod art_proc;
 mod assets;
+mod badges;
 mod bar;
 mod billboards;
 mod effects;

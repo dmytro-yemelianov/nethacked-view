@@ -5,6 +5,7 @@
 //! picture's bottom corners. The bar shows only what the scene already has.
 
 use crate::assets::Assets;
+use crate::badges;
 use crate::hud::{self, Pen};
 use crate::modal::picture;
 use crate::palette::{RAMP_BLUE, RAMP_RED, RAMP_SLATE, RAMP_TAN};
@@ -13,7 +14,7 @@ use crate::render::{render, Canvas};
 use crate::texture;
 use crate::trim;
 use crate::view::View;
-use nethacked_scene::{Scene, Vitals};
+use nethacked_scene::{Hud, Scene, Vitals};
 
 /// Where the HUD's numbers go. The view's setting, never the scene's.
 #[derive(Copy, Clone, Debug, Default, PartialEq, Eq)]
@@ -88,16 +89,20 @@ fn gauges(p: &mut Pen, v: &Vitals, x: i32, y: i32, w: i32, step: i32) {
     gauge(p, (x, y + step), w, room, "PW", (v.pw, v.pw_max), RAMP_BLUE);
 }
 
-/// The game's status lines in `rows` rows of at most `cols` characters.
+/// The game's status lines in `rows` rows of at most `cols` characters, the
+/// last of the rows only `last` wide.
 /// Lines past the last row join it; a row cut short ends in `>`.
-fn status_rows(status: &[String], rows: usize, cols: usize) -> Vec<String> {
+fn status_rows(status: &[String], rows: usize, cols: usize, last: usize) -> Vec<String> {
     let head = status.len().min(rows.saturating_sub(1));
     let mut out: Vec<String> = status[..head].to_vec();
     if head < status.len() {
         out.push(status[head..].join("  "));
     }
-    for s in &mut out {
-        if s.chars().count() > cols {
+    for (i, s) in out.iter_mut().enumerate() {
+        let cols = if i + 1 == rows { last } else { cols };
+        if cols == 0 {
+            s.clear();
+        } else if s.chars().count() > cols {
             *s = s.chars().take(cols.saturating_sub(1)).collect();
             s.push('>');
         }
@@ -119,18 +124,32 @@ fn numbers(p: &mut Pen, v: &Vitals, x: i32, y: i32, step: i32) {
 }
 
 /// The strip of the game's words across the bar's top: half-size, two rows
-/// where they fit. Returns its height.
-fn strip(p: &mut Pen, status: &[String], x: i32, y: i32, w: i32) -> i32 {
+/// where they fit. The badges stand at the right end of the last row, and
+/// the words get what is left. Returns its height.
+fn strip(p: &mut Pen, hud: &Hud, x: i32, y: i32, w: i32) -> i32 {
     let u = p.unit as i32;
     let small = (u / 2).max(1);
     let rows = if u >= 2 { 2 } else { 1 };
     let h = rows * 8 * small + 2 * small;
     p.rect(x, y, w, h, 0);
     let cols = ((w - 2 * u) / (8 * small)).max(0) as usize;
-    let lines = status_rows(status, rows as usize, cols);
+    let status: Vec<String> = hud
+        .status
+        .iter()
+        .map(|s| badges::without(s, hud).to_string())
+        .collect();
+    let row_y = |i: i32| y + small + i * 8 * small + small / 2;
+    let badges = badges::fit(hud, cols);
+    let taken: usize = badges.iter().map(|(w, _)| w.len() + 1).sum();
+    let lines = status_rows(&status, rows as usize, cols, cols.saturating_sub(taken));
     for (i, s) in lines.iter().enumerate() {
-        let y = y + small + i as i32 * 8 * small + small / 2;
-        p.text_at(x + u, y, small, s, p.a.c16[7]);
+        p.text_at(x + u, row_y(i as i32), small, s, p.a.c16[7]);
+    }
+    let mut col = (cols + 1).saturating_sub(taken);
+    for (word, mood) in badges {
+        let at = x + u + col as i32 * 8 * small;
+        p.text_at(at, row_y(rows - 1), small, word, p.a.c16[mood.color()]);
+        col += word.len() + 1;
     }
     h
 }
@@ -147,7 +166,7 @@ fn draw(canvas: &mut Canvas, a: &Assets, sc: &Scene, y0: i32, unit: usize, time:
         trim::torch(&mut p, w - end, y0, h - y0, time, true);
     }
     let (left, wide) = (end + u, w - 2 * end - 2 * u);
-    let top = y0 + 2 * u + strip(&mut p, &sc.hud.status, left, y0 + u, wide);
+    let top = y0 + 2 * u + strip(&mut p, &sc.hud, left, y0 + u, wide);
     let ph = h - top;
     let side = (wide - (MIDDLE + 2 * GAP) * u) / 2;
     let (mx, rx) = (left + side + GAP * u, left + wide - side);
@@ -225,9 +244,11 @@ mod tests {
     #[test]
     fn long_status_lines_join_and_say_they_are_cut() {
         let s: Vec<String> = ["abcdef", "gh", "ij"].map(String::from).to_vec();
-        assert_eq!(status_rows(&s, 2, 6), ["abcdef", "gh  ij"]);
-        assert_eq!(status_rows(&s, 2, 5), ["abcd>", "gh  >"]);
-        assert_eq!(status_rows(&s, 1, 40), ["abcdef  gh  ij"]);
-        assert!(status_rows(&[], 2, 40).is_empty());
+        assert_eq!(status_rows(&s, 2, 6, 6), ["abcdef", "gh  ij"]);
+        assert_eq!(status_rows(&s, 2, 5, 5), ["abcd>", "gh  >"]);
+        assert_eq!(status_rows(&s, 1, 40, 40), ["abcdef  gh  ij"]);
+        assert_eq!(status_rows(&s, 2, 6, 3), ["abcdef", "gh>"]);
+        assert_eq!(status_rows(&s, 1, 6, 0), [""]);
+        assert!(status_rows(&[], 2, 40, 40).is_empty());
     }
 }
