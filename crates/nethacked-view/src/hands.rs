@@ -129,7 +129,7 @@ fn sprite(c: &mut Canvas, tex: &crate::texture::Texture, cx: i32, bottom: i32, s
             if x < 0 || x >= c.width as i32 {
                 continue;
             }
-            let v = tex.at((xx / scale) as i32, (yy / scale) as i32);
+            let v = tex.at(xx / scale, yy / scale);
             if v != KEY {
                 c.pixels[y as usize * c.width + x as usize] = v;
             }
@@ -238,7 +238,7 @@ mod tests {
         let u = 1;
         let cx = W * 41 / 100;
         let top = H as i32 - 13 * u;
-        let palm_mid = ((top + 3) as usize) * W + cx as usize + 2;
+        let palm_mid = ((top + 3) as usize) * W + cx + 2;
         assert_ne!(bare[palm_mid], with[palm_mid], "the palm is drawn");
     }
 
@@ -250,7 +250,7 @@ mod tests {
         let u = 1;
         let cx = W * 41 / 100;
         let top = H as i32 - 13 * u;
-        let palm_mid = px[((top + 3) as usize) * W + cx as usize + 2];
+        let palm_mid = px[((top + 3) as usize) * W + cx + 2];
         assert_ne!(palm_mid, 0, "the palm is not the background");
         assert_eq!(palm_mid, shade(RAMP_FLESH, 9), "bare skin, lit from above");
     }
@@ -270,7 +270,7 @@ mod tests {
         let u = 1;
         let cx = W * 41 / 100;
         let top = H as i32 - 13 * u;
-        let i = ((top + 3) as usize) * W + cx as usize + 2;
+        let i = ((top + 3) as usize) * W + cx + 2;
         let l = frame(&scene_with(Some(leather)))[i];
         let s = frame(&scene_with(Some(steel)))[i];
         assert_eq!(l, shade(RAMP_BROWN, 7));
