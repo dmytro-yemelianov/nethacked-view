@@ -14,6 +14,7 @@ mod billboards;
 mod effects;
 pub mod font;
 mod ground;
+mod hands;
 mod hud;
 mod light;
 pub mod manifest;
