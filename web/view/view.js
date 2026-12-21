@@ -156,8 +156,25 @@ class Walker {
     this.showWords();
   }
 
-  key(k) {
+  key(k, raw = k) {
     this.page.skip_effects();
+    // The inventory modal takes the keys while it is open: arrows, page
+    // keys and Home/End move the selection, Escape or Enter close, and any
+    // letter (case counts: C's invlets run a-z, A-Z) jumps to its row. `i`
+    // closes only when no row carries that letter.
+    if (this.page.inventory_open()) {
+      const moves = { arrowup: -1, arrowdown: 1, pageup: -12, pagedown: 12, home: -999, end: 999 };
+      if (k === 'escape' || k === 'enter') this.page.inventory_toggle();
+      else if (k in moves) this.page.inventory_move(moves[k]);
+      else if (/^[a-zA-Z]$/.test(raw) && !this.page.inventory_jump(raw) && raw === 'i') {
+        this.page.inventory_toggle();
+      }
+      return true;
+    }
+    if (k === 'i') {
+      this.page.inventory_toggle();
+      return true;
+    }
     if (k in TURN_KEYS) this.page.turn(TURN_KEYS[k]);
     else if (k in MOVE_KEYS) this.step(this.page.step(MOVE_KEYS[k]));
     else if (k in DELTA) this.step(k);
@@ -224,7 +241,7 @@ async function interactive() {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = KEY_CODES[e.code] || e.key.toLowerCase();
     if (e.target === picker || e.target === resSelect || e.target === fxSelect) e.target.blur();
-    if (walker.key(k) !== false) e.preventDefault();
+    if (walker.key(k, e.key) !== false) e.preventDefault();
   });
   const clock = { last: null, carry: 0 };
   const frame = (now) => {
@@ -322,6 +339,30 @@ async function selftest() {
       expect(litShare(app) > 0.1, `${name} facing ${f}: a black frame`);
     }
   }
+  // The inventory modal: opens over the frozen frame, the selection moves,
+  // a letter jumps, Escape closes. The inventory fixture carries the rows.
+  await walker.load('fixtures/inventory');
+  press(window, 'i', 'KeyI');
+  expect(walker.page.inventory_open(), 'i did not open the inventory');
+  await nextFrames(app, 2);
+  expect(litShare(app) > 0.1, 'the modal frame is black');
+  expect(walker.page.inventory_selected() === 0, 'the modal opens on row 0');
+  const before = litShare(app);
+  press(window, 'ArrowDown', 'ArrowDown');
+  expect(walker.page.inventory_selected() === 1, 'ArrowDown did not move the selection');
+  await nextFrames(app, 1);
+  expect(litShare(app) !== before, 'the panel did not redraw');
+  press(window, 'm', 'KeyM');
+  expect(walker.page.inventory_selected() === 12, 'm did not jump to its row');
+  // `i` and `s` are letters like the rest: `i` has a row here, `s` has none.
+  press(window, 'i', 'KeyI');
+  expect(walker.page.inventory_open(), 'i closed the modal though a row carries it');
+  expect(walker.page.inventory_selected() === 8, 'i did not jump to its row');
+  press(window, 's', 'KeyS');
+  expect(walker.page.inventory_selected() === 8, 's moved though no row carries it');
+  press(window, 'Escape', 'Escape');
+  expect(!walker.page.inventory_open(), 'Escape did not close the modal');
+
   expect(errors.length === 0, errors.join('; '));
   // Exercise resolution and FX toggles as well.
   app.resSelect.value = '320x200';

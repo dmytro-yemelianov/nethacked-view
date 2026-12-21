@@ -7,6 +7,7 @@
 use crate::assets::Assets;
 use crate::effects::{self, Queue};
 use crate::hud;
+use crate::modal::{self, Modal};
 use crate::palette;
 use crate::render::{render, Camera, Canvas};
 use crate::tween::Glide;
@@ -79,6 +80,17 @@ pub struct View {
     doors: Vec<DoorGlide>,
     clock: u32,
     pal: [[u8; 3]; 256],
+    /// The inventory modal, when open, and the frozen frame under it. The
+    /// modal's own methods live in `modal.rs`.
+    pub(crate) modal: Option<Modal>,
+    pub(crate) frozen: Option<Frozen>,
+}
+
+/// The frame the modal opened over: the world does not move under the panel.
+pub(crate) struct Frozen {
+    pub(crate) width: usize,
+    pub(crate) height: usize,
+    pub(crate) px: Vec<u8>,
 }
 
 fn centre(p: Pos) -> (f32, f32) {
@@ -101,6 +113,8 @@ impl View {
             doors: Vec::new(),
             clock: 0,
             pal,
+            modal: None,
+            frozen: None,
         }
     }
 
@@ -124,6 +138,9 @@ impl View {
     }
 
     fn apply(&mut self, new: Scene) {
+        // A new scene is the world moving on: the modal's frame is stale.
+        self.modal = None;
+        self.frozen = None;
         let old = self.scene.take();
         let cut = old.as_ref().is_none_or(|o| o.level.key != new.level.key);
         self.apply_hero(old.as_ref().filter(|_| !cut), &new);
@@ -268,6 +285,10 @@ impl View {
     }
 
     pub fn tick(&mut self, ms: u32) {
+        // The world stands still under the modal.
+        if self.modal.is_some() {
+            return;
+        }
         self.clock = self.clock.wrapping_add(ms);
         self.angle.advance(ms);
         self.advance_hero(ms);
@@ -353,7 +374,9 @@ impl View {
         cam
     }
 
-    fn draw(&self, canvas: &mut Canvas, hud: bool) {
+    /// The world and, when `hud`, the HUD over it. The modal plays no part:
+    /// the world behind it is drawn as if it were closed.
+    fn draw_world(&self, canvas: &mut Canvas, hud: bool) {
         let Some(sc) = &self.scene else {
             canvas.pixels.fill(0);
             return;
@@ -365,14 +388,51 @@ impl View {
         }
     }
 
-    /// The picture and the HUD over it.
-    pub fn render(&self, canvas: &mut Canvas) {
-        self.draw(canvas, true);
+    /// The picture and the HUD over it. With the modal open, the frame the
+    /// modal opened over is drawn again from its frozen copy, the panel over
+    /// it: the world does not tick, so the two are the same every frame.
+    pub fn render(&mut self, canvas: &mut Canvas) {
+        if self.modal.is_none() {
+            self.draw_world(canvas, true);
+            return;
+        };
+        let (w, h) = (canvas.width, canvas.height);
+        if self
+            .frozen
+            .as_ref()
+            .is_none_or(|f| f.width != w || f.height != h)
+        {
+            let mut px = vec![0u8; w * h];
+            self.draw_world(
+                &mut Canvas {
+                    width: w,
+                    height: h,
+                    pixels: &mut px,
+                },
+                true,
+            );
+            self.frozen = Some(Frozen {
+                width: w,
+                height: h,
+                px,
+            });
+        }
+        if let (Some(f), Some(m)) = (self.frozen.as_ref(), self.modal) {
+            if canvas.pixels.len() == f.px.len() {
+                canvas.pixels.copy_from_slice(&f.px);
+                let items = self
+                    .scene
+                    .as_ref()
+                    .map(|s| s.hud.inventory.as_slice())
+                    .unwrap_or(&[]);
+                modal::draw(canvas, &self.assets, items, &m);
+            }
+        }
     }
 
-    /// The picture alone.
+    /// The picture alone, as if the modal were closed.
     pub fn render_world(&self, canvas: &mut Canvas) {
-        self.draw(canvas, false);
+        self.draw_world(canvas, false);
     }
 
     pub fn palette(&self) -> &[[u8; 3]; 256] {
@@ -398,8 +458,10 @@ impl View {
     }
 
     /// Clears the active scene, pending effects, facing and tweens while
-    /// keeping the loaded assets.
+    /// keeping the loaded assets. A modal closes: its world is gone.
     pub fn reset(&mut self) {
+        self.modal = None;
+        self.frozen = None;
         self.scene = None;
         self.pending = None;
         self.queue = Queue::default();

@@ -151,6 +151,27 @@ fn name<T: serde::de::DeserializeOwned>(s: Option<&&str>) -> Result<T, String> {
     serde_json::from_str(&format!("\"{s}\"")).map_err(|_| format!("unknown name {s}"))
 }
 
+/// `inv <letter> <key> <ch> <colour> <words...>` — one row of the hero's
+/// inventory. The words are the row's text, underscores read as spaces.
+fn inv(sc: &mut Scene, w: &[&str]) -> Result<(), String> {
+    let letter = w.get(1).ok_or("missing letter")?.to_string();
+    let l = look(w, 2)?;
+    let Some(first) = w.get(5) else {
+        return Err("missing the row's words".into());
+    };
+    let mut text = first.to_string();
+    for word in &w[6..] {
+        text.push(' ');
+        text.push_str(word);
+    }
+    sc.hud.inventory.push(InvItem {
+        letter,
+        text: text.replace('_', " "),
+        look: l,
+    });
+    Ok(())
+}
+
 /// `hands main <key> <ch> <colour>` — the same for `off` and `gloves`.
 /// Saying any of the three makes the scene know of the hands, so the view
 /// draws them; the empty hand is simply absent. `hands bare` says only
@@ -246,6 +267,7 @@ fn directive(sc: &mut Scene, line: &str) -> Result<(), String> {
         "seq" => sc.seq = num(w.get(1), "seq")?,
         "turn" => sc.turn = num(w.get(1), "turn")?,
         "hero" => sc.hero.at = pos(&w, 1)?,
+        "inv" => inv(sc, &w)?,
         "hands" => hands(sc, &w)?,
         "mon" => creature(sc, &w)?,
         "obj" => {

@@ -105,6 +105,32 @@ impl ViewPage {
         self.view.turn(eighths);
     }
 
+    /// Opens the inventory modal, or closes it.
+    pub fn inventory_toggle(&mut self) {
+        self.view.inventory_toggle();
+    }
+
+    /// Whether the inventory modal is open.
+    pub fn inventory_open(&self) -> bool {
+        self.view.inventory_open()
+    }
+
+    /// The inventory modal's selected row, when open.
+    pub fn inventory_selected(&self) -> Option<usize> {
+        self.view.inventory_selected()
+    }
+
+    /// Moves the inventory modal's selection.
+    pub fn inventory_move(&mut self, rows: i32) {
+        self.view.inventory_move(rows);
+    }
+
+    /// Moves the inventory modal's selection to a row's letter; false when no
+    /// row has it.
+    pub fn inventory_jump(&mut self, letter: &str) -> bool {
+        self.view.inventory_jump(letter)
+    }
+
     /// The facing, as the command key of that direction.
     pub fn facing_key(&self) -> char {
         self.view.facing().key()

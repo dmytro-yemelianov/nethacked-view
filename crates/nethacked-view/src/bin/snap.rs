@@ -4,6 +4,8 @@
 //!
 //! `--tick MS` advances the view's clock first, to catch an effect midway.
 //!
+//! `--inventory [N]` opens the inventory modal with row N selected.
+//!
 //! `--facing` is a direction name (`n`, `se`, ...) or C's index 0 to 7
 //! (W, NW, N, NE, E, SE, S, SW).
 
@@ -55,9 +57,10 @@ fn write_png(
 }
 
 fn run() -> Result<(), String> {
-    let mut it = std::env::args().skip(1);
+    let mut it = std::env::args().skip(1).peekable();
     let (mut input, mut out, mut face, mut json) = (None, None, Dir8::N, false);
     let (mut tick, mut assets_dir) = (0u32, None::<String>);
+    let mut inventory = None::<usize>;
     let (mut size, mut scale) = (nethacked_view::DEFAULT_SIZE, 1usize);
     while let Some(a) = it.next() {
         let mut val = || it.next().ok_or(format!("{a} needs a value"));
@@ -76,6 +79,16 @@ fn run() -> Result<(), String> {
             "--out" => out = Some(val()?),
             "--json" => json = true,
             "--tick" => tick = val()?.parse().map_err(|_| "bad tick")?,
+            // Open the inventory modal; the value, if any, is the selected row.
+            "--inventory" => {
+                inventory = match it.peek().and_then(|s| s.parse::<usize>().ok()) {
+                    Some(i) => {
+                        it.next();
+                        Some(i)
+                    }
+                    None => Some(0),
+                };
+            }
             s if !s.starts_with("--") => input = Some(s.to_string()),
             s => return Err(format!("unknown option {s}")),
         }
@@ -100,6 +113,10 @@ fn run() -> Result<(), String> {
     view.take(scene).map_err(|e| format!("{e:?}"))?;
     view.set_facing(face);
     view.tick(tick);
+    if let Some(sel) = inventory {
+        view.inventory_toggle();
+        view.inventory_move(sel as i32);
+    }
     let mut px = vec![0u8; size.0 * size.1];
     let mut canvas = Canvas {
         width: size.0,

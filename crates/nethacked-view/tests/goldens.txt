@@ -46,6 +46,14 @@ hands 4 0084121b8465acc8
 hands 5 7f411da7ff3fb5a5
 hands 6 363d524ccd7281a8
 hands 7 11dd6f8e45b9310c
+inventory 0 eda989a4848eeb0e
+inventory 1 edb7218d20775e2a
+inventory 2 300c40145e92ebb5
+inventory 3 9c440da9c7617d0f
+inventory 4 3d3295dc1e9e0afe
+inventory 5 27efc84dc4636c12
+inventory 6 f0f5fc03128a5ff8
+inventory 7 163e4218c0853cb3
 lit_room 0 43e0761141f3ad78
 lit_room 1 599c7ddce1de3888
 lit_room 2 f4add2eeb159df5e
@@ -94,3 +102,5 @@ temple 4 545fdb884f4b76e9
 temple 5 ebd9fd3b6b1d157f
 temple 6 be5656c897fed523
 temple 7 cff76a60c2d8c69d
+inventory modal 0 36e57cbcc5a7e76c
+inventory modal 11 1fd125da091b3652

@@ -1,0 +1,45 @@
+# The inventory modal: a shop room, and a pack of thirteen rows, one more
+# than the panel shows, so the scroll shows.
+map
+###########
+#.........#
+#....@....#
+#.........#
+####=######
+end
+obj 2 1 obj:potion:ruby ! 1 pile
+obj 4 1 obj:scroll:ELBIB_YLOH ? 15
+obj 6 1 obj:armor:plate_mail [ 6
+obj 8 1 obj:food:apple % 1
+mon 4 3 mon:shopkeeper @ 15
+inv a obj:food:apple % 1 item_number_0_letter_a
+inv b obj:food:apple % 1 item_number_1_letter_b
+inv c obj:food:apple % 1 item_number_2_letter_c
+inv d obj:food:apple % 1 item_number_3_letter_d
+inv e obj:food:apple % 1 item_number_4_letter_e
+inv f obj:food:apple % 1 item_number_5_letter_f
+inv g obj:food:apple % 1 item_number_6_letter_g
+inv h obj:food:apple % 1 item_number_7_letter_h
+inv i obj:food:apple % 1 item_number_8_letter_i
+inv j obj:food:apple % 1 item_number_9_letter_j
+inv k obj:food:apple % 1 item_number_10_letter_k
+inv l obj:food:apple % 1 item_number_11_letter_l
+inv m obj:food:apple % 1 item_number_12_letter_m
+inv n obj:food:apple % 1 item_number_13_letter_n
+inv o obj:food:apple % 1 item_number_14_letter_o
+inv p obj:food:apple % 1 item_number_15_letter_p
+inv q obj:food:apple % 1 item_number_16_letter_q
+inv r obj:food:apple % 1 item_number_17_letter_r
+inv s obj:food:apple % 1 item_number_18_letter_s
+inv t obj:food:apple % 1 item_number_19_letter_t
+inv u obj:food:apple % 1 item_number_20_letter_u
+inv v obj:food:apple % 1 item_number_21_letter_v
+inv w obj:food:apple % 1 item_number_22_letter_w
+inv x obj:food:apple % 1 item_number_23_letter_x
+inv y obj:food:apple % 1 item_number_24_letter_y
+inv z obj:food:apple % 1 item_number_25_letter_z
+inv A obj:food:apple % 1 item_number_26_letter_A
+inv B obj:food:apple % 1 item_number_27_letter_B
+inv C obj:food:apple % 1 item_number_28_letter_C
+inv D obj:food:apple % 1 item_number_29_letter_D
+vitals 20 20 4 4 5 4 3 300

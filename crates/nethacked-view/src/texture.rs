@@ -34,6 +34,32 @@ impl Texture {
         self.px[((v & 63) * 64 + (u & 63)) as usize]
     }
 
+    /// Draws the texture over `canvas`, its top-left corner at `(x0, y0)`,
+    /// scaled to `side` pixels by nearest neighbour (up or down). A `KEY`
+    /// pixel stays clear. Both coordinates and the size may hang over the
+    /// canvas's edges; nothing outside is touched.
+    pub fn blit(&self, canvas: &mut crate::render::Canvas, x0: i32, y0: i32, side: i32) {
+        if side <= 0 {
+            return;
+        }
+        for yy in 0..side {
+            let y = y0 + yy;
+            if y < 0 || y >= canvas.height as i32 {
+                continue;
+            }
+            for xx in 0..side {
+                let x = x0 + xx;
+                if x < 0 || x >= canvas.width as i32 {
+                    continue;
+                }
+                let v = self.at((xx * SIZE as i32) / side, (yy * SIZE as i32) / side);
+                if v != KEY {
+                    canvas.pixels[y as usize * canvas.width + x as usize] = v;
+                }
+            }
+        }
+    }
+
     /// The pixel at (u, v) with the cycle of `phase` applied to cyclic ramps.
     #[inline]
     pub fn at_t(&self, u: i32, v: i32, phase: u32) -> u8 {

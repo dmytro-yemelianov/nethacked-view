@@ -10,14 +10,14 @@ use crate::render::Canvas;
 use nethacked_scene::trig;
 use nethacked_scene::{Dir8, Scene, Terrain, Vitals};
 
-struct Pen<'a, 'b> {
-    c: &'a mut Canvas<'b>,
-    a: &'a Assets,
-    unit: usize,
+pub(crate) struct Pen<'a, 'b> {
+    pub c: &'a mut Canvas<'b>,
+    pub a: &'a Assets,
+    pub unit: usize,
 }
 
 impl Pen<'_, '_> {
-    fn rect(&mut self, x: i32, y: i32, w: i32, h: i32, v: u8) {
+    pub fn rect(&mut self, x: i32, y: i32, w: i32, h: i32, v: u8) {
         for yy in y.max(0)..(y + h).min(self.c.height as i32) {
             for xx in x.max(0)..(x + w).min(self.c.width as i32) {
                 self.c.pixels[yy as usize * self.c.width + xx as usize] = v;
@@ -26,7 +26,7 @@ impl Pen<'_, '_> {
     }
 
     /// Dims a region, so text on it reads.
-    fn dim(&mut self, x: i32, y: i32, w: i32, h: i32) {
+    pub fn dim(&mut self, x: i32, y: i32, w: i32, h: i32) {
         let table = self.a.light(9);
         for yy in y.max(0)..(y + h).min(self.c.height as i32) {
             for xx in x.max(0)..(x + w).min(self.c.width as i32) {
@@ -36,20 +36,26 @@ impl Pen<'_, '_> {
         }
     }
 
-    fn text(&mut self, x: i32, y: i32, s: &str, v: u8) {
-        let u = self.unit as i32;
-        for (i, ch) in s.chars().enumerate() {
+    pub fn text(&mut self, x: i32, y: i32, s: &str, v: u8) {
+        self.text_at(x, y, self.unit as i32, s, v);
+    }
+
+    /// Text at its own pixel scale, `s` a glyph pixel's size: the font's
+    /// 8 × 8 cells drawn `s` pixels wide each.
+    pub fn text_at(&mut self, x: i32, y: i32, s: i32, s_str: &str, v: u8) {
+        let s = s.max(1);
+        for (i, ch) in s_str.chars().enumerate() {
             for gy in 0..8 {
                 for gx in 0..8 {
                     if font::pixel(ch, gx, gy) {
-                        self.rect(x + (i as i32 * 8 + gx) * u, y + gy * u, u, u, v);
+                        self.rect(x + (i as i32 * 8 + gx) * s, y + gy * s, s, s, v);
                     }
                 }
             }
         }
     }
 
-    fn width(&self, s: &str) -> i32 {
+    pub fn width(&self, s: &str) -> i32 {
         font::text_width(s.chars().count(), self.unit) as i32
     }
 }

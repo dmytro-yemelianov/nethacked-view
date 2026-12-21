@@ -56,6 +56,7 @@ in terms of screen cells or characters.
 | Floor fix (PR #6) | Floor stones centred on the square, not on a grout crossing (`the_middle_of_a_floor_square_is_not_grout`), goldens updated | `7a85bb0` |
 | Contract 2 (PR #8) | `CONTRACT` 2: `Hero.hands` (`main`, `off`, `gloves`, decl.h:94-96) and `Hud.inventory` (`InvItem`: letter, text, look, obj.h:71), scene checks for both, wire.json regenerated, maps and fixtures re-run | `bbe51a9`, tagged `scene-v2` |
 | W5 (PR #9) | The hero's hands in the first-person view: `hands.rs` draws a fist composed of drawn parts, held items and gloves from `Hero.hands` in the engine's own pixels; `hands main|off|gloves` sketch directive; fixture `hands.sketch` (12 fixtures) (`docs/reports/W5.md`) | in review |
+| W6 (PR #10) | The inventory modal in the engine's own pixels: `modal.rs` over a frozen frame, keys through the wasm API, `--inventory` in the snap binary; fixture `inventory.sketch`, two modal goldens (`docs/reports/W6.md`) | in review |
 
 Frame times in headless Chrome (wasm):
 
@@ -69,12 +70,12 @@ CI is green on `origin/main` (`5665349`), and the page is live at
 
 ### In flight
 
-1. **Contract 2** (branch `feat/contract-2`): the fields for the owner's
-   two cards, hands in the first-person view and the inventory modal.
-   The owner answered (2026-12-21): rings and the lantern's light wait
-   for a later version; the modals are the engine's pixels, not HTML,
-   because the view also runs outside a browser. Cards W5 and W6 in
-   `docs/cards/` build on it.
+1. **PRs #9 and #10, cards W5 and W6** — the hero's hands in the
+   first-person view, and the inventory modal, both drawn by the engine
+   per the owner's answers (2026-12-21): rings and the lantern's light
+   wait; the modals are the engine's pixels, not HTML. CI green on
+   both; merging is the owner's call. Whichever merges second rebases
+   over the first (the fixture-count test becomes thirteen).
 
 2. **T1 translator in NetHackED** (parked, NOT pushed):
    - Isolated worktree: `../NetRust/.worktrees/view-t1`, branch `feat/view-t1`, HEAD **`c173fca8`** (`934a227f` translator + `c173fca8` `is_statue` name-test fix), cut from `feat/m5c` at `1699000b`.
