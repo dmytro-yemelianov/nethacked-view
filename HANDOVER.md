@@ -55,8 +55,8 @@ in terms of screen cells or characters.
 | Art bulk (PR #7) | 386 sprites and furniture images by `mflux:schnell-q4` (log `.reports/mflux-bg.log`, $0 API spend), ledger `assets/art.toml` (396 rows), manifest at 2,632 entries; the 15 worst `magenta_residual` sprites regenerated with `--seed 7`, of which 13 kept and 2 reverted (`mon:Death`, `mon:black unicorn`, the originals scored better); `tex:portal` re-run at `--seed 42` (1,458 → 649, residual inherent: the subject itself is violet/magenta) | `5665349` |
 | Floor fix (PR #6) | Floor stones centred on the square, not on a grout crossing (`the_middle_of_a_floor_square_is_not_grout`), goldens updated | `7a85bb0` |
 | Contract 2 (PR #8) | `CONTRACT` 2: `Hero.hands` (`main`, `off`, `gloves`, decl.h:94-96) and `Hud.inventory` (`InvItem`: letter, text, look, obj.h:71), scene checks for both, wire.json regenerated, maps and fixtures re-run | `bbe51a9`, tagged `scene-v2` |
-| W5 (PR #9) | The hero's hands in the first-person view: `hands.rs` draws a fist composed of drawn parts, held items and gloves from `Hero.hands` in the engine's own pixels; `hands main|off|gloves` sketch directive; fixture `hands.sketch` (12 fixtures) (`docs/reports/W5.md`) | in review |
-| W6 (PR #10) | The inventory modal in the engine's own pixels: `modal.rs` over a frozen frame, keys through the wasm API, `--inventory` in the snap binary; fixture `inventory.sketch`, two modal goldens (`docs/reports/W6.md`) | in review |
+| W5 (PR #9) | The hero's hands in the first-person view: `hands.rs` draws a fist composed of drawn parts, held items and gloves from `Hero.hands` in the engine's own pixels; `hands main|off|gloves` sketch directive; fixture `hands.sketch` (12 fixtures) (`docs/reports/W5.md`) | `d28945d` |
+| W6 (PR #10) | The inventory modal in the engine's own pixels: `modal.rs` over a frozen frame, keys through the wasm API, `--inventory` in the snap binary; fixture `inventory.sketch`, two modal goldens (`docs/reports/W6.md`) | `474c621` |
 
 Frame times in headless Chrome (wasm):
 
@@ -70,14 +70,7 @@ CI is green on `origin/main` (`5665349`), and the page is live at
 
 ### In flight
 
-1. **PRs #9 and #10, cards W5 and W6** — the hero's hands in the
-   first-person view, and the inventory modal, both drawn by the engine
-   per the owner's answers (2026-12-21): rings and the lantern's light
-   wait; the modals are the engine's pixels, not HTML. CI green on
-   both; merging is the owner's call. Whichever merges second rebases
-   over the first (the fixture-count test becomes thirteen).
-
-2. **T1 translator in NetHackED** (parked, NOT pushed):
+1. **T1 translator in NetHackED** (parked, NOT pushed):
    - Isolated worktree: `../NetRust/.worktrees/view-t1`, branch `feat/view-t1`, HEAD **`c173fca8`** (`934a227f` translator + `c173fca8` `is_statue` name-test fix), cut from `feat/m5c` at `1699000b`.
    - Do **not** touch `../NetRust` main checkout (`feat/m5c`, now at `7b90bc70`) or active lanes (`lane/fix`, `lane/level`, `lane/tools`).
    - Files: `crates/nethacked-agent/Cargo.toml` (pins `nethacked-scene` tag `scene-v1`), `src/lib.rs`, `src/scene.rs`, `src/scene_look.rs`, `tests/scene.rs`.
@@ -87,8 +80,12 @@ CI is green on `origin/main` (`5665349`), and the page is live at
 
 ### Next
 
-- **W5 and W6** (`docs/cards/`): the hero's hands in the first-person
-  view, and the inventory modal — both drawn by the engine, on contract 2.
+- **W7** (`docs/cards/W7.md`): an optional status-bar layout like Doom's
+  and Heretic's, a prototype beside the overlay HUD; its report feeds a
+  contract 3 (the fields a bar wants and the scene lacks).
+- Art, later (the owner, 2026-12-21): first-person item sprites (hand and
+  weapon in one image); the inventory icons; the sword's and the
+  shield's art.
 - Optional rendering card: software mipmaps (`64 -> 32 -> 16 -> 8`) to compare distant floor/wall filtering at `640 × 400`.
 - Rebase, stamp, push, and open the T1 PR in NetHackED once `feat/m5c` updates `origin`; its pin moves `scene-v1` → `scene-v2` in the same PR as its translator's change.
 - **T2**, NetHackED's play page with a "first person" mode, and an MCP tool that renders a view.
