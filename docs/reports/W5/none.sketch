@@ -1,0 +1,10 @@
+# The hero's hands: a weapon in the main hand, a shield in the off hand,
+# leather gloves. Nothing else: the hands are the subject.
+map
+#######
+#.....#
+#..@..#
+#.....#
+#######
+end
+vitals 20 20 4 4 5 4 3 300
