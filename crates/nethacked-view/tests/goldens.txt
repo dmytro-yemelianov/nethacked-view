@@ -108,7 +108,7 @@ bar lit_room 200 9876a8580048a88c
 bar lit_room 400 625e31b9ad001de2
 bar shop 200 3de37d6eecb8c6b8
 bar shop 400 e980c0e7b394d2ff
-bar hands 200 af27592aab834f6c
-bar hands 400 dd30fcde75069952
+bar hands 200 80bacbb6a3cf5f9d
+bar hands 400 e59c35252d1ce743
 bar inventory 200 514f015882e92429
 bar inventory 400 de4e3a146606d15e

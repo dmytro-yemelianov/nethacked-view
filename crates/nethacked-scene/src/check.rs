@@ -50,6 +50,12 @@ impl Scene {
                 ));
             }
         }
+        let mut told = HashSet::new();
+        for c in &self.hud.conditions {
+            if !told.insert(c) {
+                bad.push(format!("condition {c:?} is told twice"));
+            }
+        }
         for (i, item) in self.hud.inventory.iter().enumerate() {
             self.check_inv_item(i, item, &mut bad);
         }

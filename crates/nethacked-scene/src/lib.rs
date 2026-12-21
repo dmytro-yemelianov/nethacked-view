@@ -26,6 +26,7 @@ mod dir;
 mod effect;
 mod look;
 mod scene;
+mod status;
 pub mod trig;
 
 pub use check::check_pair;
@@ -33,11 +34,12 @@ pub use dir::Dir8;
 pub use effect::*;
 pub use look::*;
 pub use scene::*;
+pub use status::*;
 
 /// The contract's version. A scene with another number is refused.
 ///
 /// Version 2 added the hero's hands (`Hero.hands`) and the inventory
 /// (`Hud.inventory`) for the first-person hands and the inventory modal.
-/// Version 3 added the hero's face (`Hero.face`) for the status bar's
-/// portrait. Versions 1 and 2 are tagged `scene-v1` and `scene-v2`.
+/// Version 3 added what the status bar shows: the hero's face
+/// (`Hero.face`), and hunger, burden and conditions (`Hud`). Versions 1 and 2 are tagged `scene-v1` and `scene-v2`.
 pub const CONTRACT: u32 = 3;

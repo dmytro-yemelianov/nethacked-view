@@ -1,0 +1,17 @@
+# The hands fixture with both of NetHack's status lines at full length.
+map
+#######
+#.....#
+#..@..#
+#.....#
+#######
+end
+hands main obj:weapon:long_sword ) 6
+hands off obj:armor:small_shield [ 7
+status Agnes the Stripling   St:18/52 Dx:14 Co:17 In:9 Wi:11 Ch:8 Lawful S:12840
+status Dlvl:23 $:12480 HP:104(137) Pw:31(44) AC:-7 Xp:14/20480 T:18224 Hungry Burdened Conf
+vitals 104 137 31 44 -7 14 23 12480
+face hero:valkyrie:human @ 15 female
+hunger hungry
+burden burdened
+cond confused

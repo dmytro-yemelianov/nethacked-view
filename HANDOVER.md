@@ -57,6 +57,8 @@ in terms of screen cells or characters.
 | Contract 2 (PR #8) | `CONTRACT` 2: `Hero.hands` (`main`, `off`, `gloves`, decl.h:94-96) and `Hud.inventory` (`InvItem`: letter, text, look, obj.h:71), scene checks for both, wire.json regenerated, maps and fixtures re-run | `bbe51a9`, tagged `scene-v2` |
 | W5 (PR #9) | The hero's hands in the first-person view: `hands.rs` draws a fist composed of drawn parts, held items and gloves from `Hero.hands` in the engine's own pixels; `hands main|off|gloves` sketch directive; fixture `hands.sketch` (12 fixtures) (`docs/reports/W5.md`) | `d28945d` |
 | W6 (PR #10) | The inventory modal in the engine's own pixels: `modal.rs` over a frozen frame, keys through the wasm API, `--inventory` in the snap binary; fixture `inventory.sketch`, two modal goldens (`docs/reports/W6.md`) | `474c621` |
+| W7 (PR #12) | The status bar, a second HUD layout (`bar.rs`, `trim.rs`), opt-in beside the overlay (`docs/reports/W7.md`) | `aba0b88` |
+| W8 (PR #13) | The hero's portrait in the bar, 54 heroes, wounds by life lost; `Hero.face` (`docs/reports/W8.md`) | `4725e8d` |
 
 Frame times in headless Chrome (wasm):
 
@@ -80,14 +82,10 @@ CI is green on `origin/main` (`5665349`), and the page is live at
 
 ### Next
 
-- **W7** (`docs/cards/W7.md`, `docs/reports/W7.md`): the status-bar layout
-  is built on `feat/w7-bar`, opt-in beside the overlay. The owner decides
-  whether it becomes the default.
-- **W8** (`docs/reports/W8.md`): the hero's portrait in the bar, 54 heroes,
-  on `feat/w8-portrait`, on top of W7. It makes `CONTRACT` 3 (`Hero.face`).
-  After the merge, tag `scene-v3`.
-- **Conditions, hunger and burden** as fields: into version 3 before the
-  tag, or a version 4. The report of W7 has the whole list with C's names.
+- **W9** (`docs/reports/W9.md`): `Hud.hunger`, `Hud.burden` and
+  `Hud.conditions`, as badges on the bar. It completes `CONTRACT` 3; after
+  the merge, tag `scene-v3`.
+- The owner decides whether the bar becomes the default layout.
 - Art, later (the owner, 2026-12-21): first-person item sprites (hand and
   weapon in one image); the inventory icons; the sword's and the
   shield's art.

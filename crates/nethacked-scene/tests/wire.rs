@@ -190,6 +190,9 @@ fn hud() -> Hud {
             depth: 3,
             gold: 40,
         }),
+        hunger: Hunger::Weak,
+        burden: Burden::Stressed,
+        conditions: Condition::ALL.to_vec(),
         inventory: vec![
             InvItem {
                 letter: "a".into(),
