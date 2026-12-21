@@ -19,10 +19,10 @@ use nethacked_scene::{Hud, Scene, Vitals};
 /// Where the HUD's numbers go. The view's setting, never the scene's.
 #[derive(Copy, Clone, Debug, Default, PartialEq, Eq)]
 pub enum Layout {
-    /// Over the picture's corners.
-    #[default]
+    /// Over the picture's corners. A frame too low for the bar uses it too.
     Overlay,
     /// In a bar under the picture.
+    #[default]
     Bar,
 }
 
@@ -195,6 +195,17 @@ fn draw(canvas: &mut Canvas, a: &Assets, sc: &Scene, y0: i32, unit: usize, time:
     }
 }
 
+/// True when the scene says nothing the bar could show, as the example
+/// maps do: they have a hero's square and no hero.
+fn silent(sc: &Scene) -> bool {
+    let held = sc.hero.hands.as_ref().is_some_and(|h| h.main.is_some());
+    sc.hud.vitals.is_none()
+        && sc.hud.status.is_empty()
+        && badges::fit(&sc.hud, 1).is_empty()
+        && sc.hero.face.is_none()
+        && !held
+}
+
 impl View {
     /// Sets where the HUD goes. A frozen frame under the modal is redrawn.
     pub fn set_hud(&mut self, layout: Layout) {
@@ -207,8 +218,12 @@ impl View {
     }
 
     /// The whole frame in the bar layout: the picture in the top rows, the
-    /// bar under it. False, and nothing drawn, when the frame is too low.
+    /// bar under it. False, and nothing drawn, when the frame is too low or
+    /// the bar would be empty.
     pub(crate) fn draw_barred(&self, canvas: &mut Canvas, sc: &Scene) -> bool {
+        if silent(sc) {
+            return false;
+        }
         let (w, h) = (canvas.width, canvas.height);
         let Some(vh) = viewport(h) else { return false };
         if w < 8 || canvas.pixels.len() < w * h {
@@ -233,6 +248,30 @@ impl View {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_bar_is_the_default() {
+        assert_eq!(View::new(Assets::builtin()).hud(), Layout::Bar);
+    }
+
+    #[test]
+    fn a_scene_with_no_hero_has_no_bar() {
+        let parse = |line: &str| {
+            let text = format!("map\n###\n#@#\n###\nend\n{line}\n");
+            crate::sketch::parse(&text).expect("a scene")
+        };
+        assert!(silent(&parse("")));
+        for line in [
+            "vitals 1 1 0 0 9 1 1 0",
+            "status Dlvl:1",
+            "hunger weak",
+            "cond deaf",
+            "face hero:monk:human @ 15",
+            "hands main obj:weapon:dagger ) 6",
+        ] {
+            assert!(!silent(&parse(line)), "{line}");
+        }
+    }
 
     #[test]
     fn the_bar_takes_16_percent_and_never_a_low_frame() {

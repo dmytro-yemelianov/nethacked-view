@@ -115,7 +115,7 @@ function passable(scene, x, y) {
 }
 
 class Walker {
-  constructor(page, art) { this.page = page; this.art = art; this.scene = null; this.uploaded = new Set(); this.hud = 'overlay'; }
+  constructor(page, art) { this.page = page; this.art = art; this.scene = null; this.uploaded = new Set(); this.hud = 'bar'; }
 
   async load(name) {
     const scene = await loadScene(name);
@@ -388,17 +388,18 @@ async function selftest() {
   }
   await walker.load('fixtures/hands');
   expect(walker.uploaded.has('hero:valkyrie:human#f'), "the hero's portrait was not loaded");
-  // The HUD's layouts: the bar redraws the frame, takes the status lines from
-  // the page, and outlives a new resolution.
+  // The HUD's layouts: the bar is the default and takes the status lines from
+  // the page; the overlay redraws the frame and outlives a new resolution.
   await walker.load('fixtures/lit_room');
   await nextFrames(app, 1);
-  const overlay = litShare(app);
-  expect($('status').textContent !== '', 'the overlay has no status text');
-  app.hudSelect.value = 'bar';
+  const bar = litShare(app);
+  expect(app.hudSelect.value === 'bar' && walker.hud === 'bar', 'the bar is not the default');
+  expect($('status').textContent === '', 'the page repeats the bar\'s status');
+  app.hudSelect.value = 'overlay';
   app.hudSelect.onchange();
   await nextFrames(app, 2);
-  expect(litShare(app) !== overlay, 'the bar did not redraw the frame');
-  expect($('status').textContent === '', 'the page repeats the bar\'s status');
+  expect(litShare(app) !== bar, 'the overlay did not redraw the frame');
+  expect($('status').textContent !== '', 'the overlay has no status text');
 
   expect(errors.length === 0, errors.join('; '));
   // Exercise resolution and FX toggles as well.
@@ -412,8 +413,8 @@ async function selftest() {
   await app.resSelect.onchange();
   app.fxSelect.value = 'crisp';
   app.fxSelect.onchange();
-  expect(walker.hud === 'bar' && $('status').textContent === '', 'a new resolution lost the bar');
-  app.hudSelect.value = 'overlay';
+  expect(walker.hud === 'overlay' && $('status').textContent !== '', 'a new resolution lost the overlay');
+  app.hudSelect.value = 'bar';
   app.hudSelect.onchange();
   const lines = [`PRESENT ${app.presenter.backend}`];
   for (const n of ['fixtures/lit_room', 'fixtures/shop']) {

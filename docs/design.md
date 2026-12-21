@@ -337,10 +337,12 @@ The engine draws:
 
 The page draws `messages` and `status` over the canvas.
 
-There are two layouts (`View::set_hud`). `Overlay`, the default, puts the
-bars and numbers over the picture's bottom corners. `Bar` gives them the
-frame's bottom 32 units of 200, with the item in the main hand and the
-`status` lines, and draws the picture above.
+There are two layouts (`View::set_hud`). `Bar`, the default,
+gives the bars and numbers the frame's bottom 32 units of 200, with the
+hero's portrait, the `status` lines and the conditions, and draws the
+picture above. `Overlay` puts the bars and numbers over the picture's
+bottom corners; a frame under 96 rows uses it too.
+A scene that says nothing of the hero (the example maps) has no bar.
 
 ### Test fixtures
 
