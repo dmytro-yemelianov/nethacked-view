@@ -1,7 +1,7 @@
 # Handover
 
-From Claude (Opus 5.5), who built this with the owner, to the next agent.
-Written 2026-12-20.
+From Claude (Opus 5.5) and Antigravity, who built this with the owner, to
+the next agent. Updated 2026-12-21.
 
 ## What this is
 
@@ -48,31 +48,51 @@ in terms of screen cells or characters.
 | Repository | Moved here with its history; workspace, NGPL, CI, Pages | `3c23d02` |
 | G1 | The glyph catalogue: `glyphs/looks.toml` (1,098 look keys), `glyphs/terrain.toml` (79 rows), 1,515 of C's tiles as PNG with `glyphs/tiles.toml` | see `docs/reports/G1-M1.md` |
 | M1 | 103 example maps from 94 of C's special levels, as scenes in `maps/`, in the page's picker, with five shots | the same |
+| W4 (PR #2) | Manifest (`assets/manifest.toml`), art loading, `nethacked-view-art` post-processor + metrics, wasm loading + `gallery.html`, Gemini + local `mflux` pipeline, 12/12 pilot (3 Nano Banana, 9 `mflux:schnell-q4`, $0 API spend) (`docs/reports/W4.md`) | `b32addf` |
+| Proc-tex (PR #3) | Rich procedural runtime textures (`proc_tex.rs`, `VARIANTS = 4`, beveled masonry, Worley rock/cobbles, moss, pulsing lava veins via `Texture::at_t`, riveted oak doors) (`docs/reports/proc-tex.md`) | `fba1985` |
+| Main proc-art (PR #4) | Dropped `tex:wall:main` and `tex:floor:main` PNG overrides so `main` uses procedural textures; added prompts/scales/billboard mode for 14 furniture sprites | `3e35fd0` |
+| WebGL2 (PR #5) | `web/view/present.js` Cartesian indexed-framebuffer WebGL2 presenter (`R8` + 256×1 RGBA palette, `NEAREST`, ×2/×4 integer scale, matching `pixel-ssh` and `retro-pixel-factory`), 2D fallback, `Res` (`640x400`/`320x200`) and `FX` (`Crisp`/`Grid`/`CRT`) selectors | `a506bf9` |
+| Art bulk (PR #7) | 386 sprites and furniture images by `mflux:schnell-q4` (log `.reports/mflux-bg.log`, $0 API spend), ledger `assets/art.toml` (396 rows), manifest at 2,632 entries; the 15 worst `magenta_residual` sprites regenerated with `--seed 7`, of which 13 kept and 2 reverted (`mon:Death`, `mon:black unicorn`, the originals scored better); `tex:portal` re-run at `--seed 42` (1,458 → 649, residual inherent: the subject itself is violet/magenta) | PR #7 |
 
-Frame times at 640 × 400:
+Frame times in headless Chrome (wasm):
 
-| Build | Time | Target |
+| Scene | `640 × 400` | `320 × 200` |
 |---|---|---|
-| Native, release | 1.1 to 1.4 ms | under 8 ms |
-| wasm in headless Chrome | 1.3 to 1.6 ms | under 16 ms |
+| `fixtures/lit_room` | 1.35 ms | 0.34 ms |
+| `fixtures/shop` | 1.41 ms | 0.38 ms |
 
-CI is green, and the page is live at
+CI is green on `origin/main` (`a506bf9`), and the page is live at
 <https://dmytro-yemelianov.github.io/nethacked-view/view/>.
 
 ### In flight
 
-Nothing.
+1. **PR #6, the floor fix** (`fix/floor-tile-center`): floor stones centred
+   on the square, not on a grout crossing (`the_middle_of_a_floor_square_is_not_grout`).
+   CI green; waiting on the owner's merge decision.
+
+2. **T1 translator in NetHackED** (parked, NOT pushed):
+   - Isolated worktree: `../NetRust/.worktrees/view-t1`, branch `feat/view-t1`, HEAD **`c173fca8`** (`934a227f` translator + `c173fca8` `is_statue` name-test fix), cut from `feat/m5c` at `1699000b`.
+   - Do **not** touch `../NetRust` main checkout (`feat/m5c`, now at `7b90bc70`) or active lanes (`lane/fix`, `lane/level`, `lane/tools`).
+   - Files: `crates/nethacked-agent/Cargo.toml` (pins `nethacked-scene` tag `scene-v1`), `src/lib.rs`, `src/scene.rs`, `src/scene_look.rs`, `tests/scene.rs`.
+   - All T1 checks pass (`CARGO_TARGET_DIR=/tmp/netrust-t1-target`): `fmt`, `code-shape`, `find-name-tests`, `clippy --workspace`, `cargo test --workspace`, `nethacked-wasm`, all 42 `page flow tests`, `c_tables`, `call_clusters`, `call_tree`, `test_call_clusters` (25/25), `test_engine_map` (24/24).
+   - Pre-existing blocker for `scripts/check-all.sh` stamp: `test_c_rust_map.py` on `feat/m5c` (`1699000b`) has 62 unmerged `m5c-shops` entries (`shk/query.rs`, `priest/query.rs`, `vault/query.rs`, `get_shop_item`, etc.). When running C-source Python checks in the worktree, set `NETHACK_SRC=/Users/dmytro/github/NetRust/NetHack-5.0.0`.
+   - Owner chose to **wait** until `feat/m5c` fixes `test_c_rust_map.py` and pushes to `origin` before rebasing, stamping, pushing, and opening the PR (do **not** bypass `pre-push` with `NETHACKED_PUSH_UNCHECKED=1`).
 
 ### Next
 
-- **W4, the art** (`docs/cards/W4.md`): the manifest with C's tiles first,
-  art loading, and the Gemini pipeline, then a twelve-image pilot.
+- **Modals like inventory, and hands and other items in the first-person
+  view.** Both need data the scene does not carry (what the hero wears and
+  wields), so they start with a CONTRACT 2 proposal to the owner: the fields,
+  the wire changes, and the tag bump.
+- Optional rendering card: software mipmaps (`64 -> 32 -> 16 -> 8`) to compare distant floor/wall filtering at `640 × 400`.
+- Rebase, stamp, push, and open the T1 PR in NetHackED once `feat/m5c` updates `origin`.
+- **T2**, NetHackED's play page with a "first person" mode, and an MCP tool that renders a view.
 
-### Later, and not in this repository
+### Local tools & accounts
 
-- **T1**, the translator, in NetHackED.
-- **T2**, NetHackED's play page with a "first person" mode, and an MCP tool
-  that renders a view.
+- Machine: Apple M5, 24 GB RAM (~34 GiB free disk before background run; 386 raw PNGs add ~100 MB).
+- `mflux 0.25.0` at `/Users/dmytro/.local/bin/mflux-generate` (`FLUX.1-schnell` q4 cache is 9.0 GB in `~/.cache/huggingface/hub`).
+- Gemini API key in Keychain item `gemini-api-key` is valid, but image models return HTTP 429 (no free tier).
 
 ### Known gaps
 
@@ -83,7 +103,14 @@ These come from the W1 to W3 report.
   for it.
 - **Sprite scale.** It goes by the key's namespace until W4 brings
   `glyphs/looks.toml` sizes in.
-- **Drawbridges** have two states only, open or raised.
+- **Drawbridges** have two states only, open or raised, and NetHackED's
+  `Tile::Drawbridge` lacks an explicit axis (T1 infers it from `sq` /
+  horizontal wall neighbours).
+- **T1 gaps:** `Hero.underwater`, `Hero.riding`, `Creature.ridden` are
+  currently `false`; `Scene.effects` is empty (`RayDrawn` / `ExplosionDrawn`
+  not yet translated); `Tile::Door` collapses `Locked`/`Closed` and
+  `Broken`/`NoDoor`; `ItemRecord` has no public `is_statue` helper (T1 checks
+  `ItemDefinition::Vanilla("STATUE")`, not display name).
 
 These come from the G1 and M1 report.
 
