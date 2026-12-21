@@ -34,6 +34,8 @@ const port = new URL(wsUrl).port;
 const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json();
 const ws = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((r) => { ws.onopen = r; });
+// Chrome dying must fail the check, not empty the event loop and exit 0.
+ws.onclose = () => { console.log('chrome closed the connection'); done(1); };
 let id = 0;
 const pending = new Map();
 const problems = [];
@@ -60,7 +62,13 @@ for (let i = 0; i < 900; i++) {
 }
 const bench = await text('bench');
 if (bench) console.log(bench);
-const png = await send('Page.captureScreenshot', flag === '--full' ? { format: 'png', captureBeyondViewport: true } : { format: 'png' });
+let png = await send('Page.captureScreenshot', flag === '--full' ? { format: 'png', captureBeyondViewport: true } : { format: 'png' });
+if (png.error && flag === '--full') {
+  // A gallery of thousands of sprites can outgrow Chrome's full-page capture.
+  console.log(`(full-page shot: ${png.error.message}; taking the viewport instead)`);
+  png = await send('Page.captureScreenshot', { format: 'png' });
+}
+if (png.error) { console.log(`screenshot failed: ${png.error.message}`); done(1); }
 writeFileSync(shot, Buffer.from(png.result.data, 'base64'));
 for (const p of problems) console.log(`console: ${p}`);
 if (verdict === 'VIEW-OK' && problems.length === 0) { console.log('VIEW-OK'); done(0); }
