@@ -225,13 +225,30 @@ fn gehennom_floor(variant: usize) -> Texture {
     })
 }
 
+/// Floor stones are rolled so the middle of a square is the middle of a stone,
+/// not a grout crossing: things stand at the middle of their square. `size` is
+/// the stone's edge, and the grout of the raw texture lies at multiples of it.
+fn centred(raw: Texture, size: i32) -> Texture {
+    let o = (32 - size / 2).rem_euclid(size);
+    Texture::from_fn(raw.cycle, |u, v| raw.at(u - o, v - o))
+}
+
 fn floor(t: Theme, variant: usize) -> Texture {
     match t {
-        Theme::Main => flagstones(RAMP_GRAY, RAMP_SLATE, 32, 0.46, 0.12, 211, variant),
+        Theme::Main => centred(
+            flagstones(RAMP_GRAY, RAMP_SLATE, 32, 0.46, 0.12, 211, variant),
+            32,
+        ),
         Theme::Mines => mines_floor(variant),
-        Theme::Gehennom => gehennom_floor(variant),
-        Theme::Knox => flagstones(RAMP_TAN, RAMP_YELLOW, 16, 0.5, 0.1, 251, variant),
-        Theme::Sokoban => flagstones(RAMP_TAN, RAMP_BROWN, 16, 0.44, 0.12, 261, variant),
+        Theme::Gehennom => centred(gehennom_floor(variant), 32),
+        Theme::Knox => centred(
+            flagstones(RAMP_TAN, RAMP_YELLOW, 16, 0.5, 0.1, 251, variant),
+            16,
+        ),
+        Theme::Sokoban => centred(
+            flagstones(RAMP_TAN, RAMP_BROWN, 16, 0.44, 0.12, 261, variant),
+            16,
+        ),
     }
 }
 
@@ -427,5 +444,38 @@ pub fn build_variant(id: TexId, variant: usize) -> Texture {
         LavaWall => waves(210.0, 961),
         Sky => sky(),
         other => crate::art::build(other),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Things stand at the middle of a square, so the middle of every floor
+    /// must be the middle of a stone and never a grout crossing.
+    #[test]
+    fn the_middle_of_a_floor_square_is_not_grout() {
+        for (theme, size) in [
+            (Theme::Main, 32_i32),
+            (Theme::Knox, 16),
+            (Theme::Sokoban, 16),
+            (Theme::Gehennom, 32),
+        ] {
+            let grout = (32 - size / 2).rem_euclid(size);
+            for variant in 0..crate::texture::VARIANTS {
+                let tex = build_variant(TexId::Floor(theme), variant);
+                let level = |u: i32, v: i32| i32::from(tex.at(u, v) & 15);
+                let ramp = |u: i32, v: i32| tex.at(u, v) >> 4;
+                for d in -3..=3 {
+                    assert_eq!(ramp(32 + d, 32), ramp(32, 32), "{theme:?} v{variant}");
+                    assert_eq!(ramp(32, 32 + d), ramp(32, 32), "{theme:?} v{variant}");
+                }
+                if theme != Theme::Gehennom {
+                    let middle: i32 = (-3..=3).map(|d| level(32 + d, 32 + d)).sum();
+                    let seam: i32 = (-3..=3).map(|d| level(grout, 32 + d)).sum();
+                    assert!(middle > seam, "{theme:?} v{variant}: {middle} vs {seam}");
+                }
+            }
+        }
     }
 }
