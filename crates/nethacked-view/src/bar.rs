@@ -1,0 +1,226 @@
+//! The status bar: the second HUD layout (card W7).
+//!
+//! The world, the hands, the compass and the map are drawn into the frame's
+//! top rows, and the bar takes the 32 units under them. Nothing covers the
+//! picture's bottom corners. The bar shows only what the scene already has.
+
+use crate::assets::Assets;
+use crate::hud::{self, Pen};
+use crate::modal::picture;
+use crate::palette::{RAMP_BLUE, RAMP_RED, RAMP_SLATE, RAMP_TAN};
+use crate::render::{render, Canvas};
+use crate::texture;
+use crate::trim;
+use crate::view::View;
+use nethacked_scene::{Scene, Vitals};
+
+/// Where the HUD's numbers go. The view's setting, never the scene's.
+#[derive(Copy, Clone, Debug, Default, PartialEq, Eq)]
+pub enum Layout {
+    /// Over the picture's corners.
+    #[default]
+    Overlay,
+    /// In a bar under the picture.
+    Bar,
+}
+
+impl Layout {
+    /// The layout by its name, as the page and the snap binary say it.
+    pub fn named(s: &str) -> Result<Layout, String> {
+        match s {
+            "overlay" => Ok(Layout::Overlay),
+            "bar" => Ok(Layout::Bar),
+            _ => Err(format!("unknown hud {s}, want overlay or bar")),
+        }
+    }
+}
+
+/// The bar's height in units: 32 of 200.
+const ROWS: usize = 32;
+/// The middle panel's width in units: the item in the main hand.
+const MIDDLE: i32 = 32;
+/// The stone between two panels, in units: a gem sits on it.
+const GAP: i32 = 4;
+
+/// The rows left for the picture in a frame `h` high; `None` when the frame
+/// is too low to hold both.
+pub fn viewport(h: usize) -> Option<usize> {
+    let bar = ROWS * (h / 200).max(1);
+    (h >= 3 * bar).then(|| h - bar)
+}
+
+/// The bar's stone: speckled slate, under a bronze edge.
+fn stone(p: &mut Pen, y0: i32) {
+    let (u, w, h) = (p.unit as i32, p.c.width as i32, p.c.height as i32);
+    for y in (y0..h).step_by(u as usize) {
+        for x in (0..w).step_by(u as usize) {
+            let grain = (texture::rnd(x / u, (y - y0) / u, 41) * 2.99) as u8;
+            p.rect(x, y, u, u, RAMP_SLATE * 16 + 4 + grain);
+        }
+    }
+    p.rect(0, y0, w, u, RAMP_TAN * 16 + 10);
+}
+
+/// A label, a bar and its numbers, in a line `w` wide. `room` is the
+/// numbers' width, the same for both lines so that the bars match.
+fn gauge(p: &mut Pen, at: (i32, i32), w: i32, room: i32, label: &str, v: (i32, i32), ramp: u8) {
+    let u = p.unit as i32;
+    let (x, y) = at;
+    p.text(x, y, label, p.a.c16[15]);
+    let bx = x + 4 * 8 * u + 2 * u;
+    let bw = (w - (bx - x) - room - 2 * u).max(0);
+    p.rect(bx, y, bw, 7 * u, RAMP_SLATE * 16 + 3);
+    let full = v.0.clamp(0, v.1.max(0)) as f32 / v.1.max(1) as f32;
+    let fill = (bw as f32 * full) as i32;
+    p.rect(bx, y, fill, 7 * u, ramp * 16 + 8);
+    p.rect(bx, y, fill, 2 * u, ramp * 16 + 11);
+    let text = format!("{}/{}", v.0, v.1);
+    let tx = x + w - p.width(&text);
+    p.text(tx, y, &text, p.a.c16[15]);
+}
+
+fn gauges(p: &mut Pen, v: &Vitals, x: i32, y: i32, w: i32, step: i32) {
+    let len = |a: i32, b: i32| format!("{a}/{b}").len();
+    let n = len(v.hp, v.hp_max).max(len(v.pw, v.pw_max)).max(5);
+    let room = n as i32 * 8 * p.unit as i32;
+    gauge(p, (x, y), w, room, "LIFE", (v.hp, v.hp_max), RAMP_RED);
+    gauge(p, (x, y + step), w, room, "PW", (v.pw, v.pw_max), RAMP_BLUE);
+}
+
+/// The game's status lines in `rows` rows of at most `cols` characters.
+/// Lines past the last row join it; a row cut short ends in `>`.
+fn status_rows(status: &[String], rows: usize, cols: usize) -> Vec<String> {
+    let head = status.len().min(rows.saturating_sub(1));
+    let mut out: Vec<String> = status[..head].to_vec();
+    if head < status.len() {
+        out.push(status[head..].join("  "));
+    }
+    for s in &mut out {
+        if s.chars().count() > cols {
+            *s = s.chars().take(cols.saturating_sub(1)).collect();
+            s.push('>');
+        }
+    }
+    out
+}
+
+/// The numbers in the right panel, two to a line.
+fn numbers(p: &mut Pen, v: &Vitals, x: i32, y: i32, step: i32) {
+    let rows = [
+        [format!("AC {}", v.ac), format!("XL {}", v.xl)],
+        [format!("D {}", v.depth), format!("${}", v.gold)],
+    ];
+    for (i, [l, r]) in rows.iter().enumerate() {
+        let y = y + i as i32 * step;
+        p.text(x, y, l, p.a.c16[11]);
+        p.text(x + 7 * 8 * p.unit as i32, y, r, p.a.c16[11]);
+    }
+}
+
+/// The strip of the game's words across the bar's top: half-size, two rows
+/// where they fit. Returns its height.
+fn strip(p: &mut Pen, status: &[String], x: i32, y: i32, w: i32) -> i32 {
+    let u = p.unit as i32;
+    let small = (u / 2).max(1);
+    let rows = if u >= 2 { 2 } else { 1 };
+    let h = rows * 8 * small + 2 * small;
+    p.rect(x, y, w, h, 0);
+    let cols = ((w - 2 * u) / (8 * small)).max(0) as usize;
+    let lines = status_rows(status, rows as usize, cols);
+    for (i, s) in lines.iter().enumerate() {
+        let y = y + small + i as i32 * 8 * small + small / 2;
+        p.text_at(x + u, y, small, s, p.a.c16[7]);
+    }
+    h
+}
+
+/// Draws the bar into the frame's rows from `y0` down.
+fn draw(canvas: &mut Canvas, a: &Assets, sc: &Scene, y0: i32, unit: usize, time: u32) {
+    let mut p = Pen { c: canvas, a, unit };
+    let (u, w, h) = (unit as i32, p.c.width as i32, p.c.height as i32);
+    stone(&mut p, y0);
+    // The torches stand at the ends, where the frame is wide enough.
+    let end = if w >= 320 * u { trim::END * u } else { 0 };
+    if end > 0 {
+        trim::torch(&mut p, 0, y0, h - y0, time, false);
+        trim::torch(&mut p, w - end, y0, h - y0, time, true);
+    }
+    let (left, wide) = (end + u, w - 2 * end - 2 * u);
+    let top = y0 + 2 * u + strip(&mut p, &sc.hud.status, left, y0 + u, wide);
+    let ph = h - top;
+    let side = (wide - (MIDDLE + 2 * GAP) * u) / 2;
+    let (mx, rx) = (left + side + GAP * u, left + wide - side);
+    let mw = rx - GAP * u - mx;
+    trim::edged(&mut p, left, top, side, ph);
+    trim::edged(&mut p, mx, top, mw, ph);
+    trim::edged(&mut p, rx, top, side, ph);
+    trim::gem(&mut p, mx - GAP * u / 2, top + ph / 2, true);
+    trim::gem(&mut p, rx - GAP * u / 2, top + ph / 2, false);
+    let step = (ph - 2 * u) / 2;
+    let ty = top + u + (step - 7 * u) / 2;
+    if let Some(v) = &sc.hud.vitals {
+        gauges(&mut p, v, left + 3 * u, ty, side - 6 * u, step);
+        numbers(&mut p, v, rx + 4 * u, ty, step);
+    }
+    let held = sc.hero.hands.as_ref().and_then(|h| h.main.as_ref());
+    if let Some(look) = held {
+        let s = ph - 2 * u;
+        picture(&mut p, look, mx + (mw - s) / 2, top + u, s);
+    }
+}
+
+impl View {
+    /// Sets where the HUD goes. A frozen frame under the modal is redrawn.
+    pub fn set_hud(&mut self, layout: Layout) {
+        self.layout = layout;
+        self.frozen = None;
+    }
+
+    pub fn hud(&self) -> Layout {
+        self.layout
+    }
+
+    /// The whole frame in the bar layout: the picture in the top rows, the
+    /// bar under it. False, and nothing drawn, when the frame is too low.
+    pub(crate) fn draw_barred(&self, canvas: &mut Canvas, sc: &Scene) -> bool {
+        let (w, h) = (canvas.width, canvas.height);
+        let Some(vh) = viewport(h) else { return false };
+        if w < 8 || canvas.pixels.len() < w * h {
+            return false;
+        }
+        let unit = h / 200;
+        let mut cam = self.camera(sc);
+        cam.unit = Some(unit.max(1));
+        let mut top = Canvas {
+            width: w,
+            height: vh,
+            pixels: &mut canvas.pixels[..w * vh],
+        };
+        render(sc, &cam, &self.assets, self.clock, &mut top);
+        let eye = (cam.x, cam.y);
+        hud::corners(&mut top, &self.assets, sc, cam.angle, eye, unit.max(1));
+        draw(canvas, &self.assets, sc, vh as i32, unit.max(1), self.clock);
+        true
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_bar_takes_16_percent_and_never_a_low_frame() {
+        assert_eq!(viewport(400), Some(336));
+        assert_eq!(viewport(200), Some(168));
+        assert_eq!(viewport(64), None, "no room for both");
+    }
+
+    #[test]
+    fn long_status_lines_join_and_say_they_are_cut() {
+        let s: Vec<String> = ["abcdef", "gh", "ij"].map(String::from).to_vec();
+        assert_eq!(status_rows(&s, 2, 6), ["abcdef", "gh  ij"]);
+        assert_eq!(status_rows(&s, 2, 5), ["abcd>", "gh  >"]);
+        assert_eq!(status_rows(&s, 1, 40), ["abcdef  gh  ij"]);
+        assert!(status_rows(&[], 2, 40).is_empty());
+    }
+}

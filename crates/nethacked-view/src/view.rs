@@ -5,6 +5,7 @@
 //! pixels on every machine.
 
 use crate::assets::Assets;
+use crate::bar::Layout;
 use crate::effects::{self, Queue};
 use crate::hud;
 use crate::modal::{self, Modal};
@@ -65,7 +66,7 @@ struct DoorGlide {
 }
 
 pub struct View {
-    assets: Assets,
+    pub(crate) assets: Assets,
     scene: Option<Scene>,
     pending: Option<Scene>,
     queue: Queue,
@@ -78,12 +79,14 @@ pub struct View {
     hero_path: VecDeque<(f32, f32)>,
     creatures: Vec<CreatureGlide>,
     doors: Vec<DoorGlide>,
-    clock: u32,
+    pub(crate) clock: u32,
     pal: [[u8; 3]; 256],
     /// The inventory modal, when open, and the frozen frame under it. The
     /// modal's own methods live in `modal.rs`.
     pub(crate) modal: Option<Modal>,
     pub(crate) frozen: Option<Frozen>,
+    /// Where the HUD goes; its methods live in `bar.rs`.
+    pub(crate) layout: Layout,
 }
 
 /// The frame the modal opened over: the world does not move under the panel.
@@ -115,6 +118,7 @@ impl View {
             pal,
             modal: None,
             frozen: None,
+            layout: Layout::default(),
         }
     }
 
@@ -348,7 +352,7 @@ impl View {
             || !self.doors.is_empty()
     }
 
-    fn camera(&self, sc: &Scene) -> Camera {
+    pub(crate) fn camera(&self, sc: &Scene) -> Camera {
         let mut cam = Camera::at(sc, self.facing);
         cam.x = self.hero.0.value();
         cam.y = self.hero.1.value();
@@ -381,6 +385,9 @@ impl View {
             canvas.pixels.fill(0);
             return;
         };
+        if hud && self.layout == Layout::Bar && self.draw_barred(canvas, sc) {
+            return;
+        }
         let cam = self.camera(sc);
         render(sc, &cam, &self.assets, self.clock, canvas);
         if hud && canvas.pixels.len() >= canvas.width * canvas.height {

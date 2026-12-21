@@ -206,13 +206,27 @@ fn arrow(p: &mut Pen, at: (i32, i32), size: f32, angle: f32) {
     }
 }
 
+/// The compass and the map, in the picture's top corners: both layouts have
+/// them.
+pub(crate) fn corners(
+    canvas: &mut Canvas,
+    a: &Assets,
+    sc: &Scene,
+    angle: f32,
+    pos: (f32, f32),
+    unit: usize,
+) {
+    let mut p = Pen { c: canvas, a, unit };
+    compass(&mut p, angle);
+    minimap(&mut p, sc, angle, pos);
+}
+
 /// Draws the HUD of `scene` over the picture. `angle` and `pos` are the
 /// eye's, as the view shows it now.
 pub fn draw(canvas: &mut Canvas, a: &Assets, sc: &Scene, angle: f32, pos: (f32, f32)) {
     let unit = (canvas.height / 200).max(1);
+    corners(canvas, a, sc, angle, pos, unit);
     let mut p = Pen { c: canvas, a, unit };
-    compass(&mut p, angle);
-    minimap(&mut p, sc, angle, pos);
     if let Some(v) = &sc.hud.vitals {
         let u = unit as i32;
         let y = p.c.height as i32 - 12 * u;

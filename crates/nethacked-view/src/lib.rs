@@ -10,6 +10,7 @@
 mod art;
 pub mod art_proc;
 mod assets;
+mod bar;
 mod billboards;
 mod effects;
 pub mod font;
@@ -27,10 +28,12 @@ pub mod sketch;
 mod sprites;
 mod states;
 pub mod texture;
+mod trim;
 mod tween;
 mod view;
 
 pub use assets::Assets;
+pub use bar::{viewport, Layout};
 pub use manifest::{ScaleSettings, DEFAULT_SCALES};
 pub use render::{render, Camera, Canvas, Fx, HALF_FOV};
 pub use view::{Rel, View};

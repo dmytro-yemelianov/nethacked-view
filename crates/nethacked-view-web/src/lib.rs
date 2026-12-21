@@ -2,7 +2,7 @@
 //! and its palette out. The page scales the picture and draws the text.
 
 use nethacked_scene::{Dir8, Scene};
-use nethacked_view::{Assets, Canvas, Rel, View};
+use nethacked_view::{Assets, Canvas, Layout, Rel, View};
 use wasm_bindgen::prelude::*;
 
 #[wasm_bindgen]
@@ -103,6 +103,12 @@ impl ViewPage {
     /// Turns by eighths of a turn (positive: clockwise). No game time.
     pub fn turn(&mut self, eighths: i32) {
         self.view.turn(eighths);
+    }
+
+    /// Where the HUD goes: `overlay` or `bar`.
+    pub fn set_hud(&mut self, name: &str) -> Result<(), String> {
+        self.view.set_hud(Layout::named(name)?);
+        Ok(())
     }
 
     /// Opens the inventory modal, or closes it.

@@ -160,8 +160,8 @@ struct Layout {
 
 /// The main hand sits in the gap between the HUD's two bottom panels, its
 /// item rising from behind it; the shield stands at the left.
-fn layout(w: usize, h: usize) -> Layout {
-    let u = (h / 200).max(1) as i32;
+fn layout(w: usize, h: usize, unit: Option<usize>) -> Layout {
+    let u = unit.unwrap_or((h / 200).max(1)) as i32;
     let side = 128 * u;
     let cell = (side / 64).max(1);
     Layout {
@@ -248,9 +248,9 @@ fn holds(c: &mut Canvas, a: &Assets, look: &Look, cx: i32, bottom: i32, side: i3
 /// does not know of them. The main hand is always there; what it holds
 /// stands behind its fingers, the thumb over it. The off hand shows only
 /// with `hands.off`.
-pub fn draw(c: &mut Canvas, a: &Assets, hands: Option<&Hands>) {
+pub fn draw(c: &mut Canvas, a: &Assets, hands: Option<&Hands>, unit: Option<usize>) {
     let Some(hands) = hands else { return };
-    let l = layout(c.width, c.height);
+    let l = layout(c.width, c.height, unit);
     let st = style(hands.gloves.as_ref());
     if let Some(item) = &hands.main {
         holds(c, a, item, l.fx + 12 * l.cell, l.grip, l.side);

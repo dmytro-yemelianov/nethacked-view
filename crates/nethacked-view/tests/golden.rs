@@ -4,12 +4,74 @@
 mod common;
 use common::*;
 use nethacked_scene::Dir8;
-use nethacked_view::{Assets, Canvas};
+use nethacked_view::{Assets, Canvas, Layout, View};
 
 fn fnv(px: &[u8]) -> u64 {
     px.iter().fold(0xcbf2_9ce4_8422_2325u64, |h, &b| {
         (h ^ b as u64).wrapping_mul(0x100_0000_01b3)
     })
+}
+
+/// A whole frame of the view, HUD and all.
+fn framed(name: &str, layout: Layout, modal: bool, w: usize, h: usize) -> Vec<u8> {
+    let mut view = View::new(Assets::builtin());
+    view.take(fixture(name)).unwrap();
+    view.set_hud(layout);
+    if modal {
+        view.inventory_toggle();
+    }
+    let mut px = vec![0u8; w * h];
+    view.render(&mut Canvas {
+        width: w,
+        height: h,
+        pixels: &mut px,
+    });
+    px
+}
+
+/// The bar layout: three fixtures and the modal over it, at both sizes.
+fn bar_lines() -> Vec<String> {
+    let mut lines = Vec::new();
+    for (name, modal) in [
+        ("lit_room", false),
+        ("shop", false),
+        ("hands", false),
+        ("inventory", true),
+    ] {
+        for (w, h) in [(320, 200), (640, 400)] {
+            let px = framed(name, Layout::Bar, modal, w, h);
+            lines.push(format!("bar {name} {h} {:016x}", fnv(&px)));
+        }
+    }
+    lines
+}
+
+/// The bar leaves the picture alone: the frame's top rows are the world as
+/// it renders at the viewport's own size. The compass and the map are masked
+/// by their boxes (hud.rs), which differ by design.
+#[test]
+fn the_picture_over_the_bar_is_the_world_at_that_size() {
+    for name in ["lit_room", "shop"] {
+        let (w, h) = (640usize, 400usize);
+        let vh = nethacked_view::viewport(h).unwrap();
+        let bar = framed(name, Layout::Bar, false, w, h);
+        let mut view = View::new(Assets::builtin());
+        view.take(fixture(name)).unwrap();
+        let mut world = vec![0u8; w * vh];
+        view.render_world(&mut Canvas {
+            width: w,
+            height: vh,
+            pixels: &mut world,
+        });
+        let hud = |x: usize, y: usize| {
+            (y < 26 && (w / 3..=w * 2 / 3).contains(&x)) || (y < 136 && x >= w - 136)
+        };
+        for y in 0..vh {
+            for x in (0..w).filter(|&x| !hud(x, y)) {
+                assert_eq!(bar[y * w + x], world[y * w + x], "{name} at {x}, {y}");
+            }
+        }
+    }
 }
 
 #[test]
@@ -47,6 +109,7 @@ fn fixtures_match_their_golden_hashes() {
         );
         lines.push(format!("inventory modal {sel} {:016x}", fnv(&px)));
     }
+    lines.extend(bar_lines());
     let got = lines.join("\n") + "\n";
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/goldens.txt");
     if std::env::var_os("UPDATE_GOLDENS").is_some() {

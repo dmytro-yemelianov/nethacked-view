@@ -80,9 +80,11 @@ CI is green on `origin/main` (`5665349`), and the page is live at
 
 ### Next
 
-- **W7** (`docs/cards/W7.md`): an optional status-bar layout like Doom's
-  and Heretic's, a prototype beside the overlay HUD; its report feeds a
-  contract 3 (the fields a bar wants and the scene lacks).
+- **W7** (`docs/cards/W7.md`, `docs/reports/W7.md`): the status-bar layout
+  is built on `feat/w7-bar`, opt-in beside the overlay. The owner decides
+  whether it becomes the default.
+- **Contract 3**: conditions, hunger and burden as fields first; the report
+  of W7 has the whole list with C's names.
 - Art, later (the owner, 2026-12-21): first-person item sprites (hand and
   weapon in one image); the inventory icons; the sword's and the
   shield's art.
