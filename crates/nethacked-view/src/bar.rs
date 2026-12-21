@@ -8,6 +8,7 @@ use crate::assets::Assets;
 use crate::hud::{self, Pen};
 use crate::modal::picture;
 use crate::palette::{RAMP_BLUE, RAMP_RED, RAMP_SLATE, RAMP_TAN};
+use crate::portrait;
 use crate::render::{render, Canvas};
 use crate::texture;
 use crate::trim;
@@ -37,7 +38,7 @@ impl Layout {
 
 /// The bar's height in units: 32 of 200.
 const ROWS: usize = 32;
-/// The middle panel's width in units: the item in the main hand.
+/// The middle panel's width in units: the hero's face.
 const MIDDLE: i32 = 32;
 /// The stone between two panels, in units: a gem sits on it.
 const GAP: i32 = 4;
@@ -162,9 +163,15 @@ fn draw(canvas: &mut Canvas, a: &Assets, sc: &Scene, y0: i32, unit: usize, time:
         gauges(&mut p, v, left + 3 * u, ty, side - 6 * u, step);
         numbers(&mut p, v, rx + 4 * u, ty, step);
     }
+    let s = ph - 2 * u;
+    if let Some(face) = &sc.hero.face {
+        let hp = sc.hud.vitals.as_ref().map(|v| (v.hp, v.hp_max));
+        portrait::draw(&mut p, face, hp, (mx + u, top + u, mw - 2 * u, s));
+        return;
+    }
+    // A game that sends no face: the item in the main hand.
     let held = sc.hero.hands.as_ref().and_then(|h| h.main.as_ref());
     if let Some(look) = held {
-        let s = ph - 2 * u;
         picture(&mut p, look, mx + (mw - s) / 2, top + u, s);
     }
 }

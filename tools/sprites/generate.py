@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nhdata import DEFAULT_DATA, DEFAULT_SRC, write_rows  # noqa: E402
+from heroes import HERO_EYES, hero_keys  # noqa: E402
 from manifest import build_manifest  # noqa: E402
 from prompts import FURNITURE_DESCRIPTIONS, PromptBuilder  # noqa: E402
 
@@ -69,6 +70,8 @@ def slug_for(key):
 def mode_for(key):
     if key in FURNITURE_DESCRIPTIONS:
         return "sprite"
+    if key.startswith("hero:"):
+        return "portrait"
     return "texture" if key.startswith("tex:") else "sprite"
 
 
@@ -248,6 +251,8 @@ def ensure_art_bin():
 
 def post_process(bin_path, key, raw_path, out_path):
     cmd = [str(bin_path), "--mode", mode_for(key), "--size", "64", str(raw_path), "--out", str(out_path)]
+    if key in HERO_EYES:
+        cmd += ["--eyes", str(HERO_EYES[key])]
     res = subprocess.run(cmd, capture_output=True, text=True, check=False)
     if res.returncode != 0:
         raise RuntimeError(f"nethacked-view-art failed for {key}: {res.stderr.strip()}")
@@ -267,6 +272,7 @@ def parse_args(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--backend", choices=["gemini", "mflux"], default="gemini")
     p.add_argument("--pilot", action="store_true", help="generate the fixed 12-image pilot set")
+    p.add_argument("--heroes", action="store_true", help="every hero's portrait, all 54")
     p.add_argument("--keys", nargs="+", help="explicit look or texture keys to generate")
     p.add_argument("--max-images", type=int, help="required cap for any run other than --pilot")
     p.add_argument("--model", help=f"model name (default {DEFAULT_MODEL} / {DEFAULT_MFLUX_MODEL})")
@@ -277,6 +283,7 @@ def parse_args(argv=None):
     p.add_argument("--lora-path", help="optional local or Hugging Face LoRA path for mflux")
     p.add_argument("--lora-scale", type=float, default=1.0, help="LoRA scale for mflux")
     p.add_argument("--force", action="store_true", help="regenerate images that already exist")
+    p.add_argument("--reprocess", action="store_true", help="redo the images from the kept raw files")
     p.add_argument("--dry-run", action="store_true", help="validate prompts and print estimate only")
     p.add_argument("--data", default=DEFAULT_DATA, help="NetHackED data/nethack-5.0 directory")
     p.add_argument("--nethack-src", default=DEFAULT_SRC, help="NetHack 5.0 C source directory")
@@ -286,8 +293,10 @@ def parse_args(argv=None):
 def resolve_keys(args):
     if args.pilot:
         return list(PILOT_KEYS)
+    if args.heroes:
+        args.keys = hero_keys()
     if not args.keys:
-        raise SystemExit("error: specify --pilot or --keys KEY...")
+        raise SystemExit("error: specify --pilot, --heroes or --keys KEY...")
     if args.max_images is None:
         raise SystemExit("error: --max-images N is required for any run other than --pilot")
     if len(args.keys) > args.max_images:
@@ -304,6 +313,8 @@ def ledger_model_name(args, model):
 
 
 def generate_one(args, model, key, prompt, raw_path, api_key):
+    if args.reprocess:
+        return raw_path.read_bytes()
     if args.backend == "mflux":
         seed = seed_for(key, args.seed)
         call_mflux(model, prompt, raw_path, args, seed)
@@ -324,7 +335,7 @@ def main(argv=None):
 
     ledger = load_ledger()
     done_keys = {r["key"] for r in ledger if (ROOT / r["file"]).exists()}
-    todo = keys if args.force else [k for k in keys if k not in done_keys]
+    todo = keys if args.force or args.reprocess else [k for k in keys if k not in done_keys]
 
     if args.backend == "mflux":
         print(
@@ -342,7 +353,8 @@ def main(argv=None):
             print(f"  - {k} -> assets/art/{slug_for(k)}.png [{mode_for(k)}]")
         return 0
 
-    api_key = read_api_key() if args.backend == "gemini" else None
+    gemini = args.backend == "gemini" and not args.reprocess
+    api_key = read_api_key() if gemini else None
     bin_path = ensure_art_bin()
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     ART_DIR.mkdir(parents=True, exist_ok=True)
@@ -367,6 +379,12 @@ def main(argv=None):
             "raw_bytes": len(img_bytes),
             "out_bytes": out_path.stat().st_size,
         }
+        if args.reprocess:
+            # The image is the old one: so are its prompt, model and date.
+            made = next(r for r in ledger if r["key"] == key)
+            if made["raw_sha256"] != row["raw_sha256"]:
+                raise SystemExit(f"error: {raw_path} is not the image the ledger has for {key}")
+            row.update({k: made[k] for k in ("model", "date", "prompt")})
         row.update(metrics)
         ledger = upsert_ledger_row(ledger, row)
         save_ledger(ledger)

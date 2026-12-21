@@ -2,6 +2,654 @@
 # One [[art]] row per generated image: key, file, model, date, prompt, raw_sha256, metrics.
 
 [[art]]
+key = "hero:archeologist:dwarf"
+file = "assets/art/hero-archeologist-dwarf.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a stocky dwarf with a broad nose and a weathered face with a thick braided beard: a archeologist in a battered brown fedora hat and a leather jacket.\n\nHead and shoulders portrait, hands out of frame, collar plain, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "d80af350a4af14993272b4ac46320faff07f6625309ebcf37daf62a42fc0f8d9"
+raw_size = "512x512"
+raw_bytes = 280151
+out_bytes = 7386
+palette_colors = 57
+
+[[art]]
+key = "hero:archeologist:dwarf#f"
+file = "assets/art/hero-archeologist-dwarf.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a stocky dwarf with a broad nose and a weathered face: a archeologist in a battered brown fedora hat and a leather jacket.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "73414985ad0f4666415e9f02fb18f0f076e8bf217fc8e9e9aee628976d97e41e"
+raw_size = "512x512"
+raw_bytes = 312243
+out_bytes = 7498
+palette_colors = 54
+
+[[art]]
+key = "hero:archeologist:gnome"
+file = "assets/art/hero-archeologist-gnome.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a small gnome with a big round nose and large ears: a archeologist in a battered brown fedora hat and a leather jacket.\n\nHead and shoulders portrait, hands out of frame, collar plain, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "035cbf114cd35f6e206f95f28ba45929e7e583529a72c333ffe134c0b328919b"
+raw_size = "512x512"
+raw_bytes = 259705
+out_bytes = 6571
+palette_colors = 55
+
+[[art]]
+key = "hero:archeologist:gnome#f"
+file = "assets/art/hero-archeologist-gnome.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a small gnome with a big round nose and large ears: a archeologist in a battered brown fedora hat and a leather jacket.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "96bc578709527833d19188e89de183d920d2ac8e08a1690eb152332c39349894"
+raw_size = "512x512"
+raw_bytes = 285570
+out_bytes = 7299
+palette_colors = 72
+
+[[art]]
+key = "hero:archeologist:human"
+file = "assets/art/hero-archeologist-human.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a human: a archeologist in a battered brown fedora hat and a leather jacket.\n\nHead and shoulders portrait, hands out of frame, collar plain, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "3a4b5b299549abe5b8d05706af1aaaac8f161bf1f314929b49f2a337bb111c46"
+raw_size = "512x512"
+raw_bytes = 251765
+out_bytes = 6162
+palette_colors = 46
+
+[[art]]
+key = "hero:archeologist:human#f"
+file = "assets/art/hero-archeologist-human.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a human: a archeologist in a battered brown fedora hat and a leather jacket.\n\nHead and shoulders portrait, hands out of frame, collar plain, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "4e29b94b4716b4e5e560633fe93fbf93d49319db7996fb217647cae17dd8285a"
+raw_size = "512x512"
+raw_bytes = 276144
+out_bytes = 7021
+palette_colors = 51
+
+[[art]]
+key = "hero:barbarian:human"
+file = "assets/art/hero-barbarian-human.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a human: a barbarian with wild long hair, a scarred face and a fur collar over ring mail.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "63cde075ebd767b48b9ecb7abc4c6e2960b45ae9faf10929d86539fa3d0b881a"
+raw_size = "512x512"
+raw_bytes = 336015
+out_bytes = 8227
+palette_colors = 61
+
+[[art]]
+key = "hero:barbarian:human#f"
+file = "assets/art/hero-barbarian-human.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a human: a barbarian with wild long hair, a scarred face and a fur collar over ring mail.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "b72a299c6c2dd682eed8c3f097eb2ff84a8363bb55a2647b3f54a955f4b29829"
+raw_size = "512x512"
+raw_bytes = 323227
+out_bytes = 8035
+palette_colors = 66
+
+[[art]]
+key = "hero:barbarian:orc"
+file = "assets/art/hero-barbarian-orc.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a green-skinned orc with lower tusks and a heavy brow: a barbarian with wild long hair, a scarred face and a fur collar over ring mail.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "729c05af40033bc3ef30931e1f8ad769f7a1c16cf7b84b0293a6170d1448c6dc"
+raw_size = "512x512"
+raw_bytes = 363642
+out_bytes = 8645
+palette_colors = 91
+
+[[art]]
+key = "hero:barbarian:orc#f"
+file = "assets/art/hero-barbarian-orc.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a green-skinned orc with lower tusks and a heavy brow: a barbarian with wild long hair, a scarred face and a fur collar over ring mail.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "d07edb9881fff89a3039918cc5d6075aff5917249a480302a43cb5863af461df"
+raw_size = "512x512"
+raw_bytes = 311003
+out_bytes = 7704
+palette_colors = 96
+
+[[art]]
+key = "hero:caveman:dwarf"
+file = "assets/art/hero-caveman-dwarf.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a stocky dwarf with a broad nose and a weathered face with a thick braided beard: a stone age cave dweller with matted hair, face paint and a rough animal hide.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "349a8eac5bdc4a75379a5c4c234558b999a15f41c15dd20fdaa4daaddfa1b54f"
+raw_size = "512x512"
+raw_bytes = 297960
+out_bytes = 7665
+palette_colors = 53
+
+[[art]]
+key = "hero:caveman:dwarf#f"
+file = "assets/art/hero-caveman-dwarf.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a stocky dwarf with a broad nose and a weathered face: a stone age cave dweller with matted hair, face paint and a rough animal hide.\n\nHead and shoulders portrait, hands out of frame, collar plain, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "1cba74d7de58d0431e6a37c2df22da1ff3864471e3f8f666af4be49cb5396725"
+raw_size = "512x512"
+raw_bytes = 303607
+out_bytes = 7936
+palette_colors = 55
+
+[[art]]
+key = "hero:caveman:gnome"
+file = "assets/art/hero-caveman-gnome.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a small gnome with a big round nose and large ears: a stone age cave dweller with matted hair, face paint and a rough animal hide.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "cc2fdf1eca32a8d189a6ccec87e725dc215a9fbf19f806b5e9b3bbff133a50ba"
+raw_size = "512x512"
+raw_bytes = 264825
+out_bytes = 7264
+palette_colors = 63
+
+[[art]]
+key = "hero:caveman:gnome#f"
+file = "assets/art/hero-caveman-gnome.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a small gnome with a big round nose and large ears: a stone age cave dweller with matted hair, face paint and a rough animal hide.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "54fcca1961b9f0782e961cdb80bc6ed25ed352c8a05cf18a0f24e8869db76f12"
+raw_size = "512x512"
+raw_bytes = 264386
+out_bytes = 6997
+palette_colors = 48
+
+[[art]]
+key = "hero:caveman:human"
+file = "assets/art/hero-caveman-human.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a human: a stone age cave dweller with matted hair, face paint and a rough animal hide.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "e7f3df58beeceff259cec3b7fe620cb53e870cb45e31e722bf3ec240e501016a"
+raw_size = "512x512"
+raw_bytes = 273347
+out_bytes = 7302
+palette_colors = 48
+
+[[art]]
+key = "hero:caveman:human#f"
+file = "assets/art/hero-caveman-human.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a human: a stone age cave dweller with matted hair, face paint and a rough animal hide.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "ef98f90d2518cee6d5af854ab40f6c4a8ccfc864f3695a356ad2c30829f7e138"
+raw_size = "512x512"
+raw_bytes = 318438
+out_bytes = 8135
+palette_colors = 60
+
+[[art]]
+key = "hero:healer:gnome"
+file = "assets/art/hero-healer-gnome.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a small gnome with a big round nose and large ears: a healer in a white hooded robe with a plain serene face and a stethoscope round the neck.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "52c8a3d8e24f4ee06e89f8590fc33ce83fd806c10a823d4b0bc49140227f3e3e"
+raw_size = "512x512"
+raw_bytes = 275595
+out_bytes = 8204
+palette_colors = 51
+
+[[art]]
+key = "hero:healer:gnome#f"
+file = "assets/art/hero-healer-gnome.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a small gnome with a big round nose and large ears: a healer in a white hooded robe with a plain serene face and a stethoscope round the neck.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "8a36d820506c64207a2ccf3f086ae815cac62a36f01f7144df4a044cbe14b04d"
+raw_size = "512x512"
+raw_bytes = 287781
+out_bytes = 8813
+palette_colors = 64
+
+[[art]]
+key = "hero:healer:human"
+file = "assets/art/hero-healer-human.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a human: a healer in a white hooded robe with a plain serene face and a stethoscope round the neck.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "efb923839852e01e2044f0f811060d4f25aa9639aaf52c3e95c7db86f1a28ecd"
+raw_size = "512x512"
+raw_bytes = 256028
+out_bytes = 7718
+palette_colors = 49
+
+[[art]]
+key = "hero:healer:human#f"
+file = "assets/art/hero-healer-human.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a human: a healer in a white hooded robe with a plain serene face and a stethoscope round the neck.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "1af22db2fc1bd0f4a97c3d392ab5e0388c872d0b9c00587ac486dfe76c0de6a2"
+raw_size = "512x512"
+raw_bytes = 271306
+out_bytes = 7552
+palette_colors = 51
+
+[[art]]
+key = "hero:knight:human"
+file = "assets/art/hero-knight-human.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a human: a noble knight in polished steel plate with an open visor helmet.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "46572fd5f7da0e9901967d91f1655ff30838edea0da95245b93ac6cb07e10d9c"
+raw_size = "512x512"
+raw_bytes = 283901
+out_bytes = 7889
+palette_colors = 70
+
+[[art]]
+key = "hero:knight:human#f"
+file = "assets/art/hero-knight-human.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a human: a noble knight in polished steel plate with an open visor helmet.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "6092a9c7b29e25d532637b8b25cbcd8d16748c5a29f11c74641fddb0ff7d3e21"
+raw_size = "512x512"
+raw_bytes = 283828
+out_bytes = 8038
+palette_colors = 48
+
+[[art]]
+key = "hero:monk:human"
+file = "assets/art/hero-monk-human.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a human: a martial arts monk with a shaved head and an orange cloth robe.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "523944027d057585fbd76f186f1f89ed68a821e9b01fcec0a4241b3f60011440"
+raw_size = "512x512"
+raw_bytes = 214063
+out_bytes = 5685
+palette_colors = 45
+
+[[art]]
+key = "hero:monk:human#f"
+file = "assets/art/hero-monk-human.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a human: a martial arts monk with a shaved head and an orange cloth robe.\n\nHead and shoulders portrait, hands out of frame, collar plain, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "b6c4f9f8275915256c001cbf44321162ac2f03ed5dddb8a3022b7812ab4be60f"
+raw_size = "512x512"
+raw_bytes = 235117
+out_bytes = 6172
+palette_colors = 51
+
+[[art]]
+key = "hero:priest:elf"
+file = "assets/art/hero-priest-elf.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a slender elf with long pointed ears: a temple priest in a white and gold hooded vestment with a silver pendant.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "385d70428fac4eefe0e7e828a5562d3a414b798a070701ac3417baf2fe7db7cc"
+raw_size = "512x512"
+raw_bytes = 331650
+out_bytes = 8399
+palette_colors = 86
+
+[[art]]
+key = "hero:priest:elf#f"
+file = "assets/art/hero-priest-elf.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a slender elf with long pointed ears: a temple priest in a white and gold hooded vestment with a silver pendant.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "f3e396f5ab337c8a563209e5d772dfc9204ba10f1555ebbdc4aa02be0a5796b9"
+raw_size = "512x512"
+raw_bytes = 317430
+out_bytes = 8458
+palette_colors = 63
+
+[[art]]
+key = "hero:priest:human"
+file = "assets/art/hero-priest-human.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a human: a temple priest in a white and gold hooded vestment with a silver pendant.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "344052013ee33052faf0992eecb5fcc13efec5ff093e37146de180b35840c3e3"
+raw_size = "512x512"
+raw_bytes = 288657
+out_bytes = 8340
+palette_colors = 58
+
+[[art]]
+key = "hero:priest:human#f"
+file = "assets/art/hero-priest-human.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a human: a temple priest in a white and gold hooded vestment with a silver pendant.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "bed32e877c73396fcc4f02a017d781f7aedf717df638f48864583203c2c37afb"
+raw_size = "512x512"
+raw_bytes = 311201
+out_bytes = 8197
+palette_colors = 68
+
+[[art]]
+key = "hero:ranger:elf"
+file = "assets/art/hero-ranger-elf.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a slender elf with long pointed ears: a ranger in a green hooded cloak with a quiver strap across the chest.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "d6e02299900974e28337c8fca0e09305287d08de4eff765e745693d4907c6bce"
+raw_size = "512x512"
+raw_bytes = 262098
+out_bytes = 6748
+palette_colors = 62
+
+[[art]]
+key = "hero:ranger:elf#f"
+file = "assets/art/hero-ranger-elf.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a slender elf with long pointed ears: a ranger in a green hooded cloak with a quiver strap across the chest.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "4f93ba4aea5bc590f730dd97c21d7442c401728cefc8221bf3e8d516b79d2770"
+raw_size = "512x512"
+raw_bytes = 264474
+out_bytes = 6535
+palette_colors = 65
+
+[[art]]
+key = "hero:ranger:gnome"
+file = "assets/art/hero-ranger-gnome.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a small gnome with a big round nose and large ears: a ranger in a green hooded cloak with a quiver strap across the chest.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "2eba04e2181d38a4b048a887b68b4fd3454a99015efc2a998cf37bdb0d36fd6a"
+raw_size = "512x512"
+raw_bytes = 283143
+out_bytes = 7271
+palette_colors = 57
+
+[[art]]
+key = "hero:ranger:gnome#f"
+file = "assets/art/hero-ranger-gnome.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a small gnome with a big round nose and large ears: a ranger in a green hooded cloak with a quiver strap across the chest.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "2c4abe8ad62d1f6967e227c9c85ff353dc52aec920208f5ab1e24a6e97926c8d"
+raw_size = "512x512"
+raw_bytes = 280815
+out_bytes = 7498
+palette_colors = 74
+
+[[art]]
+key = "hero:ranger:human"
+file = "assets/art/hero-ranger-human.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a human: a ranger in a green hooded cloak with a quiver strap across the chest.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "8c1ea67e68be56a30df4fc311362589277da16f13ebdfb5e7ed568f42806735c"
+raw_size = "512x512"
+raw_bytes = 276690
+out_bytes = 6784
+palette_colors = 58
+
+[[art]]
+key = "hero:ranger:human#f"
+file = "assets/art/hero-ranger-human.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a human: a ranger in a green hooded cloak with a quiver strap across the chest.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "4af2f38396f58a796360e304be651ba24d07c5939dff4d12c52156894cee1337"
+raw_size = "512x512"
+raw_bytes = 262539
+out_bytes = 7254
+palette_colors = 74
+
+[[art]]
+key = "hero:ranger:orc"
+file = "assets/art/hero-ranger-orc.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a green-skinned orc with lower tusks and a heavy brow: a ranger in a green hooded cloak with a quiver strap across the chest.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "113e29b5f919372641de6dd067b259196f343dc29471c31929ec38febe066daf"
+raw_size = "512x512"
+raw_bytes = 288499
+out_bytes = 6781
+palette_colors = 67
+
+[[art]]
+key = "hero:ranger:orc#f"
+file = "assets/art/hero-ranger-orc.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a green-skinned orc with lower tusks and a heavy brow: a ranger in a green hooded cloak with a quiver strap across the chest.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "7c649bbdaed78fab63760f54c14f5b775a05af71ad717e2dc3da772f7fdacf58"
+raw_size = "512x512"
+raw_bytes = 279096
+out_bytes = 7090
+palette_colors = 79
+
+[[art]]
+key = "hero:rogue:human"
+file = "assets/art/hero-rogue-human.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a human: a rogue in a dark leather hood with a sly narrow look.\n\nHead and shoulders portrait, hands out of frame, collar plain, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "836079e61f12b8dd80088f7b0b2de36e21e9beb70f52599cdfc24d327e3e46bf"
+raw_size = "512x512"
+raw_bytes = 271459
+out_bytes = 7393
+palette_colors = 38
+
+[[art]]
+key = "hero:rogue:human#f"
+file = "assets/art/hero-rogue-human.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a human: a rogue in a dark leather hood with a sly narrow look.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "2fc78c758b106e9d532426e4f5393bb8fd0e5fc45bf30063f5b8fa158b8da524"
+raw_size = "512x512"
+raw_bytes = 275196
+out_bytes = 7270
+palette_colors = 70
+
+[[art]]
+key = "hero:rogue:orc"
+file = "assets/art/hero-rogue-orc.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a green-skinned orc with lower tusks and a heavy brow: a rogue in a dark leather hood with a sly narrow look.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "41829bc587d51b1234b105af4d3f2e55a5756b84a2388c6dc3d41cc5fb5d9e8d"
+raw_size = "512x512"
+raw_bytes = 302463
+out_bytes = 8158
+palette_colors = 93
+
+[[art]]
+key = "hero:rogue:orc#f"
+file = "assets/art/hero-rogue-orc.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a green-skinned orc with lower tusks and a heavy brow: a rogue in a dark leather hood with a sly narrow look.\n\nHead and shoulders portrait, hands out of frame, collar plain, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "af01ccd81f5c880693f8a0ddf038b9d8bc1c745d229102a1a144d939667d84d7"
+raw_size = "512x512"
+raw_bytes = 265137
+out_bytes = 7639
+palette_colors = 76
+
+[[art]]
+key = "hero:samurai:human"
+file = "assets/art/hero-samurai-human.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a human: a samurai in a horned lacquered kabuto helmet and red laced armor.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "fc80b9850c22505ee0550d89ee2f2a71fcab276f70f912ede7f77b9a840194f4"
+raw_size = "512x512"
+raw_bytes = 295030
+out_bytes = 7950
+palette_colors = 96
+
+[[art]]
+key = "hero:samurai:human#f"
+file = "assets/art/hero-samurai-human.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a human: a samurai in a horned lacquered kabuto helmet and red laced armor.\n\nHead and shoulders portrait, hands out of frame, collar plain, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "0bf57b399ae65435558e9155aa231a565b229f97caf3c20c6c8fb3b21010b9fd"
+raw_size = "512x512"
+raw_bytes = 305447
+out_bytes = 7761
+palette_colors = 71
+
+[[art]]
+key = "hero:tourist:human"
+file = "assets/art/hero-tourist-human.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a human: a tourist in a loud flowered shirt and a straw sun hat with a camera strap.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "9627d9580260c8f26c4d9deb31c3c64cfe957848b07f2b720b2ce43b09d31d07"
+raw_size = "512x512"
+raw_bytes = 392757
+out_bytes = 8457
+palette_colors = 105
+
+[[art]]
+key = "hero:tourist:human#f"
+file = "assets/art/hero-tourist-human.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a human: a tourist in a loud flowered shirt and a straw sun hat with a camera strap.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "7190558e71125ce2d6008afbc704df48c00253e55250fd47cf4161050ee5a36d"
+raw_size = "512x512"
+raw_bytes = 359793
+out_bytes = 8506
+palette_colors = 74
+
+[[art]]
+key = "hero:valkyrie:dwarf#f"
+file = "assets/art/hero-valkyrie-dwarf.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a stocky dwarf with a broad nose and a weathered face: a norse shield maiden with braided blonde hair and a winged steel helmet.\n\nHead and shoulders portrait, hands out of frame, collar plain, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "8f8aba839aaa91f322df866cc56485cdac64099f6745022b22cd6ed503aff7ad"
+raw_size = "512x512"
+raw_bytes = 328671
+out_bytes = 8746
+palette_colors = 83
+
+[[art]]
+key = "hero:valkyrie:human#f"
+file = "assets/art/hero-valkyrie-human.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a human: a norse shield maiden with braided blonde hair and a winged steel helmet.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "aabfd88fcf229ed674f93974fb79f855684513a1add048b2de302d78908c0995"
+raw_size = "512x512"
+raw_bytes = 345708
+out_bytes = 9289
+palette_colors = 67
+
+[[art]]
+key = "hero:wizard:elf"
+file = "assets/art/hero-wizard-elf.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a slender elf with long pointed ears: a wizard in a tall pointed blue hat with stars and a blue robe.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "19a7965cea89f9a15c93058b8ec835dbde91e3c3c494c38cb469c6558b7f5d51"
+raw_size = "512x512"
+raw_bytes = 243634
+out_bytes = 6534
+palette_colors = 57
+
+[[art]]
+key = "hero:wizard:elf#f"
+file = "assets/art/hero-wizard-elf.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a slender elf with long pointed ears: a wizard in a tall pointed blue hat with stars and a blue robe.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "9318cf3066a3fbcb5ccacc33ff88e2d44e0ae48cfe14f0bef62a4c9b5193c57d"
+raw_size = "512x512"
+raw_bytes = 293335
+out_bytes = 7581
+palette_colors = 80
+
+[[art]]
+key = "hero:wizard:gnome"
+file = "assets/art/hero-wizard-gnome.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a small gnome with a big round nose and large ears: a wizard in a tall pointed blue hat with stars and a blue robe.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "cec070d3946778e0596b20ffdd634b0f127dc09b1eb8a80a692c67e1029c7001"
+raw_size = "512x512"
+raw_bytes = 270643
+out_bytes = 7366
+palette_colors = 78
+
+[[art]]
+key = "hero:wizard:gnome#f"
+file = "assets/art/hero-wizard-gnome.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a small gnome with a big round nose and large ears: a wizard in a tall pointed blue hat with stars and a blue robe.\n\nHead and shoulders portrait, hands out of frame, collar plain, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "f64f1102cfc3bda89c084baf5d49a898d3d47ca7892f1659a1bff869c783e618"
+raw_size = "512x512"
+raw_bytes = 259648
+out_bytes = 7075
+palette_colors = 70
+
+[[art]]
+key = "hero:wizard:human"
+file = "assets/art/hero-wizard-human.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a human: a wizard in a tall pointed blue hat with stars and a blue robe.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "4c07085ea6e69c0d6f8053a0292a3aecba9e90d72aeca6da2895657362d5325c"
+raw_size = "512x512"
+raw_bytes = 279763
+out_bytes = 7942
+palette_colors = 78
+
+[[art]]
+key = "hero:wizard:human#f"
+file = "assets/art/hero-wizard-human.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a human: a wizard in a tall pointed blue hat with stars and a blue robe.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "44bef05374b118659cf35676532b39f62d8466cc29635f9666af4e3c8fb6ab69"
+raw_size = "512x512"
+raw_bytes = 272217
+out_bytes = 7201
+palette_colors = 72
+
+[[art]]
+key = "hero:wizard:orc"
+file = "assets/art/hero-wizard-orc.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a man, a green-skinned orc with lower tusks and a heavy brow: a wizard in a tall pointed blue hat with stars and a blue robe.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "ea8aa38ce658334f104e82be1b8618041049c6b80216e52ac17720251ad1ad62"
+raw_size = "512x512"
+raw_bytes = 264563
+out_bytes = 7288
+palette_colors = 84
+
+[[art]]
+key = "hero:wizard:orc#f"
+file = "assets/art/hero-wizard-orc.f.png"
+model = "mflux:schnell-q4"
+date = "2026-12-21"
+prompt = "Portrait of a woman, a green-skinned orc with lower tusks and a heavy brow: a wizard in a tall pointed blue hat with stars and a blue robe.\n\nHead and shoulders portrait, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.\nPainted pixel-art portrait for a 1990s first-person dungeon crawler status bar.\nHard crisp edges, limited palette, strong contrast, warm torch light from the upper left.\nPlain flat very dark grey background, completely empty behind the head.\nNo text, no labels, no frame, no border, no weapon in front of the face.\nFully clothed adult, modest, not sexualised."
+raw_sha256 = "8053f3900c39f0f1585510fdc546d940283edb772e66d6a9a36c54b4034f117c"
+raw_size = "512x512"
+raw_bytes = 283191
+out_bytes = 7796
+palette_colors = 111
+
+[[art]]
 key = "mon:Aleax"
 file = "assets/art/mon-aleax.png"
 model = "mflux:schnell-q4"

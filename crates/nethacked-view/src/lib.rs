@@ -21,6 +21,7 @@ mod light;
 pub mod manifest;
 pub mod modal;
 pub mod palette;
+mod portrait;
 mod proc_tex;
 mod raycast;
 mod render;

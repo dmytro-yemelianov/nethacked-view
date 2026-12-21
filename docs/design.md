@@ -4,7 +4,7 @@ Status: design, 2026-12-20, at the owner's request. Since 2026-12-20 it
 lives in its own repository, `nethacked-view`, split from NetHackED with its
 history (the owner's answer 4).
 
-- The contract is built: crate `nethacked-scene`, `CONTRACT` 1.
+- The contract is built: crate `nethacked-scene`, `CONTRACT` 3.
 - The engine side is cards W1 to W4 below; W1 to W3 are built and reviewed.
 - The game side is card T1: a translator from the engine's state to a
   scene. It lives in NetHackED and depends on this repository's
@@ -110,10 +110,11 @@ it.
       the fallback symbols and the HUD's numbers. A symbol outside ASCII
       is drawn as a plain marker.
 
-## The contract: `nethacked-scene`, version 2
+## The contract: `nethacked-scene`, version 3
 
-Version 1 is tagged `scene-v1`; version 2 (this) added the hero's hands
-(`Hero.hands`) and the inventory (`Hud.inventory`). Rings (`uleft`,
+Version 1 is tagged `scene-v1`; version 2, `scene-v2`, added the hero's hands
+(`Hero.hands`) and the inventory (`Hud.inventory`); version 3 (this) added
+the hero's face (`Hero.face`). Rings (`uleft`,
 `uright`) and the light in hand wait for a later version.
 
 The types live in `crates/nethacked-scene/src/` (`scene.rs`, `look.rs`,
@@ -133,7 +134,7 @@ wire form on purpose means a new `CONTRACT` number and a new `wire.json`.
 | `Scene` | `contract`, `seq` (grows), `turn`, `level`, `cells` (row by row), `hero`, `creatures`, `effects`, `hud` | |
 | `Level` | `key` (opaque; a new key cuts every tween), `width`, `height`, `theme` | global.h:382-383 (80 × 21) |
 | `Theme` | `main`, `mines`, `gehennom`, `knox`, `sokoban` | display.h:515-519 (`GLYPH_CMAP_MAIN_OFF` to `GLYPH_CMAP_SOKO_OFF`) |
-| `Hero` | `at`; `engulfed` (a look), `underwater`, `blind`, `hallucinating`, `levitating`, `riding`, `hands` | decl.h:94-96 (`uwep`, `uarms`, `uswapwep`, `uarmg`) |
+| `Hero` | `at`; `engulfed` (a look), `underwater`, `blind`, `hallucinating`, `levitating`, `riding`, `hands`, `face` (a look: `hero:<role>:<race>`, or `mon:<name>` when polymorphed) | decl.h:94-96 (`uwep`, `uarms`, `uswapwep`, `uarmg`); role.c `roles[]`, `races[]`; flag.h:34 (`female`); you.h:554 (`Upolyd`) |
 | `Hands` | `main` (a look), `off` (a look), `gloves` (a look); each `None` when empty | decl.h:94-96 |
 | `Hud` | `messages`, `status` (lines), `vitals` (hp, pw, ac, xl, depth, gold), `inventory` (rows) | botl.h:54-56 (`BL_GOLD`, `BL_ENE`, `BL_XP`, `BL_AC`, `BL_HP`) |
 | `InvItem` | `letter`, `text` (as the game words them), `look` | obj.h:71 (`invlet`) |
@@ -152,7 +153,7 @@ wire form on purpose means a new `CONTRACT` number and a new `wire.json`.
 
 | Type | What it says | C source |
 |---|---|---|
-| `Look` | `key` (grammar above), `ch`, `color` (0 to 15), `female` (only `mon:` and `statue:`) | defsym.h:466-484 (object classes); display.h:499-511 and :535-537 (`GLYPH_MON_FEM_OFF`, `GLYPH_STATUE_FEM_OFF`) |
+| `Look` | `key` (grammar above), `ch`, `color` (0 to 15), `female` (only `mon:`, `statue:` and `hero:`) | defsym.h:466-484 (object classes); display.h:499-511 and :535-537 (`GLYPH_MON_FEM_OFF`, `GLYPH_STATUE_FEM_OFF`) |
 | `Creature` | `at`, `sense`, `look`, `pet`, `ridden`, `track` | |
 | `Sense` | `seen`, `detected`, `warning{level 0-5}`, `unseen` ("I") | sym.h:174 |
 | `Effect` | `beam{ray, path}`, `flight{look, path}`, `explosion{blast, at}` (3 × 3), `dig{path}`, `flash{path}`, `shield{at}` | zap.c:45-52 (`ZT_MAGIC_MISSILE` to `ZT_ACID`), display.h:316-322 (`EXPL_DARK` to `EXPL_FROSTY`), explode.c:214 |
@@ -161,7 +162,8 @@ wire form on purpose means a new `CONTRACT` number and a new `wire.json`.
 **What `Scene::check` enforces**
 
 - **The scene as a whole:**
-  - the version is 2;
+  - the version is 3;
+  - the hero's face keeps the key grammar and is a hero or a monster;
   - the cells fill the level exactly;
   - the hero is on the map;
   - every look of the hands and of an inventory row keeps the key grammar

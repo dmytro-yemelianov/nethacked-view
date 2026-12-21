@@ -23688,3 +23688,489 @@ scale = 0.35
 float = 0.0
 mode = "billboard"
 source = "c-tile"
+
+[[entry]]
+key = "hero:archeologist:dwarf"
+file = "assets/art/hero-archeologist-dwarf.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:0240df1f37ec"
+
+[[entry]]
+key = "hero:archeologist:dwarf#f"
+file = "assets/art/hero-archeologist-dwarf.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:45dcdf88f61e"
+
+[[entry]]
+key = "hero:archeologist:gnome"
+file = "assets/art/hero-archeologist-gnome.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:db7b25550e36"
+
+[[entry]]
+key = "hero:archeologist:gnome#f"
+file = "assets/art/hero-archeologist-gnome.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:5af4928d12a2"
+
+[[entry]]
+key = "hero:archeologist:human"
+file = "assets/art/hero-archeologist-human.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:ed8bbc072e5e"
+
+[[entry]]
+key = "hero:archeologist:human#f"
+file = "assets/art/hero-archeologist-human.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:ebe2b48880e3"
+
+[[entry]]
+key = "hero:barbarian:human"
+file = "assets/art/hero-barbarian-human.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:78a7ec23d499"
+
+[[entry]]
+key = "hero:barbarian:human#f"
+file = "assets/art/hero-barbarian-human.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:d684068af961"
+
+[[entry]]
+key = "hero:barbarian:orc"
+file = "assets/art/hero-barbarian-orc.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:07d210c07f76"
+
+[[entry]]
+key = "hero:barbarian:orc#f"
+file = "assets/art/hero-barbarian-orc.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:3c7d8ed3428b"
+
+[[entry]]
+key = "hero:caveman:dwarf"
+file = "assets/art/hero-caveman-dwarf.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:c82ccfadebc0"
+
+[[entry]]
+key = "hero:caveman:dwarf#f"
+file = "assets/art/hero-caveman-dwarf.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:1e6c611ab17e"
+
+[[entry]]
+key = "hero:caveman:gnome"
+file = "assets/art/hero-caveman-gnome.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:5dee82f652b4"
+
+[[entry]]
+key = "hero:caveman:gnome#f"
+file = "assets/art/hero-caveman-gnome.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:8b75ae55d84b"
+
+[[entry]]
+key = "hero:caveman:human"
+file = "assets/art/hero-caveman-human.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:acda6a16cea9"
+
+[[entry]]
+key = "hero:caveman:human#f"
+file = "assets/art/hero-caveman-human.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:5dc7b3febdaf"
+
+[[entry]]
+key = "hero:healer:gnome"
+file = "assets/art/hero-healer-gnome.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:84a2ea832df6"
+
+[[entry]]
+key = "hero:healer:gnome#f"
+file = "assets/art/hero-healer-gnome.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:3372f08854f6"
+
+[[entry]]
+key = "hero:healer:human"
+file = "assets/art/hero-healer-human.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:cef9cf25c820"
+
+[[entry]]
+key = "hero:healer:human#f"
+file = "assets/art/hero-healer-human.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:c773d61edcd7"
+
+[[entry]]
+key = "hero:knight:human"
+file = "assets/art/hero-knight-human.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:2855590f80a7"
+
+[[entry]]
+key = "hero:knight:human#f"
+file = "assets/art/hero-knight-human.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:77345e0be358"
+
+[[entry]]
+key = "hero:monk:human"
+file = "assets/art/hero-monk-human.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:70ae25c0c80c"
+
+[[entry]]
+key = "hero:monk:human#f"
+file = "assets/art/hero-monk-human.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:eab187efd14b"
+
+[[entry]]
+key = "hero:priest:elf"
+file = "assets/art/hero-priest-elf.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:c974290b1fc4"
+
+[[entry]]
+key = "hero:priest:elf#f"
+file = "assets/art/hero-priest-elf.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:03f43d184acb"
+
+[[entry]]
+key = "hero:priest:human"
+file = "assets/art/hero-priest-human.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:126664a2372e"
+
+[[entry]]
+key = "hero:priest:human#f"
+file = "assets/art/hero-priest-human.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:9281daa58055"
+
+[[entry]]
+key = "hero:ranger:elf"
+file = "assets/art/hero-ranger-elf.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:dc376bf9f5c6"
+
+[[entry]]
+key = "hero:ranger:elf#f"
+file = "assets/art/hero-ranger-elf.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:e7b9311d9d8a"
+
+[[entry]]
+key = "hero:ranger:gnome"
+file = "assets/art/hero-ranger-gnome.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:613ceed222ba"
+
+[[entry]]
+key = "hero:ranger:gnome#f"
+file = "assets/art/hero-ranger-gnome.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:f93f0384a6fe"
+
+[[entry]]
+key = "hero:ranger:human"
+file = "assets/art/hero-ranger-human.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:8c9c05c8a048"
+
+[[entry]]
+key = "hero:ranger:human#f"
+file = "assets/art/hero-ranger-human.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:1c6e4bc58a96"
+
+[[entry]]
+key = "hero:ranger:orc"
+file = "assets/art/hero-ranger-orc.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:24b046d8f469"
+
+[[entry]]
+key = "hero:ranger:orc#f"
+file = "assets/art/hero-ranger-orc.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:7ef9731b402e"
+
+[[entry]]
+key = "hero:rogue:human"
+file = "assets/art/hero-rogue-human.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:734363b9eb47"
+
+[[entry]]
+key = "hero:rogue:human#f"
+file = "assets/art/hero-rogue-human.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:2e3311afc61f"
+
+[[entry]]
+key = "hero:rogue:orc"
+file = "assets/art/hero-rogue-orc.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:1cfc6f945a72"
+
+[[entry]]
+key = "hero:rogue:orc#f"
+file = "assets/art/hero-rogue-orc.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:a321d0569b04"
+
+[[entry]]
+key = "hero:samurai:human"
+file = "assets/art/hero-samurai-human.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:d974eab9aed6"
+
+[[entry]]
+key = "hero:samurai:human#f"
+file = "assets/art/hero-samurai-human.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:73003c7c588a"
+
+[[entry]]
+key = "hero:tourist:human"
+file = "assets/art/hero-tourist-human.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:aad36cc8d4a9"
+
+[[entry]]
+key = "hero:tourist:human#f"
+file = "assets/art/hero-tourist-human.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:7f326d1ce7d2"
+
+[[entry]]
+key = "hero:valkyrie:dwarf#f"
+file = "assets/art/hero-valkyrie-dwarf.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:1f567223bffa"
+
+[[entry]]
+key = "hero:valkyrie:human#f"
+file = "assets/art/hero-valkyrie-human.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:87dcd0c7f29b"
+
+[[entry]]
+key = "hero:wizard:elf"
+file = "assets/art/hero-wizard-elf.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:fbbde887b16d"
+
+[[entry]]
+key = "hero:wizard:elf#f"
+file = "assets/art/hero-wizard-elf.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:19bd9b180b4e"
+
+[[entry]]
+key = "hero:wizard:gnome"
+file = "assets/art/hero-wizard-gnome.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:bbcf8e1bcc16"
+
+[[entry]]
+key = "hero:wizard:gnome#f"
+file = "assets/art/hero-wizard-gnome.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:52be5a1bea86"
+
+[[entry]]
+key = "hero:wizard:human"
+file = "assets/art/hero-wizard-human.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:83edb6c759fb"
+
+[[entry]]
+key = "hero:wizard:human#f"
+file = "assets/art/hero-wizard-human.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:a717b70c85c8"
+
+[[entry]]
+key = "hero:wizard:orc"
+file = "assets/art/hero-wizard-orc.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:38b941e49d53"
+
+[[entry]]
+key = "hero:wizard:orc#f"
+file = "assets/art/hero-wizard-orc.f.png"
+anchor = "bottom_center"
+scale = 1.0
+float = 0.0
+mode = "block"
+source = "mflux:schnell-q4:ba753b602609"

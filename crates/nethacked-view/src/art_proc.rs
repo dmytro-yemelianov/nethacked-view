@@ -417,9 +417,8 @@ pub fn seam_metrics(size: u32, rgba: &[u8]) -> SeamMetrics {
     }
 }
 
-/// Crops the centre square, blends opposite edges for seamless tiling, and
-/// box-filters down to `out_size × out_size` opaque RGBA.
-pub fn process_texture(w: u32, h: u32, rgba: &[u8], out_size: u32) -> (Vec<u8>, SeamMetrics) {
+/// The centre square of an image, opaque: its side and its pixels.
+fn centre_square(w: u32, h: u32, rgba: &[u8]) -> (u32, Vec<u8>) {
     let side = w.min(h);
     let x0 = (w - side) / 2;
     let y0 = (h - side) / 2;
@@ -431,7 +430,11 @@ pub fn process_texture(w: u32, h: u32, rgba: &[u8], out_size: u32) -> (Vec<u8>, 
             crop[o..o + 4].copy_from_slice(&[p[0], p[1], p[2], 255]);
         }
     }
-    let (core, tiled) = make_tileable(side, &crop);
+    (side, crop)
+}
+
+/// Box-filters a square down to `out_size × out_size`.
+fn shrink(core: u32, src: &[u8], out_size: u32) -> Vec<u8> {
     let mut out = vec![0u8; (out_size * out_size * 4) as usize];
     for dy in 0..out_size {
         let ya = dy as f32 * core as f32 / out_size as f32;
@@ -439,13 +442,40 @@ pub fn process_texture(w: u32, h: u32, rgba: &[u8], out_size: u32) -> (Vec<u8>, 
         for dx in 0..out_size {
             let xa = dx as f32 * core as f32 / out_size as f32;
             let xb = (dx + 1) as f32 * core as f32 / out_size as f32;
-            let px = box_sample_premul(core, &tiled, (xa, ya, xb, yb), true);
+            let px = box_sample_premul(core, src, (xa, ya, xb, yb), true);
             let o = ((dy * out_size + dx) * 4) as usize;
             out[o..o + 4].copy_from_slice(&px);
         }
     }
+    out
+}
+
+/// Crops the centre square, blends opposite edges for seamless tiling, and
+/// box-filters down to `out_size × out_size` opaque RGBA.
+pub fn process_texture(w: u32, h: u32, rgba: &[u8], out_size: u32) -> (Vec<u8>, SeamMetrics) {
+    let (side, crop) = centre_square(w, h, rgba);
+    let (core, tiled) = make_tileable(side, &crop);
+    let out = shrink(core, &tiled, out_size);
     let metrics = seam_metrics(out_size, &out);
     (out, metrics)
+}
+
+/// The row of the eyes in every finished portrait, of 64.
+pub const EYES: u32 = 32;
+
+/// A portrait: the centre square made small. It keeps its background, and
+/// it never tiles. `eyes` is the row of the eyes, of 64: the picture slides
+/// to bring it to [`EYES`], and the edge row fills what that uncovers.
+pub fn process_portrait(w: u32, h: u32, rgba: &[u8], out_size: u32, eyes: u32) -> Vec<u8> {
+    let (side, crop) = centre_square(w, h, rgba);
+    let slide = (eyes as i32 - EYES as i32) * side as i32 / 64;
+    let row = side as usize * 4;
+    let mut slid = Vec::with_capacity(crop.len());
+    for y in 0..side as i32 {
+        let from = (y + slide).clamp(0, side as i32 - 1) as usize * row;
+        slid.extend_from_slice(&crop[from..from + row]);
+    }
+    shrink(side, &slid, out_size)
 }
 
 /// Writes an 8-bit RGBA PNG deterministically.

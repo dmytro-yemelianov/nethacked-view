@@ -143,6 +143,25 @@ class SpritePipelineTests(unittest.TestCase):
         self.assertEqual(generate.mode_for("tex:wall:main"), "texture")
         self.assertEqual(generate.mode_for("tex:floor:main"), "texture")
 
+    def test_every_hero_has_a_prompt_and_the_portrait_mode(self):
+        from heroes import (
+            HERO_ALLOWED, HERO_EYES, HERO_RACES, HERO_ROLES, hero_keys, hero_subject,
+        )
+
+        self.assertEqual((len(HERO_ROLES), len(HERO_RACES)), (13, 5))
+        self.assertEqual(set(HERO_ALLOWED), set(HERO_ROLES))
+        keys = hero_keys()
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertEqual(len(keys), 54)
+        self.assertEqual(set(HERO_EYES), set(keys))
+        # role.c: a Valkyrie is always female.
+        self.assertNotIn("hero:valkyrie:human", keys)
+        for key in keys:
+            check_prompt(hero_subject(key), key=key)
+            self.assertEqual(generate.mode_for(key), "portrait", key)
+        with self.assertRaises(KeyError):
+            hero_subject("hero:samurai:orc")
+
     def test_manifest_check_passes(self):
         res = subprocess.run(
             [sys.executable, str(SPRITES_DIR / "manifest.py"), "--check"],

@@ -199,6 +199,18 @@ fn hands(sc: &mut Scene, w: &[&str]) -> Result<(), String> {
     Ok(())
 }
 
+/// `face <key> <ch> <colour> [female]` — the hero's own look, for the bar's
+/// portrait: `hero:<role>:<race>`, or `mon:<name>` when polymorphed.
+fn face(sc: &mut Scene, w: &[&str]) -> Result<(), String> {
+    let l = look(w, 1)?;
+    sc.hero.face = Some(match w.get(4) {
+        None => l,
+        Some(&"female") => l.female(),
+        Some(other) => return Err(format!("unknown word {other}, want female")),
+    });
+    Ok(())
+}
+
 fn creature(sc: &mut Scene, w: &[&str]) -> Result<(), String> {
     let mut c = Creature {
         at: pos(w, 1)?,
@@ -269,6 +281,7 @@ fn directive(sc: &mut Scene, line: &str) -> Result<(), String> {
         "hero" => sc.hero.at = pos(&w, 1)?,
         "inv" => inv(sc, &w)?,
         "hands" => hands(sc, &w)?,
+        "face" => face(sc, &w)?,
         "mon" => creature(sc, &w)?,
         "obj" => {
             let top = look(&w, 3)?;

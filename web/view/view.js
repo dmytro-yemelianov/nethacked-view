@@ -50,6 +50,7 @@ function sceneKeys(scene) {
   for (const cell of scene.cells || []) if (cell.objects) addLook(cell.objects.top);
   if (scene.hero) {
     addLook(scene.hero.engulfed);
+    addLook(scene.hero.face);
     const { main, off, gloves } = scene.hero.hands || {};
     for (const look of [main, off, gloves]) addLook(look);
   }
@@ -385,6 +386,8 @@ async function selftest() {
   for (const k of ['obj:weapon:long sword', 'obj:food:apple']) {
     expect(walker.uploaded.has(k), `${k}: its art was not loaded`);
   }
+  await walker.load('fixtures/hands');
+  expect(walker.uploaded.has('hero:valkyrie:human#f'), "the hero's portrait was not loaded");
   // The HUD's layouts: the bar redraws the frame, takes the status lines from
   // the page, and outlives a new resolution.
   await walker.load('fixtures/lit_room');

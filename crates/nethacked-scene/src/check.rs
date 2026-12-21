@@ -37,6 +37,19 @@ impl Scene {
         if let Some(hands) = &self.hero.hands {
             self.check_hands(hands, &mut bad);
         }
+        if let Some(face) = &self.hero.face {
+            bad.extend(face.check_key().map(|e| format!("hero face: {e}")));
+            let own = matches!(
+                face.kind(),
+                Some(LookKind::Hero { .. } | LookKind::Monster(_))
+            );
+            if !own {
+                bad.push(format!(
+                    "hero face: {:?} is neither a hero nor a monster",
+                    face.key
+                ));
+            }
+        }
         for (i, item) in self.hud.inventory.iter().enumerate() {
             self.check_inv_item(i, item, &mut bad);
         }
