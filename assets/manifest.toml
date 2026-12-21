@@ -20603,6 +20603,15 @@ mode = "billboard"
 source = "c-tile"
 
 [[entry]]
+key = "obj:food:corpse"
+file = "glyphs/tiles/obj-corpse.png"
+anchor = "bottom_center"
+scale = 0.35
+float = 0.0
+mode = "billboard"
+source = "c-tile"
+
+[[entry]]
 key = "obj:food:egg"
 file = "glyphs/tiles/obj-egg.png"
 anchor = "bottom_center"
@@ -23645,6 +23654,15 @@ mode = "billboard"
 source = "c-tile"
 
 [[entry]]
+key = "obj:rock:statue"
+file = "glyphs/tiles/obj-statue.png"
+anchor = "bottom_center"
+scale = 0.35
+float = 0.0
+mode = "billboard"
+source = "c-tile"
+
+[[entry]]
 key = "obj:ball:heavy iron ball"
 file = "glyphs/tiles/obj-heavy-iron-ball.png"
 anchor = "bottom_center"
@@ -23683,6 +23701,159 @@ source = "c-tile"
 [[entry]]
 key = "obj:venom:splash of acid venom"
 file = "glyphs/tiles/obj-splash-of-venom-splash-of-acid-venom.png"
+anchor = "bottom_center"
+scale = 0.35
+float = 0.0
+mode = "billboard"
+source = "c-tile"
+
+[[entry]]
+key = "obj:illobj:strange object"
+file = "glyphs/tiles/obj-strange-object.png"
+anchor = "bottom_center"
+scale = 0.35
+float = 0.0
+mode = "billboard"
+source = "c-tile"
+
+[[entry]]
+key = "obj:illobj:strange"
+file = "glyphs/tiles/obj-strange-generic-strange.png"
+anchor = "bottom_center"
+scale = 0.35
+float = 0.0
+mode = "billboard"
+source = "c-tile"
+
+[[entry]]
+key = "obj:weapon:weapon"
+file = "glyphs/tiles/obj-weapon-generic-weapon.png"
+anchor = "bottom_center"
+scale = 0.35
+float = 0.0
+mode = "billboard"
+source = "c-tile"
+
+[[entry]]
+key = "obj:armor:armor"
+file = "glyphs/tiles/obj-armor-generic-armor.png"
+anchor = "bottom_center"
+scale = 0.35
+float = 0.0
+mode = "billboard"
+source = "c-tile"
+
+[[entry]]
+key = "obj:ring:ring"
+file = "glyphs/tiles/obj-ring-generic-ring.png"
+anchor = "bottom_center"
+scale = 0.35
+float = 0.0
+mode = "billboard"
+source = "c-tile"
+
+[[entry]]
+key = "obj:amulet:amulet"
+file = "glyphs/tiles/obj-amulet-generic-amulet.png"
+anchor = "bottom_center"
+scale = 0.35
+float = 0.0
+mode = "billboard"
+source = "c-tile"
+
+[[entry]]
+key = "obj:tool:tool"
+file = "glyphs/tiles/obj-tool-generic-tool.png"
+anchor = "bottom_center"
+scale = 0.35
+float = 0.0
+mode = "billboard"
+source = "c-tile"
+
+[[entry]]
+key = "obj:food:food"
+file = "glyphs/tiles/obj-food-generic-food.png"
+anchor = "bottom_center"
+scale = 0.35
+float = 0.0
+mode = "billboard"
+source = "c-tile"
+
+[[entry]]
+key = "obj:potion:potion"
+file = "glyphs/tiles/obj-potion-generic-potion.png"
+anchor = "bottom_center"
+scale = 0.35
+float = 0.0
+mode = "billboard"
+source = "c-tile"
+
+[[entry]]
+key = "obj:scroll:scroll"
+file = "glyphs/tiles/obj-scroll-generic-scroll.png"
+anchor = "bottom_center"
+scale = 0.35
+float = 0.0
+mode = "billboard"
+source = "c-tile"
+
+[[entry]]
+key = "obj:spbook:spellbook"
+file = "glyphs/tiles/obj-spellbook-generic-spellbook.png"
+anchor = "bottom_center"
+scale = 0.35
+float = 0.0
+mode = "billboard"
+source = "c-tile"
+
+[[entry]]
+key = "obj:wand:wand"
+file = "glyphs/tiles/obj-wand-generic-wand.png"
+anchor = "bottom_center"
+scale = 0.35
+float = 0.0
+mode = "billboard"
+source = "c-tile"
+
+[[entry]]
+key = "obj:coin:coin"
+file = "glyphs/tiles/obj-coin-generic-coin.png"
+anchor = "bottom_center"
+scale = 0.35
+float = 0.0
+mode = "billboard"
+source = "c-tile"
+
+[[entry]]
+key = "obj:gem:gem"
+file = "glyphs/tiles/obj-gem-generic-gem.png"
+anchor = "bottom_center"
+scale = 0.35
+float = 0.0
+mode = "billboard"
+source = "c-tile"
+
+[[entry]]
+key = "obj:rock:large rock"
+file = "glyphs/tiles/obj-large-rock-generic-large-rock.png"
+anchor = "bottom_center"
+scale = 0.35
+float = 0.0
+mode = "billboard"
+source = "c-tile"
+
+[[entry]]
+key = "obj:ball:iron ball"
+file = "glyphs/tiles/obj-iron-ball-generic-iron-ball.png"
+anchor = "bottom_center"
+scale = 0.35
+float = 0.0
+mode = "billboard"
+source = "c-tile"
+
+[[entry]]
+key = "obj:venom:venom"
+file = "glyphs/tiles/obj-venom-generic-venom.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0

@@ -1,0 +1,1117 @@
+mon:Aleax
+mon:Angel
+mon:Arch Priest
+mon:Archon
+mon:Ashikaga Takauji
+mon:Asmodeus
+mon:Baalzebub
+mon:Chromatic Dragon
+mon:Croesus
+mon:Cyclops
+mon:Dark One
+mon:Death
+mon:Demogorgon
+mon:Dispater
+mon:Famine
+mon:Geryon
+mon:Grand Master
+mon:Green-elf
+mon:Grey-elf
+mon:Hippocrates
+mon:Ixoth
+mon:Juiblex
+mon:Keystone Kop
+mon:King Arthur
+mon:Kop Kaptain
+mon:Kop Lieutenant
+mon:Kop Sergeant
+mon:Lord Carnarvon
+mon:Lord Sato
+mon:Lord Surtur
+mon:Master Assassin
+mon:Master Kaen
+mon:Master of Thieves
+mon:Medusa
+mon:Minion of Huhetotl
+mon:Mordor orc
+mon:Nalzok
+mon:Nazgul
+mon:Neferet the Green
+mon:Norn
+mon:Olog-hai
+mon:Oracle
+mon:Orcus
+mon:Orion
+mon:Pelias
+mon:Pestilence
+mon:Scorpius
+mon:Shaman Karnov
+mon:Thoth Amon
+mon:Twoflower
+mon:Uruk-hai
+mon:Vlad the Impaler
+mon:Wizard of Yendor
+mon:Woodland-elf
+mon:Yeenoghu
+mon:abbot
+mon:acid blob
+mon:acolyte
+mon:air elemental
+mon:aligned cleric
+mon:amorous demon
+mon:ape
+mon:apprentice
+mon:arch-lich
+mon:archeologist
+mon:attendant
+mon:baby black dragon
+mon:baby blue dragon
+mon:baby crocodile
+mon:baby gold dragon
+mon:baby gray dragon
+mon:baby green dragon
+mon:baby long worm
+mon:baby orange dragon
+mon:baby purple worm
+mon:baby red dragon
+mon:baby silver dragon
+mon:baby white dragon
+mon:baby yellow dragon
+mon:balrog
+mon:baluchitherium
+mon:barbarian
+mon:barbed devil
+mon:barrow wight
+mon:bat
+mon:black dragon
+mon:black light
+mon:black naga
+mon:black naga hatchling
+mon:black pudding
+mon:black unicorn
+mon:blue dragon
+mon:blue jelly
+mon:bone devil
+mon:brown mold
+mon:brown pudding
+mon:bugbear
+mon:captain
+mon:carnivorous ape
+mon:cave dweller
+mon:cave spider
+mon:centipede
+mon:chameleon
+mon:chickatrice
+mon:chieftain
+mon:clay golem
+mon:cleric
+mon:cobra
+mon:cockatrice
+mon:couatl
+mon:coyote
+mon:crocodile
+mon:demilich
+mon:dingo
+mon:disenchanter
+mon:displacer beast
+mon:djinni
+mon:dog
+mon:doppelganger
+mon:dust vortex
+mon:dwarf
+mon:dwarf leader
+mon:dwarf mummy
+mon:dwarf ruler
+mon:dwarf zombie
+mon:earth elemental
+mon:electric eel
+mon:elf
+mon:elf mummy
+mon:elf zombie
+mon:elf-noble
+mon:elven monarch
+mon:energy vortex
+mon:erinys
+mon:ettin
+mon:ettin mummy
+mon:ettin zombie
+mon:fire ant
+mon:fire elemental
+mon:fire giant
+mon:fire vortex
+mon:flaming sphere
+mon:flesh golem
+mon:floating eye
+mon:fog cloud
+mon:forest centaur
+mon:fox
+mon:freezing sphere
+mon:frost giant
+mon:gargoyle
+mon:garter snake
+mon:gas spore
+mon:gecko
+mon:gelatinous cube
+mon:genetic engineer
+mon:ghost
+mon:ghoul
+mon:giant
+mon:giant ant
+mon:giant bat
+mon:giant beetle
+mon:giant eel
+mon:giant mimic
+mon:giant mummy
+mon:giant rat
+mon:giant spider
+mon:giant zombie
+mon:glass golem
+mon:glass piercer
+mon:gnome
+mon:gnome leader
+mon:gnome mummy
+mon:gnome ruler
+mon:gnome zombie
+mon:gnomish wizard
+mon:goblin
+mon:gold dragon
+mon:gold golem
+mon:golden naga
+mon:golden naga hatchling
+mon:gray dragon
+mon:gray ooze
+mon:gray unicorn
+mon:green dragon
+mon:green mold
+mon:green slime
+mon:gremlin
+mon:grid bug
+mon:guard
+mon:guardian naga
+mon:guardian naga hatchling
+mon:guide
+mon:healer
+mon:hell hound
+mon:hell hound pup
+mon:hezrou
+mon:high cleric
+mon:hill giant
+mon:hill orc
+mon:hobbit
+mon:hobgoblin
+mon:homunculus
+mon:horned devil
+mon:horse
+mon:housecat
+mon:human
+mon:human mummy
+mon:human zombie
+mon:hunter
+mon:ice devil
+mon:ice troll
+mon:ice vortex
+mon:iguana
+mon:imp
+mon:iron golem
+mon:iron piercer
+mon:jabberwock
+mon:jackal
+mon:jaguar
+mon:jellyfish
+mon:ki-rin
+mon:killer bee
+mon:kitten
+mon:knight
+mon:kobold
+mon:kobold leader
+mon:kobold mummy
+mon:kobold shaman
+mon:kobold zombie
+mon:kraken
+mon:large cat
+mon:large dog
+mon:large kobold
+mon:large mimic
+mon:leather golem
+mon:lemure
+mon:leocrotta
+mon:leprechaun
+mon:lich
+mon:lichen
+mon:lieutenant
+mon:little dog
+mon:lizard
+mon:long worm
+mon:long worm tail
+mon:lurker above
+mon:lynx
+mon:mail daemon
+mon:manes
+mon:marilith
+mon:master lich
+mon:master mind flayer
+mon:mastodon
+mon:mind flayer
+mon:minotaur
+mon:monk
+mon:monkey
+mon:mountain centaur
+mon:mountain nymph
+mon:mumak
+mon:nalfeshnee
+mon:neanderthal
+mon:newt
+mon:ninja
+mon:nurse
+mon:ochre jelly
+mon:ogre
+mon:ogre leader
+mon:ogre tyrant
+mon:orange dragon
+mon:orc
+mon:orc mummy
+mon:orc shaman
+mon:orc zombie
+mon:orc-captain
+mon:owlbear
+mon:page
+mon:panther
+mon:paper golem
+mon:piranha
+mon:pit fiend
+mon:pit viper
+mon:plains centaur
+mon:pony
+mon:prisoner
+mon:purple worm
+mon:pyrolisk
+mon:python
+mon:quantum mechanic
+mon:quasit
+mon:queen bee
+mon:quivering blob
+mon:rabid rat
+mon:ranger
+mon:raven
+mon:red dragon
+mon:red mold
+mon:red naga
+mon:red naga hatchling
+mon:rock mole
+mon:rock piercer
+mon:rock troll
+mon:rogue
+mon:rope golem
+mon:roshi
+mon:rothe
+mon:rust monster
+mon:salamander
+mon:samurai
+mon:sandestin
+mon:sasquatch
+mon:scorpion
+mon:sergeant
+mon:sewer rat
+mon:shade
+mon:shark
+mon:shocking sphere
+mon:shopkeeper
+mon:shrieker
+mon:silver dragon
+mon:skeleton
+mon:small mimic
+mon:snake
+mon:soldier
+mon:soldier ant
+mon:spotted jelly
+mon:stalker
+mon:steam vortex
+mon:stone giant
+mon:stone golem
+mon:storm giant
+mon:straw golem
+mon:student
+mon:tengu
+mon:thug
+mon:tiger
+mon:titan
+mon:titanothere
+mon:tourist
+mon:trapper
+mon:troll
+mon:umber hulk
+mon:valkyrie
+mon:vampire
+mon:vampire bat
+mon:vampire leader
+mon:violet fungus
+mon:vrock
+mon:warg
+mon:warhorse
+mon:warrior
+mon:watch captain
+mon:watchman
+mon:water demon
+mon:water elemental
+mon:water moccasin
+mon:water nymph
+mon:water troll
+mon:werejackal
+mon:wererat
+mon:werewolf
+mon:white dragon
+mon:white unicorn
+mon:winged gargoyle
+mon:winter wolf
+mon:winter wolf cub
+mon:wizard
+mon:wolf
+mon:wood golem
+mon:wood nymph
+mon:woodchuck
+mon:wraith
+mon:wumpus
+mon:xan
+mon:xorn
+mon:yellow dragon
+mon:yellow light
+mon:yellow mold
+mon:yeti
+mon:zruty
+obj:amulet:Amulet of Yendor
+obj:amulet:amulet
+obj:amulet:amulet of ESP
+obj:amulet:amulet of change
+obj:amulet:amulet of flying
+obj:amulet:amulet of guarding
+obj:amulet:amulet of life saving
+obj:amulet:amulet of magical breathing
+obj:amulet:amulet of reflection
+obj:amulet:amulet of restful sleep
+obj:amulet:amulet of strangulation
+obj:amulet:amulet of unchanging
+obj:amulet:amulet versus poison
+obj:amulet:cheap plastic imitation of the Amulet of Yendor
+obj:amulet:circular
+obj:amulet:concave
+obj:amulet:cubical
+obj:amulet:hexagonal
+obj:amulet:octagonal
+obj:amulet:oval
+obj:amulet:perforated
+obj:amulet:pyramidal
+obj:amulet:spherical
+obj:amulet:square
+obj:amulet:triangular
+obj:armor:Hawaiian shirt
+obj:armor:T-shirt
+obj:armor:Uruk-hai shield
+obj:armor:alchemy smock
+obj:armor:apron
+obj:armor:armor
+obj:armor:banded mail
+obj:armor:black dragon scale mail
+obj:armor:black dragon scales
+obj:armor:blue and green shield
+obj:armor:blue dragon scale mail
+obj:armor:blue dragon scales
+obj:armor:bronze plate mail
+obj:armor:buckled boots
+obj:armor:chain mail
+obj:armor:cloak of displacement
+obj:armor:cloak of invisibility
+obj:armor:cloak of magic resistance
+obj:armor:cloak of protection
+obj:armor:coarse mantelet
+obj:armor:combat boots
+obj:armor:conical hat
+obj:armor:cornuthaum
+obj:armor:crested helmet
+obj:armor:crude chain mail
+obj:armor:crude ring mail
+obj:armor:crystal helmet
+obj:armor:crystal plate mail
+obj:armor:dented pot
+obj:armor:dunce cap
+obj:armor:dwarvish cloak
+obj:armor:dwarvish iron helm
+obj:armor:dwarvish mithril-coat
+obj:armor:dwarvish roundshield
+obj:armor:elven boots
+obj:armor:elven cloak
+obj:armor:elven leather helm
+obj:armor:elven mithril-coat
+obj:armor:elven shield
+obj:armor:etched helmet
+obj:armor:faded pall
+obj:armor:fedora
+obj:armor:fencing gloves
+obj:armor:fumble boots
+obj:armor:gauntlets of dexterity
+obj:armor:gauntlets of fumbling
+obj:armor:gauntlets of power
+obj:armor:gold dragon scale mail
+obj:armor:gold dragon scales
+obj:armor:gray dragon scale mail
+obj:armor:gray dragon scales
+obj:armor:green dragon scale mail
+obj:armor:green dragon scales
+obj:armor:hard hat
+obj:armor:hard shoes
+obj:armor:helm of brilliance
+obj:armor:helm of caution
+obj:armor:helm of opposite alignment
+obj:armor:helm of telepathy
+obj:armor:helmet
+obj:armor:high boots
+obj:armor:hiking boots
+obj:armor:hooded cloak
+obj:armor:iron shoes
+obj:armor:iron skull cap
+obj:armor:jackboots
+obj:armor:jumping boots
+obj:armor:jungle boots
+obj:armor:kicking boots
+obj:armor:large round shield
+obj:armor:large shield
+obj:armor:leather armor
+obj:armor:leather cloak
+obj:armor:leather gloves
+obj:armor:leather hat
+obj:armor:leather jacket
+obj:armor:levitation boots
+obj:armor:low boots
+obj:armor:mud boots
+obj:armor:mummy wrapping
+obj:armor:oilskin cloak
+obj:armor:old gloves
+obj:armor:opera cloak
+obj:armor:orange dragon scale mail
+obj:armor:orange dragon scales
+obj:armor:orcish chain mail
+obj:armor:orcish cloak
+obj:armor:orcish helm
+obj:armor:orcish ring mail
+obj:armor:orcish shield
+obj:armor:ornamental cope
+obj:armor:padded gloves
+obj:armor:piece of cloth
+obj:armor:plate mail
+obj:armor:plumed helmet
+obj:armor:polished silver shield
+obj:armor:red dragon scale mail
+obj:armor:red dragon scales
+obj:armor:red-eyed shield
+obj:armor:riding boots
+obj:armor:riding gloves
+obj:armor:ring mail
+obj:armor:robe
+obj:armor:scale mail
+obj:armor:shield of drain resistance
+obj:armor:shield of reflection
+obj:armor:shield of shock resistance
+obj:armor:silver dragon scale mail
+obj:armor:silver dragon scales
+obj:armor:slippery cloak
+obj:armor:small shield
+obj:armor:snow boots
+obj:armor:speed boots
+obj:armor:splint mail
+obj:armor:studded leather armor
+obj:armor:tattered cape
+obj:armor:visored helmet
+obj:armor:walking shoes
+obj:armor:water walking boots
+obj:armor:white dragon scale mail
+obj:armor:white dragon scales
+obj:armor:white-handed shield
+obj:armor:wooden shield
+obj:armor:yellow dragon scale mail
+obj:armor:yellow dragon scales
+obj:ball:heavy iron ball
+obj:ball:iron ball
+obj:chain:iron chain
+obj:coin:coin
+obj:coin:gold piece
+obj:food:C-ration
+obj:food:K-ration
+obj:food:apple
+obj:food:banana
+obj:food:candy bar
+obj:food:carrot
+obj:food:clove of garlic
+obj:food:corpse
+obj:food:cram ration
+obj:food:cream pie
+obj:food:egg
+obj:food:enormous meatball
+obj:food:eucalyptus leaf
+obj:food:food
+obj:food:food ration
+obj:food:fortune cookie
+obj:food:glob of black pudding
+obj:food:glob of brown pudding
+obj:food:glob of gray ooze
+obj:food:glob of green slime
+obj:food:kelp frond
+obj:food:lembas wafer
+obj:food:lump of royal jelly
+obj:food:meat ring
+obj:food:meat stick
+obj:food:meatball
+obj:food:melon
+obj:food:orange
+obj:food:pancake
+obj:food:pear
+obj:food:slime mold
+obj:food:sprig of wolfsbane
+obj:food:tin
+obj:food:tripe ration
+obj:gem:agate
+obj:gem:amber
+obj:gem:amethyst
+obj:gem:aquamarine
+obj:gem:black
+obj:gem:black opal
+obj:gem:blue
+obj:gem:chrysoberyl
+obj:gem:citrine
+obj:gem:diamond
+obj:gem:dilithium crystal
+obj:gem:emerald
+obj:gem:flint
+obj:gem:fluorite
+obj:gem:garnet
+obj:gem:gem
+obj:gem:gray
+obj:gem:green
+obj:gem:jacinth
+obj:gem:jade
+obj:gem:jasper
+obj:gem:jet
+obj:gem:loadstone
+obj:gem:luckstone
+obj:gem:obsidian
+obj:gem:opal
+obj:gem:orange
+obj:gem:red
+obj:gem:rock
+obj:gem:ruby
+obj:gem:sapphire
+obj:gem:topaz
+obj:gem:touchstone
+obj:gem:turquoise
+obj:gem:violet
+obj:gem:white
+obj:gem:worthless piece of black glass
+obj:gem:worthless piece of blue glass
+obj:gem:worthless piece of green glass
+obj:gem:worthless piece of orange glass
+obj:gem:worthless piece of red glass
+obj:gem:worthless piece of violet glass
+obj:gem:worthless piece of white glass
+obj:gem:worthless piece of yellow glass
+obj:gem:worthless piece of yellowish brown glass
+obj:gem:yellow
+obj:gem:yellowish brown
+obj:illobj:strange
+obj:illobj:strange object
+obj:potion:acid
+obj:potion:black
+obj:potion:blindness
+obj:potion:booze
+obj:potion:brilliant blue
+obj:potion:brown
+obj:potion:bubbly
+obj:potion:clear
+obj:potion:cloudy
+obj:potion:confusion
+obj:potion:cyan
+obj:potion:dark
+obj:potion:dark green
+obj:potion:effervescent
+obj:potion:emerald
+obj:potion:enlightenment
+obj:potion:extra healing
+obj:potion:fizzy
+obj:potion:fruit juice
+obj:potion:full healing
+obj:potion:gain ability
+obj:potion:gain energy
+obj:potion:gain level
+obj:potion:golden
+obj:potion:hallucination
+obj:potion:healing
+obj:potion:invisibility
+obj:potion:levitation
+obj:potion:magenta
+obj:potion:milky
+obj:potion:monster detection
+obj:potion:murky
+obj:potion:object detection
+obj:potion:oil
+obj:potion:orange
+obj:potion:paralysis
+obj:potion:pink
+obj:potion:polymorph
+obj:potion:potion
+obj:potion:puce
+obj:potion:purple-red
+obj:potion:restore ability
+obj:potion:ruby
+obj:potion:see invisible
+obj:potion:sickness
+obj:potion:sky blue
+obj:potion:sleeping
+obj:potion:smoky
+obj:potion:speed
+obj:potion:swirly
+obj:potion:water
+obj:potion:white
+obj:potion:yellow
+obj:ring:adornment
+obj:ring:agate
+obj:ring:aggravate monster
+obj:ring:black onyx
+obj:ring:brass
+obj:ring:bronze
+obj:ring:clay
+obj:ring:cold resistance
+obj:ring:conflict
+obj:ring:copper
+obj:ring:coral
+obj:ring:diamond
+obj:ring:emerald
+obj:ring:engagement
+obj:ring:fire resistance
+obj:ring:free action
+obj:ring:gain constitution
+obj:ring:gain strength
+obj:ring:gold
+obj:ring:granite
+obj:ring:hunger
+obj:ring:increase accuracy
+obj:ring:increase damage
+obj:ring:invisibility
+obj:ring:iron
+obj:ring:ivory
+obj:ring:jade
+obj:ring:levitation
+obj:ring:moonstone
+obj:ring:opal
+obj:ring:pearl
+obj:ring:poison resistance
+obj:ring:polymorph
+obj:ring:polymorph control
+obj:ring:protection
+obj:ring:protection from shape changers
+obj:ring:regeneration
+obj:ring:ring
+obj:ring:ruby
+obj:ring:sapphire
+obj:ring:searching
+obj:ring:see invisible
+obj:ring:shiny
+obj:ring:shock resistance
+obj:ring:silver
+obj:ring:slow digestion
+obj:ring:stealth
+obj:ring:steel
+obj:ring:sustain ability
+obj:ring:teleport control
+obj:ring:teleportation
+obj:ring:tiger eye
+obj:ring:topaz
+obj:ring:twisted
+obj:ring:warning
+obj:ring:wire
+obj:ring:wooden
+obj:rock:boulder
+obj:rock:large rock
+obj:rock:statue
+obj:scroll:ABRA KA DABRA
+obj:scroll:ANDOVA BEGARIN
+obj:scroll:ASHPD SODALG
+obj:scroll:DAIYEN FOOELS
+obj:scroll:DUAM XNAHT
+obj:scroll:EIRIS SAZUN IDISI
+obj:scroll:ELAM EBOW
+obj:scroll:ELBIB YLOH
+obj:scroll:ETAOIN SHRDLU
+obj:scroll:FNORD
+obj:scroll:FOOBIE BLETCH
+obj:scroll:GARVEN DEH
+obj:scroll:GHOTI
+obj:scroll:GNIK SISI VLE
+obj:scroll:HACKEM MUCHE
+obj:scroll:HAPAX LEGOMENON
+obj:scroll:JUYED AWK YACC
+obj:scroll:KERNOD WEL
+obj:scroll:KIRJE
+obj:scroll:KO BATE
+obj:scroll:LEP GEX VEN ZEA
+obj:scroll:LOREM IPSUM
+obj:scroll:MAPIRO MAHAMA DIROMAT
+obj:scroll:NR 9
+obj:scroll:PHOL ENDE WODAN
+obj:scroll:PRATYAVAYAH
+obj:scroll:PRIRUTSENIE
+obj:scroll:READ ME
+obj:scroll:STRC PRST SKRZ KRK
+obj:scroll:TEMOV
+obj:scroll:THARR
+obj:scroll:VAS CORP BET MANI
+obj:scroll:VE FORBRYDERNE
+obj:scroll:VELOX NEB
+obj:scroll:VENZAR BORGAVVE
+obj:scroll:VERR YED HORRE
+obj:scroll:XIXAXA XOXAXA XUXAXA
+obj:scroll:XOR OTA
+obj:scroll:YUM YUM
+obj:scroll:ZELGO MER
+obj:scroll:ZLORFIK
+obj:scroll:amnesia
+obj:scroll:blank paper
+obj:scroll:charging
+obj:scroll:confuse monster
+obj:scroll:create monster
+obj:scroll:destroy armor
+obj:scroll:earth
+obj:scroll:enchant armor
+obj:scroll:enchant weapon
+obj:scroll:fire
+obj:scroll:food detection
+obj:scroll:genocide
+obj:scroll:gold detection
+obj:scroll:identify
+obj:scroll:light
+obj:scroll:magic mapping
+obj:scroll:mail
+obj:scroll:punishment
+obj:scroll:remove curse
+obj:scroll:scare monster
+obj:scroll:scroll
+obj:scroll:stamped
+obj:scroll:stinking cloud
+obj:scroll:taming
+obj:scroll:teleportation
+obj:scroll:unlabeled
+obj:spbook:Book of the Dead
+obj:spbook:blank paper
+obj:spbook:bronze
+obj:spbook:cancellation
+obj:spbook:cause fear
+obj:spbook:chain lightning
+obj:spbook:charm monster
+obj:spbook:checkered
+obj:spbook:clairvoyance
+obj:spbook:cloth
+obj:spbook:cone of cold
+obj:spbook:confuse monster
+obj:spbook:copper
+obj:spbook:create familiar
+obj:spbook:create monster
+obj:spbook:cure blindness
+obj:spbook:cure sickness
+obj:spbook:cyan
+obj:spbook:dark blue
+obj:spbook:dark brown
+obj:spbook:dark green
+obj:spbook:detect food
+obj:spbook:detect monsters
+obj:spbook:detect treasure
+obj:spbook:detect unseen
+obj:spbook:dig
+obj:spbook:dog eared
+obj:spbook:drain life
+obj:spbook:dull
+obj:spbook:dusty
+obj:spbook:extra healing
+obj:spbook:finger of death
+obj:spbook:fireball
+obj:spbook:force bolt
+obj:spbook:glittering
+obj:spbook:gold
+obj:spbook:gray
+obj:spbook:haste self
+obj:spbook:healing
+obj:spbook:identify
+obj:spbook:indigo
+obj:spbook:invisibility
+obj:spbook:jumping
+obj:spbook:knock
+obj:spbook:leathery
+obj:spbook:levitation
+obj:spbook:light
+obj:spbook:light blue
+obj:spbook:light brown
+obj:spbook:light green
+obj:spbook:magenta
+obj:spbook:magic mapping
+obj:spbook:magic missile
+obj:spbook:mottled
+obj:spbook:novel
+obj:spbook:orange
+obj:spbook:paperback
+obj:spbook:papyrus
+obj:spbook:parchment
+obj:spbook:pink
+obj:spbook:plaid
+obj:spbook:plain
+obj:spbook:polymorph
+obj:spbook:protection
+obj:spbook:purple
+obj:spbook:ragged
+obj:spbook:red
+obj:spbook:remove curse
+obj:spbook:restore ability
+obj:spbook:shining
+obj:spbook:silver
+obj:spbook:sleep
+obj:spbook:slow monster
+obj:spbook:spellbook
+obj:spbook:stained
+obj:spbook:stone to flesh
+obj:spbook:tan
+obj:spbook:teleport away
+obj:spbook:thick
+obj:spbook:thin
+obj:spbook:turn undead
+obj:spbook:turquoise
+obj:spbook:vellum
+obj:spbook:velvet
+obj:spbook:violet
+obj:spbook:white
+obj:spbook:wizard lock
+obj:spbook:wrinkled
+obj:spbook:yellow
+obj:tool:Bell of Opening
+obj:tool:Candelabrum of Invocation
+obj:tool:bag
+obj:tool:bag of holding
+obj:tool:bag of tricks
+obj:tool:beartrap
+obj:tool:bell
+obj:tool:blindfold
+obj:tool:brass lantern
+obj:tool:bugle
+obj:tool:can of grease
+obj:tool:candelabrum
+obj:tool:candle
+obj:tool:chest
+obj:tool:credit card
+obj:tool:crystal ball
+obj:tool:drum
+obj:tool:drum of earthquake
+obj:tool:expensive camera
+obj:tool:figurine
+obj:tool:fire horn
+obj:tool:flute
+obj:tool:frost horn
+obj:tool:glass orb
+obj:tool:grappling hook
+obj:tool:harp
+obj:tool:horn
+obj:tool:horn of plenty
+obj:tool:ice box
+obj:tool:key
+obj:tool:lamp
+obj:tool:land mine
+obj:tool:large box
+obj:tool:leash
+obj:tool:leather drum
+obj:tool:lenses
+obj:tool:lock pick
+obj:tool:looking glass
+obj:tool:magic flute
+obj:tool:magic harp
+obj:tool:magic lamp
+obj:tool:magic marker
+obj:tool:magic whistle
+obj:tool:mirror
+obj:tool:oil lamp
+obj:tool:oilskin sack
+obj:tool:pick-axe
+obj:tool:sack
+obj:tool:saddle
+obj:tool:silver bell
+obj:tool:skeleton key
+obj:tool:stethoscope
+obj:tool:tallow candle
+obj:tool:tin opener
+obj:tool:tin whistle
+obj:tool:tinning kit
+obj:tool:tool
+obj:tool:tooled horn
+obj:tool:towel
+obj:tool:unicorn horn
+obj:tool:wax candle
+obj:tool:whistle
+obj:tool:wooden flute
+obj:tool:wooden harp
+obj:venom:splash of acid venom
+obj:venom:splash of blinding venom
+obj:venom:splash of venom
+obj:venom:venom
+obj:wand:aluminum
+obj:wand:balsa
+obj:wand:brass
+obj:wand:cancellation
+obj:wand:cold
+obj:wand:copper
+obj:wand:create monster
+obj:wand:crystal
+obj:wand:curved
+obj:wand:death
+obj:wand:digging
+obj:wand:ebony
+obj:wand:enlightenment
+obj:wand:fire
+obj:wand:forked
+obj:wand:glass
+obj:wand:hexagonal
+obj:wand:iridium
+obj:wand:iron
+obj:wand:jeweled
+obj:wand:light
+obj:wand:lightning
+obj:wand:locking
+obj:wand:long
+obj:wand:magic missile
+obj:wand:make invisible
+obj:wand:maple
+obj:wand:marble
+obj:wand:nothing
+obj:wand:oak
+obj:wand:opening
+obj:wand:pine
+obj:wand:platinum
+obj:wand:polymorph
+obj:wand:probing
+obj:wand:redwood
+obj:wand:runed
+obj:wand:secret door detection
+obj:wand:short
+obj:wand:silver
+obj:wand:sleep
+obj:wand:slow monster
+obj:wand:speed monster
+obj:wand:spiked
+obj:wand:stasis
+obj:wand:steel
+obj:wand:striking
+obj:wand:teleportation
+obj:wand:tin
+obj:wand:undead turning
+obj:wand:uranium
+obj:wand:wand
+obj:wand:wishing
+obj:wand:zinc
+obj:weapon:aklys
+obj:weapon:angled poleaxe
+obj:weapon:arrow
+obj:weapon:athame
+obj:weapon:axe
+obj:weapon:bamboo arrow
+obj:weapon:bardiche
+obj:weapon:battle-axe
+obj:weapon:beaked polearm
+obj:weapon:bec de corbin
+obj:weapon:bill-guisarme
+obj:weapon:boomerang
+obj:weapon:bow
+obj:weapon:broad pick
+obj:weapon:broad short sword
+obj:weapon:broadsword
+obj:weapon:bullwhip
+obj:weapon:club
+obj:weapon:crossbow
+obj:weapon:crossbow bolt
+obj:weapon:crude arrow
+obj:weapon:crude bow
+obj:weapon:crude dagger
+obj:weapon:crude short sword
+obj:weapon:crude spear
+obj:weapon:crysknife
+obj:weapon:curved sword
+obj:weapon:dagger
+obj:weapon:dart
+obj:weapon:double-headed axe
+obj:weapon:dwarvish mattock
+obj:weapon:dwarvish short sword
+obj:weapon:dwarvish spear
+obj:weapon:elven arrow
+obj:weapon:elven bow
+obj:weapon:elven broadsword
+obj:weapon:elven dagger
+obj:weapon:elven short sword
+obj:weapon:elven spear
+obj:weapon:fauchard
+obj:weapon:flail
+obj:weapon:forked polearm
+obj:weapon:glaive
+obj:weapon:guisarme
+obj:weapon:halberd
+obj:weapon:hilted polearm
+obj:weapon:hooked polearm
+obj:weapon:javelin
+obj:weapon:katana
+obj:weapon:knife
+obj:weapon:lance
+obj:weapon:long bow
+obj:weapon:long poleaxe
+obj:weapon:long samurai sword
+obj:weapon:long sword
+obj:weapon:lucern hammer
+obj:weapon:mace
+obj:weapon:morning star
+obj:weapon:orcish arrow
+obj:weapon:orcish bow
+obj:weapon:orcish dagger
+obj:weapon:orcish short sword
+obj:weapon:orcish spear
+obj:weapon:partisan
+obj:weapon:pole cleaver
+obj:weapon:pole sickle
+obj:weapon:pronged polearm
+obj:weapon:pruning hook
+obj:weapon:quarterstaff
+obj:weapon:ranseur
+obj:weapon:rubber hose
+obj:weapon:runed arrow
+obj:weapon:runed bow
+obj:weapon:runed broadsword
+obj:weapon:runed dagger
+obj:weapon:runed short sword
+obj:weapon:runed spear
+obj:weapon:runesword
+obj:weapon:samurai sword
+obj:weapon:scalpel
+obj:weapon:scimitar
+obj:weapon:short sword
+obj:weapon:shuriken
+obj:weapon:silver arrow
+obj:weapon:silver dagger
+obj:weapon:silver mace
+obj:weapon:silver saber
+obj:weapon:silver spear
+obj:weapon:single-edged polearm
+obj:weapon:sling
+obj:weapon:spear
+obj:weapon:spetum
+obj:weapon:staff
+obj:weapon:stiletto
+obj:weapon:stout spear
+obj:weapon:thonged club
+obj:weapon:throwing spear
+obj:weapon:throwing star
+obj:weapon:trident
+obj:weapon:tsurugi
+obj:weapon:two-handed sword
+obj:weapon:voulge
+obj:weapon:vulgar polearm
+obj:weapon:war hammer
+obj:weapon:weapon
+obj:weapon:worm tooth
+obj:weapon:ya
+obj:weapon:yumi

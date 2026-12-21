@@ -5683,6 +5683,13 @@ class = "food"
 material = "flesh"
 
 [[look]]
+key = "obj:food:corpse"
+ch = "%"
+color = 3
+class = "food"
+material = "flesh"
+
+[[look]]
 key = "obj:food:egg"
 ch = "%"
 color = 15
@@ -8059,6 +8066,13 @@ class = "rock"
 material = "mineral"
 
 [[look]]
+key = "obj:rock:statue"
+ch = "`"
+color = 15
+class = "rock"
+material = "mineral"
+
+[[look]]
 key = "obj:ball:heavy iron ball"
 ch = "0"
 color = 6
@@ -8093,3 +8107,105 @@ ch = "."
 color = 3
 class = "venom"
 material = "liquid"
+
+[[look]]
+key = "obj:illobj:strange object"
+ch = "]"
+color = 7
+class = "illobj"
+
+[[look]]
+key = "obj:illobj:strange"
+ch = "]"
+color = 7
+class = "illobj"
+
+[[look]]
+key = "obj:weapon:weapon"
+ch = ")"
+color = 7
+class = "weapon"
+
+[[look]]
+key = "obj:armor:armor"
+ch = "["
+color = 7
+class = "armor"
+
+[[look]]
+key = "obj:ring:ring"
+ch = "="
+color = 7
+class = "ring"
+
+[[look]]
+key = "obj:amulet:amulet"
+ch = "\""
+color = 7
+class = "amulet"
+
+[[look]]
+key = "obj:tool:tool"
+ch = "("
+color = 7
+class = "tool"
+
+[[look]]
+key = "obj:food:food"
+ch = "%"
+color = 7
+class = "food"
+
+[[look]]
+key = "obj:potion:potion"
+ch = "!"
+color = 7
+class = "potion"
+
+[[look]]
+key = "obj:scroll:scroll"
+ch = "?"
+color = 7
+class = "scroll"
+
+[[look]]
+key = "obj:spbook:spellbook"
+ch = "+"
+color = 7
+class = "spbook"
+
+[[look]]
+key = "obj:wand:wand"
+ch = "/"
+color = 7
+class = "wand"
+
+[[look]]
+key = "obj:coin:coin"
+ch = "$"
+color = 7
+class = "coin"
+
+[[look]]
+key = "obj:gem:gem"
+ch = "*"
+color = 7
+class = "gem"
+
+[[look]]
+key = "obj:rock:large rock"
+ch = "`"
+color = 7
+class = "rock"
+
+[[look]]
+key = "obj:ball:iron ball"
+ch = "0"
+color = 7
+class = "ball"
+
+[[look]]
+key = "obj:venom:venom"
+ch = "."
+color = 7
+class = "venom"

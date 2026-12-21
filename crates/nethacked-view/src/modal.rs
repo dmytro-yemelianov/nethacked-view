@@ -172,7 +172,9 @@ impl View {
         let Some(m) = self.modal.as_mut() else {
             return;
         };
-        m.selected = (m.selected as i32 + rows).clamp(0, len as i32 - 1) as usize;
+        m.selected = (m.selected as i32)
+            .saturating_add(rows)
+            .clamp(0, len as i32 - 1) as usize;
         m.scroll = scrolled(m.selected, m.scroll, len);
     }
 

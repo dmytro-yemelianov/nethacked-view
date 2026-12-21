@@ -9,7 +9,9 @@ use crate::scene::{is_false, Pos};
 ///
 /// The key's grammar (checked by [`Look::check_key`]):
 ///
-/// - `mon:<name>`: a monster, by C's `mname` ("gnome lord");
+/// - `mon:<name>`: a monster, by C's one name for the species, `pmnames[NEUTRAL]`
+///   ("gnome leader"; never the gendered "gnome lord" or "gnome lady", which
+///   `female` tells apart);
 /// - `body:<name>`: that monster's corpse;
 /// - `statue:<name>`: a statue of it;
 /// - `obj:<class>:<appearance>`: an object of that class
@@ -17,9 +19,15 @@ use crate::scene::{is_false, Pos};
 ///   `armor`, `ring`, `amulet`, `tool`, `food`, `potion`, `scroll`,
 ///   `spbook`, `wand`, `coin`, `gem`, `rock`, `ball`, `chain`, `venom`,
 ///   `illobj`) as the hero sees it: its description when it has one
-///   ("ruby", "ELBIB YLOH"), else its name ("long sword");
+///   ("ruby", "ELBIB YLOH"), else its name ("long sword"). A potion, a gem or
+///   a spellbook not yet seen from near is C's generic object of its class,
+///   by that object's description: `obj:potion:potion`,
+///   `obj:spbook:spellbook` (objects.h:72-102). A corpse or a statue in the
+///   pack or in a hand is `obj:food:corpse` or `obj:rock:statue`;
 /// - `hero:<role>:<race>`: the hero's own portrait, by C's role and race
 ///   names in lower case ([`ROLES`], [`RACES`]). Only [`Hero::face`] uses it.
+///
+/// The names are listed: [`crate::known_keys`], [`Look::known`].
 ///
 /// The key says what the hero sees, never what the thing is: two objects
 /// that look alike in the game have the same key. A hallucinating hero's

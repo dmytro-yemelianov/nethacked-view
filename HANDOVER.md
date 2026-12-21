@@ -1,7 +1,7 @@
 # Handover
 
 From Claude (Opus 5.5) and Antigravity, who built this with the owner, to
-the next agent. Updated 2026-12-21.
+the next agent. Updated 2026-12-22.
 
 ## What this is
 
@@ -60,7 +60,8 @@ in terms of screen cells or characters.
 | W7 (PR #12) | The status bar, a second HUD layout (`bar.rs`, `trim.rs`), beside the overlay (`docs/reports/W7.md`) | `aba0b88` |
 | W8 (PR #13) | The hero's portrait in the bar, 54 heroes, wounds by life lost; `Hero.face` (`docs/reports/W8.md`) | `4725e8d` |
 | W9 (PR #14) | `Hud.hunger`, `Hud.burden`, `Hud.conditions`, as badges on the bar; completes `CONTRACT` 3 (`docs/reports/W9.md`) | `cb76064`, tagged `scene-v3` |
-| Bar by default | The owner's choice of 2026-12-22; the overlay stays in the page's selector and `--hud overlay` | this branch |
+| Bar by default | The owner's choice of 2026-12-22; the overlay stays in the page's selector and `--hud overlay` | `5fb2ea7` |
+| Hardening | Random allowed scenes against the view, real bot games against the contract, the key vocabulary in the contract crate, the page's WebGL path tested for the first time (`docs/reports/hardening.md`) | this branch |
 
 Frame times in headless Chrome (wasm):
 
@@ -74,13 +75,11 @@ CI is green on `origin/main` (`5665349`), and the page is live at
 
 ### In flight
 
-1. **T1 translator in NetHackED** (parked, NOT pushed):
-   - Isolated worktree: `../NetRust/.worktrees/view-t1`, branch `feat/view-t1`, HEAD **`c173fca8`** (`934a227f` translator + `c173fca8` `is_statue` name-test fix), cut from `feat/m5c` at `1699000b`.
-   - Do **not** touch `../NetRust` main checkout (`feat/m5c`, now at `7b90bc70`) or active lanes (`lane/fix`, `lane/level`, `lane/tools`).
-   - Files: `crates/nethacked-agent/Cargo.toml` (pins `nethacked-scene` tag `scene-v1`), `src/lib.rs`, `src/scene.rs`, `src/scene_look.rs`, `tests/scene.rs`.
-   - All T1 checks pass (`CARGO_TARGET_DIR=/tmp/netrust-t1-target`): `fmt`, `code-shape`, `find-name-tests`, `clippy --workspace`, `cargo test --workspace`, `nethacked-wasm`, all 42 `page flow tests`, `c_tables`, `call_clusters`, `call_tree`, `test_call_clusters` (25/25), `test_engine_map` (24/24).
-   - Pre-existing blocker for `scripts/check-all.sh` stamp: `test_c_rust_map.py` on `feat/m5c` (`1699000b`) has 62 unmerged `m5c-shops` entries (`shk/query.rs`, `priest/query.rs`, `vault/query.rs`, `get_shop_item`, etc.). When running C-source Python checks in the worktree, set `NETHACK_SRC=/Users/dmytro/github/NetRust/NetHack-5.0.0`.
-   - Owner chose to **wait** until `feat/m5c` fixes `test_c_rust_map.py` and pushes to `origin` before rebasing, stamping, pushing, and opening the PR (do **not** bypass `pre-push` with `NETHACKED_PUSH_UNCHECKED=1`).
+1. **T1 translator in NetHackED** (NOT pushed):
+   - Worktree `../NetRust/.worktrees/view-t1`, branch `feat/view-t1`, on `origin/feat/m5c` (`c17bd915`). It speaks contract 3: face, hands, pack, hunger, burden, conditions.
+   - Do **not** touch the `../NetRust` main checkout or its active lanes, and do not bypass `pre-push` (`NETHACKED_PUSH_UNCHECKED=1`).
+   - It waits for gate 1 of `feat/m5c` to reach `origin` (the old blocker, `test_c_rust_map.py`, is gone). Then: rebase, `scripts/check-all.sh`, push, PR.
+   - `tests/scene_soak.rs` there plays bot games against the contract; repeat it with `SOAK_GAMES`, `SOAK_COMMANDS` once the levels are C's own.
 
 ### Next
 
@@ -88,7 +87,6 @@ CI is green on `origin/main` (`5665349`), and the page is live at
   weapon in one image); the inventory icons; the sword's and the
   shield's art.
 - Optional rendering card: software mipmaps (`64 -> 32 -> 16 -> 8`) to compare distant floor/wall filtering at `640 × 400`.
-- Rebase, stamp, push, and open the T1 PR in NetHackED once `feat/m5c` updates `origin`; its pin moves `scene-v1` → the newest tag in the same PR as its translator's change.
 - **T2**, NetHackED's play page with a "first person" mode, and an MCP tool that renders a view.
 
 ### Local tools & accounts

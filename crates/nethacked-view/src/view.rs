@@ -15,7 +15,7 @@ use crate::tween::Glide;
 use nethacked_scene::trig;
 use nethacked_scene::{check_pair, Dir8, Pos, Scene, Terrain};
 use std::collections::VecDeque;
-use std::f32::consts::FRAC_PI_4;
+use std::f32::consts::{FRAC_PI_4, TAU};
 
 /// A step key relative to the facing.
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
@@ -271,9 +271,12 @@ impl View {
     /// Turns by `eighths` eighths of a turn, clockwise when positive. It
     /// costs no game time and yields no direction.
     pub fn turn(&mut self, eighths: i32) {
-        let e = (eighths + 3).rem_euclid(8) - 3;
-        let shown = self.angle.value();
-        let target = self.angle.to + e as f32 * FRAC_PI_4;
+        let e = (eighths.rem_euclid(8) + 3) % 8 - 3;
+        // Whole turns are taken off, or a hero who spins for hours would lose
+        // the angle's precision.
+        let turns = (self.angle.to / TAU).trunc() * TAU;
+        let shown = self.angle.value() - turns;
+        let target = self.angle.to - turns + e as f32 * FRAC_PI_4;
         self.facing = self.facing.turned(e);
         self.angle = if self.angle.done() {
             Glide::to(shown, target, TURN_MS)

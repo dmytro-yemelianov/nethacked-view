@@ -28,7 +28,7 @@ fn facing(s: &str) -> Result<Dir8, String> {
 fn load(path: &str) -> Result<Scene, String> {
     let text = std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))?;
     if path.ends_with(".json") {
-        serde_json::from_str(&text).map_err(|e| format!("{path}: {e}"))
+        nethacked_view::scene_from_json(&text).map_err(|e| format!("{path}: {e}"))
     } else {
         nethacked_view::sketch::parse(&text)
     }

@@ -1,7 +1,7 @@
 // The first-person view page: walks the fixtures with no game behind it.
 // ?selftest=1 runs the page's own code (init, fetch, the frame loop, key events) and reports in #result.
 import init, { ViewPage } from './pkg/nethacked_view_web.js';
-import { createPresenter } from './present.js';
+import { createPresenter, litShare as litOf } from './present.js';
 
 let W = 640, H = 400;
 const DELTA = { h: [-1, 0], y: [-1, -1], k: [0, -1], u: [1, -1], l: [1, 0], n: [1, 1], j: [0, 1], b: [-1, 1] };
@@ -83,11 +83,20 @@ class ArtStore {
     page.load_looks(this.looks);
     page.load_manifest(this.manifest);
     const keys = [...uploaded];
-    await Promise.all(keys.map(async (k) => {
-      if (!(k in this.files)) return;
+    await Promise.all(keys.filter((k) => k in this.files).map((k) => this.upload(page, k)));
+  }
+
+  // One picture. Without it the engine draws the look's symbol, so a picture that
+  // does not come is a warning, not the end of the page.
+  async upload(page, k) {
+    try {
       const img = await decodeRgba(this.files[k], this.rgba);
       page.add_art(k, img.width, img.height, img.data);
-    }));
+      return true;
+    } catch (e) {
+      console.warn(`no picture for ${k}: ${e}`);
+      return false;
+    }
   }
 
   async uploadKeys(page, keys, uploaded) {
@@ -97,9 +106,7 @@ class ArtStore {
       todo.push(k);
     }
     await Promise.all(todo.map(async (k) => {
-      const img = await decodeRgba(this.files[k], this.rgba);
-      page.add_art(k, img.width, img.height, img.data);
-      uploaded.add(k);
+      if (await this.upload(page, k)) uploaded.add(k);
     }));
   }
 }
@@ -115,9 +122,21 @@ function passable(scene, x, y) {
 }
 
 class Walker {
-  constructor(page, art) { this.page = page; this.art = art; this.scene = null; this.uploaded = new Set(); this.hud = 'bar'; }
+  constructor(page, art) { this.page = page; this.art = art; this.scene = null; this.uploaded = new Set(); this.hud = 'bar'; this.last = Promise.resolve(); }
 
-  async load(name) {
+  // Loads and new sizes run one after the other: each needs the page the one
+  // before it left. One that fails does not stop the next.
+  inTurn(job) {
+    const run = this.last.then(job);
+    this.last = run.catch(() => {});
+    return run;
+  }
+
+  load(name) { return this.inTurn(() => this.loadNow(name)); }
+
+  resize(w, h) { return this.inTurn(() => this.resizeNow(w, h)); }
+
+  async loadNow(name) {
     const scene = await loadScene(name);
     await this.art.uploadKeys(this.page, sceneKeys(scene), this.uploaded);
     this.scene = scene;
@@ -154,7 +173,7 @@ class Walker {
     this.showWords();
   }
 
-  async resize(w, h) {
+  async resizeNow(w, h) {
     const facing = this.page.facing_key();
     const facingIdx = ['k', 'u', 'l', 'n', 'j', 'b', 'h', 'y'].indexOf(facing);
     const next = new ViewPage(w, h);
@@ -287,7 +306,7 @@ const nextFrames = (app, n) => new Promise((resolve) => {
 
 // How much of the canvas is not black, read back as RGB.
 function litShare(app) {
-  return app.presenter.litShare();
+  return litOf(app.presenter.pixels());
 }
 
 const press = (target, key, code) => target.dispatchEvent(
@@ -327,6 +346,8 @@ async function selftest() {
   await nextFrames(app, 4);
   expect(litShare(app) > 0.1, 'the first frame is black');
 
+  // What people use,; the 2d fallback is for a browser without it.
+  expect(app.presenter.backend === 'webgl2', 'the page fell back to 2d');
   // Keys, by character and by physical key (a Cyrillic layout sends 'ц' for W).
   const [x0, y0] = walker.scene.hero.at;
   press(window, 'h', 'KeyH');
@@ -401,6 +422,36 @@ async function selftest() {
   expect(litShare(app) !== bar, 'the overlay did not redraw the frame');
   expect($('status').textContent !== '', 'the overlay has no status text');
 
+  // Picks and a new size that come at once, a picture that is not there.
+  art.files['mon:newt'] = 'glyphs/tiles/no-such-file.png';
+  const newt = await art.upload(walker.page, 'mon:newt');
+  expect(newt === false, 'a missing picture was not told');
+  await Promise.all([walker.load('fixtures/shop'), walker.resize(320, 200),
+    walker.load('fixtures/hands'), walker.resize(640, 400)]);
+  expect(walker.page.width() === 640 && walker.scene.hero.face, 'the last pick and size did not win');
+
+  // The colours of a hallucinating hero turn on the screen, not only in the engine.
+  const red = (rgba) => rgba.reduce((a, b, i) => (i % 4 ? a : a + b), 0);
+  walker.scene.hero.hallucinating = true;
+  walker.scene.seq += 1;
+  walker.page.take(JSON.stringify(walker.scene));
+  await nextFrames(app, 2);
+  walker.page.tick(1300);
+  await nextFrames(app, 2);
+  // Crisp at twice the size: each of the engine's pixels is four on the screen.
+  expect(red(app.presenter.pixels()) === 4 * red(walker.page.rgba()),
+    'the palette did not turn on the screen');
+
+  // The GPU goes and comes back.
+  const gpu = $('c').getContext('webgl2').getExtension('WEBGL_lose_context');
+  gpu.loseContext();
+  await nextFrames(app, 3);
+  expect(litShare(app) === 0, 'the context was not lost');
+  gpu.restoreContext();
+  await nextFrames(app, 5);
+  expect(litShare(app) > 0.1, 'no picture after the GPU came back');
+
+  await walker.load('fixtures/lit_room');
   expect(errors.length === 0, errors.join('; '));
   // Exercise resolution and FX toggles as well.
   app.resSelect.value = '320x200';

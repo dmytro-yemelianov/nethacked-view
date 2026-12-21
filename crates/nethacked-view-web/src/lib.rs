@@ -1,8 +1,8 @@
 //! A `View` for a page: scene JSON in, keys and ticks in, an indexed buffer
 //! and its palette out. The page scales the picture and draws the text.
 
-use nethacked_scene::{Dir8, Scene};
-use nethacked_view::{Assets, Canvas, Layout, Rel, View};
+use nethacked_scene::Dir8;
+use nethacked_view::{scene_from_json, Assets, Canvas, Layout, Rel, View};
 use wasm_bindgen::prelude::*;
 
 #[wasm_bindgen]
@@ -25,6 +25,19 @@ fn rel(name: &str) -> Option<Rel> {
         "back_right" => Rel::BackRight,
         _ => return None,
     })
+}
+
+#[wasm_bindgen]
+extern "C" {
+    #[wasm_bindgen(js_namespace = console, js_name = error)]
+    fn console_error(text: &str);
+}
+
+/// Runs when the module loads: a panic names its place in the console. Without
+/// this the page sees only "unreachable".
+#[wasm_bindgen(start)]
+pub fn start() {
+    std::panic::set_hook(Box::new(|why| console_error(&why.to_string())));
 }
 
 /// Converts a TOML document to JSON for the browser.
@@ -89,8 +102,9 @@ impl ViewPage {
 
     /// Takes a scene as JSON. The error lists what the contract refuses.
     pub fn take(&mut self, json: &str) -> Result<(), String> {
-        let scene: Scene = serde_json::from_str(json).map_err(|e| e.to_string())?;
-        self.view.take(scene).map_err(|e| e.join("; "))
+        self.view
+            .take(scene_from_json(json)?)
+            .map_err(|e| e.join("; "))
     }
 
     /// The command key (`hjklyubn`) of a step relative to the facing, by

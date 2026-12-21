@@ -33,12 +33,14 @@ pub mod texture;
 mod trim;
 mod tween;
 mod view;
+mod wire;
 
 pub use assets::Assets;
 pub use bar::{viewport, Layout};
 pub use manifest::{ScaleSettings, DEFAULT_SCALES};
 pub use render::{render, Camera, Canvas, Fx, HALF_FOV};
 pub use view::{Rel, View};
+pub use wire::scene_from_json;
 
 /// The engine's default picture size.
 pub const DEFAULT_SIZE: (usize, usize) = (640, 400);
