@@ -1,0 +1,11 @@
+# Gauntlets and a mace, no shield.
+map
+#######
+#.....#
+#..@..#
+#.....#
+#######
+end
+hands main obj:weapon:mace ) 6
+hands gloves obj:armor:gauntlets_of_power [ 7
+vitals 20 20 4 4 5 4 3 300

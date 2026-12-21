@@ -2,8 +2,9 @@
 
 use crate::assets::Assets;
 use crate::ground::Ground;
+use crate::hands;
 use crate::light::Lit;
-use crate::palette::{map, KEY};
+use crate::palette::KEY;
 use crate::raycast::{cast, Basis, Column, Hit, Surf};
 use crate::sprites;
 use crate::states;
@@ -200,6 +201,7 @@ pub fn render(scene: &Scene, cam: &Camera, assets: &Assets, time_ms: u32, canvas
     }
     if let Some(look) = &scene.hero.engulfed {
         states::engulfed(look, assets, time_ms, canvas);
+        hands::draw(canvas, assets, scene.hero.hands.as_ref());
         states::flash(assets, cam.flash, canvas);
         return;
     }
@@ -220,6 +222,6 @@ pub fn render(scene: &Scene, cam: &Camera, assets: &Assets, time_ms: u32, canvas
         masked.push(m);
     }
     sprites::draw_all(&fr, canvas, &zbuf, masked);
+    hands::draw(canvas, assets, scene.hero.hands.as_ref());
     states::finish(&fr, canvas);
-    let _ = map::BLACK;
 }

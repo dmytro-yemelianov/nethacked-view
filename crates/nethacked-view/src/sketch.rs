@@ -151,6 +151,33 @@ fn name<T: serde::de::DeserializeOwned>(s: Option<&&str>) -> Result<T, String> {
     serde_json::from_str(&format!("\"{s}\"")).map_err(|_| format!("unknown name {s}"))
 }
 
+/// `hands main <key> <ch> <colour>` — the same for `off` and `gloves`.
+/// Saying any of the three makes the scene know of the hands, so the view
+/// draws them; the empty hand is simply absent. `hands bare` says only
+/// that the hands are known: a bare hand, nothing held, no gloves.
+fn hands(sc: &mut Scene, w: &[&str]) -> Result<(), String> {
+    if w.get(1) == Some(&"bare") {
+        sc.hero.hands.get_or_insert_with(Hands::default);
+        return Ok(());
+    }
+    let which = match w.get(1) {
+        Some(&"main") | Some(&"off") | Some(&"gloves") => w[1],
+        other => {
+            return Err(format!(
+                "unknown hand {other:?}, want main, off, gloves or bare"
+            ))
+        }
+    };
+    let l = look(w, 2)?;
+    let hands = sc.hero.hands.get_or_insert_with(Hands::default);
+    *match which {
+        "main" => &mut hands.main,
+        "off" => &mut hands.off,
+        _ => &mut hands.gloves,
+    } = Some(l);
+    Ok(())
+}
+
 fn creature(sc: &mut Scene, w: &[&str]) -> Result<(), String> {
     let mut c = Creature {
         at: pos(w, 1)?,
@@ -219,6 +246,7 @@ fn directive(sc: &mut Scene, line: &str) -> Result<(), String> {
         "seq" => sc.seq = num(w.get(1), "seq")?,
         "turn" => sc.turn = num(w.get(1), "turn")?,
         "hero" => sc.hero.at = pos(&w, 1)?,
+        "hands" => hands(sc, &w)?,
         "mon" => creature(sc, &w)?,
         "obj" => {
             let top = look(&w, 3)?;
