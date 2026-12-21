@@ -7,9 +7,10 @@
 use crate::assets::Assets;
 use crate::hud::{self, Pen};
 use crate::modal::picture;
-use crate::palette::{RAMP_BLUE, RAMP_RED, RAMP_SLATE};
+use crate::palette::{RAMP_BLUE, RAMP_RED, RAMP_SLATE, RAMP_TAN};
 use crate::render::{render, Canvas};
 use crate::texture;
+use crate::trim;
 use crate::view::View;
 use nethacked_scene::{Scene, Vitals};
 
@@ -37,7 +38,9 @@ impl Layout {
 /// The bar's height in units: 32 of 200.
 const ROWS: usize = 32;
 /// The middle panel's width in units: the item in the main hand.
-const MIDDLE: i32 = 34;
+const MIDDLE: i32 = 32;
+/// The stone between two panels, in units: a gem sits on it.
+const GAP: i32 = 4;
 
 /// The rows left for the picture in a frame `h` high; `None` when the frame
 /// is too low to hold both.
@@ -46,15 +49,7 @@ pub fn viewport(h: usize) -> Option<usize> {
     (h >= 3 * bar).then(|| h - bar)
 }
 
-/// A panel sunk into the stone: dark inside, its lower right edge lit.
-fn sunken(p: &mut Pen, x: i32, y: i32, w: i32, h: i32) {
-    let e = (p.unit as i32 / 2).max(1);
-    p.rect(x, y, w, h, RAMP_SLATE * 16 + 9);
-    p.rect(x, y, w - e, h - e, RAMP_SLATE * 16 + 1);
-    p.rect(x + e, y + e, w - 2 * e, h - 2 * e, 0);
-}
-
-/// The bar's stone: speckled slate, a lit top edge, a rivet by each corner.
+/// The bar's stone: speckled slate, under a bronze edge.
 fn stone(p: &mut Pen, y0: i32) {
     let (u, w, h) = (p.unit as i32, p.c.width as i32, p.c.height as i32);
     for y in (y0..h).step_by(u as usize) {
@@ -63,7 +58,7 @@ fn stone(p: &mut Pen, y0: i32) {
             p.rect(x, y, u, u, RAMP_SLATE * 16 + 4 + grain);
         }
     }
-    p.rect(0, y0, w, u, RAMP_SLATE * 16 + 11);
+    p.rect(0, y0, w, u, RAMP_TAN * 16 + 10);
 }
 
 /// A label, a bar and its numbers, in a line `w` wide. `room` is the
@@ -109,48 +104,68 @@ fn status_rows(status: &[String], rows: usize, cols: usize) -> Vec<String> {
     out
 }
 
+/// The numbers in the right panel, two to a line.
+fn numbers(p: &mut Pen, v: &Vitals, x: i32, y: i32, step: i32) {
+    let rows = [
+        [format!("AC {}", v.ac), format!("XL {}", v.xl)],
+        [format!("D {}", v.depth), format!("${}", v.gold)],
+    ];
+    for (i, [l, r]) in rows.iter().enumerate() {
+        let y = y + i as i32 * step;
+        p.text(x, y, l, p.a.c16[11]);
+        p.text(x + 7 * 8 * p.unit as i32, y, r, p.a.c16[11]);
+    }
+}
+
+/// The strip of the game's words across the bar's top: half-size, two rows
+/// where they fit. Returns its height.
+fn strip(p: &mut Pen, status: &[String], x: i32, y: i32, w: i32) -> i32 {
+    let u = p.unit as i32;
+    let small = (u / 2).max(1);
+    let rows = if u >= 2 { 2 } else { 1 };
+    let h = rows * 8 * small + 2 * small;
+    p.rect(x, y, w, h, 0);
+    let cols = ((w - 2 * u) / (8 * small)).max(0) as usize;
+    let lines = status_rows(status, rows as usize, cols);
+    for (i, s) in lines.iter().enumerate() {
+        let y = y + small + i as i32 * 8 * small + small / 2;
+        p.text_at(x + u, y, small, s, p.a.c16[7]);
+    }
+    h
+}
+
 /// Draws the bar into the frame's rows from `y0` down.
-fn draw(canvas: &mut Canvas, a: &Assets, sc: &Scene, y0: i32, unit: usize) {
+fn draw(canvas: &mut Canvas, a: &Assets, sc: &Scene, y0: i32, unit: usize, time: u32) {
     let mut p = Pen { c: canvas, a, unit };
     let (u, w, h) = (unit as i32, p.c.width as i32, p.c.height as i32);
     stone(&mut p, y0);
-    // The status strip: half-size words, two rows of them where they fit.
-    let small = (u / 2).max(1);
-    let rows = if u >= 2 { 2 } else { 1 };
-    let strip = (rows * 8 * small + 2 * small).max(8 * u);
-    sunken(&mut p, u, y0 + u, w - 2 * u, strip);
-    let cols = ((w - 4 * u) / (8 * small)).max(0) as usize;
-    let lines = status_rows(&sc.hud.status, rows as usize, cols);
-    for (i, s) in lines.iter().enumerate() {
-        let y = y0 + u + small + i as i32 * 8 * small + small / 2;
-        p.text_at(2 * u, y, small, s, a.c16[7]);
+    // The torches stand at the ends, where the frame is wide enough.
+    let end = if w >= 320 * u { trim::END * u } else { 0 };
+    if end > 0 {
+        trim::torch(&mut p, 0, y0, h - y0, time, false);
+        trim::torch(&mut p, w - end, y0, h - y0, time, true);
     }
-    // Three panels under it: the bars, the item in hand, the numbers.
-    let top = y0 + u + strip + u;
-    let ph = h - top - u;
-    let side = (w - MIDDLE * u - 4 * u) / 2;
-    let (mx, rx) = (u + side + u, w - u - side);
-    sunken(&mut p, u, top, side, ph);
-    sunken(&mut p, mx, top, rx - u - mx, ph);
-    sunken(&mut p, rx, top, side, ph);
+    let (left, wide) = (end + u, w - 2 * end - 2 * u);
+    let top = y0 + 2 * u + strip(&mut p, &sc.hud.status, left, y0 + u, wide);
+    let ph = h - top;
+    let side = (wide - (MIDDLE + 2 * GAP) * u) / 2;
+    let (mx, rx) = (left + side + GAP * u, left + wide - side);
+    let mw = rx - GAP * u - mx;
+    trim::edged(&mut p, left, top, side, ph);
+    trim::edged(&mut p, mx, top, mw, ph);
+    trim::edged(&mut p, rx, top, side, ph);
+    trim::gem(&mut p, mx - GAP * u / 2, top + ph / 2, true);
+    trim::gem(&mut p, rx - GAP * u / 2, top + ph / 2, false);
     let step = (ph - 2 * u) / 2;
     let ty = top + u + (step - 7 * u) / 2;
     if let Some(v) = &sc.hud.vitals {
-        gauges(&mut p, v, 3 * u, ty, side - 4 * u, step);
-        let rows = [
-            [format!("AC {}", v.ac), format!("XL {}", v.xl)],
-            [format!("D {}", v.depth), format!("$ {}", v.gold)],
-        ];
-        for (i, [l, r]) in rows.iter().enumerate() {
-            let y = ty + i as i32 * step;
-            p.text(rx + 2 * u, y, l, a.c16[11]);
-            p.text(rx + 2 * u + 7 * 8 * u, y, r, a.c16[11]);
-        }
+        gauges(&mut p, v, left + 3 * u, ty, side - 6 * u, step);
+        numbers(&mut p, v, rx + 4 * u, ty, step);
     }
     let held = sc.hero.hands.as_ref().and_then(|h| h.main.as_ref());
     if let Some(look) = held {
         let s = ph - 2 * u;
-        picture(&mut p, look, mx + (rx - u - mx - s) / 2, top + u, s);
+        picture(&mut p, look, mx + (mw - s) / 2, top + u, s);
     }
 }
 
@@ -184,7 +199,7 @@ impl View {
         render(sc, &cam, &self.assets, self.clock, &mut top);
         let eye = (cam.x, cam.y);
         hud::corners(&mut top, &self.assets, sc, cam.angle, eye, unit.max(1));
-        draw(canvas, &self.assets, sc, vh as i32, unit.max(1));
+        draw(canvas, &self.assets, sc, vh as i32, unit.max(1), self.clock);
         true
     }
 }

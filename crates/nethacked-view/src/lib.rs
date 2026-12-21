@@ -28,6 +28,7 @@ pub mod sketch;
 mod sprites;
 mod states;
 pub mod texture;
+mod trim;
 mod tween;
 mod view;
 
