@@ -61,7 +61,8 @@ in terms of screen cells or characters.
 | W8 (PR #13) | The hero's portrait in the bar, 54 heroes, wounds by life lost; `Hero.face` (`docs/reports/W8.md`) | `4725e8d` |
 | W9 (PR #14) | `Hud.hunger`, `Hud.burden`, `Hud.conditions`, as badges on the bar; completes `CONTRACT` 3 (`docs/reports/W9.md`) | `cb76064`, tagged `scene-v3` |
 | Bar by default | The owner's choice of 2026-12-22; the overlay stays in the page's selector and `--hud overlay` | `5fb2ea7` |
-| Hardening | Random allowed scenes against the view, real bot games against the contract, the key vocabulary in the contract crate, the page's WebGL path tested for the first time (`docs/reports/hardening.md`) | this branch |
+| Hardening | Random allowed scenes against the view, real bot games against the contract, the key vocabulary in the contract crate, the page's WebGL path tested for the first time (`docs/reports/hardening.md`) | PR #17 |
+| Page fills the window, wide field of view, controls | this branch | `docs/reports/fullscreen.md` |
 
 Frame times in headless Chrome (wasm):
 

@@ -5,42 +5,62 @@
 <title>NetHackED: first-person view</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  body { background: #111; color: #ddd; font: 14px/1.4 monospace; margin: 0; padding: 8px; }
-  #stage { position: relative; display: inline-block; }
-  canvas { width: 960px; max-width: 100%; aspect-ratio: 640 / 400; image-rendering: pixelated; display: block; background: #000; }
-  #messages, #status { position: absolute; left: 8px; right: 8px; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000; pointer-events: none; }
-  #messages { top: 28px; font-size: 16px; }
-  #status { bottom: 36px; text-align: right; font-size: 13px; }
-  #bar { margin: 6px 0; }
-  pre { margin: 4px 0; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: #ddd; font: 14px/1.4 monospace; }
+  /* The picture fills the window; size.js gives the canvas its size, view.js sets --u, one HUD unit. */
+  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #frame { position: relative; flex: none; --u: 2px; }
+  canvas { display: block; image-rendering: pixelated; background: #000; outline: none; }
+  #messages, #status { position: absolute; left: calc(4 * var(--u)); right: calc(4 * var(--u)); color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000; pointer-events: none; font-size: max(12px, calc(6 * var(--u))); }
+  #messages { top: calc(16 * var(--u)); }
+  #status { bottom: calc(28 * var(--u)); text-align: right; }
+  #menu { position: fixed; top: 0; left: 0; z-index: 1; max-width: min(44em, 100vw); max-height: 100vh; overflow: auto; background: #111c; }
+  #menu[open] { background: #111e; padding: 0 12px 8px 0; }
+  summary { cursor: pointer; padding: 4px 10px; list-style: none; opacity: 0.6; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover, #menu[open] summary { opacity: 1; }
+  #menu div, #menu p, #menu pre { margin: 6px 10px; }
+  #menu label { display: inline-block; margin: 0 10px 4px 0; }
+  #menu a { color: #8cf; }
 </style>
 </head>
 <body>
-<div id="bar">
-  Fixture <select id="picker"></select>
-  Res <select id="res">
-    <option value="640x400" selected>640x400</option>
-    <option value="320x200">320x200</option>
-  </select>
-  FX <select id="fx">
-    <option value="crisp" selected>Crisp</option>
-    <option value="grid">Grid</option>
-    <option value="crt">CRT</option>
-  </select>
-  HUD <select id="hud">
-    <option value="bar" selected>Bar</option>
-    <option value="overlay">Overlay</option>
-  </select>
-  <a href="gallery.html" style="color:#8cf;margin:0 8px">Gallery</a>
-  <span id="help">W/S forward/back, A/D strafe, Q/E turn, arrows (up/down move, left/right turn), hjklyubn as in NetHack</span>
-</div>
 <div id="stage">
-  <canvas id="c" width="640" height="400" tabindex="0"></canvas>
-  <div id="messages"></div>
-  <div id="status"></div>
+  <div id="frame">
+    <canvas id="c" width="640" height="400"></canvas>
+    <div id="messages"></div>
+    <div id="status"></div>
+  </div>
 </div>
-<pre id="result">pending</pre>
-<pre id="bench"></pre>
+<details id="menu">
+  <summary title="Menu">&#9776;</summary>
+  <div>
+    <label>Fixture <select id="picker"></select></label>
+    <label>Lines <select id="res">
+      <option value="auto" selected>Auto</option>
+      <option value="200">200</option>
+      <option value="400">400</option>
+      <option value="600">600</option>
+      <option value="800">800</option>
+      <option value="1200">1200</option>
+    </select> <span id="size"></span></label>
+    <label>FX <select id="fx">
+      <option value="crisp" selected>Crisp</option>
+      <option value="grid">Grid</option>
+      <option value="crt">CRT</option>
+    </select></label>
+    <label>HUD <select id="hud">
+      <option value="bar" selected>Bar</option>
+      <option value="overlay">Overlay</option>
+    </select></label>
+    <button id="full" type="button">Full screen</button>
+    <a href="gallery.html">Gallery</a>
+  </div>
+  <p id="help">W/S forward and back, A/D sideways, Q/E turn. Arrows: up and down walk, left and right turn.
+    Number pad: eight ways, relative to the facing. hjklyubn: by the compass, as in NetHack. i: inventory.
+    A double click: full screen.</p>
+  <pre id="result">pending</pre>
+  <pre id="bench"></pre>
+</details>
 <script type="module" src="view.js"></script>
 </body>
 </html>

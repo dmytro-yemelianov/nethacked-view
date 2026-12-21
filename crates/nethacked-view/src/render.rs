@@ -54,6 +54,8 @@ pub struct Camera {
     /// The hands' unit in pixels, when the picture is only a part of the
     /// frame; `None` takes it from the picture's height.
     pub unit: Option<usize>,
+    /// Half the horizontal field of view, in radians.
+    pub half_fov: f32,
 }
 
 impl Camera {
@@ -69,12 +71,23 @@ impl Camera {
             fx: Vec::new(),
             flash: 0.0,
             unit: None,
+            half_fov: HALF_FOV,
         }
     }
 }
 
-/// The horizontal field of view is about 66 degrees.
+/// The horizontal field of view is about 66 degrees, in a frame of 8 to 5.
 pub const HALF_FOV: f32 = 33.0 * std::f32::consts::PI / 180.0;
+
+/// Half the horizontal field of view of a whole frame. A frame wider than
+/// 8 to 5 sees more at its sides, not less at its top: things keep their size
+/// and their shape.
+pub fn half_fov(w: usize, h: usize) -> f32 {
+    if w * 5 <= h * 8 {
+        return HALF_FOV;
+    }
+    trig::atan2(trig::tan(HALF_FOV) * w as f32 * 5.0, h as f32 * 8.0)
+}
 
 /// Everything one frame needs.
 pub struct Frame<'a> {
@@ -101,8 +114,8 @@ impl<'a> Frame<'a> {
         w: usize,
         h: usize,
     ) -> Frame<'a> {
-        let basis = Basis::new(cam.x, cam.y, cam.angle, HALF_FOV);
-        let proj = (w as f32 / 2.0) / trig::tan(HALF_FOV);
+        let basis = Basis::new(cam.x, cam.y, cam.angle, cam.half_fov);
+        let proj = (w as f32 / 2.0) / trig::tan(cam.half_fov);
         let horizon = (h / 2) as f32;
         let floor_d = (0..h)
             .map(|y| cam.eye * proj / (y as f32 + 0.5 - horizon).max(0.01))

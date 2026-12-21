@@ -92,6 +92,13 @@ impl ViewPage {
         self.view.assets_mut().add_art(key, width, height, rgba)
     }
 
+    /// Gives the picture another size. The scene, the facing and all that
+    /// moves go on as they are.
+    pub fn resize(&mut self, width: usize, height: usize) {
+        (self.width, self.height) = (width, height);
+        self.buf = vec![0; width * height];
+    }
+
     pub fn width(&self) -> usize {
         self.width
     }
@@ -236,6 +243,18 @@ mod tests {
         assert!(p.words().contains("hi"));
         assert_eq!(p.step("forward").unwrap(), 'k');
         assert_eq!(p.step("right").unwrap(), 'l');
+    }
+
+    #[test]
+    fn another_size_keeps_the_facing_and_the_scene() {
+        let mut p = ViewPage::new(64, 40);
+        p.take(SCENE).unwrap();
+        p.turn(1);
+        p.resize(160, 90);
+        p.render(true);
+        assert_eq!(p.indexed().len(), 160 * 90);
+        assert_eq!(p.facing_key(), 'u');
+        assert!(p.words().contains("hi"));
     }
 
     #[test]

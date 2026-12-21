@@ -4,7 +4,7 @@
 mod common;
 use common::*;
 use nethacked_scene::Dir8;
-use nethacked_view::{Assets, Canvas, Layout, View};
+use nethacked_view::{render, Assets, Camera, Canvas, Layout, View};
 
 fn fnv(px: &[u8]) -> u64 {
     px.iter().fold(0xcbf2_9ce4_8422_2325u64, |h, &b| {
@@ -47,22 +47,33 @@ fn bar_lines() -> Vec<String> {
 }
 
 /// The bar leaves the picture alone: the frame's top rows are the world as
-/// it renders at the viewport's own size. The compass and the map are masked
+/// it renders at the viewport's own size, seen as wide as the whole frame
+/// sees. The compass and the map are masked
 /// by their boxes (hud.rs), which differ by design.
 #[test]
 fn the_picture_over_the_bar_is_the_world_at_that_size() {
     for name in ["lit_room", "shop"] {
         let (w, h) = (640usize, 400usize);
         let vh = nethacked_view::viewport(h).unwrap();
-        let bar = framed(name, Layout::Bar, false, w, h);
+        let mut sc = fixture(name);
+        sc.effects.clear();
         let mut view = View::new(Assets::builtin());
-        view.take(fixture(name)).unwrap();
+        view.set_hud(Layout::Bar);
+        view.take(sc.clone()).unwrap();
+        let mut bar = vec![0u8; w * h];
+        view.render(&mut Canvas {
+            width: w,
+            height: h,
+            pixels: &mut bar,
+        });
         let mut world = vec![0u8; w * vh];
-        view.render_world(&mut Canvas {
+        let mut canvas = Canvas {
             width: w,
             height: vh,
             pixels: &mut world,
-        });
+        };
+        let cam = Camera::at(&sc, Dir8::N);
+        render(&sc, &cam, view.assets(), 0, &mut canvas);
         let hud = |x: usize, y: usize| {
             (y < 26 && (w / 3..=w * 2 / 3).contains(&x)) || (y < 136 && x >= w - 136)
         };
