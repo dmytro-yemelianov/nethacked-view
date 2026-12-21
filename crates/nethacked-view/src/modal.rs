@@ -128,10 +128,15 @@ pub fn draw(canvas: &mut Canvas, a: &Assets, items: &[InvItem], modal: &Modal) {
         let y = y0 + u + (i - modal.scroll + 1) as i32 * ROW * u;
         row(&mut p, item, x0 + u, y, w - 4 * u, i == modal.selected);
     }
+    // A pack that fits has nowhere to scroll, and its thumb would outgrow the
+    // panel.
+    if items.len() <= ROWS_VISIBLE {
+        return;
+    }
     // The scroll's place: a thumb on a track inside the panel's right edge.
     let track = h - 4 * u;
     let thumb = ((track * ROWS_VISIBLE as i32) / items.len() as i32).max(u);
-    let over = items.len().saturating_sub(ROWS_VISIBLE).max(1) as i32;
+    let over = (items.len() - ROWS_VISIBLE) as i32;
     let top = y0 + 2 * u + (track - thumb) * modal.scroll as i32 / over;
     p.rect(x0 + w - 3 * u, top, u, thumb, a.c16[11]);
 }
@@ -198,6 +203,29 @@ mod tests {
     use super::*;
     use crate::view::View;
     use nethacked_scene::{Level, Pos, Scene, Theme};
+
+    #[test]
+    fn a_short_pack_draws_nothing_outside_its_panel() {
+        let a = Assets::builtin();
+        let look = nethacked_scene::Look::new("obj:food:apple", '%', 1);
+        for n in [0, 1, 5, ROWS_VISIBLE, ROWS_VISIBLE + 9] {
+            let item = InvItem {
+                letter: "a".into(),
+                text: "an apple".into(),
+                look: look.clone(),
+            };
+            let mut px = vec![200; 640 * 400];
+            let mut c = Canvas {
+                width: 640,
+                height: 400,
+                pixels: &mut px,
+            };
+            draw(&mut c, &a, &vec![item; n], &Modal::default());
+            // The panel ends 26 units above the frame's bottom at the latest.
+            let under = &px[(400 - 26 * 2) * 640..];
+            assert!(under.iter().all(|v| *v == 200), "{n} items");
+        }
+    }
 
     /// The scroll keeps the selection in view: a row among the first
     /// visible ones leaves the scroll at the top, a row below it scrolls
