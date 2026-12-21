@@ -167,6 +167,23 @@ pub struct Creature {
     pub track: Option<u32>,
 }
 
+/// What the hero's hands hold and wear (decl.h:94-96, `uwep`, `uarms`,
+/// `uswapwep`, `uarmg`). Rings (`uleft`, `uright`) and the light in hand
+/// are not here yet; they wait for a later version.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Hands {
+    /// The weapon in the main hand (C `uwep`); `None` when empty.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub main: Option<Look>,
+    /// A shield (C `uarms`), or the second weapon while two-weaponing
+    /// (C `uswapwep`); `None` when empty.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub off: Option<Look>,
+    /// The gloves (C `uarmg`): they change the drawn hand itself.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gloves: Option<Look>,
+}
+
 /// The hero, as the view needs to know them. The hero's facing is the
 /// view's own: the game has none.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -189,6 +206,9 @@ pub struct Hero {
     pub levitating: bool,
     #[serde(default, skip_serializing_if = "is_false")]
     pub riding: bool,
+    /// The hands, when the hero holds or wears something on them.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hands: Option<Hands>,
 }
 
 impl Hero {
@@ -201,6 +221,7 @@ impl Hero {
             hallucinating: false,
             levitating: false,
             riding: false,
+            hands: None,
         }
     }
 }

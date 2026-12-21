@@ -110,7 +110,11 @@ it.
       the fallback symbols and the HUD's numbers. A symbol outside ASCII
       is drawn as a plain marker.
 
-## The contract: `nethacked-scene`, version 1
+## The contract: `nethacked-scene`, version 2
+
+Version 1 is tagged `scene-v1`; version 2 (this) added the hero's hands
+(`Hero.hands`) and the inventory (`Hud.inventory`). Rings (`uleft`,
+`uright`) and the light in hand wait for a later version.
 
 The types live in `crates/nethacked-scene/src/` (`scene.rs`, `look.rs`,
 `effect.rs`). The rules live in
@@ -129,8 +133,10 @@ wire form on purpose means a new `CONTRACT` number and a new `wire.json`.
 | `Scene` | `contract`, `seq` (grows), `turn`, `level`, `cells` (row by row), `hero`, `creatures`, `effects`, `hud` | |
 | `Level` | `key` (opaque; a new key cuts every tween), `width`, `height`, `theme` | global.h:382-383 (80 × 21) |
 | `Theme` | `main`, `mines`, `gehennom`, `knox`, `sokoban` | display.h:515-519 (`GLYPH_CMAP_MAIN_OFF` to `GLYPH_CMAP_SOKO_OFF`) |
-| `Hero` | `at`; `engulfed` (a look), `underwater`, `blind`, `hallucinating`, `levitating`, `riding` | |
-| `Hud` | `messages`, `status` (lines), `vitals` (hp, pw, ac, xl, depth, gold) | botl.h:54-56 (`BL_GOLD`, `BL_ENE`, `BL_XP`, `BL_AC`, `BL_HP`) |
+| `Hero` | `at`; `engulfed` (a look), `underwater`, `blind`, `hallucinating`, `levitating`, `riding`, `hands` | decl.h:94-96 (`uwep`, `uarms`, `uswapwep`, `uarmg`) |
+| `Hands` | `main` (a look), `off` (a look), `gloves` (a look); each `None` when empty | decl.h:94-96 |
+| `Hud` | `messages`, `status` (lines), `vitals` (hp, pw, ac, xl, depth, gold), `inventory` (rows) | botl.h:54-56 (`BL_GOLD`, `BL_ENE`, `BL_XP`, `BL_AC`, `BL_HP`) |
+| `InvItem` | `letter`, `text` (as the game words them), `look` | obj.h:71 (`invlet`) |
 
 **Squares**
 
@@ -155,9 +161,12 @@ wire form on purpose means a new `CONTRACT` number and a new `wire.json`.
 **What `Scene::check` enforces**
 
 - **The scene as a whole:**
-  - the version is 1;
+  - the version is 2;
   - the cells fill the level exactly;
-  - the hero is on the map.
+  - the hero is on the map;
+  - every look of the hands and of an inventory row keeps the key grammar
+    and names an object (`obj:`); an inventory row has a letter that is
+    not empty and not a control string, and words.
 - **Squares:**
   - unknown ground is neither seen nor lit, and carries no furniture and no
     engraving;
@@ -414,6 +423,8 @@ following sketches:
 | W3 | `view` | Sonnet | new: `nethacked-view-web` and `web/view/`: fixture walker, keys, HTML text over the canvas, `scripts/check-view-page.sh` (headless Chrome), a step in `check-all.sh` | ~600 lines |
 | G1, M1 | this repository | Sonnet | the glyph catalogue (`glyphs/`: every look key, C's tiles as PNG) and example maps (`maps/`: C's special levels as scenes); card `docs/cards/G1-M1.md` | ~1,000 lines |
 | W4 | this repository | any agent | the manifest with C's tiles first, PNG loading, the `tools/sprites/` pipeline and a twelve-image pilot; the full run after the owner approves the pilot; card `docs/cards/W4.md` | ~700 lines |
+| W5 | this repository | any agent | the hero's hands in the first-person view, drawn by the engine; card `docs/cards/W5.md` | ~400 lines |
+| W6 | this repository | any agent | the inventory modal, drawn by the engine in pixels; card `docs/cards/W6.md` | ~500 lines |
 | T1 | NetHackED, after its v0.10.0 | Opus | translator: engine state to `Scene` (vision, `lastseentyp`, remembered glyphs, tracks, effects); an oracle record of C's glyphs for each square to check it | priced when planned |
 | T2 | NetHackED, after T1 | Sonnet | play page: Map or First person; MCP `nethacked_render_view` (PNG for agents that see) | |
 
@@ -476,6 +487,15 @@ maps. The game is not behind it until T1.
    - NetHackED keeps the translator (T1) and pins this repository's
      contract by a tag.
 5. **Two pictures where C has two:** the contract's `Look.female`.
+6. **Hands and inventory are contract 2; rings and the lantern's light
+   wait** (the owner, 2026-12-21). The hero's main and off hand and the
+   gloves are in the scene; rings (`uleft`, `uright`) and the light a
+   lantern throws come later.
+7. **The modals are the engine's pixels, not HTML** (the owner,
+   2026-12-21). The view draws its inventory and other modals in the
+   640 × 400 buffer, in the palette, with its own font: the view also
+   runs outside a browser (a CLI, its own window), and they must show
+   there all the same.
 
 ## Left to the builder
 

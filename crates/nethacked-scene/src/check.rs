@@ -4,7 +4,8 @@
 use std::collections::HashSet;
 
 use crate::effect::Effect;
-use crate::look::{Creature, Sense};
+use crate::effect::InvItem;
+use crate::look::{Creature, Hands, LookKind, Sense};
 use crate::scene::{Pos, Scene};
 
 impl Scene {
@@ -32,6 +33,12 @@ impl Scene {
         }
         if let Some(look) = &self.hero.engulfed {
             bad.extend(look.check_key().map(|e| format!("hero engulfed: {e}")));
+        }
+        if let Some(hands) = &self.hero.hands {
+            self.check_hands(hands, &mut bad);
+        }
+        for (i, item) in self.hud.inventory.iter().enumerate() {
+            self.check_inv_item(i, item, &mut bad);
         }
         self.check_creatures(&mut bad);
         for (i, e) in self.effects.iter().enumerate() {
@@ -126,6 +133,40 @@ impl Scene {
             }
         } else if at == self.hero.at {
             bad.push(format!("{at:?}: a creature on the hero's square"));
+        }
+    }
+
+    fn check_hands(&self, hands: &Hands, bad: &mut Vec<String>) {
+        for (what, look) in [
+            ("main hand", &hands.main),
+            ("off hand", &hands.off),
+            ("gloves", &hands.gloves),
+        ] {
+            if let Some(look) = look {
+                bad.extend(look.check_key().map(|e| format!("hero {what}: {e}")));
+                if !matches!(look.kind(), Some(LookKind::Object { .. })) {
+                    bad.push(format!("hero {what}: {:?} is not an object", look.key));
+                }
+            }
+        }
+    }
+
+    fn check_inv_item(&self, i: usize, item: &InvItem, bad: &mut Vec<String>) {
+        if item.letter.is_empty() || item.letter.chars().any(char::is_control) {
+            bad.push(format!(
+                "inventory {i}: letter {:?} is empty or control",
+                item.letter
+            ));
+        }
+        if item.text.is_empty() {
+            bad.push(format!("inventory {i}: no words"));
+        }
+        bad.extend(item.look.check_key().map(|e| format!("inventory {i}: {e}")));
+        if !matches!(item.look.kind(), Some(LookKind::Object { .. })) {
+            bad.push(format!(
+                "inventory {i}: {:?} is not an object",
+                item.look.key
+            ));
         }
     }
 

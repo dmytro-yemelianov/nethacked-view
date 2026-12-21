@@ -40,7 +40,7 @@ function sceneForKey(key) {
     }
   }
   const sc = {
-    contract: 1, seq: 1, turn: 1,
+    contract: 2, seq: 1, turn: 1,
     level: { key: 1, width: W, height: H, theme: 'main' },
     cells, hero: { at: [2, 3] }, creatures: [], effects: [], hud: {},
   };
@@ -67,9 +67,6 @@ function renderCardScene(page, key, file, rgbaCache) {
     page.reset();
     const img = await decodeRgba(file, rgbaCache);
     page.add_art(key, img.width, img.height, img.data);
-    if (key === 'tex:wall:main' || key === 'tex:floor:main') {
-      // Nothing else to upload; the wall or floor texture is already installed.
-    }
     page.take(JSON.stringify(sceneForKey(key)));
     page.set_facing(2); // North
     page.render(false);
