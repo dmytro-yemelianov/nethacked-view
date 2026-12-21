@@ -42,7 +42,7 @@ fn fixtures_match_their_golden_hashes() {
             &scene.hud.inventory,
             &nethacked_view::modal::Modal {
                 selected: sel,
-                scroll: nethacked_view::modal::scrolled(sel, scene.hud.inventory.len()),
+                scroll: nethacked_view::modal::scrolled(sel, 0, scene.hud.inventory.len()),
             },
         );
         lines.push(format!("inventory modal {sel} {:016x}", fnv(&px)));

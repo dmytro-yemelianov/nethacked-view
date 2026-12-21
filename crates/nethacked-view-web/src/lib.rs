@@ -125,9 +125,10 @@ impl ViewPage {
         self.view.inventory_move(rows);
     }
 
-    /// Moves the inventory modal's selection to a row's letter.
-    pub fn inventory_jump(&mut self, letter: &str) {
-        self.view.inventory_jump(letter);
+    /// Moves the inventory modal's selection to a row's letter; false when no
+    /// row has it.
+    pub fn inventory_jump(&mut self, letter: &str) -> bool {
+        self.view.inventory_jump(letter)
     }
 
     /// The facing, as the command key of that direction.

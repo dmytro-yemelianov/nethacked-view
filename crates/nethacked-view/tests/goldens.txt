@@ -94,5 +94,5 @@ temple 4 545fdb884f4b76e9
 temple 5 ebd9fd3b6b1d157f
 temple 6 be5656c897fed523
 temple 7 cff76a60c2d8c69d
-inventory modal 0 e866d0a42b7c7fdb
-inventory modal 11 9bee59460b960deb
+inventory modal 0 36e57cbcc5a7e76c
+inventory modal 11 1fd125da091b3652

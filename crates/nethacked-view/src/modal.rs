@@ -15,7 +15,7 @@ use nethacked_scene::{InvItem, Look};
 /// The rows the panel shows at once; the panel's height follows from it.
 pub const ROWS_VISIBLE: usize = 12;
 /// One row's height, in the HUD's units.
-const ROW: i32 = 12;
+const ROW: i32 = 11;
 
 /// The modal's own state: which row is picked, and the scroll's first row.
 #[derive(Copy, Clone, Debug, Default, PartialEq, Eq)]
@@ -24,17 +24,21 @@ pub struct Modal {
     pub scroll: usize,
 }
 
-/// The scroll that keeps `selected` visible in a list of `len` rows.
-pub fn scrolled(selected: usize, len: usize) -> usize {
+/// The scroll that keeps `selected` in view with the least movement: the
+/// list stays where it is while the row is among the shown ones.
+pub fn scrolled(selected: usize, scroll: usize, len: usize) -> usize {
     if len <= ROWS_VISIBLE {
         return 0;
     }
     let last = len - ROWS_VISIBLE;
-    if selected < ROWS_VISIBLE {
-        0
+    if selected < scroll {
+        selected
+    } else if selected >= scroll + ROWS_VISIBLE {
+        selected + 1 - ROWS_VISIBLE
     } else {
-        selected.min(last)
+        scroll
     }
+    .min(last)
 }
 
 /// A look's picture in the row: the art at `side` pixels, or the fallback
@@ -64,9 +68,9 @@ fn picture(p: &mut Pen, look: &Look, x: i32, y: i32, side: i32) {
 /// One row: the letter, the picture, the words.
 fn row(p: &mut Pen, item: &InvItem, x: i32, y: i32, w: i32, chosen: bool) {
     let u = p.unit as i32;
-    let bg = if chosen { p.a.c16[8] } else { 0 };
+    let bg = if chosen { p.a.c16[7] } else { 0 };
     p.rect(x, y, w, ROW * u, bg);
-    let v = if chosen { p.a.c16[0] } else { p.a.c16[15] };
+    let v = if chosen { 0 } else { p.a.c16[15] };
     p.text_at(x + u, y + ROW * u / 2 - 4 * u / 2, u / 2, &item.letter, v);
     picture(p, &item.look, x + 6 * u, y + u, 10 * u);
     p.text_at(
@@ -90,9 +94,11 @@ pub fn draw(canvas: &mut Canvas, a: &Assets, items: &[InvItem], modal: &Modal) {
         unit: u as usize,
     };
     let w = (280 * u).min(cw - 2 * u);
-    let h = ((ROWS_VISIBLE as i32 + 1) * ROW * u).min(ch - 2 * u);
+    // The panel stands between the compass and the HUD's bottom bars.
+    let (top, bottom) = (14 * u, ch - 26 * u);
+    let h = ((ROWS_VISIBLE as i32 + 1) * ROW * u + 2 * u).min(bottom - top);
     let x0 = (cw - w) / 2;
-    let y0 = (ch - h) / 2;
+    let y0 = top + (bottom - top - h) / 2;
     p.rect(x0, y0, w, h, 0);
     p.rect(x0, y0, w, u, a.c16[8]);
     p.rect(x0, y0 + h - u, w, u, a.c16[8]);
@@ -119,7 +125,7 @@ pub fn draw(canvas: &mut Canvas, a: &Assets, items: &[InvItem], modal: &Modal) {
         .skip(modal.scroll)
         .take(ROWS_VISIBLE)
     {
-        let y = y0 + (i - modal.scroll + 1) as i32 * ROW * u;
+        let y = y0 + u + (i - modal.scroll + 1) as i32 * ROW * u;
         row(&mut p, item, x0 + u, y, w - 4 * u, i == modal.selected);
     }
     // The scroll's place: a thumb on a track inside the panel's right edge.
@@ -162,11 +168,12 @@ impl View {
             return;
         };
         m.selected = (m.selected as i32 + rows).clamp(0, len as i32 - 1) as usize;
-        m.scroll = scrolled(m.selected, len);
+        m.scroll = scrolled(m.selected, m.scroll, len);
     }
 
-    /// Moves the selection to the first row with this letter.
-    pub fn inventory_jump(&mut self, letter: &str) {
+    /// Moves the selection to the first row with this letter; false when there
+    /// is none.
+    pub fn inventory_jump(&mut self, letter: &str) -> bool {
         let Some((i, len)) = self.scene().and_then(|s| {
             let len = s.hud.inventory.len();
             s.hud
@@ -175,13 +182,14 @@ impl View {
                 .position(|it| it.letter == letter)
                 .map(|i| (i, len))
         }) else {
-            return;
+            return false;
         };
         let Some(m) = self.modal.as_mut() else {
-            return;
+            return false;
         };
         m.selected = i;
-        m.scroll = scrolled(i, len);
+        m.scroll = scrolled(i, m.scroll, len);
+        true
     }
 }
 
@@ -196,12 +204,16 @@ mod tests {
     /// just enough, and a short list never scrolls.
     #[test]
     fn the_scroll_keeps_the_selection_seen() {
-        let len = ROWS_VISIBLE + 1;
-        assert_eq!(super::scrolled(0, len), 0);
-        assert_eq!(super::scrolled(ROWS_VISIBLE - 1, len), 0);
-        assert_eq!(super::scrolled(ROWS_VISIBLE, len), 1);
-        assert_eq!(super::scrolled(len - 1, len), 1);
-        assert_eq!(super::scrolled(5, 5), 0, "a short list never scrolls");
+        let len = 30;
+        assert_eq!(scrolled(0, 0, len), 0);
+        assert_eq!(scrolled(ROWS_VISIBLE - 1, 0, len), 0);
+        // One row past the page scrolls one row, not a page.
+        assert_eq!(scrolled(ROWS_VISIBLE, 0, len), 1);
+        // Moving back up inside the page leaves the scroll alone.
+        assert_eq!(scrolled(ROWS_VISIBLE - 1, 1, len), 1);
+        assert_eq!(scrolled(0, 1, len), 0);
+        assert_eq!(scrolled(len - 1, 0, len), len - ROWS_VISIBLE);
+        assert_eq!(scrolled(5, 0, 5), 0, "a short list never scrolls");
     }
 
     /// The modal freezes its frame: the same render twice gives the same
@@ -268,9 +280,9 @@ mod tests {
         assert_eq!(view.inventory_selected(), Some(2), "clamped at the end");
         view.inventory_move(-10);
         assert_eq!(view.inventory_selected(), Some(0), "clamped at the start");
-        view.inventory_jump("c");
+        assert!(view.inventory_jump("c"));
         assert_eq!(view.inventory_selected(), Some(2));
-        view.inventory_jump("z");
+        assert!(!view.inventory_jump("z"));
         assert_eq!(view.inventory_selected(), Some(2), "no row, no move");
     }
 }
