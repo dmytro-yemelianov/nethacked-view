@@ -38,7 +38,7 @@ from pathlib import Path
 from nhdata import ROOT, arg_parser
 
 OUT = ROOT / "maps"
-CONTRACT = 2
+CONTRACT = 3
 
 # File to theme: C draws walls from five sets (display.h:353 `enum level_walls`); the set
 # follows the dungeon the level belongs to (dat/dungeon.lua). First matching row wins.

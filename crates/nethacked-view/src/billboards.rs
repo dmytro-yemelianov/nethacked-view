@@ -126,7 +126,10 @@ fn look_sprite<'a>(a: &'a Assets, look: &Look, x: f32, y: f32, tint: Tint) -> Sp
             sp.float = meta.and_then(|m| m.float).unwrap_or(default_float);
             sp
         }
-        None => Sprite::new(x, y, meta.and_then(|m| m.scale).unwrap_or(0.8), glyph, tint),
+        // A portrait never stands on the map; drawn like an unknown key.
+        None | Some(LookKind::Hero { .. }) => {
+            Sprite::new(x, y, meta.and_then(|m| m.scale).unwrap_or(0.8), glyph, tint)
+        }
         Some(LookKind::Statue(name)) => {
             let (sz, _) = look_scale(a, name, 0.8);
             let scale = meta.and_then(|m| m.scale).unwrap_or(sz);

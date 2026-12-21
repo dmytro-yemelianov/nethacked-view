@@ -17,7 +17,9 @@ use crate::scene::{is_false, Pos};
 ///   `armor`, `ring`, `amulet`, `tool`, `food`, `potion`, `scroll`,
 ///   `spbook`, `wand`, `coin`, `gem`, `rock`, `ball`, `chain`, `venom`,
 ///   `illobj`) as the hero sees it: its description when it has one
-///   ("ruby", "ELBIB YLOH"), else its name ("long sword").
+///   ("ruby", "ELBIB YLOH"), else its name ("long sword");
+/// - `hero:<role>:<race>`: the hero's own portrait, by C's role and race
+///   names in lower case ([`ROLES`], [`RACES`]). Only [`Hero::face`] uses it.
 ///
 /// The key says what the hero sees, never what the thing is: two objects
 /// that look alike in the game have the same key. A hallucinating hero's
@@ -26,7 +28,8 @@ use crate::scene::{is_false, Pos};
 /// `female` picks the female picture of a monster or a statue: C draws
 /// each species twice, male and female, for monsters, pets, detected
 /// monsters, steeds and statues (display.h:499-511, :535-537), and once for
-/// corpses (`GLYPH_BODY_OFF`, display.h:508). A view with one picture only
+/// corpses (`GLYPH_BODY_OFF`, display.h:508). It picks the hero's female
+/// portrait too. A view with one picture only
 /// draws it for both.
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct Look {
@@ -35,7 +38,7 @@ pub struct Look {
     pub ch: char,
     /// The fallback colour, one of C's sixteen (`CLR_BLACK` 0 to `CLR_WHITE` 15).
     pub color: u8,
-    /// The female picture; only on a `mon:` or `statue:` key.
+    /// The female picture; only on a `mon:`, `statue:` or `hero:` key.
     #[serde(default, skip_serializing_if = "is_false")]
     pub female: bool,
 }
@@ -46,6 +49,28 @@ pub const OBJECT_CLASSES: [&str; 17] = [
     "wand", "coin", "gem", "rock", "ball", "chain", "venom",
 ];
 
+/// The roles of a `hero:` key: role.c `roles[]`, the male names in lower
+/// case, in C's order. C has "Cavewoman" and "Priestess" for a woman; the
+/// key keeps the one name and [`Look::female`] says the rest.
+pub const ROLES: [&str; 13] = [
+    "archeologist",
+    "barbarian",
+    "caveman",
+    "healer",
+    "knight",
+    "monk",
+    "priest",
+    "rogue",
+    "ranger",
+    "samurai",
+    "tourist",
+    "valkyrie",
+    "wizard",
+];
+
+/// The races of a `hero:` key: role.c `races[]`, in C's order.
+pub const RACES: [&str; 5] = ["human", "elf", "dwarf", "gnome", "orc"];
+
 /// The namespace of a [`Look`] key.
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
 pub enum LookKind<'a> {
@@ -53,6 +78,7 @@ pub enum LookKind<'a> {
     Body(&'a str),
     Statue(&'a str),
     Object { class: &'a str, appearance: &'a str },
+    Hero { role: &'a str, race: &'a str },
 }
 
 impl Look {
@@ -84,6 +110,11 @@ impl Look {
                 (OBJECT_CLASSES.contains(&class) && named(appearance))
                     .then_some(LookKind::Object { class, appearance })
             }
+            "hero" => {
+                let (role, race) = rest.split_once(':')?;
+                (ROLES.contains(&role) && RACES.contains(&race))
+                    .then_some(LookKind::Hero { role, race })
+            }
             _ => None,
         }
     }
@@ -102,11 +133,11 @@ impl Look {
         if self.female
             && !matches!(
                 self.kind(),
-                Some(LookKind::Monster(_) | LookKind::Statue(_))
+                Some(LookKind::Monster(_) | LookKind::Statue(_) | LookKind::Hero { .. })
             )
         {
             return Some(format!(
-                "look {:?}: only a monster or a statue is female",
+                "look {:?}: only a monster, a statue or the hero is female",
                 self.key
             ));
         }
@@ -209,6 +240,11 @@ pub struct Hero {
     /// The hands, when the hero holds or wears something on them.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hands: Option<Hands>,
+    /// The hero's own look, for a portrait: `hero:<role>:<race>` (C
+    /// `gu.urole`, `gu.urace`, `flags.female`), or `mon:<name>` while the
+    /// hero is polymorphed (C `Upolyd`). `None`: the view shows no face.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub face: Option<Look>,
 }
 
 impl Hero {
@@ -222,6 +258,7 @@ impl Hero {
             levitating: false,
             riding: false,
             hands: None,
+            face: None,
         }
     }
 }

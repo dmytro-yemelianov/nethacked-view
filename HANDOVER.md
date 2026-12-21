@@ -83,13 +83,16 @@ CI is green on `origin/main` (`5665349`), and the page is live at
 - **W7** (`docs/cards/W7.md`, `docs/reports/W7.md`): the status-bar layout
   is built on `feat/w7-bar`, opt-in beside the overlay. The owner decides
   whether it becomes the default.
-- **Contract 3**: conditions, hunger and burden as fields first; the report
-  of W7 has the whole list with C's names.
+- **W8** (`docs/reports/W8.md`): the hero's portrait in the bar, 54 heroes,
+  on `feat/w8-portrait`, on top of W7. It makes `CONTRACT` 3 (`Hero.face`).
+  After the merge, tag `scene-v3`.
+- **Conditions, hunger and burden** as fields: into version 3 before the
+  tag, or a version 4. The report of W7 has the whole list with C's names.
 - Art, later (the owner, 2026-12-21): first-person item sprites (hand and
   weapon in one image); the inventory icons; the sword's and the
   shield's art.
 - Optional rendering card: software mipmaps (`64 -> 32 -> 16 -> 8`) to compare distant floor/wall filtering at `640 × 400`.
-- Rebase, stamp, push, and open the T1 PR in NetHackED once `feat/m5c` updates `origin`; its pin moves `scene-v1` → `scene-v2` in the same PR as its translator's change.
+- Rebase, stamp, push, and open the T1 PR in NetHackED once `feat/m5c` updates `origin`; its pin moves `scene-v1` → the newest tag in the same PR as its translator's change.
 - **T2**, NetHackED's play page with a "first person" mode, and an MCP tool that renders a view.
 
 ### Local tools & accounts

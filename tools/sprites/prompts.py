@@ -12,6 +12,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from heroes import hero_subject  # noqa: E402
 from nhdata import load_toml  # noqa: E402
 
 STYLE_PATH = Path(__file__).resolve().parent / "style.txt"
@@ -299,6 +301,8 @@ class PromptBuilder:
             if key.startswith("tex:wall:"):
                 style = style.replace("top down, flat orthographic view", "front-on flat orthographic view")
             prompt = f"{desc}.\n\n{style}"
+        elif key.startswith("hero:"):
+            prompt = f"{hero_subject(key)}\n\n{self.styles['portrait']}"
         elif key.startswith("mon:"):
             base = key[:-2] if key.endswith("#f") else key
             name = base[4:]

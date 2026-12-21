@@ -379,7 +379,7 @@
       },
       {}
     ],
-    "contract": 2,
+    "contract": 3,
     "creatures": [
       {
         "at": [
@@ -659,6 +659,12 @@
         "ch": "j",
         "color": 3,
         "key": "mon:ochre jelly"
+      },
+      "face": {
+        "ch": "@",
+        "color": 15,
+        "female": true,
+        "key": "hero:priest:elf"
       },
       "hallucinating": true,
       "hands": {

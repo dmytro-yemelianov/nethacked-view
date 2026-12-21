@@ -83,6 +83,8 @@ def look_defaults(key, looks_by_key):
         return scale, 0.0, "billboard"
     if base.startswith("body:"):
         return BODY_SCALE, 0.0, "billboard"
+    if base.startswith("hero:"):
+        return 1.0, 0.0, "block"
     if base.endswith(":boulder"):
         return BOULDER_SCALE, 0.0, "billboard"
     if base in FURNITURE_SCALES:

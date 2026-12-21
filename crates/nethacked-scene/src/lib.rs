@@ -38,5 +38,6 @@ pub use scene::*;
 ///
 /// Version 2 added the hero's hands (`Hero.hands`) and the inventory
 /// (`Hud.inventory`) for the first-person hands and the inventory modal.
-/// Version 1 is tagged `scene-v1`.
-pub const CONTRACT: u32 = 2;
+/// Version 3 added the hero's face (`Hero.face`) for the status bar's
+/// portrait. Versions 1 and 2 are tagged `scene-v1` and `scene-v2`.
+pub const CONTRACT: u32 = 3;

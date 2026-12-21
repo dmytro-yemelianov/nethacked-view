@@ -229,6 +229,7 @@ fn everything() -> Scene {
             off: Some(Look::new("obj:armor:small shield", '[', 7)),
             gloves: Some(Look::new("obj:armor:leather gloves", '[', 7)),
         }),
+        face: Some(Look::new("hero:priest:elf", '@', 15).female()),
     };
     s.creatures = creatures();
     s.effects = effects();

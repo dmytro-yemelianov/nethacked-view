@@ -1,8 +1,9 @@
-//! `nethacked-view-art [--mode sprite|texture] [--size 64] [--tolerance 75]
-//! <in.png> --out <out.png>`: deterministic art post-processor.
+//! `nethacked-view-art [--mode sprite|texture|portrait] [--size 64] [--tolerance 75]
+//! [--eyes 32] <in.png> --out <out.png>`: deterministic art post-processor.
 
 use nethacked_view::art_proc::{
-    palette_color_count, process_sprite, process_texture, sprite_metrics, write_rgba_png,
+    palette_color_count, process_portrait, process_sprite, process_texture, sprite_metrics,
+    write_rgba_png, EYES,
 };
 use nethacked_view::manifest::decode_png_rgba;
 use std::path::Path;
@@ -11,19 +12,24 @@ fn run() -> Result<(), String> {
     let mut it = std::env::args().skip(1);
     let (mut input, mut out) = (None, None);
     let (mut mode, mut size, mut tol) = ("sprite".to_string(), 64u32, 75u32);
+    let mut eyes = EYES;
     while let Some(a) = it.next() {
         let mut val = || it.next().ok_or_else(|| format!("{a} needs a value"));
         match a.as_str() {
             "--mode" => mode = val()?,
             "--size" => size = val()?.parse().map_err(|_| "bad size")?,
             "--tolerance" => tol = val()?.parse().map_err(|_| "bad tolerance")?,
+            "--eyes" => {
+                eyes = val()?.parse().ok().filter(|e| *e < 64).ok_or("bad eyes")?;
+            }
             "--out" => out = Some(val()?),
             s if !s.starts_with("--") => input = Some(s.to_string()),
             s => return Err(format!("unknown option {s}")),
         }
     }
-    let input = input
-        .ok_or("usage: nethacked-view-art [--mode sprite|texture] <in.png> --out <out.png>")?;
+    let input = input.ok_or(
+        "usage: nethacked-view-art [--mode sprite|texture|portrait] <in.png> --out <out.png>",
+    )?;
     let out = out.ok_or("--out is needed")?;
     let (w, h, rgba) = decode_png_rgba(Path::new(&input))?;
     let processed = match mode.as_str() {
@@ -45,7 +51,17 @@ fn run() -> Result<(), String> {
             );
             px
         }
-        other => return Err(format!("unknown mode {other} (expected sprite or texture)")),
+        "portrait" => {
+            let px = process_portrait(w, h, &rgba, size, eyes);
+            let pal = palette_color_count(size, size, &px);
+            println!("metrics: palette_colors={pal}");
+            px
+        }
+        other => {
+            return Err(format!(
+                "unknown mode {other} (expected sprite, texture or portrait)"
+            ))
+        }
     };
     write_rgba_png(Path::new(&out), size, size, &processed)
 }
