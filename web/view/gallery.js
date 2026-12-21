@@ -143,6 +143,7 @@ async function run() {
   const artRows = JSON.parse(toml_to_json(artText)).art || [];
   const tiles = JSON.parse(toml_to_json(tilesText));
   const page = new ViewPage(SW, SH);
+  page.set_hud('overlay'); // a card shows the sprite, not the status bar
   page.load_looks(looksText);
   const manFiles = JSON.parse(page.load_manifest(manText));
   const rgbaCache = new Map();

@@ -4,7 +4,7 @@
 //!
 //! `--tick MS` advances the view's clock first, to catch an effect midway.
 //!
-//! `--hud overlay|bar` picks the HUD's layout.
+//! `--hud overlay|bar` picks the HUD's layout (bar by default).
 //!
 //! `--inventory [N]` opens the inventory modal with row N selected.
 //!
@@ -63,7 +63,7 @@ fn run() -> Result<(), String> {
     let (mut input, mut out, mut face, mut json) = (None, None, Dir8::N, false);
     let (mut tick, mut assets_dir) = (0u32, None::<String>);
     let mut inventory = None::<usize>;
-    let mut hud = Layout::Overlay;
+    let mut hud = Layout::default();
     let (mut size, mut scale) = (nethacked_view::DEFAULT_SIZE, 1usize);
     while let Some(a) = it.next() {
         let mut val = || it.next().ok_or(format!("{a} needs a value"));
