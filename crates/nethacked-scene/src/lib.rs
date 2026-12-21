@@ -35,4 +35,8 @@ pub use look::*;
 pub use scene::*;
 
 /// The contract's version. A scene with another number is refused.
-pub const CONTRACT: u32 = 1;
+///
+/// Version 2 added the hero's hands (`Hero.hands`) and the inventory
+/// (`Hud.inventory`) for the first-person hands and the inventory modal.
+/// Version 1 is tagged `scene-v1`.
+pub const CONTRACT: u32 = 2;

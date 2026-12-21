@@ -52,7 +52,9 @@ in terms of screen cells or characters.
 | Proc-tex (PR #3) | Rich procedural runtime textures (`proc_tex.rs`, `VARIANTS = 4`, beveled masonry, Worley rock/cobbles, moss, pulsing lava veins via `Texture::at_t`, riveted oak doors) (`docs/reports/proc-tex.md`) | `fba1985` |
 | Main proc-art (PR #4) | Dropped `tex:wall:main` and `tex:floor:main` PNG overrides so `main` uses procedural textures; added prompts/scales/billboard mode for 14 furniture sprites | `3e35fd0` |
 | WebGL2 (PR #5) | `web/view/present.js` Cartesian indexed-framebuffer WebGL2 presenter (`R8` + 256×1 RGBA palette, `NEAREST`, ×2/×4 integer scale, matching `pixel-ssh` and `retro-pixel-factory`), 2D fallback, `Res` (`640x400`/`320x200`) and `FX` (`Crisp`/`Grid`/`CRT`) selectors | `a506bf9` |
-| Art bulk (PR #7) | 386 sprites and furniture images by `mflux:schnell-q4` (log `.reports/mflux-bg.log`, $0 API spend), ledger `assets/art.toml` (396 rows), manifest at 2,632 entries; the 15 worst `magenta_residual` sprites regenerated with `--seed 7`, of which 13 kept and 2 reverted (`mon:Death`, `mon:black unicorn`, the originals scored better); `tex:portal` re-run at `--seed 42` (1,458 → 649, residual inherent: the subject itself is violet/magenta) | PR #7 |
+| Art bulk (PR #7) | 386 sprites and furniture images by `mflux:schnell-q4` (log `.reports/mflux-bg.log`, $0 API spend), ledger `assets/art.toml` (396 rows), manifest at 2,632 entries; the 15 worst `magenta_residual` sprites regenerated with `--seed 7`, of which 13 kept and 2 reverted (`mon:Death`, `mon:black unicorn`, the originals scored better); `tex:portal` re-run at `--seed 42` (1,458 → 649, residual inherent: the subject itself is violet/magenta) | `5665349` |
+| Floor fix (PR #6) | Floor stones centred on the square, not on a grout crossing (`the_middle_of_a_floor_square_is_not_grout`), goldens updated | `7a85bb0` |
+| Contract 2 (PR #8) | `CONTRACT` 2: `Hero.hands` (`main`, `off`, `gloves`, decl.h:94-96) and `Hud.inventory` (`InvItem`: letter, text, look, obj.h:71), scene checks for both, wire.json regenerated, maps and fixtures re-run | in review |
 
 Frame times in headless Chrome (wasm):
 
@@ -61,14 +63,17 @@ Frame times in headless Chrome (wasm):
 | `fixtures/lit_room` | 1.35 ms | 0.34 ms |
 | `fixtures/shop` | 1.41 ms | 0.38 ms |
 
-CI is green on `origin/main` (`a506bf9`), and the page is live at
+CI is green on `origin/main` (`5665349`), and the page is live at
 <https://dmytro-yemelianov.github.io/nethacked-view/view/>.
 
 ### In flight
 
-1. **PR #6, the floor fix** (`fix/floor-tile-center`): floor stones centred
-   on the square, not on a grout crossing (`the_middle_of_a_floor_square_is_not_grout`).
-   CI green; waiting on the owner's merge decision.
+1. **Contract 2** (branch `feat/contract-2`): the fields for the owner's
+   two cards, hands in the first-person view and the inventory modal.
+   The owner answered (2026-12-21): rings and the lantern's light wait
+   for a later version; the modals are the engine's pixels, not HTML,
+   because the view also runs outside a browser. Cards W5 and W6 in
+   `docs/cards/` build on it.
 
 2. **T1 translator in NetHackED** (parked, NOT pushed):
    - Isolated worktree: `../NetRust/.worktrees/view-t1`, branch `feat/view-t1`, HEAD **`c173fca8`** (`934a227f` translator + `c173fca8` `is_statue` name-test fix), cut from `feat/m5c` at `1699000b`.
@@ -80,18 +85,17 @@ CI is green on `origin/main` (`a506bf9`), and the page is live at
 
 ### Next
 
-- **Modals like inventory, and hands and other items in the first-person
-  view.** Both need data the scene does not carry (what the hero wears and
-  wields), so they start with a CONTRACT 2 proposal to the owner: the fields,
-  the wire changes, and the tag bump.
+- **W5 and W6** (`docs/cards/`): the hero's hands in the first-person
+  view, and the inventory modal — both drawn by the engine, on contract 2.
 - Optional rendering card: software mipmaps (`64 -> 32 -> 16 -> 8`) to compare distant floor/wall filtering at `640 × 400`.
-- Rebase, stamp, push, and open the T1 PR in NetHackED once `feat/m5c` updates `origin`.
+- Rebase, stamp, push, and open the T1 PR in NetHackED once `feat/m5c` updates `origin`; its pin moves `scene-v1` → `scene-v2` in the same PR as its translator's change.
 - **T2**, NetHackED's play page with a "first person" mode, and an MCP tool that renders a view.
 
 ### Local tools & accounts
 
 - Machine: Apple M5, 24 GB RAM (~34 GiB free disk before background run; 386 raw PNGs add ~100 MB).
 - `mflux 0.25.0` at `/Users/dmytro/.local/bin/mflux-generate` (`FLUX.1-schnell` q4 cache is 9.0 GB in `~/.cache/huggingface/hub`).
+- `wasm-pack` 0.13.1 by cargo at `~/.cargo/bin` (native arm64, rustc 1.88 rejects 0.14's deps). The old Homebrew binary was x86_64 and broken on this machine (its Rosetta `cc` cannot load the arm64-only CommandLineTools, `libxcrun` dlopen fails); it is kept at `/opt/homebrew/bin/wasm-pack.x86_64.bak`.
 - Gemini API key in Keychain item `gemini-api-key` is valid, but image models return HTTP 429 (no free tier).
 
 ### Known gaps
@@ -161,8 +165,8 @@ The contract is the one interface between two repositories. To change it:
 
 1. Raise `CONTRACT` in `crates/nethacked-scene`, and update `wire.json`
    and the design's contract tables, in one pull request.
-2. After the merge, tag that commit `scene-v<N>`. `scene-v1` is the
-   current contract. Never move or reuse a tag.
+2. After the merge, tag that commit `scene-v<N>`. `scene-v1` and
+   `scene-v2` are the contract's versions so far. Never move or reuse a tag.
 3. NetHackED then moves its pin, in the same pull request as its
    translator's change.
 

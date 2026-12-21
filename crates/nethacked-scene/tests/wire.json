@@ -379,7 +379,7 @@
       },
       {}
     ],
-    "contract": 1,
+    "contract": 2,
     "creatures": [
       {
         "at": [
@@ -661,11 +661,57 @@
         "key": "mon:ochre jelly"
       },
       "hallucinating": true,
+      "hands": {
+        "gloves": {
+          "ch": "[",
+          "color": 7,
+          "key": "obj:armor:leather gloves"
+        },
+        "main": {
+          "ch": ")",
+          "color": 6,
+          "key": "obj:weapon:long sword"
+        },
+        "off": {
+          "ch": "[",
+          "color": 7,
+          "key": "obj:armor:small shield"
+        }
+      },
       "levitating": true,
       "riding": true,
       "underwater": true
     },
     "hud": {
+      "inventory": [
+        {
+          "letter": "a",
+          "look": {
+            "ch": ")",
+            "color": 6,
+            "key": "obj:weapon:long sword"
+          },
+          "text": "a +1 long sword (weapon in hand)"
+        },
+        {
+          "letter": "b",
+          "look": {
+            "ch": "[",
+            "color": 7,
+            "key": "obj:armor:small shield"
+          },
+          "text": "a small shield (worn in off hand)"
+        },
+        {
+          "letter": "c",
+          "look": {
+            "ch": "%",
+            "color": 7,
+            "key": "obj:food:food ration"
+          },
+          "text": "3 food rations"
+        }
+      ],
       "messages": [
         "Welcome!"
       ],

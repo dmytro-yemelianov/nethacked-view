@@ -190,6 +190,23 @@ fn hud() -> Hud {
             depth: 3,
             gold: 40,
         }),
+        inventory: vec![
+            InvItem {
+                letter: "a".into(),
+                text: "a +1 long sword (weapon in hand)".into(),
+                look: Look::new("obj:weapon:long sword", ')', 6),
+            },
+            InvItem {
+                letter: "b".into(),
+                text: "a small shield (worn in off hand)".into(),
+                look: Look::new("obj:armor:small shield", '[', 7),
+            },
+            InvItem {
+                letter: "c".into(),
+                text: "3 food rations".into(),
+                look: Look::new("obj:food:food ration", '%', 7),
+            },
+        ],
     }
 }
 
@@ -207,6 +224,11 @@ fn everything() -> Scene {
         hallucinating: true,
         levitating: true,
         riding: true,
+        hands: Some(Hands {
+            main: Some(Look::new("obj:weapon:long sword", ')', 6)),
+            off: Some(Look::new("obj:armor:small shield", '[', 7)),
+            gloves: Some(Look::new("obj:armor:leather gloves", '[', 7)),
+        }),
     };
     s.creatures = creatures();
     s.effects = effects();

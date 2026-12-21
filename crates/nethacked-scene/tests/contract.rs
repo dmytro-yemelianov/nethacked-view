@@ -121,8 +121,10 @@ fn broken(s: &Scene, words: &str) {
 #[test]
 fn a_wrong_version_is_refused() {
     let mut s = room();
-    s.contract = 2;
-    broken(&s, "contract 2");
+    // Version 1 is the old contract; a game still pinned to `scene-v1`
+    // sends it, and the view refuses it.
+    s.contract = 1;
+    broken(&s, "contract 1");
 }
 
 #[test]

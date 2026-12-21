@@ -69,6 +69,19 @@ impl Effect {
     }
 }
 
+/// One row of the hero's inventory (C's inventory lines, invent.c; the
+/// letter is `obj.h:71` `invlet`).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct InvItem {
+    /// The row's letter, as C words it ("a", "b", ...).
+    pub letter: String,
+    /// The row's words, as the game words them ("a +1 long sword (weapon
+    /// in hand)").
+    pub text: String,
+    /// The row's look, for the picture beside the words.
+    pub look: Look,
+}
+
 /// The words round the picture.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
@@ -82,6 +95,9 @@ pub struct Hud {
     /// The numbers a view draws as bars and counters.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub vitals: Option<Vitals>,
+    /// The hero's inventory, in C's order (the letters' order).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub inventory: Vec<InvItem>,
 }
 
 /// The hero's numbers (C's status fields, botl.h `BL_HP` and the rest).
