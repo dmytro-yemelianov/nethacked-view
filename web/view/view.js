@@ -158,6 +158,19 @@ class Walker {
 
   key(k) {
     this.page.skip_effects();
+    // The inventory modal takes the keys while it is open: Escape closes,
+    // the step keys move the selection, a letter jumps to its row.
+    if (k === 'i') {
+      this.page.inventory_toggle();
+      return true;
+    }
+    if (this.page.inventory_open()) {
+      if (k === 'escape') this.page.inventory_toggle();
+      else if (k === 'w' || k === 'arrowup') this.page.inventory_move(-1);
+      else if (k === 's' || k === 'arrowdown') this.page.inventory_move(1);
+      else if (/^[a-z]$/.test(k)) this.page.inventory_jump(k);
+      return true;
+    }
     if (k in TURN_KEYS) this.page.turn(TURN_KEYS[k]);
     else if (k in MOVE_KEYS) this.step(this.page.step(MOVE_KEYS[k]));
     else if (k in DELTA) this.step(k);
@@ -322,6 +335,24 @@ async function selftest() {
       expect(litShare(app) > 0.1, `${name} facing ${f}: a black frame`);
     }
   }
+  // The inventory modal: opens over the frozen frame, the selection moves,
+  // a letter jumps, Escape closes. The inventory fixture carries the rows.
+  await walker.load('fixtures/inventory');
+  press(window, 'i', 'KeyI');
+  expect(walker.page.inventory_open(), 'i did not open the inventory');
+  await nextFrames(app, 2);
+  expect(litShare(app) > 0.1, 'the modal frame is black');
+  expect(walker.page.inventory_selected() === 0, 'the modal opens on row 0');
+  const before = litShare(app);
+  press(window, 's', 'KeyS');
+  expect(walker.page.inventory_selected() === 1, 's did not move the selection');
+  await nextFrames(app, 1);
+  expect(litShare(app) !== before, 'the panel did not redraw');
+  press(window, 'm', 'KeyM');
+  expect(walker.page.inventory_selected() === 12, 'm did not jump to its row');
+  press(window, 'Escape', 'Escape');
+  expect(!walker.page.inventory_open(), 'Escape did not close the modal');
+
   expect(errors.length === 0, errors.join('; '));
   // Exercise resolution and FX toggles as well.
   app.resSelect.value = '320x200';

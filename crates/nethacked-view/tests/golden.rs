@@ -4,7 +4,7 @@
 mod common;
 use common::*;
 use nethacked_scene::Dir8;
-use nethacked_view::Assets;
+use nethacked_view::{Assets, Canvas};
 
 fn fnv(px: &[u8]) -> u64 {
     px.iter().fold(0xcbf2_9ce4_8422_2325u64, |h, &b| {
@@ -26,6 +26,27 @@ fn fixtures_match_their_golden_hashes() {
             ));
         }
     }
+    // The inventory modal over its fixture: the first and the last row
+    // picked, the panel drawn over the world's picture.
+    let scene = fixture("inventory");
+    scene.check().unwrap_or_else(|e| panic!("inventory: {e:?}"));
+    for sel in [0usize, 11] {
+        let mut px = draw(&scene, Dir8::S, &assets);
+        nethacked_view::modal::draw(
+            &mut Canvas {
+                width: W,
+                height: H,
+                pixels: &mut px,
+            },
+            &assets,
+            &scene.hud.inventory,
+            &nethacked_view::modal::Modal {
+                selected: sel,
+                scroll: nethacked_view::modal::scrolled(sel, scene.hud.inventory.len()),
+            },
+        );
+        lines.push(format!("inventory modal {sel} {:016x}", fnv(&px)));
+    }
     let got = lines.join("\n") + "\n";
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/goldens.txt");
     if std::env::var_os("UPDATE_GOLDENS").is_some() {
@@ -40,6 +61,6 @@ fn fixtures_match_their_golden_hashes() {
 }
 
 #[test]
-fn there_are_eleven_fixtures() {
-    assert_eq!(fixture_names().len(), 11);
+fn there_are_twelve_fixtures() {
+    assert_eq!(fixture_names().len(), 12);
 }

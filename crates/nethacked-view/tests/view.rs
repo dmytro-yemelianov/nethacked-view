@@ -211,7 +211,7 @@ fn a_scene_that_breaks_the_rules_is_refused() {
 #[test]
 fn the_hud_draws_bars_a_compass_and_a_map() {
     let mut v = view_of(fixture("lit_room"));
-    let shot = |v: &View, hud: bool| {
+    let shot = |v: &mut View, hud: bool| {
         let mut px = vec![0u8; 640 * 400];
         let mut c = Canvas {
             width: 640,
@@ -226,7 +226,7 @@ fn the_hud_draws_bars_a_compass_and_a_map() {
         px
     };
     v.set_facing(Dir8::E);
-    let px = shot(&v, true);
+    let px = shot(&mut v, true);
     // The HP bar's label sits at the bottom left: white pixels there.
     let white = v.assets().c16[15];
     assert!((380..400).any(|y| (0..120).any(|x| px[y * 640 + x] == white)));
@@ -236,7 +236,7 @@ fn the_hud_draws_bars_a_compass_and_a_map() {
     );
     // The map: the top right corner, 21 cells of 6 pixels. It differs from
     // the bare world all over, and its middle holds the white arrow.
-    let world = shot(&v, false);
+    let world = shot(&mut v, false);
     let area = |p: &[u8]| -> Vec<u8> {
         (6..132)
             .flat_map(|y| (508..634).map(move |x| (y, x)))
@@ -259,7 +259,7 @@ fn the_hud_draws_bars_a_compass_and_a_map() {
     assert!(arrow(&px) > 10, "the hero's arrow");
     // Turning turns the arrow: the pixels differ between two facings.
     v.set_facing(Dir8::N);
-    let n = shot(&v, true);
+    let n = shot(&mut v, true);
     let hud_only = |p: &[u8]| {
         (cy - 8..cy + 8)
             .flat_map(|y| (cx - 8..cx + 8).map(move |x| p[y * 640 + x] == white))
@@ -403,7 +403,7 @@ fn a_huge_tick_neither_panics_nor_rewinds() {
 
 #[test]
 fn a_canvas_too_small_is_left_alone() {
-    let v = view_of(fixture("lit_room"));
+    let mut v = view_of(fixture("lit_room"));
     let mut px = [7u8; 100];
     v.render(&mut Canvas {
         width: 640,

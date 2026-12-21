@@ -1,0 +1,28 @@
+# The inventory modal: a shop room, and a pack of thirteen rows, one more
+# than the panel shows, so the scroll shows.
+map
+###########
+#.........#
+#....@....#
+#.........#
+####=######
+end
+obj 2 1 obj:potion:ruby ! 1 pile
+obj 4 1 obj:scroll:ELBIB_YLOH ? 15
+obj 6 1 obj:armor:plate_mail [ 6
+obj 8 1 obj:food:apple % 1
+mon 4 3 mon:shopkeeper @ 15
+inv a obj:weapon:long_sword ) 6 a_+1_long_sword_(weapon_in_hand)
+inv b obj:armor:small_shield [ 7 a_small_shield_(worn_for_antidote)
+inv c obj:armor:plate_mail [ 6 plate_mail
+inv d obj:potion:ruby ! 1 2_potions_of_healing
+inv e obj:potion:ruby ! 1 a_potion_of_extra_healing
+inv f obj:scroll:ELBIB_YLOH ? 15 a_scroll_labeled_ELBIB_YLOH
+inv g obj:scroll:ELBIB_YLOH ? 15 2_scrolls_of_magic_mapping
+inv h obj:food:food_ration % 1 3_food_rations
+inv i obj:food:apple % 1 an_apple
+inv j obj:wand:oak / 3 a_wand_of_striking
+inv k obj:ring:jade = 2 a_jade_ring
+inv l obj:gem:red * 2 4_red_gems
+inv m obj:weapon:dagger ) 6 10_daggers
+vitals 20 20 4 4 5 4 3 300
