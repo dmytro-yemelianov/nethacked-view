@@ -43,7 +43,7 @@ pub fn scrolled(selected: usize, scroll: usize, len: usize) -> usize {
 
 /// A look's picture in the row: the art at `side` pixels, or the fallback
 /// symbol at the same size.
-fn picture(p: &mut Pen, look: &Look, x: i32, y: i32, side: i32) {
+pub(crate) fn picture(p: &mut Pen, look: &Look, x: i32, y: i32, side: i32) {
     match p.a.art_for(look) {
         Some(tex) => tex.blit(p.c, x, y, side),
         None => {

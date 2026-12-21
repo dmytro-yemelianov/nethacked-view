@@ -104,3 +104,11 @@ temple 6 be5656c897fed523
 temple 7 cff76a60c2d8c69d
 inventory modal 0 36e57cbcc5a7e76c
 inventory modal 11 1fd125da091b3652
+bar lit_room 200 95dce867dd29d571
+bar lit_room 400 4b9a20ce1533b2ce
+bar shop 200 358fdbbe547eee15
+bar shop 400 4e04a6fc13aaa0db
+bar hands 200 c4bc499c95b3444d
+bar hands 400 47c5eea654e1cdb6
+bar inventory 200 aaaeca5ae7c1df48
+bar inventory 400 556c23052d030ce2

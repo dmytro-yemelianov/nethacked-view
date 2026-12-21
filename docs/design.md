@@ -333,6 +333,11 @@ The engine draws:
 
 The page draws `messages` and `status` over the canvas.
 
+There are two layouts (`View::set_hud`). `Overlay`, the default, puts the
+bars and numbers over the picture's bottom corners. `Bar` gives them the
+frame's bottom 32 units of 200, with the item in the main hand and the
+`status` lines, and draws the picture above.
+
 ### Test fixtures
 
 `nethacked_view::sketch` reads a short text notation into a `Scene`: a map

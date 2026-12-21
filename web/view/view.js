@@ -48,7 +48,12 @@ function sceneKeys(scene) {
   };
   for (const c of scene.creatures || []) addLook(c.look);
   for (const cell of scene.cells || []) if (cell.objects) addLook(cell.objects.top);
-  if (scene.hero) addLook(scene.hero.engulfed);
+  if (scene.hero) {
+    addLook(scene.hero.engulfed);
+    const { main, off, gloves } = scene.hero.hands || {};
+    for (const look of [main, off, gloves]) addLook(look);
+  }
+  for (const item of (scene.hud && scene.hud.inventory) || []) addLook(item.look);
   return keys;
 }
 
@@ -109,7 +114,7 @@ function passable(scene, x, y) {
 }
 
 class Walker {
-  constructor(page, art) { this.page = page; this.art = art; this.scene = null; this.uploaded = new Set(); }
+  constructor(page, art) { this.page = page; this.art = art; this.scene = null; this.uploaded = new Set(); this.hud = 'overlay'; }
 
   async load(name) {
     const scene = await loadScene(name);
@@ -123,7 +128,14 @@ class Walker {
   showWords() {
     const w = JSON.parse(this.page.words());
     $('messages').textContent = w.messages.join(' ');
-    $('status').textContent = w.status.join('  ');
+    // The bar draws the status lines itself.
+    $('status').textContent = this.hud === 'bar' ? '' : w.status.join('  ');
+  }
+
+  setHud(name) {
+    this.page.set_hud(name);
+    this.hud = name;
+    this.showWords();
   }
 
   // Moves the hero one square by command key, if open ground; sends a new scene.
@@ -145,6 +157,7 @@ class Walker {
     const facing = this.page.facing_key();
     const facingIdx = ['k', 'u', 'l', 'n', 'j', 'b', 'h', 'y'].indexOf(facing);
     const next = new ViewPage(w, h);
+    next.set_hud(this.hud);
     await this.art.attach(next);
     await this.art.reattach(next, this.uploaded);
     if (this.scene) next.take(JSON.stringify(this.scene));
@@ -215,12 +228,13 @@ async function interactive() {
   const picker = $('picker');
   const resSelect = $('res');
   const fxSelect = $('fx');
+  const hudSelect = $('hud');
   for (const n of names) picker.add(new Option(n.startsWith('maps/') ? `map: ${n.slice(5)}` : n.slice(9), n));
   const walker = new Walker(page, art);
   await walker.load(names[0]);
   const presenter = createPresenter($('c'));
   presenter.setFx(fxSelect.value);
-  const app = { names, walker, art, picker, resSelect, fxSelect, presenter, frames: 0, loading: Promise.resolve() };
+  const app = { names, walker, art, picker, resSelect, fxSelect, hudSelect, presenter, frames: 0, loading: Promise.resolve() };
   picker.onchange = () => {
     // The keys are the walker's, not the select's type-ahead.
     picker.blur();
@@ -237,10 +251,14 @@ async function interactive() {
     fxSelect.blur();
     presenter.setFx(fxSelect.value);
   };
+  hudSelect.onchange = () => {
+    hudSelect.blur();
+    walker.setHud(hudSelect.value);
+  };
   window.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = KEY_CODES[e.code] || e.key.toLowerCase();
-    if (e.target === picker || e.target === resSelect || e.target === fxSelect) e.target.blur();
+    if ([picker, resSelect, fxSelect, hudSelect].includes(e.target)) e.target.blur();
     if (walker.key(k, e.key) !== false) e.preventDefault();
   });
   const clock = { last: null, carry: 0 };
@@ -363,6 +381,22 @@ async function selftest() {
   press(window, 'Escape', 'Escape');
   expect(!walker.page.inventory_open(), 'Escape did not close the modal');
 
+  // The art of what the hero holds and carries is loaded, not only the floor's.
+  for (const k of ['obj:weapon:long sword', 'obj:food:apple']) {
+    expect(walker.uploaded.has(k), `${k}: its art was not loaded`);
+  }
+  // The HUD's layouts: the bar redraws the frame, takes the status lines from
+  // the page, and outlives a new resolution.
+  await walker.load('fixtures/lit_room');
+  await nextFrames(app, 1);
+  const overlay = litShare(app);
+  expect($('status').textContent !== '', 'the overlay has no status text');
+  app.hudSelect.value = 'bar';
+  app.hudSelect.onchange();
+  await nextFrames(app, 2);
+  expect(litShare(app) !== overlay, 'the bar did not redraw the frame');
+  expect($('status').textContent === '', 'the page repeats the bar\'s status');
+
   expect(errors.length === 0, errors.join('; '));
   // Exercise resolution and FX toggles as well.
   app.resSelect.value = '320x200';
@@ -375,6 +409,9 @@ async function selftest() {
   await app.resSelect.onchange();
   app.fxSelect.value = 'crisp';
   app.fxSelect.onchange();
+  expect(walker.hud === 'bar' && $('status').textContent === '', 'a new resolution lost the bar');
+  app.hudSelect.value = 'overlay';
+  app.hudSelect.onchange();
   const lines = [`PRESENT ${app.presenter.backend}`];
   for (const n of ['fixtures/lit_room', 'fixtures/shop']) {
     lines.push(`BENCH ${n} 640x400 ${(await bench(art, n, 640, 400)).toFixed(2)} ms/frame`);

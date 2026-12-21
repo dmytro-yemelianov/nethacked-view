@@ -51,6 +51,9 @@ pub struct Camera {
     pub fx: Vec<Fx>,
     /// A white flare, 0 to 1.
     pub flash: f32,
+    /// The hands' unit in pixels, when the picture is only a part of the
+    /// frame; `None` takes it from the picture's height.
+    pub unit: Option<usize>,
 }
 
 impl Camera {
@@ -65,6 +68,7 @@ impl Camera {
             glide: Vec::new(),
             fx: Vec::new(),
             flash: 0.0,
+            unit: None,
         }
     }
 }
@@ -201,7 +205,7 @@ pub fn render(scene: &Scene, cam: &Camera, assets: &Assets, time_ms: u32, canvas
     }
     if let Some(look) = &scene.hero.engulfed {
         states::engulfed(look, assets, time_ms, canvas);
-        hands::draw(canvas, assets, scene.hero.hands.as_ref());
+        hands::draw(canvas, assets, scene.hero.hands.as_ref(), cam.unit);
         states::flash(assets, cam.flash, canvas);
         return;
     }
@@ -222,6 +226,6 @@ pub fn render(scene: &Scene, cam: &Camera, assets: &Assets, time_ms: u32, canvas
         masked.push(m);
     }
     sprites::draw_all(&fr, canvas, &zbuf, masked);
-    hands::draw(canvas, assets, scene.hero.hands.as_ref());
+    hands::draw(canvas, assets, scene.hero.hands.as_ref(), cam.unit);
     states::finish(&fr, canvas);
 }
