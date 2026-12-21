@@ -55,7 +55,7 @@ in terms of screen cells or characters.
 | Art bulk (PR #7) | 386 sprites and furniture images by `mflux:schnell-q4` (log `.reports/mflux-bg.log`, $0 API spend), ledger `assets/art.toml` (396 rows), manifest at 2,632 entries; the 15 worst `magenta_residual` sprites regenerated with `--seed 7`, of which 13 kept and 2 reverted (`mon:Death`, `mon:black unicorn`, the originals scored better); `tex:portal` re-run at `--seed 42` (1,458 → 649, residual inherent: the subject itself is violet/magenta) | `5665349` |
 | Floor fix (PR #6) | Floor stones centred on the square, not on a grout crossing (`the_middle_of_a_floor_square_is_not_grout`), goldens updated | `7a85bb0` |
 | Contract 2 (PR #8) | `CONTRACT` 2: `Hero.hands` (`main`, `off`, `gloves`, decl.h:94-96) and `Hud.inventory` (`InvItem`: letter, text, look, obj.h:71), scene checks for both, wire.json regenerated, maps and fixtures re-run | `bbe51a9`, tagged `scene-v2` |
-| W5 (PR #9) | The hero's hands in the first-person view: `hands.rs` draws palm, held items and gloves from `Hero.hands` in the engine's own pixels; `hands main|off|gloves` sketch directive; fixture `hands.sketch` (12 fixtures) (`docs/reports/W5.md`) | in review |
+| W5 (PR #9) | The hero's hands in the first-person view: `hands.rs` draws a fist composed of drawn parts, held items and gloves from `Hero.hands` in the engine's own pixels; `hands main|off|gloves` sketch directive; fixture `hands.sketch` (12 fixtures) (`docs/reports/W5.md`) | in review |
 
 Frame times in headless Chrome (wasm):
 

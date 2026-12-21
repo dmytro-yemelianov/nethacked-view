@@ -153,11 +153,20 @@ fn name<T: serde::de::DeserializeOwned>(s: Option<&&str>) -> Result<T, String> {
 
 /// `hands main <key> <ch> <colour>` — the same for `off` and `gloves`.
 /// Saying any of the three makes the scene know of the hands, so the view
-/// draws them; the empty hand is simply absent.
+/// draws them; the empty hand is simply absent. `hands bare` says only
+/// that the hands are known: a bare hand, nothing held, no gloves.
 fn hands(sc: &mut Scene, w: &[&str]) -> Result<(), String> {
+    if w.get(1) == Some(&"bare") {
+        sc.hero.hands.get_or_insert_with(Hands::default);
+        return Ok(());
+    }
     let which = match w.get(1) {
         Some(&"main") | Some(&"off") | Some(&"gloves") => w[1],
-        other => return Err(format!("unknown hand {other:?}, want main, off or gloves")),
+        other => {
+            return Err(format!(
+                "unknown hand {other:?}, want main, off, gloves or bare"
+            ))
+        }
     };
     let l = look(w, 2)?;
     let hands = sc.hero.hands.get_or_insert_with(Hands::default);

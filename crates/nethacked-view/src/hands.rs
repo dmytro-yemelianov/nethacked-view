@@ -19,31 +19,160 @@ fn shade(ramp: u8, s: u8) -> u8 {
     ramp * 16 + s.min(15)
 }
 
-/// The colours of the hand's material: `(light, mid, dark)` palette entries.
-struct Mat {
-    light: u8,
-    mid: u8,
-    dark: u8,
+/// The hand's material: the palette ramp it is drawn in and its middle shade.
+struct Style {
+    ramp: u8,
+    base: u8,
 }
 
-impl Mat {
-    fn new(ramp: u8, base: u8) -> Mat {
-        Mat {
-            light: shade(ramp, base + 3),
-            mid: shade(ramp, base),
-            dark: shade(ramp, base.saturating_sub(4)),
+/// Bare skin, or the gloves the look names: steel for gauntlets (C's
+/// `obj:armor:*` whose name says "gauntlet"), leather for any other glove.
+fn style(gloves: Option<&Look>) -> Style {
+    match gloves {
+        None => Style {
+            ramp: RAMP_FLESH,
+            base: 9,
+        },
+        Some(g) if g.key.contains("gauntlet") => Style {
+            ramp: RAMP_GRAY,
+            base: 8,
+        },
+        Some(_) => Style {
+            ramp: RAMP_BROWN,
+            base: 7,
+        },
+    }
+}
+
+/// One finger, seen from behind, as drawn pixels: `o` is the outline, `2`
+/// to `5` shades from dark to light, `.` is clear. Two creases mark its
+/// joints.
+const FINGER: [&str; 12] = [
+    ".ooooo.", "o55544o", "o55444o", "o54443o", "o44433o", "o44333o", "o43332o", "o22222o",
+    "o33322o", "o33222o", "o32222o", "o22222o",
+];
+/// How far down each finger starts, in art pixels: the middle one reaches
+/// highest, the little finger lowest.
+const FINGER_TOP: [i32; 4] = [2, 0, 1, 4];
+/// The thumb, laid over the grip on the left of the fist.
+const THUMB: [&str; 11] = [
+    "..oooo..", ".o5554o.", "o555444o", "o554443o", "o544433o", "o444332o", "o443322o", "o433222o",
+    "o432222o", ".o2222o.", "..oooo..",
+];
+/// The back of the hand and the forearm: its width and height in art pixels.
+const BACK_W: i32 = 25;
+const BACK_ROWS: i32 = 16;
+
+/// The palette entry for a letter of the art.
+fn ink(st: &Style, ch: u8) -> Option<u8> {
+    let off: i32 = match ch {
+        b'o' => -7,
+        b'2' => -3,
+        b'3' => 0,
+        b'4' => 2,
+        b'5' => 4,
+        _ => return None,
+    };
+    Some(shade(st.ramp, (st.base as i32 + off).clamp(1, 15) as u8))
+}
+
+/// Where a hand is: its top-left in pixels, the size of one art pixel, and
+/// whether it is the left hand (mirrored).
+#[derive(Copy, Clone)]
+struct At {
+    x: i32,
+    y: i32,
+    cell: i32,
+    flip: bool,
+}
+
+/// One art pixel, a square of `cell` pixels, mirrored across the hand's
+/// width when the hand is the left one.
+fn dot(c: &mut Canvas, at: At, gx: i32, gy: i32, v: u8) {
+    let gx = if at.flip { BACK_W - 1 - gx } else { gx };
+    rect(
+        c,
+        at.x + gx * at.cell,
+        at.y + gy * at.cell,
+        at.cell,
+        at.cell,
+        v,
+    );
+}
+
+/// Draws art rows with their top-left at (`gx`, `gy`) in the hand's grid.
+fn art(c: &mut Canvas, st: &Style, rows: &[&str], at: At, gx: i32, gy: i32) {
+    for (ry, row) in rows.iter().enumerate() {
+        for (rx, ch) in row.bytes().enumerate() {
+            if let Some(v) = ink(st, ch) {
+                dot(c, at, gx + rx as i32, gy + ry as i32, v);
+            }
         }
     }
 }
 
-/// Bare skin, or the gloves the look names. C's hand wear is leather
-/// gloves or a pair of gauntlets (`obj:armor:*`); steel gloves are the
-/// ones whose name says "gauntlet".
-fn material(gloves: Option<&Look>) -> Mat {
-    match gloves {
-        None => Mat::new(RAMP_FLESH, 9),
-        Some(g) if g.key.contains("gauntlet") => Mat::new(RAMP_GRAY, 8),
-        Some(_) => Mat::new(RAMP_BROWN, 7),
+/// The back of the hand under the fingers and the forearm below it, lit
+/// from the left, with a darker band where the wrist bends.
+fn back(c: &mut Canvas, st: &Style, at: At, top: i32) {
+    for r in 0..BACK_ROWS {
+        for x in 0..BACK_W {
+            let ch = match x {
+                0 => b'o',
+                x if x == BACK_W - 1 => b'o',
+                _ if r == 2 || r == 3 => b'2',
+                1..=3 => b'4',
+                4..=19 => b'3',
+                _ => b'2',
+            };
+            if let Some(v) = ink(st, ch) {
+                dot(c, at, x, top + r, v);
+            }
+        }
+    }
+}
+
+/// The whole fist: forearm, back of the hand, four fingers, the thumb.
+fn fist(c: &mut Canvas, st: &Style, at: At, thumb: bool) {
+    back(c, st, at, 11);
+    for (i, top) in FINGER_TOP.iter().enumerate() {
+        art(c, st, &FINGER, at, i as i32 * 6, *top);
+    }
+    if thumb {
+        art(c, st, &THUMB, at, -5, 6);
+    }
+}
+
+/// Where the hands go, in pixels.
+struct Layout {
+    /// One art pixel: the held items' scale.
+    cell: i32,
+    /// The main hand's top-left, and its item's bottom.
+    fx: i32,
+    fy: i32,
+    grip: i32,
+    /// A held item's square, in pixels.
+    side: i32,
+    /// The off hand and its item.
+    ox: i32,
+    oy: i32,
+    obottom: i32,
+}
+
+/// The main hand sits in the gap between the HUD's two bottom panels, its
+/// item rising from behind it; the shield stands at the left.
+fn layout(w: usize, h: usize) -> Layout {
+    let u = (h / 200).max(1) as i32;
+    let side = 128 * u;
+    let cell = (side / 64).max(1);
+    Layout {
+        cell,
+        fx: w as i32 / 2 - 12 * cell,
+        fy: h as i32 - 20 * cell,
+        grip: h as i32 + 40 * u,
+        side,
+        ox: w as i32 * 17 / 100 - 12 * cell,
+        oy: h as i32 - 20 * cell,
+        obottom: h as i32 + 22 * u,
     }
 }
 
@@ -64,61 +193,10 @@ fn rect(c: &mut Canvas, x: i32, y: i32, w: i32, h: i32, v: u8) {
     }
 }
 
-/// A rounded top: the row widths of a block whose top row is narrower.
-fn rounded_top(c: &mut Canvas, x: i32, y: i32, w: i32, h: i32, v: u8) {
-    let inset = [w / 4, 0];
-    for (dy, i) in inset.iter().enumerate() {
-        run(c, x + i, x + w - i, y + dy as i32, v);
-    }
-    rect(c, x, y + inset.len() as i32, w, h - inset.len() as i32, v);
-}
-
-/// The palm and its fingers, seen from behind, the wrist below. The centre
-/// is `cx`; the palm's top is `top` (fingers reach above it).
-fn palm(c: &mut Canvas, m: &Mat, cx: i32, top: i32, u: i32) {
-    let (w, h) = (12 * u, 8 * u);
-    let x = cx - w / 2;
-    // The palm: a rounded block, lit from above.
-    rounded_top(c, x, top, w, h, m.mid);
-    run(c, x + w / 8, x + w - w / 8, top, m.light);
-    rect(c, x, top + h - u, w, u, m.dark);
-    // Four fingers, the middle one the longest, one pixel's gap between.
-    let lens = [4 * u, 6 * u, 5 * u, 4 * u];
-    let fw = 3 * u;
-    for (i, len) in lens.iter().enumerate() {
-        let fx = x + i as i32 * (fw + u / 2) + u / 2;
-        rounded_top(c, fx, top - len, fw, len + u, m.mid);
-        run(c, fx, fx + fw, top - len, m.light);
-    }
-    // The thumb, on the screen-left side of the palm.
-    rounded_top(c, x - 3 * u, top + u, 3 * u, 5 * u, m.dark);
-}
-
-/// The forearm: a column from the palm's bottom down past the frame's edge.
-fn forearm(c: &mut Canvas, m: &Mat, cx: i32, top: i32, u: i32) {
-    let w = 8 * u;
-    let x = cx - w / 2;
-    rect(c, x, top, w, c.height as i32 + 4 * u - top, m.mid);
-    run(c, x, x + w, top, m.light);
-    rect(c, x, top, u, c.height as i32 - top, m.light);
-    rect(c, x + w - u, top, u, c.height as i32 - top, m.dark);
-}
-
-/// The main hand, centred a little left of the frame's middle, in the
-/// corridor between the HUD's bottom-left bars and its bottom-right
-/// numbers: the one place at the bottom edge no HUD element claims.
-fn hand(c: &mut Canvas, m: &Mat, w: usize, u: i32) {
-    let cx = w as i32 * 41 / 100;
-    let top = c.height as i32 - 13 * u;
-    forearm(c, m, cx, top + 6 * u, u);
-    palm(c, m, cx, top, u);
-}
-
-/// A look's art, scaled up by whole factors, `KEY` pixels staying clear.
-fn sprite(c: &mut Canvas, tex: &crate::texture::Texture, cx: i32, bottom: i32, scale: i32) {
-    let side = 64 * scale;
-    let x0 = cx - side / 2;
-    let y0 = bottom - side;
+/// A look's art in a square of `side` pixels by nearest neighbour, `KEY`
+/// pixels staying clear. Its bottom is `bottom`, its middle line `cx`.
+fn sprite(c: &mut Canvas, tex: &crate::texture::Texture, cx: i32, bottom: i32, side: i32) {
+    let (x0, y0) = (cx - side / 2, bottom - side);
     for yy in 0..side {
         let y = y0 + yy;
         if y < 0 || y >= c.height as i32 {
@@ -129,7 +207,7 @@ fn sprite(c: &mut Canvas, tex: &crate::texture::Texture, cx: i32, bottom: i32, s
             if x < 0 || x >= c.width as i32 {
                 continue;
             }
-            let v = tex.at(xx / scale, yy / scale);
+            let v = tex.at(xx * 64 / side, yy * 64 / side);
             if v != KEY {
                 c.pixels[y as usize * c.width + x as usize] = v;
             }
@@ -137,53 +215,62 @@ fn sprite(c: &mut Canvas, tex: &crate::texture::Texture, cx: i32, bottom: i32, s
     }
 }
 
-/// A look with no art: its fallback symbol, large.
-fn glyph(c: &mut Canvas, ch: char, cx: i32, bottom: i32, scale: i32, v: u8) {
-    let x0 = cx - 4 * scale;
-    let y0 = bottom - 8 * scale;
+/// A look with no art: its fallback symbol filling the same square.
+fn glyph(c: &mut Canvas, ch: char, cx: i32, bottom: i32, side: i32, v: u8) {
+    let g = (side / 8).max(1);
+    let (x0, y0) = (cx - 4 * g, bottom - 8 * g);
     for gy in 0..8 {
         for gx in 0..8 {
             if font::pixel(ch, gx, gy) {
-                rect(c, x0 + gx * scale, y0 + gy * scale, scale, scale, v);
+                rect(c, x0 + gx * g, y0 + gy * g, g, g, v);
             }
         }
     }
 }
 
-/// What the hands hold, drawn behind the palm that grips it: the look's
-/// art, twice its square's height at 640 × 400 (`scale = u`), or the
-/// fallback symbol at the same size when there is no art.
-fn holds(c: &mut Canvas, a: &Assets, look: &Look, cx: i32, bottom: i32, u: i32) {
+/// What a hand holds: the look's art, or the fallback symbol when there is
+/// none. The hand is drawn over the lower part of it.
+fn holds(c: &mut Canvas, a: &Assets, look: &Look, cx: i32, bottom: i32, side: i32) {
     match a.art_for(look) {
-        Some(tex) => sprite(c, tex, cx, bottom, u),
+        Some(tex) => sprite(c, tex, cx, bottom, side),
         None => glyph(
             c,
             look.ch,
             cx,
             bottom,
-            8 * u,
+            side,
             a.c16[(look.color & 15) as usize],
         ),
     }
 }
 
-/// Draws the hands of the scene over the picture. Nothing, when the scene
-/// does not know of them. The main hand is right of centre and holds
-/// `hands.main`; the off hand's item floats above the HUD's bottom-left
-/// bars, as a shield raised at the hero's side.
+/// Draws the hands of the scene over the picture; nothing when the scene
+/// does not know of them. The main hand is always there; what it holds
+/// stands behind its fingers, the thumb over it. The off hand shows only
+/// with `hands.off`.
 pub fn draw(c: &mut Canvas, a: &Assets, hands: Option<&Hands>) {
     let Some(hands) = hands else { return };
-    let (w, h) = (c.width, c.height);
-    let u = (h / 200).max(1) as i32;
-    let m = material(hands.gloves.as_ref());
-    let top = h as i32 - 13 * u;
-    let cx = w as i32 * 41 / 100;
-    if let Some(main) = &hands.main {
-        holds(c, a, main, cx, top + 6 * u, u);
+    let l = layout(c.width, c.height);
+    let st = style(hands.gloves.as_ref());
+    if let Some(item) = &hands.main {
+        holds(c, a, item, l.fx + 12 * l.cell, l.grip, l.side);
     }
-    hand(c, &m, w, u);
-    if let Some(off) = &hands.off {
-        holds(c, a, off, w as i32 / 8, h as i32 - 24 * u, u);
+    let main = At {
+        x: l.fx,
+        y: l.fy,
+        cell: l.cell,
+        flip: false,
+    };
+    fist(c, &st, main, true);
+    if let Some(item) = &hands.off {
+        holds(c, a, item, l.ox + 12 * l.cell, l.obottom, l.side);
+        let off = At {
+            x: l.ox,
+            y: l.oy,
+            cell: l.cell,
+            flip: true,
+        };
+        fist(c, &st, off, false);
     }
 }
 
@@ -193,8 +280,10 @@ mod tests {
     use crate::render::Camera;
     use nethacked_scene::{Dir8, Level, Pos, Scene, Theme};
 
-    /// A blank scene of unknown ground, the hero centred, hands as given.
-    fn scene_with(hands: Option<Hands>) -> Scene {
+    const W: usize = 640;
+    const H: usize = 400;
+
+    fn frame(hands: Option<Hands>) -> Vec<u8> {
         let mut sc = Scene::blank(
             Level {
                 key: 1,
@@ -205,103 +294,68 @@ mod tests {
             Pos::new(4, 4),
         );
         sc.hero.hands = hands;
-        sc
-    }
-
-    fn frame(sc: &Scene) -> Vec<u8> {
         let a = Assets::builtin();
-        let mut px = vec![0u8; 160 * 100];
+        let mut px = vec![0u8; W * H];
         crate::render::render(
-            sc,
-            &Camera::at(sc, Dir8::S),
+            &sc,
+            &Camera::at(&sc, Dir8::S),
             &a,
             0,
             &mut Canvas {
-                width: 160,
-                height: 100,
+                width: W,
+                height: H,
                 pixels: &mut px,
             },
         );
         px
     }
 
-    const W: usize = 160;
-    const H: usize = 100;
+    /// How many pixels of the frame's lower middle are of one ramp.
+    fn count(px: &[u8], ramp: u8) -> usize {
+        (H * 3 / 4..H)
+            .flat_map(|y| (W / 3..W * 2 / 3).map(move |x| (y, x)))
+            .filter(|&(y, x)| px[y * W + x] / 16 == ramp)
+            .count()
+    }
 
-    /// A scene that knows of the hands draws a hand; the same scene without
-    /// them draws none. The view does not invent a hand the scene is silent
-    /// about.
+    /// The hand is only there when the scene says the hands are known.
     #[test]
     fn the_hand_is_only_when_the_scene_says() {
-        let bare = frame(&scene_with(None));
-        let with = frame(&scene_with(Some(Hands::default())));
-        let u = 1;
-        let cx = W * 41 / 100;
-        let top = H as i32 - 13 * u;
-        let palm_mid = ((top + 3) as usize) * W + cx + 2;
-        assert_ne!(bare[palm_mid], with[palm_mid], "the palm is drawn");
+        assert_ne!(frame(None), frame(Some(Hands::default())));
     }
 
-    /// An empty hand still shows itself; the palm's centre is the hand's
-    /// material, not the black of unknown ground.
+    /// A bare hand is skin: a good share of its box is the flesh ramp.
     #[test]
-    fn an_empty_hand_shows_itself() {
-        let px = frame(&scene_with(Some(Hands::default())));
-        let u = 1;
-        let cx = W * 41 / 100;
-        let top = H as i32 - 13 * u;
-        let palm_mid = px[((top + 3) as usize) * W + cx + 2];
-        assert_ne!(palm_mid, 0, "the palm is not the background");
-        assert_eq!(palm_mid, shade(RAMP_FLESH, 9), "bare skin, lit from above");
+    fn an_empty_hand_is_skin() {
+        let px = frame(Some(Hands::default()));
+        assert!(count(&px, RAMP_FLESH) > 2000, "the fist is flesh");
     }
 
-    /// The gloves change the hand's material: leather is the brown ramp,
-    /// gauntlets the gray one.
+    /// Gloves change the material: leather is brown, gauntlets gray.
     #[test]
     fn the_gloves_change_the_hand() {
-        let leather = Hands {
-            gloves: Some(Look::new("obj:armor:leather gloves", '[', 7)),
+        let g = |key: &str| Hands {
+            gloves: Some(Look::new(key, '[', 7)),
             ..Hands::default()
         };
-        let steel = Hands {
-            gloves: Some(Look::new("obj:armor:pair of gauntlets", '[', 7)),
-            ..Hands::default()
-        };
-        let u = 1;
-        let cx = W * 41 / 100;
-        let top = H as i32 - 13 * u;
-        let i = ((top + 3) as usize) * W + cx + 2;
-        let l = frame(&scene_with(Some(leather)))[i];
-        let s = frame(&scene_with(Some(steel)))[i];
-        assert_eq!(l, shade(RAMP_BROWN, 7));
-        assert_eq!(s, shade(RAMP_GRAY, 8));
+        let leather = frame(Some(g("obj:armor:leather gloves")));
+        let steel = frame(Some(g("obj:armor:pair of gauntlets")));
+        assert!(count(&leather, RAMP_BROWN) > 2000);
+        assert!(count(&steel, RAMP_GRAY) > 2000);
     }
 
-    /// A look with no art shows its fallback symbol, in the look's colour,
-    /// at the hand: the glyph is 8 * u pixels a side, its middle row beside
-    /// the palm's top.
+    /// A look with no art shows its symbol in the look's colour, behind the
+    /// fingers.
     #[test]
-    fn a_look_without_art_shows_its_symbol_behind_the_palm() {
+    fn a_look_without_art_shows_its_symbol() {
         let hands = Hands {
             main: Some(Look::new("obj:weapon:dagger", ')', 6)),
             ..Hands::default()
         };
         let a = Assets::builtin();
-        let px = frame(&scene_with(Some(hands)));
-        let u = 1;
-        let cx = W as i32 * 41 / 100;
-        let top = H as i32 - 13 * u;
-        let y0 = top + 6 - 8 * 8;
-        let mut hit = false;
-        for gx in 0..8 {
-            if font::pixel(')', gx, 4) {
-                let x = (cx - 4 * 8 + gx * 8) as usize;
-                let y = (y0 + 4 * 8) as usize;
-                if px[y * W + x] == a.c16[6] {
-                    hit = true;
-                }
-            }
-        }
-        assert!(hit, "the symbol is drawn in the look's colour");
+        let px = frame(Some(hands));
+        let want = a.c16[6];
+        let n = px.iter().filter(|&&v| v == want).count();
+        assert!(n > 200, "the symbol is drawn in the look's colour");
     }
 }
