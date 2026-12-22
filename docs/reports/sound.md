@@ -12,6 +12,10 @@ at 4, and no golden moved.
 - `web/view/sound.js` plays them, for the page (a switch and a volume in the
   menu) and for `embed.js` (`setSound`).
 
+- `web/view/sounds.html` shows, plays and changes each sound, and exports
+  `sounds.toml`. It bakes with `tools/sounds` as wasm, and its self-test finds
+  all 75 files byte for byte the same.
+
 ## Measured
 
 - Frame times are those of `origin/main` within the noise: `lit_room` at

@@ -1,0 +1,135 @@
+# The sounds' recipes, baked by tools/sounds into assets/sounds/<key>-<1..3>.wav:
+#   cargo run --release --manifest-path tools/sounds/Cargo.toml
+#
+# `fx` is the value of `?fx=` in a link of pfxr's page (https://achtaitaipai.github.io/pfxr/),
+# so a sound can be opened, changed and heard there. Its 22 numbers:
+#   wave (0 sine, 1 saw, 2 square, 3 triangle), volume, attack, sustain, punch, decay,
+#   frequency, pitch delta, pitch duration, pitch delay, vibrato rate, vibrato depth,
+#   tremolo rate, tremolo depth, high-pass, its resonance, low-pass, its resonance,
+#   phaser base, phaser rate, phaser depth, noise.
+# `peak` is the loudest sample, 0 to 1. The keys are `SOUND_KEYS` in sounds.rs.
+
+[[sound]]
+key = "step"
+fx = "0,0.5,0,0.015,0,0.075,110,-60,1,0,0,0,0,0,0,0,900,0,100,50,0,40"
+peak = 0.25
+
+[[sound]]
+key = "door_open"
+fx = "1,0.5,0.02,0.15,0,0.15,90,70,1,0,23,18,0,0,200,0,1800,6,100,50,0,10"
+peak = 0.55
+
+[[sound]]
+key = "door_close"
+fx = "3,0.5,0,0.03,0.4,0.17,120,-80,0.5,0,0,0,0,0,0,0,1200,0,100,50,0,60"
+peak = 0.55
+
+[[sound]]
+key = "throw"
+fx = "0,0.5,0.06,0.06,0,0.12,500,300,0.5,0,0,0,0,0,600,0,3000,0,100,50,0,400"
+peak = 0.4
+
+[[sound]]
+key = "dig"
+fx = "1,0.5,0,0.2,0,0.2,70,20,1,0,30,30,25,0.5,120,0,2200,0,100,50,400,250"
+peak = 0.4
+
+[[sound]]
+key = "flash"
+fx = "0,0.5,0,0.02,0.6,0.2,2200,-400,1,0,0,0,0,0,0,0,4000,0,100,50,0,0"
+peak = 0.45
+
+[[sound]]
+key = "shield"
+fx = "3,0.5,0,0.06,0.3,0.3,1200,400,0,0.25,18,30,0,0,0,0,4000,0,100,50,0,0"
+peak = 0.45
+
+[[sound]]
+key = "hit"
+fx = "2,0.5,0,0.035,0.2,0.12,260,-180,1,0,0,0,0,0,0,0,3000,0,100,50,0,60"
+peak = 0.8
+
+[[sound]]
+key = "kill"
+fx = "1,0.5,0,0.14,0.2,0.35,300,-270,1,0,14,20,0,0,0,0,2600,0,100,50,0,50"
+peak = 0.85
+
+[[sound]]
+key = "hurt"
+fx = "2,0.5,0,0.07,0.2,0.2,130,-70,1,0,0,0,0,0,0,0,1400,3,100,50,0,60"
+peak = 0.8
+
+[[sound]]
+key = "beam_magic_missile"
+fx = "2,0.5,0,0.1,0.3,0.2,900,-600,1,0,0,0,0,0,0,0,4000,0,100,50,0,0"
+peak = 0.55
+
+[[sound]]
+key = "beam_fire"
+fx = "1,0.5,0.02,0.2,0,0.2,180,-90,1,0,0,0,0,0,250,0,2600,0,100,50,400,250"
+peak = 0.45
+
+[[sound]]
+key = "beam_cold"
+fx = "3,0.5,0,0.15,0,0.25,2200,-900,1,0,40,80,0,0,700,0,4000,0,100,50,0,0"
+peak = 0.5
+
+[[sound]]
+key = "beam_sleep"
+fx = "0,0.5,0.05,0.2,0,0.2,620,-260,1,0,8,40,0,0,0,0,4000,0,100,50,0,0"
+peak = 0.5
+
+[[sound]]
+key = "beam_death"
+fx = "1,0.5,0,0.25,0,0.2,110,-80,1,0,12,15,0,0,0,0,900,8,100,50,0,0"
+peak = 0.65
+
+[[sound]]
+key = "beam_lightning"
+fx = "2,0.5,0,0.12,0.7,0.15,1400,-1200,0.3,0,0,0,45,0.7,300,0,4000,0,100,50,0,300"
+peak = 0.6
+
+[[sound]]
+key = "beam_poison_gas"
+fx = "0,0.5,0.1,0.15,0,0.2,300,60,1,0,0,0,0,0,900,0,3500,0,100,50,0,450"
+peak = 0.45
+
+[[sound]]
+key = "beam_acid"
+fx = "3,0.5,0,0.2,0,0.2,500,200,1,0,30,150,22,0.5,0,0,4000,0,100,50,0,40"
+peak = 0.5
+
+[[sound]]
+key = "blast_dark"
+fx = "1,0.5,0,0.4,0.2,0.6,90,-70,1,0,0,0,0,0,0,0,700,0,100,50,0,350"
+peak = 0.8
+
+[[sound]]
+key = "blast_noxious"
+fx = "2,0.5,0,0.35,0.2,0.5,120,-60,1,0,9,40,0,0,0,0,1500,0,100,50,0,300"
+peak = 0.7
+
+[[sound]]
+key = "blast_muddy"
+fx = "0,0.5,0,0.35,0.2,0.45,70,-40,1,0,0,0,14,0.7,0,0,600,6,100,50,0,300"
+peak = 0.7
+
+[[sound]]
+key = "blast_wet"
+fx = "0,0.5,0,0.3,0.2,0.45,300,-220,1,0,16,90,0,0,0,0,1800,5,100,50,0,150"
+peak = 0.7
+
+[[sound]]
+key = "blast_magical"
+fx = "3,0.5,0,0.3,0.3,0.6,700,500,1,0,22,200,0,0,250,0,4000,0,100,50,600,0"
+peak = 0.6
+
+[[sound]]
+key = "blast_fiery"
+fx = "1,0.5,0,0.4,0.3,0.6,160,-150,1,0,0,0,0,0,80,0,3200,0,100,50,600,350"
+peak = 0.65
+
+[[sound]]
+key = "blast_frosty"
+fx = "3,0.5,0,0.25,0.4,0.6,1500,-900,1,0,37,200,0,0,800,0,4000,0,100,50,0,200"
+peak = 0.65

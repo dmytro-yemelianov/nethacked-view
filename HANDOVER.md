@@ -85,6 +85,8 @@ CI is green on `origin/main` (`5665349`), and the page is live at
   (NetHackED marks them `not modelled`). The sounds of what is seen are
   done (`docs/reports/sound.md`); `tools/sounds` pins `rfxr` in the public
   repository `fxed` by commit.
+- **The owner's ear**: `web/view/sounds.html` (`docs/reports/sound.md`) plays
+  and changes the sounds; its export goes to `assets/sounds.toml`.
 - NetHackED's play page: a switch for the sound, by `embed.js` `setSound`.
 - Art, later (the owner, 2026-12-21): first-person item sprites (hand and
   weapon in one image); the inventory icons; the sword's and the

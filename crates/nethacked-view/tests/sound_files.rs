@@ -55,5 +55,10 @@ fn every_sound_has_its_files() {
         .filter(|n| n.ends_with(".wav"))
         .collect();
     assert_eq!(there, names, "a file with no key");
+    let recipes = |dir: &str| std::fs::read(root().join(dir).join("sounds.toml")).unwrap();
+    assert!(
+        recipes("assets") == recipes("web/view/assets"),
+        "sounds.toml: run scripts/view-maps.sh"
+    );
     assert!(all <= 2 << 20, "{all} bytes");
 }

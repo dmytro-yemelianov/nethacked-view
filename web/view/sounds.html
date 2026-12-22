@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NetHackED: sounds</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { background: #141418; color: #ddd; font: 13px/1.4 monospace; margin: 0; padding: 12px; }
+  a { color: #8cf; }
+  header { position: sticky; top: 0; z-index: 1; background: #141418; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 0; margin-bottom: 8px; }
+  header label { display: flex; align-items: center; gap: 6px; }
+  button, select, input { background: #262630; color: #ddd; border: 1px solid #444; font: inherit; }
+  button { padding: 6px 12px; cursor: pointer; }
+  button:hover:enabled { border-color: #8cf; }
+  button:disabled { opacity: .45; cursor: default; }
+  button.active { background: #3c4d66; border-color: #8cf; color: #fff; }
+  :focus-visible { outline: 2px solid #8cf; outline-offset: 1px; }
+  .hidden, [hidden] { display: none !important; }
+  #cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 12px; align-items: start; }
+  .card { background: #1d1d24; border: 1px solid #353542; padding: 10px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .card.changed { border-color: #db6; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: #9c9; }
+  .head strong { color: #fff; }
+  .changed .head strong::after { content: ' (changed)'; color: #db6; font-weight: normal; }
+  .fault { color: #f98; }
+  canvas { width: 100%; height: 64px; background: #101014; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .editor { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #353542; padding-top: 8px; }
+  .field { display: grid; grid-template-columns: 11.6em minmax(0, 1fr) 6em; align-items: center; gap: 8px; }
+  .field input[type=range] { width: 100%; min-width: 0; padding: 0; border: 0; background: none; }
+  .field input[type=number], .field select { width: 100%; box-sizing: border-box; padding: 3px; }
+  .field select { grid-column: 2 / 4; }
+  .paste { width: 100%; box-sizing: border-box; padding: 6px; }
+  pre { margin: 10px 0 0; color: #999; font-size: 11px; white-space: pre-wrap; }
+  @media (max-width: 700px) { header { position: static; } }
+</style>
+</head>
+<body>
+<header>
+  <strong>NetHackED sounds</strong>
+  <a href="index.html">Back to view</a>
+  <a href="gallery.html">Art gallery</a>
+  <span id="groups" class="row"></span>
+  <label>Volume <input id="volume" type="range" min="0" max="1" step="0.05" value="0.6"></label>
+  <span id="count"></span>
+  <button id="export" type="button" title="Put it in assets/sounds.toml, then run tools/sounds">Export sounds.toml</button>
+</header>
+<div id="cards"></div>
+<pre id="result">pending</pre>
+<pre id="bench"></pre>
+<script type="module" src="sounds.js"></script>
+</body>
+</html>
