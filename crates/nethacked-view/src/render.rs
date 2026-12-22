@@ -9,6 +9,7 @@ use crate::palette::KEY;
 use crate::raycast::{cast, Basis, Column, Hit, Layer, Surf};
 use crate::sprites;
 use crate::states;
+use crate::underfoot;
 use nethacked_scene::trig;
 use nethacked_scene::{Dir8, Pos, Scene};
 
@@ -242,6 +243,7 @@ pub fn render(scene: &Scene, cam: &Camera, assets: &Assets, time_ms: u32, canvas
         masked.push(m);
     }
     sprites::draw_all(&fr, canvas, &zbuf, masked);
+    underfoot::draw(&fr, canvas);
     hands::draw(canvas, assets, scene.hero.hands.as_ref(), cam.unit);
     states::finish(&fr, canvas);
 }

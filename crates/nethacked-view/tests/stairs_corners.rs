@@ -94,3 +94,27 @@ fn stairs_and_ladders_show_from_every_side() {
         }
     }
 }
+
+#[test]
+fn the_hero_sees_the_stairs_underfoot_whichever_way_they_look() {
+    let on = |c: char| {
+        let row = format!("#..{c}..#");
+        let map = format!("#######\n#.....#\n{row}\n#.....#\n#######");
+        sketch::parse(&format!("map\n{map}\nend\nhero 3 2\n")).unwrap()
+    };
+    let bare = on('.');
+    for dir in Dir8::ALL {
+        let plain = draw(&bare, &Camera::at(&bare, dir));
+        let mut seen: Vec<Vec<u8>> = Vec::new();
+        for c in ['<', '>', 'h', 'l'] {
+            let sc = on(c);
+            let px = draw(&sc, &Camera::at(&sc, dir));
+            assert!(differing(&px, &plain) > 400, "{c} {dir:?}");
+            // Low: whatever comes at the hero stays in sight.
+            let top = W * (H - 40);
+            assert_eq!(px[..top], plain[..top], "{c} {dir:?}");
+            assert!(seen.iter().all(|s| differing(s, &px) > 400), "{c} {dir:?}");
+            seen.push(px);
+        }
+    }
+}

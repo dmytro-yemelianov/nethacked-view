@@ -100,7 +100,7 @@ fn well() -> Vec<Shape> {
 }
 
 /// Smooth worn stone: nothing else in a level looks so, and the steps read.
-fn stone(u: i32, v: i32, light: f32) -> u8 {
+pub fn stone(u: i32, v: i32, light: f32) -> u8 {
     let grain = (hash(u >> 1, v >> 1, 91) & 7) as f32 / 7.0 - 0.5;
     shade(RAMP_TAN, light + 0.09 * grain)
 }
@@ -176,7 +176,7 @@ fn is_branch(f: Feature) -> bool {
 }
 
 /// The colour map `by` levels lighter or darker, within its own kind.
-fn step(m: usize, by: i32) -> usize {
+pub fn step(m: usize, by: i32) -> usize {
     let base = match m {
         _ if m < map::MEMORY => map::LIGHT,
         _ if m < map::STONE => map::MEMORY,

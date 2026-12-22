@@ -298,7 +298,9 @@ They stand on the floor at the scale their art gives.
     with a rail on three sides. The contract does not say which way a
     flight runs, so all run north. What stands on up stairs stands
     halfway up. A branch staircase's steps have yellow edges. A ladder
-    has a hole in the ceiling or in the floor.
+    has a hole in the ceiling or in the floor. The hero's own square is
+    never in the picture, so what the hero stands on is drawn along the
+    picture's foot, behind the hands (`underfoot.rs`).
   - Holes, trap doors and pits are floor decals.
   - Other known traps are floor decals. A web and a magic portal are
     billboards.
