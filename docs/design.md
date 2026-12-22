@@ -370,6 +370,9 @@ keep their place on the stone. The hero's gear hangs beside the portrait and
 the pet waits on the floor. `hall_enter` takes the eye into the picture; the
 game comes out of the dark when the hall closes. The game says who the
 heroes are, in its own words; the hall is no part of the scene contract.
+On a frame narrower than 8 to 5 (a phone held upright) the hall is a window on
+the middle of a wider one: the portrait takes half of the width, and the
+panel breaks its lines and takes the rows it needs (`hall_panel.rs`).
 
 ### States of the hero
 

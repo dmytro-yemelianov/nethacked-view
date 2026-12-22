@@ -3,7 +3,7 @@
 
 use nethacked_scene::Dir8;
 use nethacked_view::{
-    scene_from_json, sheet_fit, Assets, Canvas, Layout, Rel, View, Words, SOUND_KEYS,
+    font, scene_from_json, sheet_fit, Assets, Canvas, Layout, Rel, View, Words, SOUND_KEYS,
 };
 use wasm_bindgen::prelude::*;
 
@@ -162,6 +162,19 @@ impl ViewPage {
         });
     }
 
+    /// The engine's letters for a page's own buttons: `text` as 8 rows of
+    /// pixels, 8 to a letter, each 1 or 0. Empty when a letter has no glyph.
+    pub fn letters(text: &str) -> Vec<u8> {
+        if !text.chars().all(|c| c == ' ' || font::has_glyph(c)) {
+            return Vec::new();
+        }
+        let row = |y: i32| {
+            let of = move |c: char| (0..8).map(move |x| font::pixel(c, x, y) as u8);
+            text.chars().flat_map(of)
+        };
+        (0..8).flat_map(row).collect()
+    }
+
     /// Opens the hall of heroes (`Hall` as JSON) before hero `chosen`, or
     /// changes it; an empty text closes it.
     pub fn set_hall(&mut self, json: &str, chosen: usize) -> Result<(), String> {
@@ -314,6 +327,19 @@ mod tests {
       "level":{"key":1,"width":3,"height":3,"theme":"main"},
       "cells":[{},{},{},{},{"terrain":{"kind":"floor"},"seen":true,"lit":true},{},{},{},{}],
       "hero":{"at":[1,1]},"hud":{"messages":["hi"]}}"#;
+
+    #[test]
+    fn letters_are_rows_of_the_engines_font() {
+        let bits = ViewPage::letters("Iї");
+        assert_eq!(bits.len(), 2 * 8 * 8);
+        for (i, bit) in bits.iter().enumerate() {
+            let (x, y) = (i as i32 % 16, i as i32 / 16);
+            let c = if x < 8 { 'I' } else { 'ї' };
+            assert_eq!(*bit == 1, font::pixel(c, x % 8, y));
+        }
+        assert!(bits.contains(&1) && ViewPage::letters("").is_empty());
+        assert!(ViewPage::letters("A\u{4e00}").is_empty(), "no glyph");
+    }
 
     #[test]
     fn a_page_takes_a_scene_and_draws() {

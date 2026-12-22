@@ -6,6 +6,19 @@ import { createPresenter } from './present.js';
 import { Frames, Sizer } from './size.js';
 import { Ears } from './sound.js';
 
+// `text` in the engine's letters, as a canvas of one pixel to a pixel; the page gives its size
+// and, by `color`, its ink; null when a letter has no glyph. For a page's own buttons, after
+// `firstPerson` is there.
+export function letters(text, color) {
+  const box = document.createElement('canvas'), bits = ViewPage.letters(text);
+  if (!bits.length) return null;
+  Object.assign(box, { width: bits.length / 8, height: 8 });
+  const g = box.getContext('2d');
+  g.fillStyle = color;
+  bits.forEach((on, i) => { if (on) g.fillRect(i % box.width, Math.floor(i / box.width), 1, 1); });
+  return box;
+}
+
 // `canvas` is centred by the page in `stage`, whose size it takes.
 // `done(size, unit)` hears each new size and one HUD unit in CSS pixels.
 export async function firstPerson(canvas, stage, done) {
@@ -88,6 +101,7 @@ export async function firstPerson(canvas, stage, done) {
     // The hall of heroes, where a game begins (engine `Hall`): `{ title, heroes, hints }` before
     // hero `chosen`; null closes it.
     hall(hall, chosen = 0) {
+      sizer.upright(Boolean(hall));
       page.set_hall(hall ? JSON.stringify(hall) : '', chosen);
       frames.touch();
       if (hall) art.uploadKeys(page, hallKeys(hall), uploaded);
