@@ -348,6 +348,16 @@ draws them with its own font on its own pixels, so nothing over the picture
 is of another grain. The game keeps the keys and the pages; `sheet_line`
 says which line is under a tap.
 
+### The hall of heroes
+
+A game that embeds the view can begin in it (`hall.rs`, `View::set_hall`): a
+stone hall with a portrait of each hero on its wall. The eye goes along the
+wall on a spring, always square to it, so portraits are upright squares that
+keep their place on the stone. The hero's gear hangs beside the portrait and
+the pet waits on the floor. `hall_enter` takes the eye into the picture; the
+game comes out of the dark when the hall closes. The game says who the
+heroes are, in its own words; the hall is no part of the scene contract.
+
 ### States of the hero
 
 - **Blind.** No square is seen, so the world comes from memory, with a dark
