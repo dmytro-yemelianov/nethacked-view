@@ -76,8 +76,8 @@ CI is green on `origin/main` (`5665349`), and the page is live at
 
 ### In flight
 
-1. **T1 translator in NetHackED**: branch `feat/view-t1`, worktree `../NetRust/.worktrees/view-t1`, on gate 1 of `feat/m5c`, pinned to `scene-v3.1`. Pushed and in a PR once its `check-all.sh` passes. Do **not** touch the `../NetRust` main checkout or its lanes, nor bypass `pre-push`.
-2. **T2, first person on NetHackED's play page**: `web/view/embed.js` here is the module that page will load, from a pinned tag of this repository. Arrows and the number pad go by the facing; letters stay NetHack's commands; menus and the square picker stay in the terminal.
+1. **T2, first person on NetHackED's play page**: branch `feat/view-t2`, worktree `../NetRust/.worktrees/view-t2`, on `feat/m5c` with T1 (NetHackED PR #37, merged). It loads `web/view/embed.js` from the tag `scene-v3.2`. Do **not** touch the `../NetRust` main checkout or its lanes, nor bypass `pre-push`.
+2. **After the font's tag**: NetHackED's `sceneJson` sends the status in English since the font had no Ukrainian letters; with the new tag it can send the game's own language.
 
 ### Next
 
