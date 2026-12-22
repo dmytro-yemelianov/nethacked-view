@@ -11,9 +11,6 @@ const RADIUS: i32 = 17;
 const TOP: i32 = 2;
 /// The first unit under the compass, with a little air.
 pub(crate) const UNDER: i32 = TOP + 2 * RADIUS + 3;
-/// The units from the middle of the frame that it takes, with a little air.
-pub(crate) const HALF: i32 = RADIUS + 3;
-
 /// The card's colour at a point, in the card's own directions: `n` to the
 /// north, `e` to the east, both in radii.
 fn card(n: f32, e: f32) -> u8 {

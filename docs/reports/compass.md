@@ -7,8 +7,7 @@ stays at 4.
   turns under a fixed mark: what is at the mark is the way the hero looks. The
   needle's red half points north. It took the place of the strip of letters.
   With a window open (the inventory, a sheet) it is not drawn.
-- **A message** starts at the top left beside the compass, or under it where a
-  frame is too narrow for 24 letters there.
+- **A message** starts under the compass, at the left, clear of the map.
 - **A list to pick from**: `Words::pick` is the line the player is on, and
   `Words::things` the inventory letter of the thing on each line, whose picture
   the engine takes from the scene. `embed.js`: the fourth argument of `words`,

@@ -69,18 +69,12 @@ fn wrapped(text: &str, cols: usize) -> Vec<String> {
     out
 }
 
-/// The message at the top left: beside the compass, or under it where the
-/// frame is too narrow for that.
+/// The message under the compass, from the left, clear of the corner where a
+/// map may be.
 fn say(p: &mut Pen, text: &str) {
     let u = p.unit as i32;
     let s = (u * 3 / 4).max(1);
-    let w = p.c.width as i32;
-    let beside = (w / 2 - (compass::HALF + 4) * u) / (8 * s);
-    let (top, cols) = if beside >= 24 {
-        (3 * u, beside)
-    } else {
-        (compass::UNDER * u, w * 9 / 10 / (8 * s))
-    };
+    let (top, cols) = (compass::UNDER * u, p.c.width as i32 * 7 / 10 / (8 * s));
     for (i, line) in wrapped(text, cols.max(8) as usize).iter().enumerate() {
         let y = top + i as i32 * (LINE + 1) * s;
         let wide = line.chars().count() as i32 * 8 * s;
@@ -232,6 +226,32 @@ mod tests {
         assert_eq!(found.len(), 5 * LINE as usize);
         assert!(found.windows(2).all(|w| w[0] <= w[1]));
         assert_eq!(line_at(640, 400, &words, 2, 200), None, "beside the sheet");
+    }
+
+    /// A message, however long, stays out of the compass and of the corner
+    /// where a game lays its map.
+    #[test]
+    fn a_message_is_clear_of_the_compass_and_the_map() {
+        let a = Assets::builtin();
+        for (w, h) in [(640usize, 400usize), (1280, 800), (400, 640)] {
+            let mut px = vec![200u8; w * h];
+            let words = Words {
+                said: "You are a neutral human Valkyrie. ".repeat(3),
+                ..Words::default()
+            };
+            let mut canvas = Canvas {
+                width: w,
+                height: h,
+                pixels: &mut px,
+            };
+            draw(&mut canvas, &a, &words, &[]);
+            let u = h / 200;
+            let drawn = |&i: &usize| px[i] != 200;
+            assert!((0..w * h).any(|i| drawn(&i)));
+            assert!(!(0..w * 37 * u).any(|i| drawn(&i)), "{w}x{h}: over it");
+            let right = (0..w * h).filter(|i| i % w > w * 3 / 4);
+            assert!(!right.clone().any(|i| drawn(&i)), "{w}x{h}: at the map");
+        }
     }
 
     /// A list scrolls so that the picked line shows, wherever it is, and a
