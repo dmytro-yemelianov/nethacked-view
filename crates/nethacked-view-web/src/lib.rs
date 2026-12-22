@@ -245,7 +245,7 @@ impl ViewPage {
 mod tests {
     use super::*;
 
-    const SCENE: &str = r#"{"contract":3,"seq":1,"turn":1,
+    const SCENE: &str = r#"{"contract":4,"seq":1,"turn":1,
       "level":{"key":1,"width":3,"height":3,"theme":"main"},
       "cells":[{},{},{},{},{"terrain":{"kind":"floor"},"seen":true,"lit":true},{},{},{},{}],
       "hero":{"at":[1,1]},"hud":{"messages":["hi"]}}"#;
@@ -280,7 +280,7 @@ mod tests {
         let mut p = ViewPage::new(64, 40);
         assert!(p.take("{").is_err());
         assert!(p
-            .take(&SCENE.replace("\"contract\":3", "\"contract\":7"))
+            .take(&SCENE.replace("\"contract\":4", "\"contract\":7"))
             .is_err());
     }
 

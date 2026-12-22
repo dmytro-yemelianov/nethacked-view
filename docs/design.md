@@ -4,7 +4,7 @@ Status: design, 2026-12-20, at the owner's request. Since 2026-12-20 it
 lives in its own repository, `nethacked-view`, split from NetHackED with its
 history (the owner's answer 4).
 
-- The contract is built: crate `nethacked-scene`, `CONTRACT` 3.
+- The contract is built: crate `nethacked-scene`, `CONTRACT` 4.
 - The engine side is cards W1 to W4 below; W1 to W3 are built and reviewed.
 - The game side is card T1: a translator from the engine's state to a
   scene. It lives in NetHackED and depends on this repository's
@@ -157,7 +157,7 @@ wire form on purpose means a new `CONTRACT` number and a new `wire.json`.
 | `Look` | `key` (grammar above), `ch`, `color` (0 to 15), `female` (only `mon:`, `statue:` and `hero:`) | defsym.h:466-484 (object classes); display.h:499-511 and :535-537 (`GLYPH_MON_FEM_OFF`, `GLYPH_STATUE_FEM_OFF`) |
 | `Creature` | `at`, `sense`, `look`, `pet`, `ridden`, `track` | |
 | `Sense` | `seen`, `detected`, `warning{level 0-5}`, `unseen` ("I") | sym.h:174 |
-| `Effect` | `beam{ray, path}`, `flight{look, path}`, `explosion{blast, at}` (3 × 3), `dig{path}`, `flash{path}`, `shield{at}` | zap.c:45-52 (`ZT_MAGIC_MISSILE` to `ZT_ACID`), display.h:316-322 (`EXPL_DARK` to `EXPL_FROSTY`), explode.c:214 |
+| `Effect` | `beam{ray, path}`, `flight{look, path}`, `explosion{blast, at}` (3 × 3), `dig{path}`, `flash{path}`, `shield{at}`, `strike{at, lethal}` | zap.c:45-52 (`ZT_MAGIC_MISSILE` to `ZT_ACID`), display.h:316-322 (`EXPL_DARK` to `EXPL_FROSTY`), explode.c:214 |
 | `Dir8` | W, NW, N, NE, E, SE, S, SW; `delta`, `key`, `turned` | decl.c:77-78, cmd.c:3346 (`sdir`) |
 
 **What `Scene::check` enforces**
@@ -319,13 +319,23 @@ They stand on the floor at the scale their art gives.
     levitating (with a slow bob) or riding.
 - **Creatures** glide by track, as call 7 says.
 - **Effects** play in order before the scene settles:
-  - **beam:** a bolt in the ray's colour runs along the path, about 25 ms a
-    square, and fades;
-  - **flight:** the look moves along the path, about 40 ms a square;
-  - **explosion:** 3 × 3 billboards bloom over about 300 ms;
-  - **dig:** sparks;
+  - **beam:** runs along the path, about 25 ms a square, and what it leaves
+    fades in 240 ms. Each kind has its own shape: tongues of fire,
+    splinters of cold, a jagged bolt, waves of sleep, drops of acid;
+  - **flight:** the look glides along the path in a low arc, about 40 ms a
+    square;
+  - **explosion:** a ball over the 3 × 3 squares, about 450 ms, with smoke;
+  - **dig:** chips of rock;
   - **flash:** a white flare;
-  - **shield:** a sparkle.
+  - **shield:** two rings of sparkles;
+  - **strike:** sparks off what was hit, and dust when it died. On the hero:
+    red at the picture's edges. Blows overlap and hold nothing up: they play
+    over the scene that brought them.
+
+  Effects are worked out, not drawn by hand (`particles.rs`): blocks on a
+  grid of 1/64 of a square, a texel of the walls, in the palette's own
+  colours. Where a block is follows from its number and the time alone, so
+  the same moment gives the same picture.
 
   All effects together are capped at 1.5 s, and the next key skips the
   rest.

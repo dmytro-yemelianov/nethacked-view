@@ -94,6 +94,14 @@ sokoban 4 589cc2183b51d993
 sokoban 5 c34fc7ef2bc56fdc
 sokoban 6 b72712349b9a9d17
 sokoban 7 96ff4ace593bbeb8
+strike 0 10f3bd16cd5ec1f2
+strike 1 3929fd6bb276268a
+strike 2 dde32a09b434c728
+strike 3 d4a605021568ccee
+strike 4 941270f24d2f0604
+strike 5 9b9b15205dbfdce0
+strike 6 7f4f3e88ac7aa232
+strike 7 a0015499f6a9461f
 temple 0 eba5109144efb8d7
 temple 1 b712e705cf9e3f52
 temple 2 143eb966cfa65e37

@@ -15,6 +15,15 @@ use crate::render::{half_fov, render, Camera, Canvas};
 use nethacked_scene::trig;
 use nethacked_scene::{check_pair, Dir8, Scene};
 
+/// Nothing in the world moved between the two scenes.
+fn same_world(a: &Scene, b: &Scene) -> bool {
+    a.turn == b.turn
+        && a.level == b.level
+        && a.hero == b.hero
+        && a.creatures == b.creatures
+        && a.cells == b.cells
+}
+
 /// A step key relative to the facing.
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
 pub enum Rel {
@@ -98,13 +107,23 @@ impl View {
         scene.check()?;
         if let Some(last) = self.pending.as_ref().or(self.scene.as_ref()) {
             check_pair(last, &scene)?;
+            // Only drawn again, or with other words: what plays goes on.
+            if self.queue.playing() && scene.effects.is_empty() && same_world(last, &scene) {
+                if self.pending.is_some() {
+                    self.pending = Some(scene);
+                } else {
+                    self.apply(scene);
+                }
+                return Ok(());
+            }
         }
         self.finish_effects();
         let queue = Queue::new(&scene.effects);
-        if self.scene.is_some() && !scene.effects.is_empty() {
+        if self.scene.is_some() && scene.effects.iter().any(effects::waits) {
             self.pending = Some(scene);
         } else {
-            // The first scene has nothing to play before: its effects play over it.
+            // The first scene has nothing to play before, and blows hold
+            // nothing up: they play over it.
             self.apply(scene);
         }
         self.queue = queue;
@@ -205,9 +224,7 @@ impl View {
         cam.doors = self.motion.doors();
         cam.glide = self.motion.creatures();
         if self.queue.playing() {
-            let (fx, flash) = effects::draw(&self.queue, &self.assets.c16, self.clock);
-            cam.fx = fx;
-            cam.flash = flash;
+            effects::draw(&self.queue, sc.hero.at, &mut cam);
         }
         cam
     }

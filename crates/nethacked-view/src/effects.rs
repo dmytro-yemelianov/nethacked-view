@@ -1,21 +1,27 @@
-//! The effect queue: rays, flights, explosions, digging, flashes, sparkles.
+//! The effect queue: rays, flights, explosions, digging, flashes, sparkles
+//! and blows.
 //!
 //! The effects of a scene play one after the other, then the scene shows.
+//! Blows hold nothing up: they overlap, and play over the scene they made.
 //! All together they take at most [`CAP_MS`]; a longer queue is sped up.
 
-use crate::render::Fx;
+use crate::particles;
+use crate::render::{Camera, Flying};
 use nethacked_scene::trig;
-use nethacked_scene::{Blast, Effect, Pos, Ray};
+use nethacked_scene::{Effect, Pos};
 
 pub const CAP_MS: u32 = 1500;
 const BEAM_MS: u32 = 25;
 const FLIGHT_MS: u32 = 40;
-const EXPLOSION_MS: u32 = 300;
+const EXPLOSION_MS: u32 = 450;
 const DIG_MS: u32 = 20;
 const FLASH_MS: u32 = 140;
-const SHIELD_MS: u32 = 250;
-/// A beam lingers and fades this long after its head arrives.
-const FADE_MS: u32 = 100;
+const SHIELD_MS: u32 = 300;
+const STRIKE_MS: u32 = 260;
+/// The next blow of a turn starts this long after the one before.
+const STRIKE_GAP_MS: u32 = 70;
+/// What a beam leaves behind lives this long.
+const FADE_MS: u32 = 240;
 
 /// The natural length of an effect.
 pub fn duration(e: &Effect) -> u32 {
@@ -27,10 +33,25 @@ pub fn duration(e: &Effect) -> u32 {
         Effect::Dig { path } => DIG_MS * n(path) + FADE_MS,
         Effect::Flash { .. } => FLASH_MS,
         Effect::Shield { .. } => SHIELD_MS,
+        Effect::Strike { .. } => STRIKE_MS,
     }
 }
 
-/// The effects of one scene, timed.
+/// How long the effect after `e` waits for it.
+fn holds(e: &Effect) -> u32 {
+    if waits(e) {
+        duration(e)
+    } else {
+        STRIKE_GAP_MS
+    }
+}
+
+/// The scene that brought `e` shows only when it is over.
+pub fn waits(e: &Effect) -> bool {
+    !matches!(e, Effect::Strike { .. })
+}
+
+/// The effects of one scene, timed: start, length, effect.
 #[derive(Clone, Debug, Default)]
 pub struct Queue {
     items: Vec<(u32, u32, Effect)>,
@@ -40,9 +61,13 @@ pub struct Queue {
 
 impl Queue {
     pub fn new(effects: &[Effect]) -> Queue {
-        let natural: u64 = effects.iter().map(|e| duration(e) as u64).sum();
+        let (mut at, mut natural) = (0u64, 0u64);
+        for e in effects {
+            natural = natural.max(at + duration(e) as u64);
+            at += holds(e) as u64;
+        }
         // Over the cap, every effect runs faster by the same factor. The
-        // boundaries are scaled in whole milliseconds, so the sum never
+        // boundaries are scaled in whole milliseconds, so the end never
         // passes the cap however many effects there are (a squeezed one may
         // get no time at all).
         let scale = |t: u64| {
@@ -52,20 +77,19 @@ impl Queue {
                 t as u32
             }
         };
-        let (mut cum, mut at) = (0u64, 0u32);
+        let mut at = 0u64;
         let mut items = Vec::new();
         for e in effects {
-            cum += duration(e) as u64;
-            let end = scale(cum);
-            if end > at {
-                items.push((at, end - at, e.clone()));
+            let (from, end) = (scale(at), scale(at + duration(e) as u64));
+            if end > from {
+                items.push((from, end - from, e.clone()));
             }
-            at = end;
+            at += holds(e) as u64;
         }
         Queue {
             items,
             elapsed: 0,
-            total: at,
+            total: scale(natural),
         }
     }
 
@@ -73,11 +97,12 @@ impl Queue {
         self.elapsed < self.total
     }
 
-    /// The effect now playing, as its start in the queue and its natural-time clock.
-    pub fn current(&self) -> Option<(&Effect, u32, f32)> {
+    /// The effects now playing, each with its natural-time clock and how
+    /// much of it is over, 0 to 1.
+    pub fn current(&self) -> impl Iterator<Item = (&Effect, u32, f32)> {
         self.items
             .iter()
-            .find(|(s, d, _)| self.elapsed >= *s && self.elapsed < s + d)
+            .filter(|(s, d, _)| self.elapsed >= *s && self.elapsed < s + d)
             .map(|(s, d, e)| {
                 let f = (self.elapsed - s) as f32 / *d as f32;
                 (e, (f * duration(e) as f32) as u32, f)
@@ -85,130 +110,43 @@ impl Queue {
     }
 }
 
-fn centre(p: Pos) -> (f32, f32) {
-    (p.x as f32 + 0.5, p.y as f32 + 0.5)
-}
-
-fn ray_color(r: Ray) -> usize {
-    match r {
-        Ray::MagicMissile => 13,
-        Ray::Fire => 9,
-        Ray::Cold => 14,
-        Ray::Sleep => 12,
-        Ray::Death => 8,
-        Ray::Lightning => 15,
-        Ray::PoisonGas => 10,
-        Ray::Acid => 11,
-    }
-}
-
-fn blast_color(b: Blast) -> usize {
-    match b {
-        Blast::Dark => 8,
-        Blast::Noxious => 10,
-        Blast::Muddy => 3,
-        Blast::Wet => 12,
-        Blast::Magical => 13,
-        Blast::Fiery => 9,
-        Blast::Frosty => 14,
-    }
-}
-
-fn fx(p: (f32, f32), float: f32, size: f32, color: u8, spark: bool) -> Fx {
-    Fx {
-        x: p.0,
-        y: p.1,
-        float,
-        size,
-        color,
-        spark,
-        glyph: None,
-    }
-}
-
-fn beam(ray: Ray, path: &[Pos], t: u32, c16: &[u8; 16]) -> Vec<Fx> {
-    let color = c16[ray_color(ray)];
-    let head = (t / BEAM_MS) as usize;
-    let fade = t.saturating_sub(BEAM_MS * path.len() as u32) as f32 / FADE_MS as f32;
-    let mut out = Vec::new();
-    for (i, p) in path.iter().enumerate().take(head + 1) {
-        if head.saturating_sub(i) < 3 || head >= path.len() {
-            out.push(fx(
-                centre(*p),
-                0.5,
-                0.4 * (1.0 - fade).max(0.1),
-                color,
-                false,
-            ));
+/// Puts what the effects now playing add to the picture into `cam`. `hero`
+/// is the hero's square: a blow there is felt, not seen.
+pub fn draw(q: &Queue, hero: Pos, cam: &mut Camera) {
+    for (e, t, f) in q.current() {
+        match e {
+            Effect::Beam { ray, path } => {
+                cam.fx
+                    .extend(particles::beam(*ray, path, t, BEAM_MS, FADE_MS));
+            }
+            Effect::Flight { look, path } => {
+                let last = path.len().saturating_sub(1) as f32;
+                let ((x, y), _) = particles::along(path, f * last);
+                cam.flying = Some(Flying {
+                    look: look.clone(),
+                    x,
+                    y,
+                    // A throw rises a little and comes down.
+                    float: 0.45 + 0.12 * trig::sin(f * std::f32::consts::PI) - 0.2 * f * f,
+                });
+            }
+            Effect::Explosion { blast, at } => cam.fx.extend(particles::explosion(*blast, *at, f)),
+            Effect::Dig { path } => cam.fx.extend(particles::dig(path, t, DIG_MS, FADE_MS)),
+            Effect::Flash { .. } => cam.flash = cam.flash.max(1.0 - f),
+            Effect::Shield { at } => cam.fx.extend(particles::shield(*at, f)),
+            Effect::Strike { at, .. } if *at == hero => cam.hurt = cam.hurt.max(1.0 - f),
+            Effect::Strike { at, lethal } => {
+                let eye = (cam.x, cam.y);
+                cam.fx.extend(particles::strike(*at, *lethal, eye, f));
+            }
         }
-    }
-    out
-}
-
-fn explosion(blast: Blast, at: Pos, f: f32, c16: &[u8; 16]) -> Vec<Fx> {
-    let color = c16[blast_color(blast)];
-    let size = (f * (2.0 - f)).clamp(0.0, 1.0);
-    let mut out = Vec::new();
-    for dy in -1i32..=1 {
-        for dx in -1i32..=1 {
-            let p = (at.x as f32 + 0.5 + dx as f32, at.y as f32 + 0.5 + dy as f32);
-            out.push(fx(p, 0.5, size, color, (dx + dy) & 1 != 0));
-        }
-    }
-    out
-}
-
-fn shield(at: Pos, clock: u32, c16: &[u8; 16]) -> Vec<Fx> {
-    let a = clock as f32 * 0.012;
-    let (cx, cy) = centre(at);
-    (0..4)
-        .map(|k| {
-            let r = a + k as f32 * std::f32::consts::FRAC_PI_2;
-            fx(
-                (cx + 0.3 * trig::cos(r), cy + 0.3 * trig::sin(r)),
-                0.5,
-                0.12,
-                c16[14],
-                true,
-            )
-        })
-        .collect()
-}
-
-/// What the effect now playing adds to the picture: lights, and a flare.
-pub fn draw(q: &Queue, c16: &[u8; 16], clock: u32) -> (Vec<Fx>, f32) {
-    let Some((e, t, f)) = q.current() else {
-        return (Vec::new(), 0.0);
-    };
-    match e {
-        Effect::Beam { ray, path } => (beam(*ray, path, t, c16), 0.0),
-        Effect::Flight { look, path } => {
-            let i = ((t / FLIGHT_MS) as usize).min(path.len().saturating_sub(1));
-            let color = c16[look.color.min(15) as usize];
-            let out = path.get(i).map(|p| Fx {
-                glyph: Some(look.ch),
-                ..fx(centre(*p), 0.45, 0.35, color, false)
-            });
-            (out.into_iter().collect(), 0.0)
-        }
-        Effect::Explosion { blast, at } => (explosion(*blast, *at, f, c16), 0.0),
-        Effect::Dig { path } => {
-            let head = (t / DIG_MS) as usize;
-            let out = path
-                .iter()
-                .take(head + 1)
-                .map(|p| fx(centre(*p), 0.3, 0.15, c16[11], true));
-            (out.collect(), 0.0)
-        }
-        Effect::Flash { .. } => (Vec::new(), 1.0 - f),
-        Effect::Shield { at } => (shield(*at, clock, c16), 0.0),
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use nethacked_scene::Pos;
+    use nethacked_scene::{Blast, Pos, Ray};
 
     fn path(n: u16) -> Vec<Pos> {
         (0..n).map(|x| Pos::new(x, 1)).collect()
@@ -225,17 +163,20 @@ mod tests {
             at: Pos::new(2, 2),
         };
         let mut q = Queue::new(&[beam, boom]);
-        assert!(matches!(q.current(), Some((Effect::Beam { .. }, _, _))));
+        assert!(matches!(
+            q.current().next(),
+            Some((Effect::Beam { .. }, _, _))
+        ));
         q.elapsed = duration(&Effect::Beam {
             ray: Ray::Fire,
             path: path(4),
         }) + 1;
         assert!(matches!(
-            q.current(),
+            q.current().next(),
             Some((Effect::Explosion { .. }, _, _))
         ));
         q.elapsed = q.total;
-        assert!(q.current().is_none() && !q.playing());
+        assert!(q.current().next().is_none() && !q.playing());
     }
 
     #[test]
@@ -255,5 +196,20 @@ mod tests {
         assert!(q.total <= CAP_MS, "{}", q.total);
         let short = Queue::new(&[Effect::Flash { path: path(1) }]);
         assert_eq!(short.total, FLASH_MS);
+    }
+
+    #[test]
+    fn blows_overlap_and_hold_nothing_up() {
+        let blow = |x| Effect::Strike {
+            at: Pos::new(x, 1),
+            lethal: false,
+        };
+        let mut q = Queue::new(&[blow(1), blow(2), blow(3)]);
+        assert_eq!(q.total, 2 * STRIKE_GAP_MS + STRIKE_MS);
+        q.elapsed = 2 * STRIKE_GAP_MS;
+        assert_eq!(q.current().count(), 3);
+        assert!(!waits(&blow(1)) && waits(&Effect::Shield { at: Pos::new(1, 1) }));
+        let many = Queue::new(&vec![blow(1); 500]);
+        assert!(many.total <= CAP_MS, "{}", many.total);
     }
 }

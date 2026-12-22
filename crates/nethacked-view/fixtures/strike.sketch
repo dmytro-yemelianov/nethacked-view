@@ -1,0 +1,15 @@
+# A gnome dies of a blow while a newt bites the hero.
+map
+############
+#..........#
+#..........#
+#..........#
+#...@......#
+#..........#
+############
+end
+mon 4 3 mon:gnome G 3
+mon 5 4 mon:newt : 3
+strike 4 3 lethal
+strike 4 4
+vitals 6 10 5 5 7 1 2 0

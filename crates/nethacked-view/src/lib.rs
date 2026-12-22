@@ -25,6 +25,7 @@ pub mod manifest;
 pub mod modal;
 mod motion;
 pub mod palette;
+mod particles;
 mod portrait;
 mod proc_tex;
 mod raycast;
@@ -43,7 +44,8 @@ mod wire;
 pub use assets::Assets;
 pub use bar::{viewport, Layout};
 pub use manifest::{ScaleSettings, DEFAULT_SCALES};
-pub use render::{render, Camera, Canvas, Fx, HALF_FOV};
+pub use particles::Fx;
+pub use render::{render, Camera, Canvas, Flying, HALF_FOV};
 pub use view::{Rel, View};
 pub use wire::scene_from_json;
 

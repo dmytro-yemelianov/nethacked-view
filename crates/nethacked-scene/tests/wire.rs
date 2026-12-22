@@ -172,6 +172,14 @@ fn effects() -> Vec<Effect> {
             Effect::Dig { path: path.clone() },
             Effect::Flash { path: path.clone() },
             Effect::Shield { at: Pos::new(0, 0) },
+            Effect::Strike {
+                at: Pos::new(0, 0),
+                lethal: false,
+            },
+            Effect::Strike {
+                at: Pos::new(0, 0),
+                lethal: true,
+            },
         ])
         .collect()
 }
@@ -324,7 +332,8 @@ fn every_variant_is_listed(
         | Effect::Explosion { .. }
         | Effect::Dig { .. }
         | Effect::Flash { .. }
-        | Effect::Shield { .. } => 0,
+        | Effect::Shield { .. }
+        | Effect::Strike { .. } => 0,
     };
     match se {
         Sense::Seen | Sense::Detected | Sense::Warning { .. } | Sense::Unseen => 0,

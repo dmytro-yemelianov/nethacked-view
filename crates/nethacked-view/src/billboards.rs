@@ -17,6 +17,8 @@ pub enum Src<'a> {
     Glyph(char, u8),
     /// A soft disc of one palette index.
     Disc(u8),
+    /// All of one palette index.
+    Flat(u8),
 }
 
 #[derive(Copy, Clone, Debug)]
@@ -73,6 +75,7 @@ impl<'a> Sprite<'a> {
         match self.src {
             Src::Art(t) => Texels::Art(t),
             Src::Disc(c) => Texels::Disc(c),
+            Src::Flat(c) => Texels::Flat(c),
             Src::Glyph(ch, c) if !font::has_glyph(ch) => Texels::Diamond(c),
             Src::Glyph(ch, c) => Texels::Glyph(std::array::from_fn(|i| {
                 let at = |k: usize| (k as f32 + 0.5) / 8.0;
@@ -97,6 +100,7 @@ pub enum Texels<'a> {
     /// A symbol with no glyph.
     Diamond(u8),
     Disc(u8),
+    Flat(u8),
 }
 
 impl Texels<'_> {
@@ -113,6 +117,7 @@ impl Texels<'_> {
                     KEY
                 }
             }
+            Texels::Flat(c) => *c,
             Texels::Diamond(c) => ink(font::diamond(u, v), *c),
             Texels::Disc(c) => {
                 let r = ((u - 0.5) * (u - 0.5) + (v - 0.5) * (v - 0.5)).sqrt() * 2.0;
@@ -346,13 +351,19 @@ pub fn gather<'a>(fr: &Frame<'a>) -> Vec<Sprite<'a>> {
     for i in 0..s.creatures.len() {
         creature(fr, i, &mut out);
     }
+    if let Some(f) = &fr.cam.flying {
+        let mut sp = look_sprite(fr.assets, &f.look, f.x, f.y, Tint::Bright);
+        sp.float = f.float - sp.h / 2.0;
+        out.push(sp);
+    }
     for f in &fr.cam.fx {
-        let src = f
-            .glyph
-            .map_or(Src::Disc(f.color), |ch| Src::Glyph(ch, f.color));
-        let mut sp = Sprite::new(f.x, f.y, f.size, src, Tint::Bright);
+        // A block at the eye would fill the picture.
+        let (dx, dy) = (f.x - fr.basis.px, f.y - fr.basis.py);
+        if dx * dx + dy * dy < 0.4 * 0.4 {
+            continue;
+        }
+        let mut sp = Sprite::new(f.x, f.y, f.size, Src::Flat(f.color), Tint::Bright);
         sp.float = f.float - f.size / 2.0;
-        sp.dither = f.spark;
         out.push(sp);
     }
     out
