@@ -87,6 +87,8 @@ pub struct View {
     pub(crate) frozen: Option<Frozen>,
     /// Where the HUD goes; its methods live in `bar.rs`.
     pub(crate) layout: Layout,
+    /// Whether the HUD has the small map; a page may have its own.
+    pub(crate) map: bool,
 }
 
 /// The frame the modal opened over: the world does not move under the panel.
@@ -119,6 +121,7 @@ impl View {
             modal: None,
             frozen: None,
             layout: Layout::default(),
+            map: true,
         }
     }
 
@@ -395,7 +398,8 @@ impl View {
         cam.half_fov = half_fov(canvas.width, canvas.height);
         render(sc, &cam, &self.assets, self.clock, canvas);
         if hud && canvas.pixels.len() >= canvas.width * canvas.height {
-            hud::draw(canvas, &self.assets, sc, cam.angle, (cam.x, cam.y));
+            let eye = self.map.then_some((cam.x, cam.y));
+            hud::draw(canvas, &self.assets, sc, cam.angle, eye);
         }
     }
 

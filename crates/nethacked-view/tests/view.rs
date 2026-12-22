@@ -3,7 +3,7 @@
 mod common;
 use common::fixture;
 use nethacked_scene::{Dir8, Effect, Pos, Ray, Scene, Terrain};
-use nethacked_view::{Assets, Canvas, Rel, View};
+use nethacked_view::{Assets, Canvas, Layout, Rel, View};
 
 fn view_of(s: Scene) -> View {
     let mut v = View::new(Assets::builtin());
@@ -411,4 +411,28 @@ fn a_canvas_too_small_is_left_alone() {
         pixels: &mut px,
     });
     assert!(px.iter().all(|&p| p == 7));
+}
+
+#[test]
+fn a_page_may_turn_the_small_map_off() {
+    for layout in [Layout::Bar, Layout::Overlay] {
+        let mut v = View::new(Assets::builtin());
+        v.take(fixture("lit_room")).unwrap();
+        v.set_hud(layout);
+        let mut draw = |map: bool| {
+            v.set_map(map);
+            let mut px = vec![0u8; 320 * 200];
+            v.render(&mut Canvas {
+                width: 320,
+                height: 200,
+                pixels: &mut px,
+            });
+            px
+        };
+        let (with, without) = (draw(true), draw(false));
+        let moved: Vec<usize> = (0..with.len()).filter(|&i| with[i] != without[i]).collect();
+        assert!(!moved.is_empty());
+        // Only the picture's top right corner.
+        assert!(moved.iter().all(|i| i % 320 > 240 && i / 320 < 70));
+    }
 }
