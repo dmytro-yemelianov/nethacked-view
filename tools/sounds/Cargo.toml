@@ -1,0 +1,15 @@
+[package]
+name = "nethacked-view-sounds"
+license = "NGPL"
+version = "0.1.0"
+edition = "2021"
+description = "Bakes assets/sounds.toml into assets/sounds/*.wav with pfxr"
+publish = false
+
+# Not in the workspace: the engine and its CI do not need the synthesizer.
+[workspace]
+
+[dependencies]
+rfxr = { git = "https://github.com/dmytro-yemelianov/fxed", rev = "c6c51efc0beb443886af6c70d590159517f846c1" }
+serde = { version = "1.0", features = ["derive"] }
+toml = "0.8"

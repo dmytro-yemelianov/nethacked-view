@@ -1,10 +1,11 @@
 // The first-person view page: walks the fixtures with no game behind it.
 // ?selftest=1 runs the page's own code (init, fetch, the frame loop, key events) and reports in #result.
-import init, { ViewPage } from './pkg/nethacked_view_web.js';
+import init, { ViewPage, sound_keys } from './pkg/nethacked_view_web.js';
 import { ArtStore, sceneKeys } from './art.js';
 import { modalAction, walkAction, REPEAT_MS } from './keys.js';
 import { createPresenter } from './present.js';
 import { Frames, frameUs, Sizer } from './size.js';
+import { Ears } from './sound.js';
 
 const DELTA = { h: [-1, 0], y: [-1, -1], k: [0, -1], u: [1, -1], l: [1, 0], n: [1, 1], j: [0, 1], b: [-1, 1] };
 const $ = (id) => document.getElementById(id);
@@ -115,6 +116,20 @@ const fullScreen = () => (document.fullscreenElement
   ? document.exitFullscreen()
   : document.documentElement.requestFullscreen()).catch((e) => console.warn(`no full screen: ${e}`));
 
+// The menu's switch and volume. Returns which keys are theirs while they have the focus: a
+// pointer leaves them at once, the keyboard keeps them until another key.
+function soundControls(ears) {
+  const sound = $('sound'), volume = $('volume');
+  sound.checked = ears.on;
+  volume.value = ears.volume;
+  sound.onchange = () => ears.set({ on: sound.checked });
+  volume.oninput = () => ears.set({ volume: volume.valueAsNumber });
+  for (const c of [sound, volume]) c.onpointerup = () => c.blur();
+  return (e) => ((e.target === sound || e.target === volume) && e.key === 'Tab')
+    || (e.target === sound && e.key === ' ')
+    || (e.target === volume && /^(Arrow|Page|Home|End)/.test(e.key));
+}
+
 // Starts the page. Returns what the self-test needs to drive it.
 async function interactive() {
   const art = new ArtStore();
@@ -134,14 +149,16 @@ async function interactive() {
   await walker.load(names[0]);
   const presenter = createPresenter($('c'));
   presenter.setFx(fxSelect.value);
+  const ears = new Ears(JSON.parse(sound_keys()), 'nethacked-view.sound');
+  ears.listen();
   const sizer = new Sizer(page, presenter, $('stage'), (s, unit) => {
     $('frame').style.setProperty('--u', `${unit}px`);
     $('size').textContent = `${s.w}x${s.h}`;
   });
   sizer.apply();
-  const frames = new Frames(page, presenter, sizer);
+  const frames = new Frames(page, presenter, sizer, ears);
   walker.changed = () => frames.touch();
-  const app = { names, walker, sizer, art, picker, resSelect, fxSelect, hudSelect, presenter, frames: 0, loading: Promise.resolve() };
+  const app = { names, walker, sizer, art, picker, resSelect, fxSelect, hudSelect, presenter, ears, frames: 0, loading: Promise.resolve() };
   picker.onchange = () => {
     // The keys are the walker's, not the select's type-ahead.
     picker.blur();
@@ -161,13 +178,15 @@ async function interactive() {
     hudSelect.blur();
     walker.setHud(hudSelect.value);
   };
+  const soundsOwn = soundControls(ears);
   $('full').onclick = () => { $('full').blur(); fullScreen(); };
   $('stage').ondblclick = fullScreen;
   $('stage').onclick = () => { $('menu').open = false; };
   $('menu').ontoggle = () => document.activeElement?.blur();
   window.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
-    if ([picker, resSelect, fxSelect, hudSelect].includes(e.target)) e.target.blur();
+    if (soundsOwn(e)) return;
+    if ([picker, resSelect, fxSelect, hudSelect, $('sound'), $('volume')].includes(e.target)) e.target.blur();
     if (walker.key(e, performance.now())) e.preventDefault();
     else if (e.key === 'Escape') $('menu').open = false;
   });

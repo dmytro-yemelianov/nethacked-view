@@ -2,7 +2,9 @@
 //! and its palette out. The page scales the picture and draws the text.
 
 use nethacked_scene::Dir8;
-use nethacked_view::{font, scene_from_json, sheet_fit, Assets, Canvas, Layout, Rel, View, Words};
+use nethacked_view::{
+    font, scene_from_json, sheet_fit, Assets, Canvas, Layout, Rel, View, Words, SOUND_KEYS,
+};
 use wasm_bindgen::prelude::*;
 
 #[wasm_bindgen]
@@ -44,6 +46,12 @@ pub fn start() {
 #[wasm_bindgen]
 pub fn toml_to_json(input: &str) -> Result<String, String> {
     nethacked_view::manifest::toml_to_json(input)
+}
+
+/// The key of every sound, a JSON array.
+#[wasm_bindgen]
+pub fn sound_keys() -> String {
+    serde_json::json!(SOUND_KEYS).to_string()
 }
 
 #[wasm_bindgen]
@@ -296,6 +304,13 @@ impl ViewPage {
         out
     }
 
+    /// The sounds that began since the last call, `[{"key":..,"gain":..,"pan":..}]`.
+    pub fn sounds(&mut self) -> String {
+        let all = self.view.take_sounds();
+        let one = |h: nethacked_view::Heard| serde_json::json!({ "key": h.key, "gain": h.gain, "pan": h.pan });
+        serde_json::Value::from_iter(all.into_iter().map(one)).to_string()
+    }
+
     /// The words of the scene now shown, `{"messages":[..],"status":[..]}`,
     /// for the page to draw in HTML.
     pub fn words(&self) -> String {
@@ -349,6 +364,22 @@ mod tests {
         assert_eq!(p.indexed().len(), 160 * 90);
         assert_eq!(p.facing_key(), 'u');
         assert!(p.words().contains("hi"));
+    }
+
+    #[test]
+    fn a_step_reaches_the_page() {
+        let mut scene: serde_json::Value =
+            serde_json::from_str(include_str!("../../../web/view/fixtures/lit_room.json")).unwrap();
+        let mut p = ViewPage::new(64, 40);
+        p.take(&scene.to_string()).unwrap();
+        assert_eq!(p.sounds(), "[]");
+        scene["seq"] = 1000.into();
+        scene["hero"]["at"] = serde_json::json!([9, 5]);
+        p.take(&scene.to_string()).unwrap();
+        assert_eq!(p.sounds(), r#"[{"gain":1.0,"key":"step","pan":0.0}]"#);
+        assert_eq!(p.sounds(), "[]");
+        let keys: Vec<String> = serde_json::from_str(&sound_keys()).unwrap();
+        assert_eq!(keys.len(), 25);
     }
 
     #[test]

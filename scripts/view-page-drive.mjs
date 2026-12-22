@@ -1,7 +1,8 @@
 // Drives headless Chrome over the DevTools protocol for scripts/check-view-page.sh:
 // opens the URL, waits for the page's verdict in #result, prints the bench lines and
 // the console errors, writes a screenshot. Real time, no visible window.
-// Usage: node view-page-drive.mjs <chrome> <url> <screenshot.png> [--full]
+// Usage: node view-page-drive.mjs <chrome> <url> <screenshot.png> [--full | --tap]
+// --tap: no self-test; one tap on a touch screen, by the browser's own rules, must start the sound.
 // Exit 0: VIEW-OK. 1: VIEW-FAIL, a JS error, or no verdict in 90 s.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
@@ -11,7 +12,8 @@ import { join } from 'node:path';
 const [chrome, url, shot, flag] = process.argv.slice(2);
 const profile = mkdtempSync(join(tmpdir(), 'view-page-'));
 const proc = spawn(chrome, [
-  '--headless=new', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-first-run', '--remote-debugging-port=0',
+  '--headless=new', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-first-run',
+  ...(flag === '--tap' ? [] : ['--autoplay-policy=no-user-gesture-required']), '--remote-debugging-port=0',
   `--user-data-dir=${profile}`, '--window-size=1000,800', 'about:blank',
 ], { stdio: ['ignore', 'ignore', 'pipe'] });
 
@@ -50,10 +52,34 @@ const send = (method, params = {}) => new Promise((resolve) => {
 });
 await send('Runtime.enable');
 await send('Page.enable');
+if (flag === '--tap') {
+  await send('Emulation.setTouchEmulationEnabled', { enabled: true });
+  await send('Page.addScriptToEvaluateOnNewDocument', {
+    source: 'window.AudioContext = class extends AudioContext { constructor(...a) { super(...a); window.heardBy = this; } };',
+  });
+}
 await send('Page.navigate', { url });
 const text = async (sel) => (await send('Runtime.evaluate', {
   expression: `document.getElementById('${sel}')?.textContent ?? ''`, returnByValue: true,
 })).result.result.value;
+if (flag === '--tap') {
+  const state = async (want, look) => {
+    let got;
+    for (let i = 0; i < 100 && got !== want; i++) {
+      await new Promise((r) => setTimeout(r, 100));
+      got = await look();
+    }
+    return got;
+  };
+  await state('VIEW-READY', () => text('result'));
+  await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 500, y: 300 }] });
+  await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  const sound = await state('running', async () => (await send('Runtime.evaluate', {
+    expression: 'window.heardBy?.state', returnByValue: true,
+  })).result.result.value);
+  console.log(sound === 'running' ? 'TAP-OK' : `TAP-FAIL: the sound is ${sound} after a tap`);
+  done(sound === 'running' ? 0 : 1);
+}
 let verdict = '';
 for (let i = 0; i < 900; i++) {
   verdict = await text('result');

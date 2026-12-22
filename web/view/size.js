@@ -93,10 +93,13 @@ export class Sizer {
 // Draws a page's frames: all of them while something moves, and few while all is still but the
 // torches and the water.
 const STILL_MS = 33;
+// After a pause this long (a hidden tab) the sounds of what was missed are dropped.
+const PAUSE_MS = 1000;
 
 export class Frames {
-  constructor(page, presenter, sizer) {
-    Object.assign(this, { page, presenter, sizer, clock: { last: null }, drawn: -Infinity, fresh: true });
+  // `ears` (sound.js) hear what each frame brings.
+  constructor(page, presenter, sizer, ears) {
+    Object.assign(this, { page, presenter, sizer, ears, clock: { last: null }, drawn: -Infinity, fresh: true });
   }
 
   // The scene, the size or the HUD changed: the next frame is drawn.
@@ -106,7 +109,9 @@ export class Frames {
   frame(now, hud) {
     const { page } = this;
     const moving = page.busy();
+    if (this.clock.last === null || now - this.clock.last > PAUSE_MS) page.sounds();
     page.tick_us(frameUs(this.clock, now));
+    this.ears.hear(JSON.parse(page.sounds()));
     const size = `${page.width()}x${page.height()}`;
     if (!moving && !this.fresh && size === this.size && now - this.drawn < STILL_MS) return false;
     const t0 = performance.now();
