@@ -159,7 +159,18 @@ impl ViewPage {
             } else {
                 sheet.split('\n').map(line).collect()
             },
+            ..Words::default()
         });
+    }
+
+    /// Like `set_words`, for a list to pick from: `pick` is the line the
+    /// player is on, `things` the inventory letter of the thing each line
+    /// names (an empty line for none), whose picture stands before it.
+    pub fn set_list(&mut self, said: &str, sheet: &str, pick: usize, things: &str) {
+        self.set_words(said, sheet);
+        let words = self.view.words_mut();
+        words.pick = Some(pick);
+        words.things = things.split('\n').map(str::to_string).collect();
     }
 
     /// The engine's letters for a page's own buttons: `text` as 8 rows of

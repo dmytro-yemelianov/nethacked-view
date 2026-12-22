@@ -8,11 +8,13 @@
 //!
 //! `--inventory [N]` opens the inventory modal with row N selected.
 //!
+//! `--pick N` asks what to throw, with the inventory as the list and its row N picked.
+//!
 //! `--facing` is a direction name (`n`, `se`, ...) or C's index 0 to 7
 //! (W, NW, N, NE, E, SE, S, SW).
 
 use nethacked_scene::{Dir8, Scene};
-use nethacked_view::{Assets, Canvas, Layout, View};
+use nethacked_view::{Assets, Canvas, Layout, View, Words};
 use std::io::Write;
 
 fn facing(s: &str) -> Result<Dir8, String> {
@@ -32,6 +34,23 @@ fn load(path: &str) -> Result<Scene, String> {
     } else {
         nethacked_view::sketch::parse(&text)
     }
+}
+
+/// A game's question with the inventory to pick from.
+fn ask(view: &mut View, row: usize) {
+    let pack = view.scene().map_or(Vec::new(), |s| s.hud.inventory.clone());
+    let head = ("What do you want to throw?".to_string(), true);
+    let rows = pack
+        .iter()
+        .map(|i| (format!("{} - {}", i.letter, i.text), false));
+    view.set_words(Words {
+        sheet: std::iter::once(head).chain(rows).collect(),
+        pick: Some(row + 1),
+        things: std::iter::once(String::new())
+            .chain(pack.iter().map(|i| i.letter.clone()))
+            .collect(),
+        ..Words::default()
+    });
 }
 
 fn write_png(
@@ -63,6 +82,7 @@ fn run() -> Result<(), String> {
     let (mut input, mut out, mut face, mut json) = (None, None, Dir8::N, false);
     let (mut tick, mut assets_dir) = (0u32, None::<String>);
     let mut inventory = None::<usize>;
+    let mut pick = None::<usize>;
     let mut hud = Layout::default();
     let (mut size, mut scale) = (nethacked_view::DEFAULT_SIZE, 1usize);
     while let Some(a) = it.next() {
@@ -83,6 +103,7 @@ fn run() -> Result<(), String> {
             "--out" => out = Some(val()?),
             "--json" => json = true,
             "--tick" => tick = val()?.parse().map_err(|_| "bad tick")?,
+            "--pick" => pick = Some(val()?.parse().map_err(|_| "bad --pick")?),
             // Open the inventory modal; the value, if any, is the selected row.
             "--inventory" => {
                 inventory = match it.peek().and_then(|s| s.parse::<usize>().ok()) {
@@ -121,6 +142,9 @@ fn run() -> Result<(), String> {
     if let Some(sel) = inventory {
         view.inventory_toggle();
         view.inventory_move(sel as i32);
+    }
+    if let Some(row) = pick {
+        ask(&mut view, row);
     }
     let mut px = vec![0u8; size.0 * size.1];
     let mut canvas = Canvas {

@@ -112,11 +112,11 @@ temple 6 be5656c897fed523
 temple 7 cff76a60c2d8c69d
 inventory modal 0 36e57cbcc5a7e76c
 inventory modal 11 1fd125da091b3652
-bar lit_room 200 9876a8580048a88c
-bar lit_room 400 625e31b9ad001de2
-bar shop 200 3de37d6eecb8c6b8
-bar shop 400 e980c0e7b394d2ff
-bar hands 200 80bacbb6a3cf5f9d
-bar hands 400 e59c35252d1ce743
-bar inventory 200 514f015882e92429
-bar inventory 400 de4e3a146606d15e
+bar lit_room 200 7409d3f2a8158fea
+bar lit_room 400 221178a92445a29b
+bar shop 200 9ba8903f22b30422
+bar shop 400 88e2e8ab233f442b
+bar hands 200 fa94884481b3980e
+bar hands 400 0e691e3b1ae109fd
+bar inventory 200 cc699fcaf0031c87
+bar inventory 400 8307bb59547f533e

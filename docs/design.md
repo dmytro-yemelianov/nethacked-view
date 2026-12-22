@@ -390,7 +390,7 @@ panel breaks its lines and takes the rows it needs (`hall_panel.rs`).
 The engine draws:
 
 - the bars and numbers from `vitals`, in its ASCII font;
-- a compass with the facing;
+- a compass with the facing (since 2026-12-22 a round one, `docs/reports/compass.md`);
 - a small map in a corner, drawn from the scene's known squares, with the
   hero as an arrow.
 

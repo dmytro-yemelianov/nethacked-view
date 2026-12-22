@@ -272,6 +272,11 @@ impl View {
         cam
     }
 
+    /// Whether the compass shows: no window lies over it.
+    pub(crate) fn dial(&self) -> bool {
+        self.modal.is_none() && self.words.sheet.is_empty()
+    }
+
     /// The world and, when `hud`, the HUD over it. The modal plays no part:
     /// the world behind it is drawn as if it were closed.
     fn draw_world(&self, canvas: &mut Canvas, hud: bool) {
@@ -287,7 +292,7 @@ impl View {
         render(sc, &cam, &self.assets, self.clock, canvas);
         if hud && canvas.pixels.len() >= canvas.width * canvas.height {
             let eye = self.map.then_some((cam.x, cam.y));
-            hud::draw(canvas, &self.assets, sc, cam.angle, eye);
+            hud::draw(canvas, &self.assets, sc, cam.angle, eye, self.dial());
         }
     }
 
@@ -303,7 +308,8 @@ impl View {
                 hall::veil(canvas, &self.assets, self.veil);
             }
             if canvas.pixels.len() >= canvas.width * canvas.height {
-                sheet::draw(canvas, &self.assets, &self.words);
+                let pack = self.scene.as_ref().map_or(&[][..], |s| &s.hud.inventory);
+                sheet::draw(canvas, &self.assets, &self.words, pack);
             }
             return;
         };
