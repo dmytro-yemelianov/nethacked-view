@@ -4,7 +4,10 @@
 looks.toml has one row per look key of the contract's grammar (look.rs):
 `mon:<name>`, `obj:<class>:<appearance or name>`. `body:<name>` and
 `statue:<name>` have no rows: they reuse the monster's row. The objects
-"corpse" and "statue" are left out for the same reason.
+"corpse" and "statue" are what a pack or a hand holds, where the contract
+wants an `obj:` key. The last rows are C's generic objects, seen from afar.
+
+The `mon:` and `obj:` keys go to the contract too, crates/nethacked-scene/src/keys.txt.
 
 terrain.toml has one row per Terrain, Feature, Trap, Ray and Blast of the
 contract (scene.rs, effect.rs), with C's symbol name, its `ch` and `color`.
@@ -17,14 +20,13 @@ import re
 import sys
 from pathlib import Path
 
-from nhdata import (ROOT, arg_parser, check_files, colors, contract_enum, load_toml,
+from nhdata import (ROOT, arg_parser, check_files, colors, contract_enum, generics, load_toml,
                     monster_sex, write_rows)
 
-SKIP_OBJECTS = {"corpse", "statue"}  # body:<name> and statue:<name> cover them
 SIZES = {"human": "medium"}  # MZ_HUMAN is MZ_MEDIUM (permonst.h)
 
 
-def looks(data):
+def looks(data, src):
     col = colors(data)
     rows, index = [], {}
     for m in load_toml(data, "monsters", "monster"):
@@ -39,8 +41,6 @@ def looks(data):
         rows.append(row)
     first = {}
     for o in load_toml(data, "objects", "object"):
-        if o.get("name") in SKIP_OBJECTS:
-            continue
         # SC01 to SC20 (the scroll labels) have an appearance and no name
         names = [o[k] for k in ("name", "appearance") if k in o]
         for n in dict.fromkeys(names):
@@ -52,6 +52,13 @@ def looks(data):
                    "class": o["class"], "material": o["material"]}
             index[key], first[key] = row, o.get("name", o["id"])
             rows.append(row)
+    glyph = {r["class"]: r["ch"] for r in rows if "class" in r}
+    glyph["illobj"] = "]"  # defsym.h ILLOBJ_CLASS
+    for desc, cls in [("strange object", "illobj")] + generics(src):
+        key = f"obj:{cls}:{desc}"
+        if key not in index:
+            index[key] = {"key": key, "ch": glyph[cls], "color": col["gray"], "class": cls}
+            rows.append(index[key])
     return rows
 
 
@@ -155,7 +162,10 @@ HEAD_T = ("# One row per Terrain, Feature, Trap, Ray and Blast of the contract, 
 
 
 def build(data, src):
-    return {str(ROOT / "glyphs/looks.toml"): write_rows(HEAD_L, "look", looks(data)),
+    rows = looks(data, src)
+    return {str(ROOT / "glyphs/looks.toml"): write_rows(HEAD_L, "look", rows),
+            str(ROOT / "crates/nethacked-scene/src/keys.txt"):
+                "".join(k + "\n" for k in sorted(r["key"] for r in rows)),
             str(ROOT / "glyphs/terrain.toml"): write_rows(HEAD_T, "row", terrain(data, src))}
 
 
@@ -167,7 +177,7 @@ def main():
     for p, t in files.items():
         Path(p).parent.mkdir(exist_ok=True)
         Path(p).write_text(t)
-        print(f"{p}: {t.count('[[')} rows")
+        print(f"{p}: {t.count('[[') or t.count(chr(10))} rows")
 
 
 if __name__ == "__main__":

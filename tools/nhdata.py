@@ -74,6 +74,15 @@ def contract_enum(root, name):
     return [snake(v) for v in re.findall(r"^\s*([A-Z]\w*)\s*,", body, re.M)]
 
 
+def generics(src):
+    """The objects seen from afar: objects.h's GENERIC rows, [(description, class slug)].
+    C shows a potion, a gem or a spellbook not yet seen up close as one of these."""
+    text = (Path(src) / "include/objects.h").read_text()
+    slug = {"SPBOOK_CLASS": "spbook"}
+    return [(d, slug.get(c, c.removesuffix("_CLASS").lower()))
+            for d, c in re.findall(r'^GENERIC\("([^"]+)",\s*(\w+),', text, re.M)]
+
+
 def monster_sex(m):
     f2 = m.get("flags2", [])
     if "neuter" in f2:

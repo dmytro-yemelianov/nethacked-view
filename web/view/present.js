@@ -126,7 +126,6 @@ function createWebGlPresenter(canvas, gl) {
   const uCurv = gl.getUniformLocation(prog, 'u_curvature');
 
   let texW = 0, texH = 0;
-  let palUploaded = false;
   let fx = FX_PRESETS.crisp;
 
   const ensureSize = (w, h) => {
@@ -136,11 +135,11 @@ function createWebGlPresenter(canvas, gl) {
     if (canvas.width !== drawW || canvas.height !== drawH) {
       canvas.width = drawW;
       canvas.height = drawH;
-      gl.viewport(0, 0, drawW, drawH);
     }
     if (texW !== w || texH !== h) {
       texW = w;
       texH = h;
+      gl.viewport(0, 0, drawW, drawH);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, idxTex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, w, h, 0, gl.RED, gl.UNSIGNED_BYTE, null);
@@ -158,7 +157,6 @@ function createWebGlPresenter(canvas, gl) {
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, palTex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
-    palUploaded = true;
   };
 
   return {
@@ -169,8 +167,9 @@ function createWebGlPresenter(canvas, gl) {
     present(page, hud) {
       const w = page.width(), h = page.height();
       ensureSize(w, h);
-      if (!palUploaded) uploadPalette(page.palette());
       page.render(hud);
+      // Every frame: a hallucinating hero's palette turns with the clock.
+      uploadPalette(page.palette());
       gl.useProgram(prog);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, idxTex);
@@ -182,13 +181,10 @@ function createWebGlPresenter(canvas, gl) {
       gl.uniform1f(uCurv, fx.curvature);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     },
-    litShare() {
-      const w = canvas.width, h = canvas.height;
-      const d = new Uint8Array(w * h * 4);
-      gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, d);
-      let n = 0;
-      for (let i = 0; i < d.length; i += 4) if (d[i] | d[i + 1] | d[i + 2]) n++;
-      return n / (w * h);
+    pixels() {
+      const d = new Uint8Array(canvas.width * canvas.height * 4);
+      gl.readPixels(0, 0, canvas.width, canvas.height, gl.RGBA, gl.UNSIGNED_BYTE, d);
+      return d;
     },
   };
 }
@@ -208,25 +204,44 @@ function createCanvas2dPresenter(canvas) {
       const img = new ImageData(new Uint8ClampedArray(page.rgba()), w, h);
       ctx.putImageData(img, 0, 0);
     },
-    litShare() {
-      const w = canvas.width, h = canvas.height;
-      const d = ctx.getImageData(0, 0, w, h).data;
-      let n = 0;
-      for (let i = 0; i < d.length; i += 4) if (d[i] | d[i + 1] | d[i + 2]) n++;
-      return n / (w * h);
+    pixels() {
+      return ctx.getImageData(0, 0, canvas.width, canvas.height).data;
     },
   };
 }
 
+// How much of a picture is not black.
+export function litShare(rgba) {
+  let n = 0;
+  for (let i = 0; i < rgba.length; i += 4) if (rgba[i] | rgba[i + 1] | rgba[i + 2]) n++;
+  return n / (rgba.length / 4);
+}
+
 export function createPresenter(canvas) {
   const gl = canvas.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true });
-  if (gl) {
-    try {
-      return createWebGlPresenter(canvas, gl);
-    } catch (err) {
-      // Fall back to 2D canvas if WebGL2 shader setup fails.
-      console.warn('webgl2 presenter unavailable, falling back to 2d:', err);
-    }
+  if (!gl) return createCanvas2dPresenter(canvas);
+  let inner;
+  try {
+    inner = createWebGlPresenter(canvas, gl);
+  } catch (err) {
+    console.warn('webgl2 presenter unavailable, falling back to 2d:', err);
+    // A canvas keeps its first kind of context for good: 2D needs a new one.
+    const fresh = canvas.cloneNode(false);
+    canvas.replaceWith(fresh);
+    return createCanvas2dPresenter(fresh);
   }
-  return createCanvas2dPresenter(canvas);
+  // The browser may take the GPU away (sleep, a driver reset) and give it back
+  // empty: nothing is drawn between, and all of it is made again after.
+  let fx = 'crisp';
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); inner = null; });
+  canvas.addEventListener('webglcontextrestored', () => {
+    inner = createWebGlPresenter(canvas, gl);
+    inner.setFx(fx);
+  });
+  return {
+    backend: 'webgl2',
+    setFx(name) { fx = name; inner?.setFx(name); },
+    present(page, hud) { inner?.present(page, hud); },
+    pixels() { return inner ? inner.pixels() : new Uint8Array(4); },
+  };
 }

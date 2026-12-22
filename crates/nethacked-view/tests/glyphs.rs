@@ -60,3 +60,82 @@ fn every_png_is_16_by_16() {
     }
     assert!(n > 1000);
 }
+
+/// The contract's vocabulary is the catalogue's, and a view has a picture
+/// for all of it.
+#[test]
+fn the_contract_and_the_catalogue_name_the_same_things() {
+    let looks = toml_of("looks.toml");
+    let mut rows: Vec<&str> = looks["look"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|r| r["key"].as_str().unwrap())
+        .collect();
+    rows.sort_unstable();
+    let known: Vec<&str> = nethacked_scene::known_keys().collect();
+    assert_eq!(known, rows);
+    let text = std::fs::read_to_string(glyphs().join("../assets/manifest.toml")).unwrap();
+    let manifest: toml::Table = text.parse().unwrap();
+    let art: std::collections::HashSet<&str> = manifest["entry"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|r| r["key"].as_str().unwrap())
+        .collect();
+    let bare: Vec<&&str> = known.iter().filter(|k| !art.contains(**k)).collect();
+    assert!(bare.is_empty(), "no picture for {bare:?}");
+}
+
+#[test]
+fn a_known_look_is_one_of_nethacks() {
+    let known = |k: &str| Look::new(k, 'x', 7).known();
+    for k in [
+        "mon:gnome leader",
+        "body:newt",
+        "statue:newt",
+        "obj:gem:gem",
+        "hero:monk:human",
+    ] {
+        assert!(known(k), "{k}");
+    }
+    for k in [
+        "mon:gnome lord",
+        "body:gnome lord",
+        "obj:spbook:spbook",
+        "mon:",
+        "x",
+    ] {
+        assert!(!known(k), "{k}");
+    }
+}
+
+/// The fixtures and the example maps speak the vocabulary too.
+#[test]
+fn every_committed_scene_names_known_looks() {
+    let mut n = 0;
+    for dir in ["../web/view/fixtures", "../maps"] {
+        for e in std::fs::read_dir(glyphs().join(dir)).unwrap() {
+            let p = e.unwrap().path();
+            let json = p.extension().is_some_and(|e| e == "json");
+            if !json || p.file_name().unwrap() == "index.json" {
+                continue;
+            }
+            let text = std::fs::read_to_string(&p).unwrap();
+            let sc = nethacked_view::scene_from_json(&text).unwrap();
+            let floor = sc.cells.iter().filter_map(|c| c.objects.as_ref());
+            let hands = sc.hero.hands.iter();
+            let looks = (floor.map(|o| &o.top))
+                .chain(sc.creatures.iter().filter_map(|c| c.look.as_ref()))
+                .chain(hands.flat_map(|h| [&h.main, &h.off, &h.gloves]).flatten())
+                .chain(sc.hud.inventory.iter().map(|i| &i.look))
+                .chain(sc.hero.face.iter())
+                .chain(sc.hero.engulfed.iter());
+            for look in looks {
+                assert!(look.known(), "{p:?}: {}", look.key);
+                n += 1;
+            }
+        }
+    }
+    assert!(n > 40, "{n} looks");
+}

@@ -24,6 +24,7 @@
 mod check;
 mod dir;
 mod effect;
+mod keys;
 mod look;
 mod scene;
 mod status;
@@ -32,6 +33,7 @@ pub mod trig;
 pub use check::check_pair;
 pub use dir::Dir8;
 pub use effect::*;
+pub use keys::known_keys;
 pub use look::*;
 pub use scene::*;
 pub use status::*;

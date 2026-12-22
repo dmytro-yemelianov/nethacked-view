@@ -13,7 +13,7 @@ map
 end
 mon 5 3 mon:gnome G 3
 mon 11 2 mon:dwarf h 1
-mon 13 5 mon:gnome_lord G 12
+mon 13 5 mon:gnome_leader G 12
 obj 3 6 obj:gem:ruby * 1
 obj 9 6 obj:tool:pick-axe ( 6
 vitals 22 22 3 3 6 2 3 10

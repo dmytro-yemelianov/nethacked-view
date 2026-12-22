@@ -61,7 +61,7 @@ it.
      not glyph 2362.
    - Ground, furniture and traps are enums taken from C's map symbols
      (defsym.h).
-   - Things and creatures are *looks*: keys such as `mon:gnome lord`,
+   - Things and creatures are *looks*: keys such as `mon:gnome leader`,
      `body:newt`, `statue:newt` or `obj:potion:ruby`, each with a fallback
      symbol and colour.
    - A look keys what the hero sees, never what the thing is. Two objects
