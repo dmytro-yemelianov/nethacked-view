@@ -7,15 +7,18 @@
 //! upright squares and still keeps its place on the stone.
 
 use crate::assets::Assets;
-use crate::bar::{stone, viewport};
 use crate::hud::Pen;
 use crate::modal::picture;
 use crate::palette::RAMP_SLATE;
-use crate::render::{half_fov, render, Camera, Canvas};
+use crate::render::{render, Camera, Canvas};
 use crate::sketch;
 use crate::trim;
 use crate::view::View;
 use nethacked_scene::{trig, Dir8, Look, Scene};
+
+#[path = "hall_panel.rs"]
+mod panel;
+use panel::{fov, scale, unit};
 
 /// One hero of the hall.
 #[derive(Clone, Debug, Default, PartialEq, serde::Deserialize)]
@@ -134,6 +137,12 @@ impl Open {
         self.eye.still() && self.pet.still() && self.entered.is_none()
     }
 
+    /// The rows of the picture over the panel. The panel is as high for each
+    /// hero, so the picture does not jump.
+    fn high(&self, w: usize, h: usize) -> usize {
+        panel::over(&self.hall, w, h, unit(w, h))
+    }
+
     /// How deep in the picture the eye is, 0 to 1.
     fn depth(&self) -> f32 {
         let t = (self.entered.unwrap_or(0) as f32 / ENTER as f32).min(1.0);
@@ -154,14 +163,18 @@ struct Wall {
 
 impl Wall {
     fn of(open: &Open, w: usize, h: usize) -> Wall {
-        let unit = (h / 200).max(1) as i32;
+        // Whole units, but where a narrow frame has too few of them.
+        let unit = match panel::narrow(w, h) {
+            true => scale(w, h),
+            false => unit(w, h) as f32,
+        };
         let d = FAR + (NEAR - FAR) * open.depth();
-        let proj = w as f32 / 2.0 / trig::tan(half_fov(w, h));
+        let proj = w as f32 / 2.0 / trig::tan(fov(w, h));
         Wall {
             k: proj / d,
-            mid: (w as f32 / 2.0, viewport(h).unwrap_or(h) as f32 / 2.0),
+            mid: (w as f32 / 2.0, open.high(w, h) as f32 / 2.0),
             eye: open.eye.at,
-            side: ((SIDE * unit) as f32 * FAR / d) as i32,
+            side: (SIDE as f32 * unit * FAR / d) as i32,
         }
     }
 
@@ -256,35 +269,15 @@ fn title(p: &mut Pen, text: &str) {
     p.text_at(x, 4 * u, s, text, ink);
 }
 
-/// The panel under the picture: the hero's lines, then the hints.
-fn panel(p: &mut Pen, y0: i32, hero: &HallHero, hints: &[String]) {
-    let (u, w, h) = (p.unit as i32, p.c.width as i32, p.c.height as i32);
-    stone(p, y0);
-    let end = trim::END * u;
-    trim::edged(p, end, y0 + 2 * u, w - 2 * end, h - y0 - 3 * u);
-    let lines = hero.lines.iter().map(|l| (l, 15));
-    let lines: Vec<_> = lines.chain(hints.iter().map(|l| (l, 7))).collect();
-    let cols = lines.iter().map(|l| l.0.chars().count()).max().unwrap_or(1);
-    let room = (w - 2 * end - 6 * u) / (8 * cols.max(1) as i32);
-    let high = (h - y0 - 7 * u) / (10 * lines.len().max(1) as i32);
-    let s = room.min(high).clamp(1, u);
-    let top = y0 + 2 * u + (h - y0 - 3 * u - lines.len() as i32 * 10 * s + 2 * s) / 2;
-    for (i, (text, ink)) in lines.into_iter().enumerate() {
-        let x = (w - text.chars().count() as i32 * 8 * s) / 2;
-        let ink = p.a.c16[ink];
-        p.text_at(x, top + i as i32 * 10 * s, s, text, ink);
-    }
-}
-
 fn draw(open: &Open, canvas: &mut Canvas, a: &Assets, time: u32) {
     let (w, h) = (canvas.width, canvas.height);
-    let high = viewport(h).unwrap_or(h);
+    let high = open.high(w, h);
     let wall = Wall::of(open, w, h);
     let along = |i: f32| FIRST + i * APART;
     let depth = open.depth();
     let mut cam = Camera::at(&open.scene, Dir8::N);
     (cam.x, cam.y) = (along(open.eye.at), 1.0 + FAR + (NEAR - FAR) * depth);
-    cam.half_fov = half_fov(w, h);
+    cam.half_fov = fov(w, h);
     let hero = &open.hall.heroes[open.chosen];
     let mut top = Canvas {
         width: w,
@@ -292,7 +285,7 @@ fn draw(open: &Open, canvas: &mut Canvas, a: &Assets, time: u32) {
         pixels: &mut canvas.pixels[..w * high],
     };
     render(&open.scene, &cam, a, time, &mut top);
-    let unit = (h / 200).max(1);
+    let unit = unit(w, h);
     let mut p = Pen {
         c: &mut top,
         a,
@@ -313,7 +306,7 @@ fn draw(open: &Open, canvas: &mut Canvas, a: &Assets, time: u32) {
         title(&mut p, &open.hall.title);
     }
     let mut p = Pen { c: canvas, a, unit };
-    panel(&mut p, high as i32, hero, &open.hall.hints);
+    panel::draw(&mut p, high as i32, hero, &open.hall.hints);
 }
 
 /// The pet on the floor right of the portrait; it hops as it runs.
@@ -432,6 +425,20 @@ mod tests {
         assert_eq!(v.hall_at(640, 400, 10, 168), Some(7));
     }
 
+    /// On an upright phone a portrait takes half of the width, and a tap
+    /// still finds it.
+    #[test]
+    fn a_narrow_frame_shows_the_portrait_larger() {
+        let v = view(9);
+        let part = |w: usize, h: usize| {
+            let y = v.hall.as_ref().unwrap().high(w, h) as i32 / 2;
+            let hit = (0..w as i32).filter(|&x| v.hall_at(w, h, x, y) == Some(0));
+            hit.count() as f32 / w as f32
+        };
+        assert!((part(640, 400) - 0.25).abs() < 0.01);
+        assert!((part(390, 620) - 0.5).abs() < 0.01);
+    }
+
     /// The way is the same however the time is cut.
     #[test]
     fn a_spring_goes_the_same_way_at_any_rate() {
@@ -446,7 +453,15 @@ mod tests {
 
     #[test]
     fn it_draws_at_every_size_and_time() {
-        for (w, h) in [(8, 5), (64, 40), (320, 200), (640, 400), (960, 400)] {
+        for (w, h) in [
+            (8, 5),
+            (5, 8),
+            (64, 40),
+            (300, 500),
+            (390, 520),
+            (320, 200),
+            (960, 400),
+        ] {
             let mut v = view(3);
             frame(&mut v, w, h);
             v.hall_enter();
