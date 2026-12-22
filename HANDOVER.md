@@ -81,6 +81,11 @@ CI is green on `origin/main` (`5665349`), and the page is live at
 
 ### Next
 
+- **Sounds of what is not seen**: contract 5, from C's `Soundeffect` calls
+  (NetHackED marks them `not modelled`). The sounds of what is seen are
+  done (`docs/reports/sound.md`); `tools/sounds` pins `rfxr` in the public
+  repository `fxed` by commit.
+- NetHackED's play page: a switch for the sound, by `embed.js` `setSound`.
 - Art, later (the owner, 2026-12-21): first-person item sprites (hand and
   weapon in one image); the inventory icons; the sword's and the
   shield's art.

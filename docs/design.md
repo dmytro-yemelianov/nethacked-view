@@ -340,6 +340,19 @@ They stand on the floor at the scale their art gives.
   All effects together are capped at 1.5 s, and the next key skips the
   rest.
 
+### Sound
+
+The engine names what the hero hears (`View::take_sounds`: key, gain, pan);
+a host plays the files. The whole design:
+`docs/superpowers/specs/2026-12-22-sound-design.md`.
+
+- An effect sounds when its turn in the queue comes; what is skipped before
+  that is not heard.
+- A step sounds with feet on the ground, a door only in the hero's sight.
+- A deaf hero hears nothing.
+- What the hero hears and does not see (C's `Soundeffect`, sndprocs.h)
+  is not in the scene. It would be contract 5.
+
 ### A game's words
 
 A game that embeds the view gives it its message line and the lines of a
