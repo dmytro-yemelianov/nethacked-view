@@ -164,14 +164,11 @@ async function sizes(app) {
 // loop and key handler; its keys are KeyboardEvents, its verdict is read back
 // from the canvas.
 export async function selftest(app, page) {
-  const { frameMs, errors } = page;
+  const { frameUs, errors } = page;
   const { walker, picker, art } = app;
-  const c = { last: null, carry: 0 };
-  const ms = [10, 26.7, 20, 5, 400].map((t) => frameMs(c, t));
-  expect(ms.join() === '0,16,0,0,100', `frame times ${ms}`);
-  const c2 = { last: null, carry: 0 };
-  const frac = [0, 16.9, 33.8, 50.7].map((t) => frameMs(c2, t));
-  expect(frac.join() === '0,16,17,17', `fractions are carried: ${frac}`);
+  const c = { last: null };
+  const us = [10, 26.7, 20, 5, 400].map((t) => frameUs(c, t));
+  expect(us.join() === '0,16700,0,0,100000', `frame times ${us}`);
   await nextFrames(app, 1);
   expect(walker.page.busy(), 'the first fixture\'s ray died in the first frame');
   await nextFrames(app, 4);

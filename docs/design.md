@@ -309,9 +309,12 @@ They stand on the floor at the scale their art gives.
 ### Motion and effects
 
 - **The hero.**
-  - A step to a neighbouring square glides over about 120 ms. Any other
+  - A step to a neighbouring square glides over about 180 ms. Any other
     change of square cuts.
-  - A turn glides over about 100 ms. The field of view is about 66°.
+  - A turn glides over about 180 ms. The field of view is about 66°.
+  - A glide starts at the speed the eye already has (`tween.rs`). A held
+    key repeats faster than that, so each step takes over from the last in
+    motion, and a walk or a turn is one motion.
   - The eye sits at half the wall's height, a little higher when
     levitating (with a slow bob) or riding.
 - **Creatures** glide by track, as call 7 says.

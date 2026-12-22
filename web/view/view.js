@@ -4,7 +4,7 @@ import init, { ViewPage } from './pkg/nethacked_view_web.js';
 import { ArtStore, sceneKeys } from './art.js';
 import { modalAction, walkAction, REPEAT_MS } from './keys.js';
 import { createPresenter } from './present.js';
-import { frameMs, Sizer } from './size.js';
+import { Frames, frameUs, Sizer } from './size.js';
 
 const DELTA = { h: [-1, 0], y: [-1, -1], k: [0, -1], u: [1, -1], l: [1, 0], n: [1, 1], j: [0, 1], b: [-1, 1] };
 const $ = (id) => document.getElementById(id);
@@ -51,6 +51,7 @@ class Walker {
   }
 
   showWords() {
+    this.changed?.();
     const w = JSON.parse(this.page.words());
     $('messages').textContent = w.messages.join(' ');
     // The bar draws the status lines itself.
@@ -92,6 +93,7 @@ class Walker {
     // A held key goes on walking, turning and moving the selection, no more.
     if (e.repeat && (act.inventory || act.close || act.letter || (!modal && now - this.acted < REPEAT_MS))) return true;
     this.acted = now;
+    this.changed?.();
     if (modal) {
       if (act.close) this.page.inventory_toggle();
       else if (act.rows) this.page.inventory_move(act.rows);
@@ -137,6 +139,8 @@ async function interactive() {
     $('size').textContent = `${s.w}x${s.h}`;
   });
   sizer.apply();
+  const frames = new Frames(page, presenter, sizer);
+  walker.changed = () => frames.touch();
   const app = { names, walker, sizer, art, picker, resSelect, fxSelect, hudSelect, presenter, frames: 0, loading: Promise.resolve() };
   picker.onchange = () => {
     // The keys are the walker's, not the select's type-ahead.
@@ -151,6 +155,7 @@ async function interactive() {
   fxSelect.onchange = () => {
     fxSelect.blur();
     presenter.setFx(fxSelect.value);
+    frames.touch();
   };
   hudSelect.onchange = () => {
     hudSelect.blur();
@@ -166,13 +171,8 @@ async function interactive() {
     if (walker.key(e, performance.now())) e.preventDefault();
     else if (e.key === 'Escape') $('menu').open = false;
   });
-  const clock = { last: null, carry: 0 };
   const frame = (now) => {
-    walker.page.tick(frameMs(clock, now));
-    const t0 = performance.now();
-    presenter.present(walker.page, true);
-    sizer.spent(performance.now() - t0);
-    app.frames += 1;
+    if (frames.frame(now, true)) app.frames += 1;
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
@@ -189,7 +189,7 @@ try {
   if (new URLSearchParams(location.search).get('selftest')) {
     await init();
     const { selftest } = await import('./selftest.js');
-    await selftest(await interactive(), { ViewPage, sceneKeys, frameMs, errors });
+    await selftest(await interactive(), { ViewPage, sceneKeys, frameUs, errors });
     $('result').textContent = 'VIEW-OK';
   } else {
     await init();

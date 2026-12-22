@@ -40,6 +40,13 @@ fn is_cut(scene: &Scene, m: (i32, i32), sx: i32, sy: i32) -> bool {
         && solid(at(scene, m.0 + sx, m.1 + sy))
 }
 
+/// Whether any corner of square `m` is cut.
+pub fn any_cut(scene: &Scene, m: (i32, i32)) -> bool {
+    [(-1, -1), (1, -1), (-1, 1), (1, 1)]
+        .iter()
+        .any(|&(sx, sy)| is_cut(scene, m, sx, sy))
+}
+
 /// What a ray finds in the cut corner it enters a solid square by.
 pub enum Through {
     /// No cut here: the square's face stands.

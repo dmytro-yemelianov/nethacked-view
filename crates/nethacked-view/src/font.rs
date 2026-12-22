@@ -162,18 +162,28 @@ pub fn pixel(ch: char, x: i32, y: i32) -> bool {
     inside && glyph(ch).is_some_and(|g| g[y as usize] >> x & 1 == 1)
 }
 
+/// The rows of `ch`, the lowest bit at the left; none without a glyph.
+pub fn rows(ch: char) -> [u8; 8] {
+    glyph(ch).copied().unwrap_or_default()
+}
+
+/// The sign for a symbol with no glyph, as [`sample`] says it.
+pub fn diamond(u: f32, v: f32) -> u8 {
+    let d = (u - 0.5).abs() + (v - 0.5).abs();
+    if d < 0.3 {
+        1
+    } else if d < 0.38 {
+        2
+    } else {
+        0
+    }
+}
+
 /// What a sprite made of `ch` shows at (u, v), both 0 to 1:
 /// 0 nothing, 1 the symbol, 2 its outline. A symbol with no glyph is a diamond.
 pub fn sample(ch: char, u: f32, v: f32) -> u8 {
     if !has_glyph(ch) {
-        let d = (u - 0.5).abs() + (v - 0.5).abs();
-        return if d < 0.3 {
-            1
-        } else if d < 0.38 {
-            2
-        } else {
-            0
-        };
+        return diamond(u, v);
     }
     let (x, y) = ((u * 8.0) as i32, (v * 8.0) as i32);
     if pixel(ch, x, y) {

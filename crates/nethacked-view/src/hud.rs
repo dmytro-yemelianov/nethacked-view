@@ -45,10 +45,10 @@ impl Pen<'_, '_> {
     pub fn text_at(&mut self, x: i32, y: i32, s: i32, s_str: &str, v: u8) {
         let s = s.max(1);
         for (i, ch) in s_str.chars().enumerate() {
-            for gy in 0..8 {
+            for (gy, row) in font::rows(ch).into_iter().enumerate() {
                 for gx in 0..8 {
-                    if font::pixel(ch, gx, gy) {
-                        self.rect(x + (i as i32 * 8 + gx) * s, y + gy * s, s, s, v);
+                    if row >> gx & 1 == 1 {
+                        self.rect(x + (i as i32 * 8 + gx) * s, y + gy as i32 * s, s, s, v);
                     }
                 }
             }

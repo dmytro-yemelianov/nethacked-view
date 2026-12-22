@@ -3,7 +3,7 @@
 use crate::palette::{map, KEY};
 use crate::render::Frame;
 use crate::stairs::{self, Hole};
-use crate::texture::{hash, TexId};
+use crate::texture::{hash, TexId, Texture};
 use nethacked_scene::{Cell, Pos, Scene, Terrain, Trap};
 
 pub struct Ground<'a> {
@@ -91,6 +91,25 @@ impl<'a> Ground<'a> {
             g.decals[1] = Some((TexId::DecalEngraving, 255));
         }
         g
+    }
+
+    /// Known ground that is a still texture and nothing more: the texture,
+    /// and which of `Lit::maps_at` lights it.
+    pub fn plain(&self, fr: &Frame<'a>, ceil: bool) -> Option<(&'a Texture, usize)> {
+        let c = self.cell.filter(|c| c.terrain.is_some())?;
+        let more = !ceil && (c.gas || self.decals.iter().any(Option::is_some));
+        if more || self.glow || self.holes[ceil as usize].is_some() {
+            return None;
+        }
+        let tex = fr
+            .assets
+            .tex_var(if ceil { self.ceil } else { self.floor }, self.var);
+        let class = match (c.seen, c.lit) {
+            (true, true) => 0,
+            (true, false) => 1,
+            _ => 2,
+        };
+        (!tex.cycle).then_some((tex, class))
     }
 
     /// The pixel at `(u, v)` of the square if a hole is there.

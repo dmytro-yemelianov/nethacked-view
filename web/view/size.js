@@ -15,26 +15,31 @@ export function fit(devW, devH, lines) {
 }
 
 // Keeps the picture the size of its stage, at the height `lines` asks for. On 'auto' it
-// starts at 800 lines and goes down while the frames cost too much.
-const AUTO = [800, 600, 400], SLOW_MS = 12, SAMPLE = 40;
+// starts at 800 lines, goes down while a frame costs too much of the screen's own time for
+// one (8.3 ms at 120 Hz), and up again when there is room.
+const AUTO = [800, 600, 400], SAMPLE = 40, SLOW = 0.7, ROOM = 0.6, TRIES = 3;
 
 export class Sizer {
   // `done(size, unit)` hears each size and one HUD unit in CSS pixels.
   constructor(page, presenter, stage, done = () => {}) {
-    Object.assign(this, { page, presenter, stage, done, lines: 'auto', level: 0, cost: 0, frames: 0 });
+    Object.assign(this, { page, presenter, stage, done, lines: 'auto', level: 0, costs: [], gaps: [], last: null, ups: 0 });
     new ResizeObserver(() => this.apply()).observe(stage);
     // A move to a screen of another density changes no CSS size.
     window.addEventListener('resize', () => this.apply());
   }
 
   // A number of lines, or 'auto', which starts anew.
-  choose(lines) { this.lines = lines; this.level = 0; this.apply(); }
+  choose(lines) { this.lines = lines; this.level = this.ups = 0; this.apply(); }
+
+  sizeAt(lines) {
+    const dpr = window.devicePixelRatio || 1, box = this.stage.getBoundingClientRect();
+    return box.width && box.height ? fit(Math.floor(box.width * dpr), Math.floor(box.height * dpr), lines) : null;
+  }
 
   apply() {
-    const auto = this.lines === 'auto';
-    const dpr = window.devicePixelRatio || 1, box = this.stage.getBoundingClientRect();
-    if (!box.width || !box.height) return; // hidden
-    const s = fit(Math.floor(box.width * dpr), Math.floor(box.height * dpr), auto ? AUTO[this.level] : Number(this.lines));
+    const dpr = window.devicePixelRatio || 1;
+    const s = this.sizeAt(this.lines === 'auto' ? AUTO[this.level] : Number(this.lines));
+    if (!s) return; // hidden
     const { page } = this;
     if (page.width() !== s.w || page.height() !== s.h) page.resize(s.w, s.h);
     this.presenter.setScale(s.scale);
@@ -42,33 +47,73 @@ export class Sizer {
     this.presenter.canvas.style.width = `${s.w * s.scale / dpr}px`;
     this.presenter.canvas.style.height = `${s.h * s.scale / dpr}px`;
     this.done(s, Math.max(1, Math.floor(s.h / 200)) * s.scale / dpr);
-    this.cost = this.frames = 0;
+    this.costs = [];
+    this.gaps = [];
+    this.last = null;
   }
 
-  // Told what each frame cost.
-  spent(ms) {
-    this.cost += ms;
-    this.frames += 1;
-    if (this.frames < SAMPLE) return;
-    const slow = this.cost / this.frames > SLOW_MS;
-    this.cost = this.frames = 0;
-    if (slow && this.lines === 'auto' && this.level < AUTO.length - 1) {
+  // Told when each frame began and what it cost.
+  spent(now, ms) {
+    if (this.last !== null) this.gaps.push(now - this.last);
+    this.last = now;
+    this.costs.push(ms);
+    if (this.costs.length < SAMPLE) return;
+    // Nearly the worst frame: a turn with one slow frame in ten is not smooth. The screen's
+    // time is the shortest common gap, as a missed frame makes a long one.
+    const at = (a, p) => a.sort((x, y) => x - y)[Math.floor((a.length - 1) * p)];
+    const cost = at(this.costs, 0.9), time = Math.min(17, Math.max(4, at(this.gaps, 0.1)));
+    this.costs = [];
+    this.gaps = [];
+    if (this.lines === 'auto') this.settle(cost, time);
+  }
+
+  settle(cost, time) {
+    if (cost > SLOW * time && this.level < AUTO.length - 1) {
       this.level += 1;
+      this.apply();
+    } else if (this.level > 0 && this.ups < TRIES) {
+      // What a frame costs goes by its pixels.
+      const a = this.sizeAt(AUTO[this.level]), b = this.sizeAt(AUTO[this.level - 1]);
+      if (!a || cost * (b.w * b.h) / (a.w * a.h) > SLOW * ROOM * time) return;
+      this.level -= 1;
+      this.ups += 1; // a machine at the edge must not go to and fro for ever
       this.apply();
     }
   }
 }
 
-// Time reaches the wasm as whole milliseconds, never negative (a `u32` there wraps):
-// the first frame only sets the clock, a frame's start can be earlier than the
-// last timestamp, and the fraction of a millisecond a frame leaves is carried.
-export function frameMs(clock, now) {
-  let ms = 0;
-  if (clock.last !== null) {
-    clock.carry += Math.min(100, Math.max(0, now - clock.last));
-    ms = Math.floor(clock.carry);
-    clock.carry -= ms;
+// Draws a page's frames: all of them while something moves, and few while all is still but the
+// torches and the water.
+const STILL_MS = 33;
+
+export class Frames {
+  constructor(page, presenter, sizer) {
+    Object.assign(this, { page, presenter, sizer, clock: { last: null }, drawn: -Infinity, fresh: true });
   }
+
+  // The scene, the size or the HUD changed: the next frame is drawn.
+  touch() { this.fresh = true; }
+
+  // Returns whether it drew.
+  frame(now, hud) {
+    const { page } = this;
+    const moving = page.busy();
+    page.tick_us(frameUs(this.clock, now));
+    const size = `${page.width()}x${page.height()}`;
+    if (!moving && !this.fresh && size === this.size && now - this.drawn < STILL_MS) return false;
+    const t0 = performance.now();
+    this.presenter.present(page, hud);
+    if (moving) this.sizer.spent(now, performance.now() - t0);
+    else this.sizer.last = null;
+    Object.assign(this, { drawn: now, fresh: false, size });
+    return true;
+  }
+}
+
+// Time reaches the wasm as whole microseconds, never negative (a `u32` there wraps): the
+// first frame only sets the clock, and a frame's start can be earlier than the last one's.
+export function frameUs(clock, now) {
+  const us = clock.last === null ? 0 : Math.round(Math.min(100, Math.max(0, now - clock.last)) * 1000);
   clock.last = now;
-  return ms;
+  return us;
 }

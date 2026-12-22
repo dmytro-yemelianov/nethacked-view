@@ -29,6 +29,17 @@ impl Basis {
         }
     }
 
+    /// False when nothing that stands within a square of the point can be in
+    /// the picture: it is behind the eye, or beside what the eye sees.
+    pub fn may_show(&self, x: f32, y: f32) -> bool {
+        let (dx, dy) = (x - self.px, y - self.py);
+        let k = (self.plane.0 * self.plane.0 + self.plane.1 * self.plane.1).sqrt();
+        let deep = dx * self.dir.0 + dy * self.dir.1;
+        let side = (dy * self.dir.0 - dx * self.dir.1).abs();
+        // The edge of the view leans: a square's reach is longer along it.
+        deep > -1.0 && side < deep.max(0.0) * k + 1.0 + k
+    }
+
     /// The ray of column coordinate `cx` (-1 left, +1 right). Its dot with
     /// `dir` is 1, so a distance along it is the depth.
     pub fn ray(&self, cx: f32) -> (f32, f32) {
@@ -307,7 +318,14 @@ impl Entry<'_> {
 }
 
 /// Casts the ray of column coordinate `cx`.
-pub fn cast(scene: &Scene, lit: &Lit, b: &Basis, doors: &[(Pos, f32)], cx: f32) -> Column {
+pub fn cast(
+    scene: &Scene,
+    lit: &Lit,
+    b: &Basis,
+    doors: &[(Pos, f32)],
+    shapes: &stairs::Shapes,
+    cx: f32,
+) -> Column {
     let r = b.ray(cx);
     let mut d = Dda::new(b, r);
     let e = Entry {
@@ -355,11 +373,7 @@ pub fn cast(scene: &Scene, lit: &Lit, b: &Basis, doors: &[(Pos, f32)], cx: f32) 
                 x_face,
                 false,
             ))),
-            _ => masked.extend(
-                stairs::slabs(b, r, m, cell, lit)
-                    .into_iter()
-                    .map(Layer::Slab),
-            ),
+            _ => stairs::slabs(shapes, b, r, m, cell, lit, &mut masked),
         }
         from = Some(cell);
     }

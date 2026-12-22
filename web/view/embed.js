@@ -3,7 +3,7 @@
 import init, { ViewPage } from './pkg/nethacked_view_web.js';
 import { ArtStore, sceneKeys } from './art.js';
 import { createPresenter } from './present.js';
-import { frameMs, Sizer } from './size.js';
+import { Frames, Sizer } from './size.js';
 
 // `canvas` is centred by the page in `stage`, whose size it takes.
 // `done(size, unit)` hears each new size and one HUD unit in CSS pixels.
@@ -15,15 +15,12 @@ export async function firstPerson(canvas, stage, done) {
   const presenter = createPresenter(canvas);
   const sizer = new Sizer(page, presenter, stage, done);
   const uploaded = new Set();
-  const clock = { last: null, carry: 0 };
-  let shown = false, last = null, hud = true;
+  const frames = new Frames(page, presenter, sizer);
+  let shown = false, last = null, hud = true, heard = () => {};
 
   const frame = (now) => {
     if (!shown) return;
-    page.tick(frameMs(clock, now));
-    const t0 = performance.now();
-    presenter.present(page, hud);
-    sizer.spent(performance.now() - t0);
+    if (frames.frame(now, hud)) heard(page.eye());
     requestAnimationFrame(frame);
   };
 
@@ -36,6 +33,7 @@ export async function firstPerson(canvas, stage, done) {
       if (last && scene.seq <= last) page.reset();
       page.take(json);
       last = scene.seq;
+      frames.touch();
       art.uploadKeys(page, sceneKeys(scene), uploaded);
     },
     // Frames are drawn only while it is shown.
@@ -43,7 +41,8 @@ export async function firstPerson(canvas, stage, done) {
       if (on === shown) return;
       shown = on;
       if (!on) return;
-      clock.last = null;
+      frames.clock.last = null;
+      frames.touch();
       sizer.apply();
       requestAnimationFrame(frame);
     },
@@ -53,17 +52,20 @@ export async function firstPerson(canvas, stage, done) {
     // Turns by eighths, clockwise. No game time.
     turn: (eighths) => page.turn(eighths),
     skip: () => page.skip_effects(),
+    // `f([x, y, angle])` hears where the eye is at each frame drawn: a game's own map goes along.
+    onFrame(f) { heard = f; },
     facing: () => page.facing_key(),
     // Looks the way of a command key at once, as after a step by the compass.
     face(key) {
       const i = 'hykulnjb'.indexOf(key); // C's order: W NW N NE E SE S SW
       if (i >= 0 && page.facing_key() !== key) page.set_facing(i);
+      frames.touch();
     },
-    setHud: (name) => page.set_hud(name),
+    setHud: (name) => { page.set_hud(name); frames.touch(); },
     // Whether the HUD has the engine's small map: a game may lay its own there.
-    setMap: (on) => page.set_map(on),
+    setMap: (on) => { page.set_map(on); frames.touch(); },
     // The picture alone, for a small window: no bar, compass or map.
-    bare(on) { hud = !on; },
+    bare(on) { hud = !on; frames.touch(); },
     choose: (lines) => sizer.choose(lines),
     pixels: () => presenter.pixels(),
     size: () => [page.width(), page.height()],
