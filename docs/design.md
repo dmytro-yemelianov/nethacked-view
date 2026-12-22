@@ -261,6 +261,11 @@ view's clock. The same calls give the same pixels on every machine.
 
   Faces running north to south are a step darker than faces running east
   to west.
+- **Cut corners** (`corner.rs`). Where two solid or unknown squares touch
+  only by a corner, the hero may pass between them on the diagonal
+  (hack.c, `test_move`). Both corners are cut off there, so the way and
+  what is behind it show. Not in Sokoban and not by a door, where the hero
+  may not pass.
 
 **Billboards**
 
@@ -286,10 +291,17 @@ They stand on the floor at the scale their art gives.
   - **Pets:** a small mark.
   - **The steed:** not drawn.
 - **Furniture and traps.**
-  - Altars, fountains, thrones, sinks, graves, ladders and up stairs are
+  - Altars, fountains, thrones, sinks, graves and up ladders are
     billboards.
-  - Down stairs, holes, trap doors and pits are cut into the floor's
-    texture as decals.
+  - Stairs have a volume (`stairs.rs`). Up stairs are a flight of steps
+    into a lit hole in the ceiling; down stairs are steps into the floor
+    with a rail on three sides. The contract does not say which way a
+    flight runs, so all run north. What stands on up stairs stands
+    halfway up. A branch staircase's steps have yellow edges. A ladder
+    has a hole in the ceiling or in the floor. The hero's own square is
+    never in the picture, so what the hero stands on is drawn along the
+    picture's foot, behind the hands (`underfoot.rs`).
+  - Holes, trap doors and pits are floor decals.
   - Other known traps are floor decals. A web and a magic portal are
     billboards.
   - Engravings and gas are a floor decal and a drifting tint.

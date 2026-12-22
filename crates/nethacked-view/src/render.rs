@@ -1,13 +1,15 @@
 //! `render`: a pure function from a scene, a camera and a time to indexed pixels.
 
 use crate::assets::Assets;
+use crate::corner;
 use crate::ground::Ground;
 use crate::hands;
 use crate::light::Lit;
 use crate::palette::KEY;
-use crate::raycast::{cast, Basis, Column, Hit, Surf};
+use crate::raycast::{cast, Basis, Column, Hit, Layer, Surf};
 use crate::sprites;
 use crate::states;
+use crate::underfoot;
 use nethacked_scene::trig;
 use nethacked_scene::{Dir8, Pos, Scene};
 
@@ -196,7 +198,7 @@ fn draw_flat(
     for y in ys {
         let d = if ceil { fr.ceil_d[y] } else { fr.floor_d[y] };
         let (wx, wy) = (fr.basis.px + d * ray.0, fr.basis.py + d * ray.1);
-        let (ix, iy) = (wx.floor() as i32, wy.floor() as i32);
+        let (ix, iy) = corner::ground_at(fr.scene, wx, wy);
         if g.pos != (ix, iy) {
             g = Ground::load(fr.scene, ix, iy);
         }
@@ -204,7 +206,9 @@ fn draw_flat(
             ((wx - ix as f32) * 64.0) as i32,
             ((wy - iy as f32) * 64.0) as i32,
         );
-        let v = g.shade(fr, tu, tv, d, ceil, (x, y));
+        let v = g
+            .hole(fr, ray, (wx - ix as f32, wy - iy as f32), d, ceil)
+            .unwrap_or_else(|| g.shade(fr, tu, tv, d, ceil, (x, y)));
         put(canvas, x, y, v);
     }
 }
@@ -224,7 +228,7 @@ pub fn render(scene: &Scene, cam: &Camera, assets: &Assets, time_ms: u32, canvas
     }
     let fr = Frame::new(scene, cam, assets, time_ms, w, h);
     let mut zbuf = vec![f32::MAX; w];
-    let mut masked: Vec<Vec<Hit>> = Vec::with_capacity(w);
+    let mut masked: Vec<Vec<Layer>> = Vec::with_capacity(w);
     for (x, zx) in zbuf.iter_mut().enumerate() {
         let cx = 2.0 * (x as f32 + 0.5) / w as f32 - 1.0;
         let ray = fr.basis.ray(cx);
@@ -239,6 +243,7 @@ pub fn render(scene: &Scene, cam: &Camera, assets: &Assets, time_ms: u32, canvas
         masked.push(m);
     }
     sprites::draw_all(&fr, canvas, &zbuf, masked);
+    underfoot::draw(&fr, canvas);
     hands::draw(canvas, assets, scene.hero.hands.as_ref(), cam.unit);
     states::finish(&fr, canvas);
 }
