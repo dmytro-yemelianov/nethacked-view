@@ -34,7 +34,6 @@ DEFAULT_MON_SCALE = 0.8
 LOOK_PREFIXES = ("mon:", "statue:", "body:", "obj:")
 
 FURNITURE_SCALES = {
-    "tex:stairs_up": 1.0,
     "tex:ladder": 1.0,
     "tex:web": 1.0,
     "tex:portal": 1.0,

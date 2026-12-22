@@ -1,8 +1,9 @@
 //! What glides between two scenes: the eye along the hero's way, the turn,
 //! the creatures and the doors.
 
+use crate::stairs;
 use crate::tween::Glide;
-use nethacked_scene::{Dir8, Pos, Scene, Terrain};
+use nethacked_scene::{Cell, Dir8, Pos, Scene, Terrain};
 use std::collections::VecDeque;
 use std::f32::consts::{FRAC_PI_4, TAU};
 
@@ -71,6 +72,54 @@ struct Creature {
     track: u32,
     x: Glide,
     y: Glide,
+    lift: Glide,
+    lit: Glide,
+}
+
+impl Creature {
+    /// At rest on a square of `sc`.
+    fn on(sc: &Scene, at: Pos, index: usize, track: u32) -> Creature {
+        let ((x, y), (lift, lit)) = (centre(at), ground(sc, at));
+        Creature {
+            index,
+            track,
+            x: Glide::at(x),
+            y: Glide::at(y),
+            lift: Glide::at(lift),
+            lit: Glide::at(lit),
+        }
+    }
+
+    /// From where it is shown now to a square of `sc`.
+    fn onward(self, sc: &Scene, at: Pos) -> Creature {
+        let ((x, y), (lift, lit)) = (centre(at), ground(sc, at));
+        Creature {
+            x: self.x.onward(x, CREATURE_MS),
+            y: self.y.onward(y, CREATURE_MS),
+            lift: self.lift.onward(lift, CREATURE_MS),
+            lit: self.lit.onward(lit, CREATURE_MS),
+            ..self
+        }
+    }
+}
+
+/// How high a thing stands on a square, and 1 where the square is lit.
+fn ground(sc: &Scene, at: Pos) -> (f32, f32) {
+    let of = |c: &Cell| (stairs::lift(c.feature), c.lit as u8 as f32);
+    sc.cell(at).map_or((0.0, 0.0), of)
+}
+
+/// A creature on its way between two squares, as it is drawn.
+#[derive(Copy, Clone, Debug, PartialEq)]
+pub struct Gliding {
+    /// Its place among the scene's creatures.
+    pub index: usize,
+    pub x: f32,
+    pub y: f32,
+    /// How high it stands: on stairs it climbs with its step.
+    pub lift: f32,
+    /// How much of a lit square's light falls on it, 0 to 1.
+    pub lit: f32,
 }
 
 struct Door {
@@ -116,24 +165,24 @@ impl Motion {
     }
 
     fn follow_creatures(&mut self, old: &Scene, new: &Scene) {
-        let before = std::mem::take(&mut self.creatures);
+        let mut before = std::mem::take(&mut self.creatures);
         for (index, c) in new.creatures.iter().enumerate() {
             let Some(track) = c.track else { continue };
             let Some(o) = old.creatures.iter().find(|o| o.track == Some(track)) else {
                 continue;
             };
-            let running = before.iter().find(|g| g.track == track);
-            let (x, y) = if o.at == c.at {
+            let running = before.iter().position(|g| g.track == track);
+            let running = running.map(|i| before.swap_remove(i));
+            let next = if o.at == c.at {
                 // Not moved: a glide that runs goes on.
                 let Some(g) = running else { continue };
-                (g.x, g.y)
+                g
             } else {
                 // From where it is shown now: on its glide, or on its square.
-                let (from, to) = (centre(o.at), centre(c.at));
-                let (x, y) = running.map_or((Glide::at(from.0), Glide::at(from.1)), |g| (g.x, g.y));
-                (x.onward(to.0, CREATURE_MS), y.onward(to.1, CREATURE_MS))
+                let now = running.unwrap_or_else(|| Creature::on(old, o.at, index, track));
+                now.onward(new, c.at)
             };
-            self.creatures.push(Creature { index, track, x, y });
+            self.creatures.push(Creature { index, ..next });
         }
     }
 
@@ -182,6 +231,8 @@ impl Motion {
         for c in &mut self.creatures {
             c.x.advance(us);
             c.y.advance(us);
+            c.lift.advance(us);
+            c.lit.advance(us);
         }
         self.creatures.retain(|c| !c.x.done());
         for d in &mut self.doors {
@@ -212,10 +263,67 @@ impl Motion {
         self.doors.iter().map(|d| (d.at, d.swing.value())).collect()
     }
 
-    pub fn creatures(&self) -> Vec<(usize, f32, f32)> {
-        self.creatures
-            .iter()
-            .map(|c| (c.index, c.x.value(), c.y.value()))
-            .collect()
+    pub fn creatures(&self) -> Vec<Gliding> {
+        let shown = |c: &Creature| Gliding {
+            index: c.index,
+            x: c.x.value(),
+            y: c.y.value(),
+            lift: c.lift.value(),
+            lit: c.lit.value(),
+        };
+        self.creatures.iter().map(shown).collect()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A gnome at (`x`, 1) in a dark passage; stairs up, lit, at (3, 1).
+    fn passage(x: u16) -> Scene {
+        let map = "map\n######\n#@.<.#\n######\nend\n";
+        let mut sc = crate::sketch::parse(&format!("{map}mon {x} 1 mon:gnome G 3\n")).unwrap();
+        sc.creatures[0].track = Some(1);
+        let w = sc.level.width as usize;
+        for (i, c) in sc.cells.iter_mut().enumerate() {
+            c.lit = i == w + 3;
+        }
+        sc
+    }
+
+    #[test]
+    fn a_creature_climbs_and_comes_into_the_light_with_its_step() {
+        let (floor, stairs) = (passage(2), passage(3));
+        let mut m = Motion::new(Dir8::N);
+        m.follow(None, &floor);
+        m.follow(Some(&floor), &stairs);
+        let shown = |m: &Motion| m.creatures().first().map(|g| (g.x, g.lift, g.lit));
+        assert_eq!(shown(&m), Some((2.5, 0.0, 0.0)), "it starts from the floor");
+        let mut last = (2.5, 0.0, 0.0);
+        // Half the way there, then back: it never jumps, up or down.
+        for (us, back) in [(90_000, false), (180_000, true)] {
+            if back {
+                m.follow(Some(&stairs), &floor);
+            }
+            for _ in 0..us / 10_000 - 1 {
+                m.advance(10_000);
+                let now = shown(&m).expect("on its way");
+                let up = stairs_lift();
+                assert!((now.1 - last.1).abs() < up / 5.0, "{last:?} to {now:?}");
+                assert!((now.2 - last.2).abs() < 0.2, "{last:?} to {now:?}");
+                assert!(
+                    (now.1 / up - (now.0 - 2.5)).abs() < 1e-3,
+                    "as high as it is far"
+                );
+                last = now;
+            }
+            assert!(back || last.1 > 0.0 && last.1 < stairs_lift());
+        }
+        m.advance(10_000);
+        assert_eq!(shown(&m), None, "at rest the scene says it all");
+    }
+
+    fn stairs_lift() -> f32 {
+        ground(&passage(3), Pos::new(3, 1)).0
     }
 }

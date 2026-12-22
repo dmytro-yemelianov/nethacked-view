@@ -97,11 +97,9 @@ pub enum TexId {
     Sink,
     Grave,
     Ladder,
-    StairsUp,
     Web,
     Portal,
     Boulder,
-    DecalStairs,
     DecalHole,
     DecalTrapDoor,
     DecalPit,
@@ -109,7 +107,7 @@ pub enum TexId {
     DecalTrap,
 }
 
-pub const TEX_COUNT: usize = 47;
+pub const TEX_COUNT: usize = 45;
 
 impl TexId {
     pub fn index(self) -> usize {
@@ -136,16 +134,14 @@ impl TexId {
             Sink => 34,
             Grave => 35,
             Ladder => 36,
-            StairsUp => 37,
-            Web => 38,
-            Portal => 39,
-            Boulder => 40,
-            DecalStairs => 41,
-            DecalHole => 42,
-            DecalTrapDoor => 43,
-            DecalPit => 44,
-            DecalEngraving => 45,
-            DecalTrap => 46,
+            Web => 37,
+            Portal => 38,
+            Boulder => 39,
+            DecalHole => 40,
+            DecalTrapDoor => 41,
+            DecalPit => 42,
+            DecalEngraving => 43,
+            DecalTrap => 44,
         }
     }
 }

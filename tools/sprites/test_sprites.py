@@ -130,7 +130,7 @@ class SpritePipelineTests(unittest.TestCase):
         import manifest
         from prompts import FURNITURE_DESCRIPTIONS
 
-        self.assertEqual(len(FURNITURE_DESCRIPTIONS), 14)
+        self.assertEqual(len(FURNITURE_DESCRIPTIONS), 13)
         self.assertEqual(set(FURNITURE_DESCRIPTIONS), set(manifest.FURNITURE_SCALES))
         if Path(DEFAULT_DATA).exists() and Path(DEFAULT_SRC).exists():
             builder = PromptBuilder(DEFAULT_DATA, DEFAULT_SRC)

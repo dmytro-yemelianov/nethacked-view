@@ -78,13 +78,19 @@ fn lean(row: usize, frame: u32) -> i32 {
     }
 }
 
+/// The step of the flames' sway at `time`: between two steps the torches,
+/// and so the whole bar, stay as they are.
+pub(crate) fn sway(time: u32) -> u32 {
+    time / 140
+}
+
 /// An end piece `END` units wide with its top left at (`x`, `y`): a dark
 /// niche `h` high, the fire's light on its back, the torch in it. The right
 /// one is mirrored.
 pub(crate) fn torch(p: &mut Pen, x: i32, y: i32, h: i32, time: u32, mirror: bool) {
     let u = p.unit as i32;
     edged(p, x, y, END * u, h);
-    let frame = time / 140 + 2 * mirror as u32;
+    let frame = sway(time) + 2 * mirror as u32;
     let (ox, oy) = (
         x + (END - TORCH_W) / 2 * u,
         y + h - (TORCH.len() as i32 + 1) * u,

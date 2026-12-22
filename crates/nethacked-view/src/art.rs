@@ -129,20 +129,6 @@ fn ladder() -> Texture {
     })
 }
 
-fn stairs_up() -> Texture {
-    paint(|u, v| {
-        for k in 0..5 {
-            let k = k as f32;
-            let top = 0.88 - 0.14 * (k + 1.0);
-            if u >= 0.12 + 0.13 * k && u <= 0.88 && v >= top && v <= 0.9 {
-                let face = v > top + 0.03;
-                return Some(shade(RAMP_SLATE, if face { 0.35 } else { 0.8 - 0.05 * k }));
-            }
-        }
-        None
-    })
-}
-
 fn web() -> Texture {
     paint(|u, v| {
         let (du, dv) = (u - 0.5, v - 0.5);
@@ -179,13 +165,6 @@ fn boulder() -> Texture {
         let light = 0.55 - (u - 0.4) * 0.5 - (v - 0.4) * 0.5;
         let n = fbm((u * 64.0) as i32, (v * 64.0) as i32, 101);
         Some(shade(RAMP_SLATE, light * 0.8 + 0.25 * n))
-    })
-}
-
-fn decal_stairs() -> Texture {
-    paint(|u, v| {
-        let d = (u - 0.5).abs().max((v - 0.5).abs());
-        (d < 0.4).then(|| shade(RAMP_SLATE, 0.08 + 0.12 * (d / 0.1).floor()))
     })
 }
 
@@ -265,11 +244,9 @@ pub fn build(id: TexId) -> Texture {
         Sink => sink(),
         Grave => grave(),
         Ladder => ladder(),
-        StairsUp => stairs_up(),
         Web => web(),
         Portal => portal(),
         Boulder => boulder(),
-        DecalStairs => decal_stairs(),
         DecalHole => decal_hole(),
         DecalTrapDoor => decal_trap_door(),
         DecalPit => decal_pit(),

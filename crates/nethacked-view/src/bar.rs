@@ -195,6 +195,14 @@ fn draw(canvas: &mut Canvas, a: &Assets, sc: &Scene, y0: i32, unit: usize, time:
     }
 }
 
+/// The bar as it was last drawn. Of all it shows only the flames move
+/// within a scene; the view drops it when the scene or the art changes.
+pub(crate) struct Kept {
+    /// The frame's width and height, and the step of the flames.
+    of: (usize, usize, u32),
+    px: Vec<u8>,
+}
+
 /// True when the scene says nothing the bar could show, as the example
 /// maps do: they have a hero's square and no hero.
 fn silent(sc: &Scene) -> bool {
@@ -257,7 +265,15 @@ impl View {
             unit.max(1),
             dial,
         );
-        draw(canvas, &self.assets, sc, vh as i32, unit.max(1), self.clock);
+        let of = (w, h, trim::sway(self.clock));
+        let kept = self.bar.take().filter(|k| k.of == of);
+        let kept = kept.unwrap_or_else(|| {
+            draw(canvas, &self.assets, sc, vh as i32, unit.max(1), self.clock);
+            let px = canvas.pixels[w * vh..w * h].to_vec();
+            Kept { of, px }
+        });
+        canvas.pixels[w * vh..w * h].copy_from_slice(&kept.px);
+        self.bar.set(Some(kept));
         true
     }
 }
@@ -269,6 +285,51 @@ mod tests {
     #[test]
     fn the_bar_is_the_default() {
         assert_eq!(View::new(Assets::builtin()).hud(), Layout::Bar);
+    }
+
+    #[test]
+    fn a_kept_bar_is_the_bar_drawn_anew() {
+        let scene = |hp: i32| {
+            let text = format!("map\n###\n#@#\n###\nend\nvitals {hp} 9 1 1 9 1 1 0\n");
+            let mut sc = crate::sketch::parse(&text).expect("a scene");
+            sc.seq += 9 - hp as u64;
+            sc
+        };
+        let frame = |v: &mut View, w: usize, h: usize| {
+            let mut pixels = vec![0; w * h];
+            v.render(&mut Canvas {
+                width: w,
+                height: h,
+                pixels: &mut pixels,
+            });
+            pixels
+        };
+        let mut kept = View::new(Assets::builtin());
+        kept.take(scene(9)).unwrap();
+        // Its flames, its size, its numbers and its colours, each changed.
+        let mut last = Vec::new();
+        for (i, (w, h)) in [(320, 200), (320, 200), (320, 200), (400, 200), (400, 200)]
+            .into_iter()
+            .enumerate()
+        {
+            match i {
+                1 => kept.tick(150),
+                2 => kept.take(scene(3)).unwrap(),
+                4 => kept.assets_mut().c16[15] = 77,
+                _ => {}
+            }
+            let mut fresh = View::new(Assets::builtin());
+            fresh.take(scene(if i < 2 { 9 } else { 3 })).unwrap();
+            fresh.tick(if i == 0 { 0 } else { 150 });
+            if i == 4 {
+                fresh.assets_mut().c16[15] = 77;
+            }
+            let now = frame(&mut kept, w, h);
+            assert_eq!(now, frame(&mut fresh, w, h), "step {i}");
+            assert_eq!(now, frame(&mut kept, w, h), "step {i}, drawn again");
+            assert_ne!(now, last, "step {i} changes the picture");
+            last = now;
+        }
     }
 
     #[test]

@@ -6545,21 +6545,6 @@ magenta_residual = 0
 palette_colors = 18
 
 [[art]]
-key = "tex:stairs_up"
-file = "assets/art/tex-stairs-up.png"
-model = "mflux:schnell-q4"
-date = "2026-12-21"
-prompt = "A carved grey stone dungeon staircase leading upward, stacked wide flat steps ascending to the right.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
-raw_sha256 = "15cd7e017ab67d3d2b70298d160cb87d1eed4e46af19428fcf94013f3515c0bc"
-raw_size = "512x512"
-raw_bytes = 241200
-out_bytes = 6428
-opaque_pct = 47.2
-bbox = "52x64"
-magenta_residual = 0
-palette_colors = 20
-
-[[art]]
 key = "tex:throne"
 file = "assets/art/tex-throne.png"
 model = "mflux:schnell-q4"
