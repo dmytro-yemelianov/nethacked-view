@@ -18,6 +18,8 @@ if [ -d assets/art ] && compgen -G "assets/art/*.png" >/dev/null; then
   mkdir -p web/view/assets/art
   cp assets/art/*.png web/view/assets/art/
 fi
+mkdir -p web/view/assets/sounds
+cp assets/sounds/* web/view/assets/sounds/
 
 rm -rf web/view/glyphs
 mkdir -p web/view/glyphs/tiles
