@@ -51,6 +51,26 @@ fn a_gap_on_the_diagonal_shows_what_is_behind_it() {
     assert!(seen_through("main", UNKNOWN, None) > 300);
 }
 
+/// The hero by a wall, a doorway with no door on the diagonal: the wall's
+/// corner hides nothing of the doorway.
+#[test]
+fn the_corner_of_one_wall_does_not_hide_the_way_past_it() {
+    let past = "#####\n#...#\n#@#.#\n#####";
+    let door = "#####\n#.-.#\n#@#.#\n#####";
+    let behind = |map: &str| {
+        let text = format!("map\n{map}\nend\n");
+        let without = sketch::parse(&text).unwrap();
+        let with = sketch::parse(&format!("{text}mon 3 1 mon:gnome G 3\n")).unwrap();
+        let mut cam = Camera::at(&with, Dir8::NE);
+        // From the square's middle, a little to the right of the corner.
+        cam.angle += 0.12;
+        cam.half_fov = 0.1;
+        differing(&draw(&with, &cam), &draw(&without, &cam))
+    };
+    assert!(behind(past) > 300);
+    assert_eq!(behind(door), 0);
+}
+
 #[test]
 fn no_gap_where_the_hero_may_not_pass() {
     assert_eq!(seen_through("main", WALLS, None), 0);

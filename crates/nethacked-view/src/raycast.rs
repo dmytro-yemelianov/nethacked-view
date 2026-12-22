@@ -6,7 +6,7 @@ use crate::palette::map;
 use crate::stairs::{self, Slab};
 use crate::texture::{hash, TexId};
 use nethacked_scene::trig;
-use nethacked_scene::{Axis, Cell, Pos, Scene, Terrain};
+use nethacked_scene::{Axis, Cell, Pos, Scene, Terrain, Theme};
 
 /// Where the hero's eye is and which way it looks.
 #[derive(Copy, Clone, Debug)]
@@ -53,6 +53,8 @@ impl Basis {
 #[derive(Copy, Clone, Debug, PartialEq)]
 pub enum Surf {
     Tex(TexId),
+    /// Dressed corner stones, of the wall's own stone.
+    Dressed(TexId),
     Black,
 }
 
@@ -312,6 +314,9 @@ impl Entry<'_> {
         let mut h = self.face(tex, m, cell, from, t, x_face && cut.is_none(), bright);
         if let Some((_, u)) = cut {
             h.u = u;
+            if terrain == Terrain::Wall && self.scene.level.theme != Theme::Mines {
+                h.surf = Surf::Dressed(tex);
+            }
         }
         Some(h)
     }

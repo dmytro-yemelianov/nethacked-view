@@ -261,11 +261,11 @@ view's clock. The same calls give the same pixels on every machine.
 
   Faces running north to south are a step darker than faces running east
   to west.
-- **Cut corners** (`corner.rs`). Where two solid or unknown squares touch
-  only by a corner, the hero may pass between them on the diagonal
-  (hack.c, `test_move`). Both corners are cut off there, so the way and
-  what is behind it show. Not in Sokoban and not by a door, where the hero
-  may not pass.
+- **Cut corners** (`corner.rs`). Where the hero may step on the diagonal
+  past the corner of a solid or unknown square (hack.c, `test_move`), the
+  corner is cut off, so the way and what is behind it show. Not in Sokoban
+  and not by a door, where the hero may not pass. The cut of a built wall is
+  of dressed stones (`quoin.rs`), so the way shows from afar.
 
 **Billboards**
 
