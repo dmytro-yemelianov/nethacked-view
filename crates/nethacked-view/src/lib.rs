@@ -34,6 +34,7 @@ mod states;
 pub mod texture;
 mod trim;
 mod tween;
+mod underfoot;
 mod view;
 mod wire;
 
