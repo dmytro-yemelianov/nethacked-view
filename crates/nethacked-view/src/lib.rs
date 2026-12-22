@@ -30,6 +30,7 @@ mod portrait;
 mod proc_tex;
 mod raycast;
 mod render;
+mod sheet;
 pub mod sketch;
 mod sprites;
 mod stairs;
@@ -46,6 +47,7 @@ pub use bar::{viewport, Layout};
 pub use manifest::{ScaleSettings, DEFAULT_SCALES};
 pub use particles::Fx;
 pub use render::{render, Camera, Canvas, Flying, HALF_FOV};
+pub use sheet::{fit as sheet_fit, Words};
 pub use view::{Rel, View};
 pub use wire::scene_from_json;
 

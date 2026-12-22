@@ -142,13 +142,26 @@ fn twin(ch: char) -> char {
     }
 }
 
+/// Signs that are neither letters nor ASCII, by code point.
+#[rustfmt::skip]
+const SIGNS: [(char, [u8; 8]); 5] = [
+    ('←', [0x00,0x04,0x06,0x7F,0x06,0x04,0x00,0x00]),
+    ('↑', [0x08,0x1C,0x3E,0x08,0x08,0x08,0x08,0x00]),
+    ('→', [0x00,0x10,0x30,0x7F,0x30,0x10,0x00,0x00]),
+    ('↓', [0x08,0x08,0x08,0x08,0x3E,0x1C,0x08,0x00]),
+    ('♥', [0x36,0x7F,0x7F,0x7F,0x3E,0x1C,0x08,0x00]),
+];
+
 fn glyph(ch: char) -> Option<&'static [u8; 8]> {
     let ch = twin(ch);
     if (' '..='~').contains(&ch) {
         return Some(&GLYPHS[ch as usize - 0x20]);
     }
-    let at = UKRAINIAN.binary_search_by_key(&ch, |g| g.0).ok()?;
-    Some(&UKRAINIAN[at].1)
+    let of = |t: &'static [(char, [u8; 8])]| {
+        let at = t.binary_search_by_key(&ch, |g| g.0).ok()?;
+        Some(&t[at].1)
+    };
+    of(&UKRAINIAN).or_else(|| of(&SIGNS))
 }
 
 /// True if `ch` has a glyph.
@@ -213,6 +226,8 @@ mod tests {
     #[test]
     fn every_ukrainian_letter_has_a_glyph_of_its_own() {
         assert!(UKRAINIAN.windows(2).all(|w| w[0].0 < w[1].0), "in order");
+        assert!(SIGNS.windows(2).all(|w| w[0].0 < w[1].0), "in order");
+        assert!("←↑→↓♥—".chars().all(has_glyph));
         let all: Vec<char> = LETTERS
             .chars()
             .chain(LETTERS.to_uppercase().chars())

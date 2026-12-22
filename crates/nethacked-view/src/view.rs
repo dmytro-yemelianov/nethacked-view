@@ -12,6 +12,7 @@ use crate::modal::{self, Modal};
 use crate::motion::Motion;
 use crate::palette;
 use crate::render::{half_fov, render, Camera, Canvas};
+use crate::sheet::{self, Words};
 use nethacked_scene::trig;
 use nethacked_scene::{check_pair, Dir8, Scene};
 
@@ -67,6 +68,8 @@ pub struct View {
     /// The inventory modal, when open, and the frozen frame under it. The
     /// modal's own methods live in `modal.rs`.
     pub(crate) modal: Option<Modal>,
+    /// A game's words over the picture.
+    pub(crate) words: Words,
     pub(crate) frozen: Option<Frozen>,
     /// Where the HUD goes; its methods live in `bar.rs`.
     pub(crate) layout: Layout,
@@ -95,6 +98,7 @@ impl View {
             part_ms: 0,
             pal,
             modal: None,
+            words: Words::default(),
             frozen: None,
             layout: Layout::default(),
             map: true,
@@ -254,6 +258,9 @@ impl View {
     pub fn render(&mut self, canvas: &mut Canvas) {
         if self.modal.is_none() {
             self.draw_world(canvas, true);
+            if canvas.pixels.len() >= canvas.width * canvas.height {
+                sheet::draw(canvas, &self.assets, &self.words);
+            }
             return;
         };
         let (w, h) = (canvas.width, canvas.height);

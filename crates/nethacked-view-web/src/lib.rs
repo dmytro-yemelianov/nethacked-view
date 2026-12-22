@@ -2,7 +2,7 @@
 //! and its palette out. The page scales the picture and draws the text.
 
 use nethacked_scene::Dir8;
-use nethacked_view::{scene_from_json, Assets, Canvas, Layout, Rel, View};
+use nethacked_view::{scene_from_json, sheet_fit, Assets, Canvas, Layout, Rel, View, Words};
 use wasm_bindgen::prelude::*;
 
 #[wasm_bindgen]
@@ -135,6 +135,34 @@ impl ViewPage {
     /// Whether the HUD has the small map.
     pub fn set_map(&mut self, on: bool) {
         self.view.set_map(on);
+    }
+
+    /// A game's words over the picture: a message, and a sheet's lines (a tab
+    /// before a line makes it a heading). Empty texts show nothing.
+    pub fn set_words(&mut self, said: &str, sheet: &str) {
+        let line = |l: &str| match l.strip_prefix('\t') {
+            Some(head) => (head.to_string(), true),
+            None => (l.to_string(), false),
+        };
+        self.view.set_words(Words {
+            said: said.to_string(),
+            sheet: if sheet.is_empty() {
+                Vec::new()
+            } else {
+                sheet.split('\n').map(line).collect()
+            },
+        });
+    }
+
+    /// The number of the sheet's line at a point of the frame; -1 for none.
+    pub fn sheet_line(&self, x: i32, y: i32) -> i32 {
+        let at = self.view.sheet_line(self.width, self.height, x, y);
+        at.map_or(-1, |i| i as i32)
+    }
+
+    /// How many lines of `cols` letters a sheet has room for.
+    pub fn sheet_rows(&self, cols: usize) -> usize {
+        sheet_fit(self.width, self.height, cols).1
     }
 
     /// Opens the inventory modal, or closes it.

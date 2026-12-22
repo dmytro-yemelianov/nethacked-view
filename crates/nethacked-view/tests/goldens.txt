@@ -61,7 +61,7 @@ lit_room 3 c9e033782da58831
 lit_room 4 18768e737d35ed46
 lit_room 5 05601b08e0017c4e
 lit_room 6 8a11b7ba332dd8b4
-lit_room 7 285e5baad1cc4f5c
+lit_room 7 fc3cc4da8d97b25e
 mines 0 79a820444c303ba7
 mines 1 30e0f2e37c246611
 mines 2 60ef93e316a84353

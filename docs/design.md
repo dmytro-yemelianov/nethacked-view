@@ -340,6 +340,14 @@ They stand on the floor at the scale their art gives.
   All effects together are capped at 1.5 s, and the next key skips the
   rest.
 
+### A game's words
+
+A game that embeds the view gives it its message line and the lines of a
+menu, a text or the list of keys (`sheet.rs`, `View::set_words`). The engine
+draws them with its own font on its own pixels, so nothing over the picture
+is of another grain. The game keeps the keys and the pages; `sheet_line`
+says which line is under a tap.
+
 ### States of the hero
 
 - **Blind.** No square is seen, so the world comes from memory, with a dark
