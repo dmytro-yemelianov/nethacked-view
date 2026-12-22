@@ -13,6 +13,7 @@ mod assets;
 mod badges;
 mod bar;
 mod billboards;
+mod compass;
 mod corner;
 mod effects;
 mod flat;

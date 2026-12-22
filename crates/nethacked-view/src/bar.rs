@@ -247,7 +247,16 @@ impl View {
         };
         render(sc, &cam, &self.assets, self.clock, &mut top);
         let eye = self.map.then_some((cam.x, cam.y));
-        hud::corners(&mut top, &self.assets, sc, cam.angle, eye, unit.max(1));
+        let dial = self.dial();
+        hud::corners(
+            &mut top,
+            &self.assets,
+            sc,
+            cam.angle,
+            eye,
+            unit.max(1),
+            dial,
+        );
         draw(canvas, &self.assets, sc, vh as i32, unit.max(1), self.clock);
         true
     }

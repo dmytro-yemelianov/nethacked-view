@@ -91,8 +91,13 @@ export async function firstPerson(canvas, stage, done) {
     setMap: (on) => { page.set_map(on); frames.touch(); },
     // The game's words in the engine's pixels: the message, and the lines of a menu, a text or
     // the keys (`heads`: the numbers of the lines that are headings). A sheet covers the message.
-    words(said, sheet = [], heads = []) {
-      page.set_words(said, sheet.map((l, i) => (heads.includes(i) ? `\t${l}` : l || ' ')).join('\n'));
+    // `list`, for a list to pick from: `{ pick, things }`, the number of the line the player is
+    // on, and for each line the inventory letter of its thing ('' for none), whose picture the
+    // engine draws. A list longer than the frame scrolls to `pick`.
+    words(said, sheet = [], heads = [], list = null) {
+      const lines = sheet.map((l, i) => (heads.includes(i) ? `\t${l}` : l || ' ')).join('\n');
+      if (list) page.set_list(said, lines, list.pick, list.things.join('\n'));
+      else page.set_words(said, lines);
       frames.touch();
     },
     sheetRows: (cols) => page.sheet_rows(cols),

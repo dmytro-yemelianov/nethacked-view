@@ -75,7 +75,7 @@ fn the_picture_over_the_bar_is_the_world_at_that_size() {
         let cam = Camera::at(&sc, Dir8::N);
         render(&sc, &cam, view.assets(), 0, &mut canvas);
         let hud = |x: usize, y: usize| {
-            (y < 26 && (w / 3..=w * 2 / 3).contains(&x)) || (y < 136 && x >= w - 136)
+            (y < 76 && (w / 2 - 36..=w / 2 + 36).contains(&x)) || (y < 136 && x >= w - 136)
         };
         for y in 0..vh {
             for x in (0..w).filter(|&x| !hud(x, y)) {
