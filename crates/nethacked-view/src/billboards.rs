@@ -6,6 +6,7 @@ use crate::ground::trap_decal;
 use crate::manifest::Anchor;
 use crate::palette::{map, KEY};
 use crate::render::Frame;
+use crate::stairs;
 use crate::texture::{TexId, Texture};
 use nethacked_scene::{Feature, Look, LookKind, Pos, Sense, Trap};
 
@@ -169,8 +170,8 @@ fn look_sprite<'a>(a: &'a Assets, look: &Look, x: f32, y: f32, tint: Tint) -> Sp
 
 fn furniture<'a>(a: &'a Assets, f: Feature, x: f32, y: f32, tint: Tint) -> Option<Sprite<'a>> {
     let (id, size) = match f {
-        Feature::Stairs { up: true, .. } => (TexId::StairsUp, 1.0),
-        Feature::Stairs { .. } => return None,
+        // These have a volume: stairs.rs.
+        Feature::Stairs { .. } | Feature::Ladder { up: false, .. } => return None,
         Feature::Ladder { .. } => (TexId::Ladder, 1.0),
         Feature::Altar { align } => (TexId::Altar(align), 0.7),
         Feature::Grave => (TexId::Grave, 0.6),
@@ -234,8 +235,10 @@ fn creature<'a>(fr: &Frame<'a>, i: usize, out: &mut Vec<Sprite<'a>>) {
         }
         _ => {}
     }
+    let lift = fr.scene.cell(c.at).map_or(0.0, |c| stairs::lift(c.feature));
     for sp in &mut out[from..] {
         sp.slack = slack;
+        sp.float += lift;
     }
 }
 
@@ -277,8 +280,10 @@ fn square<'a>(fr: &Frame<'a>, p: Pos, out: &mut Vec<Sprite<'a>>) {
     }
     let slack = own_block(fr, p);
     let unknown = c.terrain.is_none();
+    let lift = stairs::lift(c.feature);
     for sp in &mut out[from..] {
         sp.slack = slack;
+        sp.float += lift;
         // What is detected on unknown ground shows through: the unknown
         // squares in front of it are black blocks too.
         sp.nodepth |= unknown;

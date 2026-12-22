@@ -3,8 +3,9 @@
 use crate::billboards::{gather, Sprite, Tint};
 use crate::manifest::Anchor;
 use crate::palette::{map, KEY};
-use crate::raycast::Hit;
+use crate::raycast::Layer;
 use crate::render::{draw_hit, Canvas, Frame};
+use crate::stairs;
 
 struct Placed<'a> {
     s: Sprite<'a>,
@@ -91,26 +92,28 @@ fn draw_one(fr: &Frame, canvas: &mut Canvas, zbuf: &[f32], masked: &mut Masked, 
 }
 
 struct Masked {
-    hits: Vec<Vec<Hit>>,
+    hits: Vec<Vec<Layer>>,
     cursor: Vec<usize>,
 }
 
 impl Masked {
-    /// Draws the column's bars that lie farther than `ty`.
+    /// Draws the column's bars and steps that lie farther than `ty`.
     fn flush(&mut self, fr: &Frame, canvas: &mut Canvas, x: usize, ty: f32) {
         while let Some(h) = self.hits[x].get(self.cursor[x]) {
-            if h.dist <= ty {
+            if h.dist() <= ty {
                 break;
             }
-            let h = *h;
-            draw_hit(fr, canvas, x, &h, true);
+            match h {
+                Layer::Bars(h) => draw_hit(fr, canvas, x, h, true),
+                Layer::Slab(s) => stairs::draw(fr, canvas, x, s),
+            }
             self.cursor[x] += 1;
         }
     }
 }
 
-/// Draws every billboard and the bars among them.
-pub fn draw_all(fr: &Frame, canvas: &mut Canvas, zbuf: &[f32], hits: Vec<Vec<Hit>>) {
+/// Draws every billboard, and the bars and steps among them.
+pub fn draw_all(fr: &Frame, canvas: &mut Canvas, zbuf: &[f32], hits: Vec<Vec<Layer>>) {
     let mut masked = Masked {
         cursor: vec![0; hits.len()],
         hits,

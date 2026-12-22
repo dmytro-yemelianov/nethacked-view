@@ -1,7 +1,9 @@
 //! The ray of one screen column over the grid (DDA), with its hits.
 
+use crate::corner::{self, Through};
 use crate::light::Lit;
 use crate::palette::map;
+use crate::stairs::{self, Slab};
 use crate::texture::{hash, TexId};
 use nethacked_scene::trig;
 use nethacked_scene::{Axis, Cell, Pos, Scene, Terrain};
@@ -53,14 +55,30 @@ pub struct Hit {
     pub var: u8,
 }
 
+/// What a ray meets and goes on from.
+#[derive(Copy, Clone, Debug)]
+pub enum Layer {
+    Bars(Hit),
+    Slab(Slab),
+}
+
+impl Layer {
+    pub fn dist(&self) -> f32 {
+        match self {
+            Layer::Bars(h) => h.dist,
+            Layer::Slab(s) => s.near,
+        }
+    }
+}
+
 pub struct Column {
     pub opaque: Hit,
-    /// Seen-through hits (bars), far to near.
-    pub masked: Vec<Hit>,
+    /// What the ray went through, far to near.
+    pub masked: Vec<Layer>,
 }
 
 impl Column {
-    fn new(opaque: Hit, mut masked: Vec<Hit>) -> Column {
+    fn new(opaque: Hit, mut masked: Vec<Layer>) -> Column {
         masked.reverse();
         Column { opaque, masked }
     }
@@ -97,7 +115,12 @@ fn leaf(m: (i32, i32), wall: Axis, swing: f32) -> ((f32, f32), (f32, f32)) {
 }
 
 /// Where the ray meets the segment: (depth, position along it).
-fn segment_hit(p: (f32, f32), r: (f32, f32), a: (f32, f32), b: (f32, f32)) -> Option<(f32, f32)> {
+pub fn segment_hit(
+    p: (f32, f32),
+    r: (f32, f32),
+    a: (f32, f32),
+    b: (f32, f32),
+) -> Option<(f32, f32)> {
     let e = (b.0 - a.0, b.1 - a.1);
     let denom = r.0 * e.1 - r.1 * e.0;
     if denom.abs() < 1e-6 {
@@ -241,6 +264,48 @@ impl Entry<'_> {
     }
 }
 
+fn black(dist: f32) -> Hit {
+    Hit {
+        dist,
+        u: 0.0,
+        surf: Surf::Black,
+        map: map::BLACK,
+        var: 0,
+    }
+}
+
+impl Entry<'_> {
+    /// The hit on a solid or unknown square entered at depth `t`, or `None`
+    /// if the ray goes past its cut corner.
+    fn solid(
+        &self,
+        m: (i32, i32),
+        cell: Option<&Cell>,
+        from: Option<&Cell>,
+        t: f32,
+        x_face: bool,
+    ) -> Option<Hit> {
+        let p = (self.b.px, self.b.py);
+        let e = (p.0 + t * self.r.0, p.1 + t * self.r.1);
+        let cut = match corner::enter(self.scene, m, p, self.r, e) {
+            Through::Past => return None,
+            Through::Face => None,
+            Through::Cut(t, u) => Some((t, u)),
+        };
+        let t = cut.map_or(t, |c| c.0);
+        let Some((cell, terrain)) = cell.and_then(|c| Some((c, c.terrain?))) else {
+            return Some(black(t));
+        };
+        let tex = block_tex(terrain, self.scene);
+        let bright = terrain == Terrain::LavaWall;
+        let mut h = self.face(tex, m, cell, from, t, x_face && cut.is_none(), bright);
+        if let Some((_, u)) = cut {
+            h.u = u;
+        }
+        Some(h)
+    }
+}
+
 /// Casts the ray of column coordinate `cx`.
 pub fn cast(scene: &Scene, lit: &Lit, b: &Basis, doors: &[(Pos, f32)], cx: f32) -> Column {
     let r = b.ray(cx);
@@ -254,49 +319,54 @@ pub fn cast(scene: &Scene, lit: &Lit, b: &Basis, doors: &[(Pos, f32)], cx: f32) 
     };
     let mut from = scene.cell(Pos::new(d.m.0.max(0) as u16, d.m.1.max(0) as u16));
     let mut masked = Vec::new();
-    let black = |dist: f32| Hit {
-        dist,
-        u: 0.0,
-        surf: Surf::Black,
-        map: map::BLACK,
-        var: 0,
-    };
+    // On its way between two squares the eye may stand in a cut corner.
+    if let Through::Cut(..) = corner::enter(scene, d.m, (b.px, b.py), r, (b.px, b.py)) {
+        if let Some(h) = e.solid(d.m, from, from, 0.0, false) {
+            return Column::new(h, masked);
+        }
+    }
     for _ in 0..96 {
         let (t, x_face) = d.advance();
-        let (mx, my) = d.m;
-        let cell = if mx < 0 || my < 0 {
+        let m = d.m;
+        let cell = if m.0 < 0 || m.1 < 0 {
             None
         } else {
-            scene.cell(Pos::new(mx as u16, my as u16))
+            scene.cell(Pos::new(m.0 as u16, m.1 as u16))
         };
-        let Some((cell, terrain)) = cell.and_then(|c| Some((c, c.terrain?))) else {
-            return Column::new(black(t), masked);
+        let terrain = cell.and_then(|c| c.terrain);
+        let (Some(cell), Some(terrain), false) = (cell, terrain, terrain.is_none_or(blocks)) else {
+            match e.solid(m, cell, from, t, x_face) {
+                Some(h) => return Column::new(h, masked),
+                None => continue,
+            }
         };
         match terrain {
             Terrain::Door { open, wall } => {
-                if let Some(h) = e.door((mx, my), cell, from, open, wall) {
+                if let Some(h) = e.door(m, cell, from, open, wall) {
                     return Column::new(h, masked);
                 }
             }
-            Terrain::Bars => {
-                masked.push(e.face(TexId::Bars, (mx, my), cell, from, t, x_face, false))
-            }
-            _ if terrain.blocks_sight() => {
-                let tex = block_tex(terrain, e.scene);
-                let h = e.face(
-                    tex,
-                    (mx, my),
-                    cell,
-                    from,
-                    t,
-                    x_face,
-                    terrain == Terrain::LavaWall,
-                );
-                return Column::new(h, masked);
-            }
-            _ => {}
+            Terrain::Bars => masked.push(Layer::Bars(e.face(
+                TexId::Bars,
+                m,
+                cell,
+                from,
+                t,
+                x_face,
+                false,
+            ))),
+            _ => masked.extend(
+                stairs::slabs(b, r, m, cell, lit)
+                    .into_iter()
+                    .map(Layer::Slab),
+            ),
         }
         from = Some(cell);
     }
     Column::new(black(96.0), masked)
+}
+
+/// Ground whose square is a block; a closed door is a leaf, not a block.
+fn blocks(t: Terrain) -> bool {
+    t.blocks_sight() && !matches!(t, Terrain::Door { .. })
 }

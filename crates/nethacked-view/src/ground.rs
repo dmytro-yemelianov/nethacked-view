@@ -2,8 +2,9 @@
 
 use crate::palette::{map, KEY};
 use crate::render::Frame;
+use crate::stairs::{self, Hole};
 use crate::texture::{hash, TexId};
-use nethacked_scene::{Cell, Feature, Pos, Scene, Terrain, Trap};
+use nethacked_scene::{Cell, Pos, Scene, Terrain, Trap};
 
 pub struct Ground<'a> {
     pub pos: (i32, i32),
@@ -12,7 +13,9 @@ pub struct Ground<'a> {
     ceil: TexId,
     var: usize,
     glow: bool,
-    decals: [Option<(TexId, u8)>; 3],
+    decals: [Option<(TexId, u8)>; 2],
+    /// The way down and the way up.
+    holes: [Option<Hole>; 2],
 }
 
 fn floor_tex(t: Terrain, scene: &Scene) -> TexId {
@@ -62,7 +65,8 @@ impl<'a> Ground<'a> {
             ceil: TexId::Rock,
             var: 0,
             glow: false,
-            decals: [None; 3],
+            decals: [None; 2],
+            holes: [None, None],
         }
     }
 
@@ -81,14 +85,26 @@ impl<'a> Ground<'a> {
         g.ceil = ceil_tex(t, scene);
         g.var = (hash(x, y, 79) & 3) as usize;
         g.glow = t == Terrain::Lava;
-        if matches!(cell.feature, Some(Feature::Stairs { up: false, .. })) {
-            g.decals[0] = Some((TexId::DecalStairs, 255));
-        }
-        g.decals[1] = cell.trap.and_then(trap_decal);
+        g.holes = [false, true].map(|ceil| stairs::hole(cell.feature, ceil));
+        g.decals[0] = cell.trap.and_then(trap_decal);
         if cell.engraving {
-            g.decals[2] = Some((TexId::DecalEngraving, 255));
+            g.decals[1] = Some((TexId::DecalEngraving, 255));
         }
         g
+    }
+
+    /// The pixel at `(u, v)` of the square if a hole is there.
+    pub fn hole(
+        &self,
+        fr: &Frame,
+        ray: (f32, f32),
+        at: (f32, f32),
+        d: f32,
+        ceil: bool,
+    ) -> Option<u8> {
+        let hole = self.holes[ceil as usize].as_ref()?;
+        let cell = self.cell.filter(|c| c.terrain.is_some())?;
+        hole.shade(fr, ray, at, d, ceil, fr.lit.cell_map(cell, d))
     }
 
     /// The final index of the pixel at texture (tu, tv), `d` away.
