@@ -11,7 +11,7 @@ import { join } from 'node:path';
 const [chrome, url, shot, flag] = process.argv.slice(2);
 const profile = mkdtempSync(join(tmpdir(), 'view-page-'));
 const proc = spawn(chrome, [
-  '--headless=new', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-first-run', '--remote-debugging-port=0',
+  '--headless=new', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-first-run', '--autoplay-policy=no-user-gesture-required', '--remote-debugging-port=0',
   `--user-data-dir=${profile}`, '--window-size=1000,800', 'about:blank',
 ], { stdio: ['ignore', 'ignore', 'pipe'] });
 

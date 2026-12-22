@@ -1,9 +1,10 @@
 // The first-person view inside another page: a game's. The page gives scenes and asks for steps
 // and turns; the art, the size and the frames are this module's.
-import init, { ViewPage } from './pkg/nethacked_view_web.js';
+import init, { ViewPage, sound_keys } from './pkg/nethacked_view_web.js';
 import { ArtStore, hallKeys, sceneKeys } from './art.js';
 import { createPresenter } from './present.js';
 import { Frames, Sizer } from './size.js';
+import { Ears } from './sound.js';
 
 // `canvas` is centred by the page in `stage`, whose size it takes.
 // `done(size, unit)` hears each new size and one HUD unit in CSS pixels.
@@ -15,7 +16,9 @@ export async function firstPerson(canvas, stage, done) {
   const presenter = createPresenter(canvas);
   const sizer = new Sizer(page, presenter, stage, done);
   const uploaded = new Set();
-  const frames = new Frames(page, presenter, sizer);
+  const ears = new Ears(JSON.parse(sound_keys()));
+  ears.listen();
+  const frames = new Frames(page, presenter, sizer, ears);
   let shown = false, last = null, hud = true, heard = () => {};
 
   // The engine's pixel under a pointer event.
@@ -67,6 +70,9 @@ export async function firstPerson(canvas, stage, done) {
       if (i >= 0 && page.facing_key() !== key) page.set_facing(i);
       frames.touch();
     },
+    // The sound: `{ on, volume }`, either or both, the volume 0 to 1. On at 0.6 unless told; the
+    // game keeps the player's choice.
+    setSound: (choice) => ears.set(choice),
     setHud: (name) => { page.set_hud(name); frames.touch(); },
     // Whether the HUD has the engine's small map: a game may lay its own there.
     setMap: (on) => { page.set_map(on); frames.touch(); },

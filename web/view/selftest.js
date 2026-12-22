@@ -3,6 +3,7 @@ import { litShare as litOf } from './present.js';
 import { REPEAT_MS } from './keys.js';
 import { firstPerson } from './embed.js';
 import { fit } from './size.js';
+import { Ears } from './sound.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -81,6 +82,47 @@ function setLines(app, value) {
 }
 
 // Keys on other layouts, the number pad, a held key, a door, a steed.
+// The view is heard: the files come after a key, a step plays, the switch silences it.
+async function sounds(app) {
+  const { ears, walker } = app;
+  const until = async (what, why) => {
+    for (let i = 0; i < 100 && !what(); i++) await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(what(), why);
+  };
+  await walker.load('fixtures/lit_room');
+  press(window, 'h', 'KeyH');
+  await until(() => ears.loaded === 75, `${ears.loaded} of 75 sounds came`);
+  await until(() => ears.running(), 'the sound did not start');
+  await nextFrames(app, 2);
+  let before = ears.played;
+  press(window, 'l', 'KeyL');
+  await nextFrames(app, 2);
+  expect(ears.played === before + 1, `a step played ${ears.played - before} sounds`);
+  $('sound').click();
+  expect(!ears.on, 'the switch did not turn the sound off');
+  before = ears.played;
+  press(window, 'h', 'KeyH');
+  await nextFrames(app, 2);
+  expect(ears.played === before, 'a step is heard with the sound off');
+  $('sound').click();
+  $('volume').value = '0.3';
+  $('volume').dispatchEvent(new Event('input'));
+  const again = new Ears(['no_such'], 'nethacked-view.sound');
+  expect(again.on && again.volume === 0.3, 'the choice was not kept');
+  // Files that are not there are silence, not an error.
+  await again.arm();
+  again.hear([{ key: 'no_such', gain: 1, pan: 0 }]);
+  expect(again.loaded === 0 && again.played === 0, 'a missing file played');
+  for (const junk of ['{', 'null', '{"on":3,"volume":"loud"}', '{"volume":1e999}']) {
+    localStorage.setItem('nethacked-view.sound', junk);
+    const e = new Ears([], 'nethacked-view.sound');
+    expect(e.on === true && e.volume === 0.6, `junk was believed: ${junk}`);
+  }
+  again.set({ volume: 7 });
+  expect(again.volume === 1, 'the volume is over 1');
+  localStorage.removeItem('nethacked-view.sound');
+}
+
 async function controls(app) {
   const { walker } = app;
   await walker.load('fixtures/lit_room');
@@ -298,6 +340,7 @@ export async function selftest(app, page) {
   setLines(app, 'auto');
   await nextFrames(app, 2);
   await embedded();
+  await sounds(app);
   const lines = [`PRESENT ${app.presenter.backend}`];
   for (const n of ['fixtures/lit_room', 'fixtures/shop']) {
     for (const [w, h] of [[320, 200], [640, 400], [1280, 800], [1920, 1200]]) {
