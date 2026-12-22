@@ -4,11 +4,12 @@
 //! for 640 × 400 and scales with the height (one unit is `height / 200`).
 
 use crate::assets::Assets;
+use crate::compass;
 use crate::font;
 use crate::palette::map;
 use crate::render::Canvas;
 use nethacked_scene::trig;
-use nethacked_scene::{Dir8, Scene, Terrain, Vitals};
+use nethacked_scene::{Scene, Terrain, Vitals};
 
 pub(crate) struct Pen<'a, 'b> {
     pub c: &'a mut Canvas<'b>,
@@ -90,28 +91,6 @@ fn numbers(p: &mut Pen, v: &Vitals) {
     let (x, y) = (p.c.width as i32 - w - 2 * u, p.c.height as i32 - 12 * u);
     p.dim(x, y - u, w, 10 * u);
     p.text(x + 2 * u, y, &s, p.a.c16[11]);
-}
-
-fn angle_diff(a: f32, b: f32) -> f32 {
-    let t = std::f32::consts::TAU;
-    (a - b + std::f32::consts::PI).rem_euclid(t) - std::f32::consts::PI
-}
-
-fn compass(p: &mut Pen, angle: f32) {
-    let u = p.unit as i32;
-    let (w, y) = (p.c.width as i32, 2 * u);
-    p.dim(w / 2 - w / 6, y - u, w / 3, 12 * u);
-    let names = ["W", "NW", "N", "NE", "E", "SE", "S", "SW"];
-    for (d, name) in Dir8::ALL.iter().zip(names) {
-        let diff = angle_diff(d.angle(), angle);
-        if diff.abs() > 0.75 {
-            continue;
-        }
-        let x = w / 2 + (diff / 0.75 * (w as f32 / 6.0)) as i32 - p.width(name) / 2;
-        let color = if name == "N" { p.a.c16[1] } else { p.a.c16[15] };
-        p.text(x, y, name, color);
-    }
-    p.rect(w / 2 - u, y + 9 * u, 2 * u, 2 * u, p.a.c16[11]);
 }
 
 fn cell_color(a: &Assets, t: Terrain, seen: bool) -> Option<u8> {
@@ -207,7 +186,7 @@ fn arrow(p: &mut Pen, at: (i32, i32), size: f32, angle: f32) {
 }
 
 /// The compass and the map, in the picture's top corners: both layouts have
-/// them.
+/// them. Without `dial` there is no compass: a window lies there.
 pub(crate) fn corners(
     canvas: &mut Canvas,
     a: &Assets,
@@ -215,19 +194,30 @@ pub(crate) fn corners(
     angle: f32,
     pos: Option<(f32, f32)>,
     unit: usize,
+    dial: bool,
 ) {
     let mut p = Pen { c: canvas, a, unit };
-    compass(&mut p, angle);
+    if dial {
+        compass::draw(&mut p, angle);
+    }
     if let Some(pos) = pos {
         minimap(&mut p, sc, angle, pos);
     }
 }
 
 /// Draws the HUD of `scene` over the picture. `angle` and `pos` are the
-/// eye's, as the view shows it now; without `pos` there is no small map.
-pub fn draw(canvas: &mut Canvas, a: &Assets, sc: &Scene, angle: f32, pos: Option<(f32, f32)>) {
+/// eye's, as the view shows it now; without `pos` there is no small map, and
+/// without `dial` no compass.
+pub fn draw(
+    canvas: &mut Canvas,
+    a: &Assets,
+    sc: &Scene,
+    angle: f32,
+    pos: Option<(f32, f32)>,
+    dial: bool,
+) {
     let unit = (canvas.height / 200).max(1);
-    corners(canvas, a, sc, angle, pos, unit);
+    corners(canvas, a, sc, angle, pos, unit, dial);
     let mut p = Pen { c: canvas, a, unit };
     if let Some(v) = &sc.hud.vitals {
         let u = unit as i32;
@@ -241,6 +231,7 @@ pub fn draw(canvas: &mut Canvas, a: &Assets, sc: &Scene, angle: f32, pos: Option
 #[cfg(test)]
 mod tests {
     use super::*;
+    use nethacked_scene::Dir8;
 
     /// Draws the arrow for each of the eight facings: its mass lies ahead of
     /// the centre, within a quarter-turn's half of the facing, and its tip
