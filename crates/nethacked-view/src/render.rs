@@ -6,6 +6,7 @@ use crate::hands;
 use crate::light::Lit;
 use crate::palette::KEY;
 use crate::particles::Fx;
+use crate::quoin;
 use crate::raycast::{cast, Basis, Column, Hit, Layer, Surf};
 use crate::sprites;
 use crate::stairs;
@@ -159,11 +160,24 @@ fn hit_pixels(fr: &Frame, hit: &Hit, masked: bool, mut put: impl FnMut(usize, u8
     let (top, bot) = fr.wall_span(hit.dist);
     let ya = top.max(0.0) as usize;
     let yb = (bot.max(0.0) as usize).min(fr.h);
-    let Surf::Tex(id) = hit.surf else {
-        if !masked {
-            (ya..yb).for_each(|y| put(y, 0));
+    let id = match hit.surf {
+        Surf::Tex(id) => id,
+        Surf::Dressed(id) => {
+            let scale = 64.0 / (bot - top).max(0.01);
+            let table = &fr.assets.maps[hit.map];
+            let stone = quoin::Stone::of(fr.assets.tex_var(id, 0));
+            for y in ya..yb {
+                let v = ((y as f32 + 0.5 - top) * scale) as i32;
+                put(y, table[stone.at((hit.u * 64.0) as i32, v) as usize]);
+            }
+            return;
         }
-        return;
+        Surf::Black => {
+            if !masked {
+                (ya..yb).for_each(|y| put(y, 0));
+            }
+            return;
+        }
     };
     let tex = fr.assets.tex_var(id, hit.var as usize);
     let table = &fr.assets.maps[hit.map];

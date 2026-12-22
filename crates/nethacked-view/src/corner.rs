@@ -1,9 +1,11 @@
-//! Cut corners: where two solid squares touch only by a corner, and the hero
-//! may pass between them on the diagonal, both corners are cut off, so that
-//! the way through and what is behind it show.
+//! Cut corners: where the hero may step on the diagonal past the corner of a
+//! solid square, the corner is cut off, so that the way and what is behind it
+//! show. The eye stands half a square from such a corner and looks straight
+//! at its edge: whole, it hides half of the picture.
 //!
-//! C lets the hero pass there (hack.c `test_move`: `dx && dy && bad_rock` on
-//! both sides), but not in Sokoban, and never by a door.
+//! C lets the hero pass there (hack.c `test_move`), between two corners as
+//! well (`dx && dy && bad_rock` on both sides) but for Sokoban, and never by
+//! a door; a doorway with no door is plain ground.
 
 use crate::raycast::segment_hit;
 use nethacked_scene::{Pos, Scene, Terrain, Theme};
@@ -37,7 +39,6 @@ fn is_cut(scene: &Scene, m: (i32, i32), sx: i32, sy: i32) -> bool {
         && solid(at(scene, m.0, m.1))
         && open(at(scene, m.0 + sx, m.1))
         && open(at(scene, m.0, m.1 + sy))
-        && solid(at(scene, m.0 + sx, m.1 + sy))
 }
 
 /// Whether any corner of square `m` is cut.

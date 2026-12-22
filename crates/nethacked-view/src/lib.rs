@@ -29,6 +29,7 @@ pub mod palette;
 mod particles;
 mod portrait;
 mod proc_tex;
+mod quoin;
 mod raycast;
 mod render;
 mod sheet;
