@@ -116,6 +116,20 @@ const fullScreen = () => (document.fullscreenElement
   ? document.exitFullscreen()
   : document.documentElement.requestFullscreen()).catch((e) => console.warn(`no full screen: ${e}`));
 
+// The menu's switch and volume. Returns which keys are theirs while they have the focus: a
+// pointer leaves them at once, the keyboard keeps them until another key.
+function soundControls(ears) {
+  const sound = $('sound'), volume = $('volume');
+  sound.checked = ears.on;
+  volume.value = ears.volume;
+  sound.onchange = () => ears.set({ on: sound.checked });
+  volume.oninput = () => ears.set({ volume: volume.valueAsNumber });
+  for (const c of [sound, volume]) c.onpointerup = () => c.blur();
+  return (e) => ((e.target === sound || e.target === volume) && e.key === 'Tab')
+    || (e.target === sound && e.key === ' ')
+    || (e.target === volume && /^(Arrow|Page|Home|End)/.test(e.key));
+}
+
 // Starts the page. Returns what the self-test needs to drive it.
 async function interactive() {
   const art = new ArtStore();
@@ -164,19 +178,15 @@ async function interactive() {
     hudSelect.blur();
     walker.setHud(hudSelect.value);
   };
-  const [sound, volume] = [$('sound'), $('volume')];
-  sound.checked = ears.on;
-  volume.value = ears.volume;
-  sound.onchange = () => { sound.blur(); ears.set({ on: sound.checked }); };
-  volume.oninput = () => ears.set({ volume: volume.valueAsNumber });
-  volume.onchange = () => volume.blur();
+  const soundsOwn = soundControls(ears);
   $('full').onclick = () => { $('full').blur(); fullScreen(); };
   $('stage').ondblclick = fullScreen;
   $('stage').onclick = () => { $('menu').open = false; };
   $('menu').ontoggle = () => document.activeElement?.blur();
   window.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
-    if ([picker, resSelect, fxSelect, hudSelect, sound, volume].includes(e.target)) e.target.blur();
+    if (soundsOwn(e)) return;
+    if ([picker, resSelect, fxSelect, hudSelect, $('sound'), $('volume')].includes(e.target)) e.target.blur();
     if (walker.key(e, performance.now())) e.preventDefault();
     else if (e.key === 'Escape') $('menu').open = false;
   });

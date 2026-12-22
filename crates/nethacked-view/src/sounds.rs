@@ -60,6 +60,8 @@ struct Cue {
 #[derive(Default)]
 pub(crate) struct Sounds {
     waiting: Vec<Cue>,
+    /// Steps the eye has not begun: a game may send a run's squares at once.
+    owed: usize,
 }
 
 impl Sounds {
@@ -73,14 +75,10 @@ impl Sounds {
 
     /// What changed from `old` to `new` on one level: a step, the doors.
     pub fn change(&mut self, old: &Scene, new: &Scene) {
-        if steps(old, new) {
-            self.push(
-                new,
-                Cue {
-                    key: "step",
-                    at: None,
-                },
-            );
+        if !old.hero.at.touches(new.hero.at) {
+            self.owed = 0;
+        } else if steps(old, new) && !deaf(new) {
+            self.owed += 1;
         }
         let width = new.level.width as usize;
         for (i, (a, b)) in old.cells.iter().zip(&new.cells).enumerate() {
@@ -89,8 +87,8 @@ impl Sounds {
             else {
                 continue;
             };
-            // Out of sight it is memory: the hero hears no change.
-            if was != open && b.seen {
+            // Out of sight it is memory: a door found open made no sound now.
+            if was != open && a.seen && b.seen {
                 let key = if open { "door_open" } else { "door_close" };
                 let at = Some(Pos::new((i % width) as u16, (i / width) as u16));
                 self.push(new, Cue { key, at });
@@ -98,9 +96,31 @@ impl Sounds {
         }
     }
 
+    /// The eye has `ahead` steps still to begin. One that it began sounds,
+    /// and several in one frame sound as one.
+    pub fn walk(&mut self, ahead: usize) {
+        if self.owed > ahead {
+            self.owed = ahead;
+            self.wait(Cue {
+                key: "step",
+                at: None,
+            });
+        }
+    }
+
+    /// Another level: the steps owed on the last one are not walked.
+    pub fn leave(&mut self) {
+        self.owed = 0;
+    }
+
     fn push(&mut self, scene: &Scene, cue: Cue) {
-        let deaf = scene.hud.conditions.contains(&Condition::Deaf);
-        if !deaf && self.waiting.len() < MOST_WAITING {
+        if !deaf(scene) {
+            self.wait(cue);
+        }
+    }
+
+    fn wait(&mut self, cue: Cue) {
+        if self.waiting.len() < MOST_WAITING {
             self.waiting.push(cue);
         }
     }
@@ -109,6 +129,10 @@ impl Sounds {
     pub fn take(&mut self, eye: (f32, f32, f32)) -> Vec<Heard> {
         self.waiting.drain(..).map(|c| heard(&c, eye)).collect()
     }
+}
+
+fn deaf(scene: &Scene) -> bool {
+    scene.hud.conditions.contains(&Condition::Deaf)
 }
 
 /// The hero walked to a next square, feet on the ground.

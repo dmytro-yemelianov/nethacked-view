@@ -36,7 +36,8 @@ export class Ears {
   // Arms at the first key or click anywhere on the page.
   listen() {
     if (navigator.userActivation?.hasBeenActive) this.arm();
-    for (const what of ['keydown', 'pointerdown']) {
+    // A finger's `pointerdown` is no leave to play: its `pointerup` and `click` are.
+    for (const what of ['keydown', 'pointerdown', 'pointerup', 'click']) {
       window.addEventListener(what, () => this.arm(), { capture: true });
     }
   }

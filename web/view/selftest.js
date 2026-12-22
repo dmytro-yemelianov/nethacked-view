@@ -81,7 +81,6 @@ function setLines(app, value) {
   app.resSelect.onchange();
 }
 
-// Keys on other layouts, the number pad, a held key, a door, a steed.
 // The view is heard: the files come after a key, a step plays, the switch silences it.
 async function sounds(app) {
   const { ears, walker } = app;
@@ -94,6 +93,8 @@ async function sounds(app) {
   await until(() => ears.loaded === 75, `${ears.loaded} of 75 sounds came`);
   await until(() => ears.running(), 'the sound did not start');
   await nextFrames(app, 2);
+  await until(() => !walker.page.busy(), 'the step does not end');
+  await nextFrames(app, 1);
   let before = ears.played;
   press(window, 'l', 'KeyL');
   await nextFrames(app, 2);
@@ -121,8 +122,21 @@ async function sounds(app) {
   again.set({ volume: 7 });
   expect(again.volume === 1, 'the volume is over 1');
   localStorage.removeItem('nethacked-view.sound');
+  // The keyboard works the switch and the volume, and then walks again.
+  $('menu').open = true;
+  await nextFrames(app, 2);
+  const facing = walker.page.facing_key();
+  $('sound').focus();
+  expect(press($('sound'), ' ', 'Space') && document.activeElement === $('sound'), 'the switch lost its key');
+  $('volume').focus();
+  expect(press($('volume'), 'ArrowRight', 'ArrowRight') && document.activeElement === $('volume'), 'the volume lost its key');
+  expect(walker.page.facing_key() === facing, 'the volume turned the hero');
+  press($('volume'), 'e', 'KeyE');
+  expect(walker.page.facing_key() !== facing && document.activeElement !== $('volume'), 'the volume keeps the keyboard');
+  $('menu').open = false;
 }
 
+// Keys on other layouts, the number pad, a held key, a door, a steed.
 async function controls(app) {
   const { walker } = app;
   await walker.load('fixtures/lit_room');

@@ -53,6 +53,11 @@ impl Walk {
         }
     }
 
+    /// The steps the eye owes and has not begun.
+    fn ahead(&self) -> usize {
+        self.way.len().saturating_sub(2)
+    }
+
     fn eye(&self) -> (f32, f32) {
         let a = self.way[0];
         let b = self.way.get(1).copied().unwrap_or(a);
@@ -190,6 +195,11 @@ impl Motion {
             && self.walk.along.done()
             && self.creatures.is_empty()
             && self.doors.is_empty()
+    }
+
+    /// The steps the eye owes the hero and has not begun.
+    pub fn steps_ahead(&self) -> usize {
+        self.walk.ahead()
     }
 
     /// Where the eye is: x, y (in squares) and the angle.

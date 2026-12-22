@@ -61,6 +61,39 @@ fn a_step_sounds_once() {
     assert!(keys(&mut v).is_empty());
 }
 
+/// A game may send a run's squares all at once; the eye walks them one by one.
+#[test]
+fn a_run_sounds_step_by_step() {
+    let mut s = fixture("lit_room");
+    let mut v = view_of(&s);
+    for _ in 0..5 {
+        s = walked(&s, 1);
+        v.take(s.clone()).unwrap();
+    }
+    assert_eq!(keys(&mut v), ["step"]);
+    let mut heard = 1;
+    while v.busy() {
+        v.tick(8);
+        let now = keys(&mut v).len();
+        assert!(now <= 1, "steps on top of one another");
+        heard += now;
+    }
+    assert_eq!(heard, 5);
+}
+
+#[test]
+fn a_jump_cuts_the_steps_owed() {
+    let a = fixture("lit_room");
+    let mut v = view_of(&a);
+    let b = walked(&walked(&a, 1), 1);
+    v.take(walked(&a, 1)).unwrap();
+    v.take(b.clone()).unwrap();
+    assert_eq!(keys(&mut v), ["step"]);
+    v.take(walked(&b, -5)).unwrap();
+    v.tick(500);
+    assert!(keys(&mut v).is_empty());
+}
+
 #[test]
 fn no_step_without_feet_on_the_ground() {
     let a = fixture("lit_room");
@@ -103,6 +136,11 @@ fn a_door_in_sight_sounds() {
     let mut v = view_of(&shut);
     v.take(door(&shut, true, false)).unwrap();
     assert!(keys(&mut v).is_empty(), "out of sight");
+    // It opened while the hero was away: coming back shows it, no more.
+    let away = door(&shut, false, false);
+    let mut v = view_of(&away);
+    v.take(door(&away, true, true)).unwrap();
+    assert!(keys(&mut v).is_empty(), "found open");
 }
 
 #[test]
@@ -200,6 +238,7 @@ fn nobody_listening_costs_nothing() {
     for i in 0..100 {
         s = walked(&s, if i % 2 == 0 { 1 } else { -1 });
         v.take(s.clone()).unwrap();
+        v.tick(200);
     }
     assert_eq!(v.take_sounds().len(), 32);
 }

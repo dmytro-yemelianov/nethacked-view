@@ -61,8 +61,11 @@ names pfxr's authors.
 - A step to a next square on the same level sounds, unless the hero
   levitates, flies, is under water or engulfed. A jump, a new level and the
   first scene do not.
+- A step sounds when the eye begins it, so a run sent all at once is heard
+  square by square.
 - A door that opens or closes in the hero's sight sounds. One out of sight
-  does not: its square is memory.
+  does not: its square is memory. Nor does
+  one the hero finds changed on coming back.
 - A deaf hero (`Condition::Deaf`) hears nothing, as C's `Soundeffect` does.
 - Gain: 1 up to one square away, then `1 / (1 + 0.25 (d - 1))`. Pan: -0.8 to
   0.8 by the side of the facing, 0 on the hero's own square.

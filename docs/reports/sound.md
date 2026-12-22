@@ -19,8 +19,22 @@ at 4, and no golden moved.
 - `tools/sounds -- --check` finds every file as baked, on the Mac that baked
   them. No other machine has tried.
 
+## The review
+
+One fresh review of the branch. Fixed, each with a test that failed first: a
+door found open on coming back sounded; a run's steps sounded all at once; the
+first tap on a touch screen did not start the sound (`--tap` in
+`view-page-drive.mjs`, by the browser's own rules); the keyboard could not
+work the switch.
+
 ## Known gaps
 
+- A game that embeds the view cannot turn the sound off before `firstPerson`
+  returns, so a player who wants silence may still fetch the files.
+- Turning the sound off or down does not touch what already plays (a second
+  at most).
+- Files that failed to load are not asked for again until the page reloads.
+- iOS Safari has not been tried.
 - **Nobody has judged the sounds by ear yet.** The recipes were set by
   numbers: length, loudness, brightness.
 - **Deafness comes from the status conditions**, which leave out what the

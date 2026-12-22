@@ -152,9 +152,11 @@ impl View {
         let old = self.scene.take();
         let same = old.as_ref().filter(|o| o.level.key == new.level.key);
         self.motion.follow(same, &new);
-        if let Some(old) = same {
-            self.sounds.change(old, &new);
+        match same {
+            Some(old) => self.sounds.change(old, &new),
+            None => self.sounds.leave(),
         }
+        self.sounds.walk(self.motion.steps_ahead());
         self.scene = Some(new);
     }
 
@@ -218,6 +220,7 @@ impl View {
             return;
         }
         self.motion.advance(us);
+        self.sounds.walk(self.motion.steps_ahead());
         self.veil = self.veil.saturating_sub(us);
         if let Some(open) = &mut self.hall {
             open.advance(us);
