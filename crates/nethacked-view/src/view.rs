@@ -14,6 +14,7 @@ use crate::motion::Motion;
 use crate::palette;
 use crate::render::{half_fov, render, Camera, Canvas};
 use crate::sheet::{self, Words};
+use crate::sounds::{Heard, Sounds};
 use nethacked_scene::trig;
 use nethacked_scene::{check_pair, Dir8, Scene};
 
@@ -60,6 +61,7 @@ pub struct View {
     scene: Option<Scene>,
     pending: Option<Scene>,
     queue: Queue,
+    sounds: Sounds,
     facing: Dir8,
     motion: Motion,
     pub(crate) clock: u32,
@@ -97,6 +99,7 @@ impl View {
             scene: None,
             pending: None,
             queue: Queue::default(),
+            sounds: Sounds::default(),
             facing: Dir8::N,
             motion: Motion::new(Dir8::N),
             clock: 0,
@@ -138,6 +141,7 @@ impl View {
             self.apply(scene);
         }
         self.queue = queue;
+        self.hear_effects();
         Ok(())
     }
 
@@ -148,6 +152,9 @@ impl View {
         let old = self.scene.take();
         let same = old.as_ref().filter(|o| o.level.key == new.level.key);
         self.motion.follow(same, &new);
+        if let Some(old) = same {
+            self.sounds.change(old, &new);
+        }
         self.scene = Some(new);
     }
 
@@ -156,6 +163,18 @@ impl View {
         if let Some(p) = self.pending.take() {
             self.apply(p);
         }
+    }
+
+    /// Hears the effects whose turn has come.
+    fn hear_effects(&mut self) {
+        if let Some(s) = self.pending.as_ref().or(self.scene.as_ref()) {
+            self.sounds.effects(&mut self.queue, s);
+        }
+    }
+
+    /// The sounds that began since the last call, for a host to play.
+    pub fn take_sounds(&mut self) -> Vec<Heard> {
+        self.sounds.take(self.motion.eye())
     }
 
     /// Cuts the effects that still play; the scene shows at once.
@@ -209,6 +228,7 @@ impl View {
         self.clock = self.clock.wrapping_add(ms);
         if self.queue.playing() {
             self.queue.elapsed = self.queue.elapsed.saturating_add(ms);
+            self.hear_effects();
             if !self.queue.playing() {
                 self.finish_effects();
             }
@@ -353,6 +373,7 @@ impl View {
         self.scene = None;
         self.pending = None;
         self.queue = Queue::default();
+        self.sounds = Sounds::default();
         self.facing = Dir8::N;
         self.motion = Motion::new(Dir8::N);
         self.clock = 0;

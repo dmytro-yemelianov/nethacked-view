@@ -57,6 +57,8 @@ pub struct Queue {
     items: Vec<(u32, u32, Effect)>,
     pub elapsed: u32,
     pub total: u32,
+    /// How many of the items [`Queue::due`] gave.
+    given: usize,
 }
 
 impl Queue {
@@ -90,7 +92,16 @@ impl Queue {
             items,
             elapsed: 0,
             total: scale(natural),
+            given: 0,
         }
+    }
+
+    /// The effects whose turn has come since the last call, each once.
+    pub fn due(&mut self) -> impl Iterator<Item = &Effect> {
+        let from = self.given;
+        // The starts never go down.
+        self.given = self.items.partition_point(|(s, _, _)| *s <= self.elapsed);
+        self.items[from..self.given].iter().map(|(_, _, e)| e)
     }
 
     pub fn playing(&self) -> bool {
