@@ -1,13 +1,13 @@
 //! `render`: a pure function from a scene, a camera and a time to indexed pixels.
 
 use crate::assets::Assets;
-use crate::corner;
-use crate::ground::Ground;
+use crate::flat;
 use crate::hands;
 use crate::light::Lit;
 use crate::palette::KEY;
 use crate::raycast::{cast, Basis, Column, Hit, Layer, Surf};
 use crate::sprites;
+use crate::stairs;
 use crate::states;
 use crate::underfoot;
 use nethacked_scene::trig;
@@ -155,20 +155,14 @@ impl<'a> Frame<'a> {
     }
 }
 
-fn put(canvas: &mut Canvas, x: usize, y: usize, v: u8) {
-    canvas.pixels[y * canvas.width + x] = v;
-}
-
-/// Draws a wall hit's column between rows `y0` and `y1` (unclamped).
-pub fn draw_hit(fr: &Frame, canvas: &mut Canvas, x: usize, hit: &Hit, masked: bool) {
+/// A wall hit's column between rows `y0` and `y1` (unclamped), pixel by pixel.
+fn hit_pixels(fr: &Frame, hit: &Hit, masked: bool, mut put: impl FnMut(usize, u8)) {
     let (top, bot) = fr.wall_span(hit.dist);
     let ya = top.max(0.0) as usize;
     let yb = (bot.max(0.0) as usize).min(fr.h);
     let Surf::Tex(id) = hit.surf else {
         if !masked {
-            for y in ya..yb {
-                put(canvas, x, y, 0);
-            }
+            (ya..yb).for_each(|y| put(y, 0));
         }
         return;
     };
@@ -181,36 +175,76 @@ pub fn draw_hit(fr: &Frame, canvas: &mut Canvas, x: usize, hit: &Hit, masked: bo
         let tv = ((y as f32 + 0.5 - top) * scale) as i32;
         let p = tex.at_t(tu, tv, phase);
         if p != KEY {
-            put(canvas, x, y, table[p as usize]);
+            put(y, table[p as usize]);
         }
     }
 }
 
-fn draw_flat(
-    fr: &Frame,
-    canvas: &mut Canvas,
-    x: usize,
-    ray: (f32, f32),
-    ys: std::ops::Range<usize>,
-    ceil: bool,
-) {
-    let mut g = Ground::empty();
-    for y in ys {
-        let d = if ceil { fr.ceil_d[y] } else { fr.floor_d[y] };
-        let (wx, wy) = (fr.basis.px + d * ray.0, fr.basis.py + d * ray.1);
-        let (ix, iy) = corner::ground_at(fr.scene, wx, wy);
-        if g.pos != (ix, iy) {
-            g = Ground::load(fr.scene, ix, iy);
+/// Draws what a ray goes on from: bars.
+pub fn draw_hit(fr: &Frame, col: &mut [u8], hit: &Hit) {
+    hit_pixels(fr, hit, true, |y, v| col[y] = v);
+}
+
+/// The world's picture while it is drawn, a column after a column: walls,
+/// floors, steps and billboards are all drawn by columns, and each column is
+/// then one run of memory.
+pub struct Tall {
+    h: usize,
+    px: Vec<u8>,
+}
+
+impl Tall {
+    fn new(w: usize, h: usize) -> Tall {
+        Tall {
+            h,
+            px: vec![0; w * h],
         }
-        let (tu, tv) = (
-            ((wx - ix as f32) * 64.0) as i32,
-            ((wy - iy as f32) * 64.0) as i32,
-        );
-        let v = g
-            .hole(fr, ray, (wx - ix as f32, wy - iy as f32), d, ceil)
-            .unwrap_or_else(|| g.shade(fr, tu, tv, d, ceil, (x, y)));
-        put(canvas, x, y, v);
     }
+
+    pub fn col(&mut self, x: usize) -> &mut [u8] {
+        &mut self.px[x * self.h..][..self.h]
+    }
+
+    /// Lays the columns into the picture's rows, some at a time: few enough
+    /// to stay in the processor's nearest cache.
+    fn lay(&self, canvas: &mut Canvas) {
+        const STRIP: usize = 64;
+        let (w, h) = (canvas.width, self.h);
+        for (i, strip) in self.px.chunks(STRIP * h).enumerate() {
+            let n = strip.len() / h;
+            for y in 0..h {
+                let row = &mut canvas.pixels[y * w + i * STRIP..][..n];
+                for (out, col) in row.iter_mut().zip(strip.chunks_exact(h)) {
+                    *out = col[y];
+                }
+            }
+        }
+    }
+}
+
+/// Walls, floors and ceilings. Returns each column's depth, and what its ray
+/// went through.
+fn draw_room(fr: &Frame, tall: &mut Tall) -> (Vec<f32>, Vec<Vec<Layer>>) {
+    let (w, h) = (fr.w, fr.h);
+    let (floor, ceiling) = (flat::Rows::new(fr, false), flat::Rows::new(fr, true));
+    let shapes = stairs::Shapes::new();
+    let (mut zbuf, mut masked) = (Vec::with_capacity(w), Vec::with_capacity(w));
+    for x in 0..w {
+        let col = tall.col(x);
+        let cx = 2.0 * (x as f32 + 0.5) / w as f32 - 1.0;
+        let ray = fr.basis.ray(cx);
+        let Column { opaque, masked: m } =
+            cast(fr.scene, &fr.lit, &fr.basis, &fr.cam.doors, &shapes, cx);
+        let (top, bot) = fr.wall_span(opaque.dist);
+        let ya = (top.max(0.0) as usize).min(h);
+        let yb = (bot.max(0.0) as usize).min(h).max(ya);
+        flat::draw(fr, &ceiling, col, x, ray, 0..ya, true);
+        hit_pixels(fr, &opaque, false, |y, v| col[y] = v);
+        flat::draw(fr, &floor, col, x, ray, yb..h, false);
+        zbuf.push(opaque.dist);
+        masked.push(m);
+    }
+    (zbuf, masked)
 }
 
 /// Renders `scene` as seen from `cam` into `canvas`. `time_ms` drives the
@@ -227,22 +261,10 @@ pub fn render(scene: &Scene, cam: &Camera, assets: &Assets, time_ms: u32, canvas
         return;
     }
     let fr = Frame::new(scene, cam, assets, time_ms, w, h);
-    let mut zbuf = vec![f32::MAX; w];
-    let mut masked: Vec<Vec<Layer>> = Vec::with_capacity(w);
-    for (x, zx) in zbuf.iter_mut().enumerate() {
-        let cx = 2.0 * (x as f32 + 0.5) / w as f32 - 1.0;
-        let ray = fr.basis.ray(cx);
-        let Column { opaque, masked: m } = cast(scene, &fr.lit, &fr.basis, &cam.doors, cx);
-        let (top, bot) = fr.wall_span(opaque.dist);
-        let ya = (top.max(0.0) as usize).min(h);
-        let yb = (bot.max(0.0) as usize).min(h).max(ya);
-        draw_flat(&fr, canvas, x, ray, 0..ya, true);
-        draw_hit(&fr, canvas, x, &opaque, false);
-        draw_flat(&fr, canvas, x, ray, yb..h, false);
-        *zx = opaque.dist;
-        masked.push(m);
-    }
-    sprites::draw_all(&fr, canvas, &zbuf, masked);
+    let mut tall = Tall::new(w, h);
+    let (zbuf, masked) = draw_room(&fr, &mut tall);
+    sprites::draw_all(&fr, &mut tall, &zbuf, masked);
+    tall.lay(canvas);
     underfoot::draw(&fr, canvas);
     hands::draw(canvas, assets, scene.hero.hands.as_ref(), cam.unit);
     states::finish(&fr, canvas);

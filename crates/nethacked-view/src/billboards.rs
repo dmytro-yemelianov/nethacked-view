@@ -68,21 +68,57 @@ impl<'a> Sprite<'a> {
         }
     }
 
-    /// The raw index at (u, v), or the key colour.
-    pub fn sample(&self, u: f32, v: f32, time: u32) -> u8 {
+    /// The sprite's own pixels, ready to be read many times.
+    pub fn texels(&self) -> Texels<'a> {
         match self.src {
-            Src::Art(t) => t.at((u * 64.0) as i32, (v * 64.0) as i32),
-            Src::Glyph(ch, c) => match font::sample(ch, u, v) {
-                1 => c,
-                2 => 0,
-                _ => KEY,
-            },
-            Src::Disc(c) => {
+            Src::Art(t) => Texels::Art(t),
+            Src::Disc(c) => Texels::Disc(c),
+            Src::Glyph(ch, c) if !font::has_glyph(ch) => Texels::Diamond(c),
+            Src::Glyph(ch, c) => Texels::Glyph(std::array::from_fn(|i| {
+                let at = |k: usize| (k as f32 + 0.5) / 8.0;
+                ink(font::sample(ch, at(i % 8), at(i / 8)), c)
+            })),
+        }
+    }
+}
+
+/// The index of what a symbol shows: itself, its outline, or nothing.
+fn ink(what: u8, color: u8) -> u8 {
+    match what {
+        1 => color,
+        2 => 0,
+        _ => KEY,
+    }
+}
+
+pub enum Texels<'a> {
+    Art(&'a Texture),
+    Glyph([u8; 64]),
+    /// A symbol with no glyph.
+    Diamond(u8),
+    Disc(u8),
+}
+
+impl Texels<'_> {
+    /// The raw index at (u, v), or the key colour.
+    pub fn at(&self, u: f32, v: f32) -> u8 {
+        match self {
+            Texels::Art(t) => t.at((u * 64.0) as i32, (v * 64.0) as i32),
+            Texels::Glyph(g) => {
+                // A sprite's last column may round to its very edge.
+                let (x, y) = ((u * 8.0) as usize, (v * 8.0) as usize);
+                if x < 8 && y < 8 {
+                    g[y * 8 + x]
+                } else {
+                    KEY
+                }
+            }
+            Texels::Diamond(c) => ink(font::diamond(u, v), *c),
+            Texels::Disc(c) => {
                 let r = ((u - 0.5) * (u - 0.5) + (v - 0.5) * (v - 0.5)).sqrt() * 2.0;
-                let _ = time;
                 let halo = ((u * 64.0) as i32 + (v * 64.0) as i32) & 1 == 0;
                 if r < 0.45 || (r < 1.0 && halo) {
-                    c
+                    *c
                 } else {
                     KEY
                 }
@@ -297,6 +333,9 @@ pub fn gather<'a>(fr: &Frame<'a>) -> Vec<Sprite<'a>> {
     for y in 0..s.level.height {
         for x in 0..s.level.width {
             let p = Pos::new(x, y);
+            if !fr.basis.may_show(x as f32 + 0.5, y as f32 + 0.5) {
+                continue;
+            }
             let Some(c) = s.cell(p) else { continue };
             let open = c.terrain.is_some_and(|t| !t.blocks_sight());
             if open || c.objects.is_some() || c.trap.is_some() {

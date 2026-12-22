@@ -177,6 +177,19 @@ impl ViewPage {
         self.view.tick(ms);
     }
 
+    /// Time goes on by whole microseconds: a fast screen's frame is no whole
+    /// number of milliseconds.
+    pub fn tick_us(&mut self, us: u32) {
+        self.view.tick_us(us);
+    }
+
+    /// Where the eye is now: x, y (in squares) and the angle, east 0,
+    /// clockwise.
+    pub fn eye(&self) -> Vec<f32> {
+        let (x, y, angle) = self.view.eye();
+        vec![x, y, angle]
+    }
+
     pub fn busy(&self) -> bool {
         self.view.busy()
     }

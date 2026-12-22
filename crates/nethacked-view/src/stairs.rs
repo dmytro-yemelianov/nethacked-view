@@ -5,8 +5,8 @@
 //! so all run north: up stairs climb to the north, down stairs descend to it.
 
 use crate::palette::{map, shade, KEY, RAMP_GRAY, RAMP_TAN, RAMP_YELLOW};
-use crate::raycast::Basis;
-use crate::render::{Canvas, Frame};
+use crate::raycast::{Basis, Layer};
+use crate::render::Frame;
 use crate::texture::{hash, TexId};
 use nethacked_scene::{Cell, Feature};
 
@@ -132,40 +132,73 @@ fn cross(p: (f32, f32), r: (f32, f32), q: Rect) -> Option<(f32, f32, bool)> {
     (a < b).then_some((a, b, x0 > y0))
 }
 
-/// The slabs of square `m`'s feature on the ray `r`, near to far.
+/// The boxes of each kind of flight, made once a frame.
+pub struct Shapes {
+    up: Vec<Shape>,
+    down: Vec<Shape>,
+    ladder: Vec<Shape>,
+}
+
+impl Shapes {
+    pub fn new() -> Shapes {
+        let of = |ladder, up| {
+            shapes(if ladder {
+                Feature::Ladder { up, branch: false }
+            } else {
+                Feature::Stairs { up, branch: false }
+            })
+        };
+        Shapes {
+            up: of(false, true),
+            down: of(false, false),
+            ladder: of(true, false),
+        }
+    }
+
+    fn of(&self, f: Feature) -> &[Shape] {
+        match f {
+            Feature::Stairs { up: true, .. } => &self.up,
+            Feature::Stairs { .. } => &self.down,
+            Feature::Ladder { up: false, .. } => &self.ladder,
+            _ => &[],
+        }
+    }
+}
+
+/// Adds the slabs of square `m`'s feature on the ray `r`, near to far.
 pub fn slabs(
+    shapes: &Shapes,
     b: &Basis,
     r: (f32, f32),
     m: (i32, i32),
     cell: &Cell,
     lit: &crate::light::Lit,
-) -> Vec<Slab> {
-    let Some(f) = cell.feature else {
-        return Vec::new();
-    };
+    out: &mut Vec<Layer>,
+) {
+    let Some(f) = cell.feature else { return };
     let p = (b.px - m.0 as f32, b.py - m.1 as f32);
-    let mut out: Vec<Slab> = shapes(f)
-        .into_iter()
-        .filter_map(|s| {
-            let (near, far, side) = cross(p, r, s.r)?;
-            (near > 0.02).then(|| Slab {
-                near,
-                far,
-                z: s.z,
-                u: if side {
-                    p.1 + near * r.1
-                } else {
-                    p.0 + near * r.0
-                },
-                side,
-                map: lit.cell_map(cell, near),
-                wood: s.wood,
-                branch: is_branch(f),
-            })
-        })
-        .collect();
-    out.sort_by(|a, b| a.near.total_cmp(&b.near));
-    out
+    let from = out.len();
+    for s in shapes.of(f) {
+        let Some((near, far, side)) = cross(p, r, s.r).filter(|c| c.0 > 0.02) else {
+            continue;
+        };
+        let at = if side {
+            p.1 + near * r.1
+        } else {
+            p.0 + near * r.0
+        };
+        out.push(Layer::Slab(Slab {
+            near,
+            far,
+            z: s.z,
+            u: at,
+            side,
+            map: lit.cell_map(cell, near),
+            wood: s.wood,
+            branch: is_branch(f),
+        }));
+    }
+    out[from..].sort_by(|a, b| a.dist().total_cmp(&b.dist()));
 }
 
 fn is_branch(f: Feature) -> bool {
@@ -192,7 +225,7 @@ fn rows(fr: &Frame, a: f32, b: f32) -> std::ops::Range<usize> {
 }
 
 /// Draws one slab's column: its near face, and its top or its underside.
-pub fn draw(fr: &Frame, canvas: &mut Canvas, x: usize, s: &Slab) {
+pub fn draw(fr: &Frame, col: &mut [u8], x: usize, s: &Slab) {
     let y_of = |z: f32, t: f32| fr.horizon + (fr.cam.eye - z) * fr.proj / t.max(0.01);
     let wood = fr.assets.tex(TexId::Door);
     let face = &fr.assets.maps[step(s.map, if s.side { -5 } else { -1 })];
@@ -204,7 +237,7 @@ pub fn draw(fr: &Frame, canvas: &mut Canvas, x: usize, s: &Slab) {
         let z = s.z.1 - (y as f32 + 0.5 - top) / (bot - top).max(0.01) * (s.z.1 - s.z.0);
         let nosing = !s.wood && s.z.1 - z < 0.03;
         let tv = ((1.0 - z) * 64.0) as i32;
-        canvas.pixels[y * fr.w + x] = if s.wood {
+        col[y] = if s.wood {
             face[wood.at(tu, tv) as usize]
         } else if nosing && s.branch {
             edge[shade(RAMP_YELLOW, 0.8) as usize]
@@ -234,7 +267,7 @@ pub fn draw(fr: &Frame, canvas: &mut Canvas, x: usize, s: &Slab) {
         } else {
             stone(u, v, 0.75)
         };
-        canvas.pixels[y * fr.w + x] = table[v as usize];
+        col[y] = table[v as usize];
     }
 }
 

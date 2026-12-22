@@ -4,7 +4,7 @@ use crate::billboards::{gather, Sprite, Tint};
 use crate::manifest::Anchor;
 use crate::palette::{map, KEY};
 use crate::raycast::Layer;
-use crate::render::{draw_hit, Canvas, Frame};
+use crate::render::{draw_hit, Frame, Tall};
 use crate::stairs;
 
 struct Placed<'a> {
@@ -41,7 +41,7 @@ fn fog_map(fr: &Frame, t: Tint, ty: f32) -> Option<usize> {
     Some(map::LIGHT + level as usize)
 }
 
-fn draw_one(fr: &Frame, canvas: &mut Canvas, zbuf: &[f32], masked: &mut Masked, p: &Placed) {
+fn draw_one(fr: &Frame, tall: &mut Tall, zbuf: &[f32], masked: &mut Masked, p: &Placed) {
     let s = &p.s;
     let k = fr.proj / p.ty;
     let (wpx, hpx) = (s.w * k, s.h * k);
@@ -70,23 +70,26 @@ fn draw_one(fr: &Frame, canvas: &mut Canvas, zbuf: &[f32], masked: &mut Masked, 
     let fog = fog_map(fr, s.tint, p.ty).map(|m| &fr.assets.maps[m]);
     let xa = x0.max(0.0) as usize;
     let xb = ((x0 + wpx).max(0.0) as usize).min(fr.w);
+    let ya = y0.max(ceil_clip).max(0.0) as usize;
+    let yb = (bottom.max(0.0) as usize).min(fr.h);
+    let beat = (fr.time / 160) as usize;
+    let texels = s.texels();
     for (x, &zx) in zbuf.iter().enumerate().take(xb).skip(xa) {
         if !s.nodepth && p.ty >= zx + s.slack {
             continue;
         }
-        masked.flush(fr, canvas, x, if s.nodepth { 0.0 } else { p.ty });
+        masked.flush(fr, tall, x, if s.nodepth { 0.0 } else { p.ty });
         let su = (x as f32 + 0.5 - x0) / wpx;
-        let ya = y0.max(ceil_clip).max(0.0) as usize;
-        let yb = (bottom.max(0.0) as usize).min(fr.h);
-        for y in ya..yb {
+        let col = tall.col(x);
+        for (y, out) in col.iter_mut().enumerate().take(yb).skip(ya) {
             let sv = (y as f32 + 0.5 - y0) / hpx;
             let (u, v) = if s.lying { (sv, 1.0 - su) } else { (su, sv) };
-            let px = s.sample(u, v, fr.time);
-            if px == KEY || (s.dither && (x + y + (fr.time / 160) as usize) & 1 == 0) {
+            let px = texels.at(u, v);
+            if px == KEY || (s.dither && (x + y + beat) & 1 == 0) {
                 continue;
             }
             let px = table.map_or(px, |t| t[px as usize]);
-            canvas.pixels[y * fr.w + x] = fog.map_or(px, |t| t[px as usize]);
+            *out = fog.map_or(px, |t| t[px as usize]);
         }
     }
 }
@@ -98,14 +101,14 @@ struct Masked {
 
 impl Masked {
     /// Draws the column's bars and steps that lie farther than `ty`.
-    fn flush(&mut self, fr: &Frame, canvas: &mut Canvas, x: usize, ty: f32) {
+    fn flush(&mut self, fr: &Frame, tall: &mut Tall, x: usize, ty: f32) {
         while let Some(h) = self.hits[x].get(self.cursor[x]) {
             if h.dist() <= ty {
                 break;
             }
             match h {
-                Layer::Bars(h) => draw_hit(fr, canvas, x, h, true),
-                Layer::Slab(s) => stairs::draw(fr, canvas, x, s),
+                Layer::Bars(h) => draw_hit(fr, tall.col(x), h),
+                Layer::Slab(s) => stairs::draw(fr, tall.col(x), x, s),
             }
             self.cursor[x] += 1;
         }
@@ -113,7 +116,7 @@ impl Masked {
 }
 
 /// Draws every billboard, and the bars and steps among them.
-pub fn draw_all(fr: &Frame, canvas: &mut Canvas, zbuf: &[f32], hits: Vec<Vec<Layer>>) {
+pub fn draw_all(fr: &Frame, tall: &mut Tall, zbuf: &[f32], hits: Vec<Vec<Layer>>) {
     let mut masked = Masked {
         cursor: vec![0; hits.len()],
         hits,
@@ -130,10 +133,9 @@ pub fn draw_all(fr: &Frame, canvas: &mut Canvas, zbuf: &[f32], hits: Vec<Vec<Lay
             .then(a.s.y.total_cmp(&b.s.y))
     });
     for p in &placed {
-        draw_one(fr, canvas, zbuf, &mut masked, p);
+        draw_one(fr, tall, zbuf, &mut masked, p);
     }
     for x in 0..fr.w {
-        masked.flush(fr, canvas, x, 0.0);
+        masked.flush(fr, tall, x, 0.0);
     }
-    let _ = map::BLACK;
 }

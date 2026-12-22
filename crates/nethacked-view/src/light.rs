@@ -50,6 +50,13 @@ impl<'a> Lit<'a> {
         base + level as usize
     }
 
+    /// The maps of known ground `dist` away: in sight and lit, in sight and
+    /// dark, remembered.
+    pub fn maps_at(&self, dist: f32) -> [usize; 3] {
+        [(true, true), (true, false), (false, false)]
+            .map(|(seen, lit)| self.map_for(seen, lit, dist))
+    }
+
     /// The map for what stands on a square (its floor, ceiling, things).
     /// Unknown ground is black, except for things detected on it.
     pub fn cell_map(&self, c: &Cell, dist: f32) -> usize {

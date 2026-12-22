@@ -19,7 +19,7 @@ fn next(s: &Scene) -> Scene {
 }
 
 #[test]
-fn the_hero_glides_to_a_neighbour_in_120_ms() {
+fn the_hero_glides_to_a_neighbour_in_180_ms() {
     let a = fixture("lit_room");
     let mut b = next(&a);
     b.hero.at = Pos::new(a.hero.at.x + 1, a.hero.at.y);
@@ -27,13 +27,15 @@ fn the_hero_glides_to_a_neighbour_in_120_ms() {
     let x0 = v.eye().0;
     v.take(b).unwrap();
     assert!(v.busy());
-    v.tick(60);
+    v.tick(90);
     assert!(
         (v.eye().0 - (x0 + 0.5)).abs() < 1e-4,
         "middle: {}",
         v.eye().0
     );
-    v.tick(60);
+    v.tick(89);
+    assert!(v.busy());
+    v.tick(1);
     assert!((v.eye().0 - (x0 + 1.0)).abs() < 1e-4);
     assert!(!v.busy());
 }
@@ -56,15 +58,17 @@ fn a_jump_and_a_new_level_cut() {
 }
 
 #[test]
-fn a_turn_glides_in_100_ms_and_costs_no_direction() {
+fn a_turn_glides_in_180_ms_and_costs_no_direction() {
     let mut v = view_of(fixture("lit_room"));
     let a0 = v.eye().2;
     v.turn(2);
     assert_eq!(v.facing(), Dir8::E);
     assert!(v.busy());
-    v.tick(50);
+    v.tick(90);
     assert!((v.eye().2 - (a0 + std::f32::consts::FRAC_PI_4)).abs() < 1e-4);
-    v.tick(50);
+    v.tick(89);
+    assert!(v.busy());
+    v.tick(1);
     assert!((v.eye().2 - Dir8::E.angle()).abs() < 1e-4);
     assert!(!v.busy());
     v.turn(-4);
@@ -108,7 +112,9 @@ fn creatures_glide_only_by_track() {
     let mut v = view_of(a.clone());
     v.take(b).unwrap();
     assert!(v.busy(), "the kitten has a track");
-    v.tick(120);
+    v.tick(179);
+    assert!(v.busy());
+    v.tick(1);
     assert!(!v.busy());
     // The gnome has none: it moves with no glide.
     let mut c = next(&a);
@@ -332,6 +338,45 @@ fn a_held_key_keeps_the_eye_on_the_hero_s_way() {
     }
 }
 
+/// A held key gives a step or a turn every 120 ms: the picture goes on at an
+/// even pace, with no stop at each square, whatever the screen's rate.
+#[test]
+fn a_held_key_is_one_motion() {
+    let a = fixture("lit_room");
+    for us in [16_667u32, 8_333, 6_944] {
+        for turning in [false, true] {
+            let mut v = view_of(a.clone());
+            let mut cur = a.clone();
+            let (mut ways, mut gone) = (Vec::new(), 0u32);
+            let where_now = |v: &View| if turning { v.eye().2 } else { v.eye().0 };
+            for step in 0..6u32 {
+                if turning {
+                    v.turn(1);
+                } else {
+                    cur = next(&cur);
+                    // To and fro would brake: one way only.
+                    cur.hero.at.x += 1;
+                    v.take(cur.clone()).unwrap();
+                }
+                while gone < (step + 1) * 120_000 {
+                    let from = where_now(&v);
+                    v.tick_us(us);
+                    gone += us;
+                    if step > 0 {
+                        ways.push(where_now(&v) - from);
+                    }
+                }
+            }
+            let most = ways.iter().copied().fold(f32::MIN, f32::max);
+            let least = ways.iter().copied().fold(f32::MAX, f32::min);
+            assert!(
+                least > 0.6 * most,
+                "{us} us, turning {turning}: {least} to {most}"
+            );
+        }
+    }
+}
+
 #[test]
 fn a_scene_where_the_hero_stays_keeps_the_glides_running() {
     let a = fixture("mines");
@@ -362,7 +407,7 @@ fn a_scene_where_the_hero_stays_keeps_the_glides_running() {
     v.take(d.clone()).unwrap();
     assert!(v.busy(), "the glides go on");
     assert_eq!(v.eye().0, mid, "no jump");
-    v.tick(120);
+    v.tick(150);
     assert!(!v.busy());
     assert_eq!(v.eye().0, d.hero.at.x as f32 + 0.5);
 }

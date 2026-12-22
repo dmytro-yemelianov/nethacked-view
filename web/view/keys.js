@@ -40,6 +40,6 @@ export function modalAction(e) {
   return letter ? { letter } : {};
 }
 
-// A held key repeats some thirty times a second, a step takes the eye 120 ms: the walker takes
-// a repeat only when the last action has had its time.
-export const REPEAT_MS = 120;
+// A held key repeats every 30 to 90 ms, as the system is set, and a step takes the eye 180 ms:
+// the walker takes a repeat no sooner than this, and the next step takes over from the last.
+export const REPEAT_MS = 80;
