@@ -4,11 +4,11 @@
 
 // The shapes the HUD is drawn for. A narrower window (a phone held upright) gets black above
 // and below, a wider one at the sides.
-const NARROWEST = 8 / 5, WIDEST = 12 / 5;
+const NARROWEST = 8 / 5, WIDEST = 12 / 5, UPRIGHT = 2 / 3;
 
 // `devW` x `devH`: the window in device pixels; `lines`: the least height wanted.
-export function fit(devW, devH, lines) {
-  const h = Math.max(1, Math.min(devH, Math.floor(devW / NARROWEST)));
+export function fit(devW, devH, lines, narrowest = NARROWEST) {
+  const h = Math.max(1, Math.min(devH, Math.floor(devW / narrowest)));
   const w = Math.max(1, Math.min(devW, Math.floor(h * WIDEST)));
   const scale = Math.max(1, Math.floor(h / lines));
   return { w: Math.max(1, Math.floor(w / scale)), h: Math.max(1, Math.floor(h / scale)), scale };
@@ -22,10 +22,18 @@ const AUTO = [800, 600, 400], SAMPLE = 40, SLOW = 0.7, ROOM = 0.6, TRIES = 3;
 export class Sizer {
   // `done(size, unit)` hears each size and one HUD unit in CSS pixels.
   constructor(page, presenter, stage, done = () => {}) {
-    Object.assign(this, { page, presenter, stage, done, lines: 'auto', level: 0, costs: [], gaps: [], last: null, ups: 0 });
+    Object.assign(this, { page, presenter, stage, done, lines: 'auto', level: 0, costs: [], gaps: [], last: null, ups: 0, narrowest: NARROWEST });
     new ResizeObserver(() => this.apply()).observe(stage);
     // A move to a screen of another density changes no CSS size.
     window.addEventListener('resize', () => this.apply());
+  }
+
+  // The hall of heroes has a shape for an upright phone; the game's HUD has none.
+  upright(on) {
+    const narrowest = on ? UPRIGHT : NARROWEST;
+    if (narrowest === this.narrowest) return;
+    this.narrowest = narrowest;
+    this.apply();
   }
 
   // A number of lines, or 'auto', which starts anew.
@@ -33,7 +41,7 @@ export class Sizer {
 
   sizeAt(lines) {
     const dpr = window.devicePixelRatio || 1, box = this.stage.getBoundingClientRect();
-    return box.width && box.height ? fit(Math.floor(box.width * dpr), Math.floor(box.height * dpr), lines) : null;
+    return box.width && box.height ? fit(Math.floor(box.width * dpr), Math.floor(box.height * dpr), lines, this.narrowest) : null;
   }
 
   apply() {
