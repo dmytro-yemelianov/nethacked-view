@@ -213,6 +213,13 @@ impl View {
         self.frozen = None;
     }
 
+    /// Whether the HUD has the small map. A page that draws its own map there
+    /// turns it off.
+    pub fn set_map(&mut self, on: bool) {
+        self.map = on;
+        self.frozen = None;
+    }
+
     pub fn hud(&self) -> Layout {
         self.layout
     }
@@ -239,7 +246,7 @@ impl View {
             pixels: &mut canvas.pixels[..w * vh],
         };
         render(sc, &cam, &self.assets, self.clock, &mut top);
-        let eye = (cam.x, cam.y);
+        let eye = self.map.then_some((cam.x, cam.y));
         hud::corners(&mut top, &self.assets, sc, cam.angle, eye, unit.max(1));
         draw(canvas, &self.assets, sc, vh as i32, unit.max(1), self.clock);
         true

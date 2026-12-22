@@ -213,17 +213,19 @@ pub(crate) fn corners(
     a: &Assets,
     sc: &Scene,
     angle: f32,
-    pos: (f32, f32),
+    pos: Option<(f32, f32)>,
     unit: usize,
 ) {
     let mut p = Pen { c: canvas, a, unit };
     compass(&mut p, angle);
-    minimap(&mut p, sc, angle, pos);
+    if let Some(pos) = pos {
+        minimap(&mut p, sc, angle, pos);
+    }
 }
 
 /// Draws the HUD of `scene` over the picture. `angle` and `pos` are the
-/// eye's, as the view shows it now.
-pub fn draw(canvas: &mut Canvas, a: &Assets, sc: &Scene, angle: f32, pos: (f32, f32)) {
+/// eye's, as the view shows it now; without `pos` there is no small map.
+pub fn draw(canvas: &mut Canvas, a: &Assets, sc: &Scene, angle: f32, pos: Option<(f32, f32)>) {
     let unit = (canvas.height / 200).max(1);
     corners(canvas, a, sc, angle, pos, unit);
     let mut p = Pen { c: canvas, a, unit };

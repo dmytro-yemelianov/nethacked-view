@@ -347,6 +347,9 @@ The engine draws:
 - a small map in a corner, drawn from the scene's known squares, with the
   hero as an arrow.
 
+A page that draws its own map there turns the engine's off
+(`View::set_map`).
+
 The page draws `messages` and `status` over the canvas.
 
 There are two layouts (`View::set_hud`). `Bar`, the default,

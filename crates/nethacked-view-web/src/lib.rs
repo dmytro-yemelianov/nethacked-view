@@ -132,6 +132,11 @@ impl ViewPage {
         Ok(())
     }
 
+    /// Whether the HUD has the small map.
+    pub fn set_map(&mut self, on: bool) {
+        self.view.set_map(on);
+    }
+
     /// Opens the inventory modal, or closes it.
     pub fn inventory_toggle(&mut self) {
         self.view.inventory_toggle();

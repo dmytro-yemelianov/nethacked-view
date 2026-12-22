@@ -55,6 +55,18 @@ async function embedded() {
   expect(view.facing() === 'k' && view.step('forward') === 'k' && view.step('left') === 'h', 'steps are off');
   view.turn(2);
   expect(view.step('forward') === 'l', 'a step does not follow the turn');
+  view.face('b');
+  expect(view.facing() === 'b' && view.step('back') === 'u', 'the view does not face as told');
+  view.face('l');
+  const frame = async () => { await new Promise((r) => setTimeout(r, 120)); return view.pixels(); };
+  const differ = (a, b) => a.some((v, i) => v !== b[i]);
+  const whole = await frame();
+  view.setMap(false);
+  const mapless = await frame();
+  expect(differ(whole, mapless), 'the small map stays');
+  view.bare(true);
+  expect(differ(mapless, await frame()), 'the HUD stays over a bare picture');
+  view.bare(false);
   let refused = false;
   try { view.take(JSON.stringify({ ...scene, contract: 99 })); } catch { refused = true; }
   expect(refused, 'a scene of another contract was taken');

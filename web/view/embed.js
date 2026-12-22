@@ -16,13 +16,13 @@ export async function firstPerson(canvas, stage, done) {
   const sizer = new Sizer(page, presenter, stage, done);
   const uploaded = new Set();
   const clock = { last: null, carry: 0 };
-  let shown = false, last = null;
+  let shown = false, last = null, hud = true;
 
   const frame = (now) => {
     if (!shown) return;
     page.tick(frameMs(clock, now));
     const t0 = performance.now();
-    presenter.present(page, true);
+    presenter.present(page, hud);
     sizer.spent(performance.now() - t0);
     requestAnimationFrame(frame);
   };
@@ -54,7 +54,16 @@ export async function firstPerson(canvas, stage, done) {
     turn: (eighths) => page.turn(eighths),
     skip: () => page.skip_effects(),
     facing: () => page.facing_key(),
+    // Looks the way of a command key at once, as after a step by the compass.
+    face(key) {
+      const i = 'hykulnjb'.indexOf(key); // C's order: W NW N NE E SE S SW
+      if (i >= 0 && page.facing_key() !== key) page.set_facing(i);
+    },
     setHud: (name) => page.set_hud(name),
+    // Whether the HUD has the engine's small map: a game may lay its own there.
+    setMap: (on) => page.set_map(on),
+    // The picture alone, for a small window: no bar, compass or map.
+    bare(on) { hud = !on; },
     choose: (lines) => sizer.choose(lines),
     pixels: () => presenter.pixels(),
     size: () => [page.width(), page.height()],
