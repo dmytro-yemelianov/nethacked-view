@@ -127,19 +127,19 @@ function createWebGlPresenter(canvas, gl) {
 
   let texW = 0, texH = 0;
   let fx = FX_PRESETS.crisp;
+  let scale = 1;
 
   const ensureSize = (w, h) => {
-    const scale = w <= 320 ? 4 : 2;
     const drawW = w * scale;
     const drawH = h * scale;
     if (canvas.width !== drawW || canvas.height !== drawH) {
       canvas.width = drawW;
       canvas.height = drawH;
     }
+    gl.viewport(0, 0, drawW, drawH);
     if (texW !== w || texH !== h) {
       texW = w;
       texH = h;
-      gl.viewport(0, 0, drawW, drawH);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, idxTex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, w, h, 0, gl.RED, gl.UNSIGNED_BYTE, null);
@@ -164,6 +164,8 @@ function createWebGlPresenter(canvas, gl) {
     setFx(name) {
       fx = FX_PRESETS[name] || FX_PRESETS.crisp;
     },
+    // Device pixels to one of the engine's, a whole number.
+    setScale(n) { scale = n; },
     present(page, hud) {
       const w = page.width(), h = page.height();
       ensureSize(w, h);
@@ -193,7 +195,9 @@ function createCanvas2dPresenter(canvas) {
   const ctx = canvas.getContext('2d');
   return {
     backend: '2d',
+    canvas,
     setFx() {},
+    setScale() {},
     present(page, hud) {
       const w = page.width(), h = page.height();
       if (canvas.width !== w || canvas.height !== h) {
@@ -232,14 +236,17 @@ export function createPresenter(canvas) {
   }
   // The browser may take the GPU away (sleep, a driver reset) and give it back
   // empty: nothing is drawn between, and all of it is made again after.
-  let fx = 'crisp';
+  let fx = 'crisp', scale = 1;
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); inner = null; });
   canvas.addEventListener('webglcontextrestored', () => {
     inner = createWebGlPresenter(canvas, gl);
     inner.setFx(fx);
+    inner.setScale(scale);
   });
   return {
     backend: 'webgl2',
+    canvas,
+    setScale(n) { scale = n; inner?.setScale(n); },
     setFx(name) { fx = name; inner?.setFx(name); },
     present(page, hud) { inner?.present(page, hud); },
     pixels() { return inner ? inner.pixels() : new Uint8Array(4); },

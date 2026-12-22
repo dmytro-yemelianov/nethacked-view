@@ -10,7 +10,7 @@ use crate::effects::{self, Queue};
 use crate::hud;
 use crate::modal::{self, Modal};
 use crate::palette;
-use crate::render::{render, Camera, Canvas};
+use crate::render::{half_fov, render, Camera, Canvas};
 use crate::tween::Glide;
 use nethacked_scene::trig;
 use nethacked_scene::{check_pair, Dir8, Pos, Scene, Terrain};
@@ -391,7 +391,8 @@ impl View {
         if hud && self.layout == Layout::Bar && self.draw_barred(canvas, sc) {
             return;
         }
-        let cam = self.camera(sc);
+        let mut cam = self.camera(sc);
+        cam.half_fov = half_fov(canvas.width, canvas.height);
         render(sc, &cam, &self.assets, self.clock, canvas);
         if hud && canvas.pixels.len() >= canvas.width * canvas.height {
             hud::draw(canvas, &self.assets, sc, cam.angle, (cam.x, cam.y));

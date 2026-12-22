@@ -10,7 +10,7 @@ use crate::hud::{self, Pen};
 use crate::modal::picture;
 use crate::palette::{RAMP_BLUE, RAMP_RED, RAMP_SLATE, RAMP_TAN};
 use crate::portrait;
-use crate::render::{render, Canvas};
+use crate::render::{half_fov, render, Canvas};
 use crate::texture;
 use crate::trim;
 use crate::view::View;
@@ -232,6 +232,7 @@ impl View {
         let unit = h / 200;
         let mut cam = self.camera(sc);
         cam.unit = Some(unit.max(1));
+        cam.half_fov = half_fov(w, h);
         let mut top = Canvas {
             width: w,
             height: vh,

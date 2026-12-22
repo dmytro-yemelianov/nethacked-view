@@ -1,7 +1,7 @@
 # nethacked-view
 
 A first-person view of NetHack's levels. It is a grid raycaster in Rust,
-drawn at 640 × 400 into a 256-colour buffer, with floors, ceilings and
+drawn at any size (the page fills its window) into a 256-colour buffer, with floors, ceilings and
 billboards.
 
 It reads one thing: a **scene**, defined by the contract crate

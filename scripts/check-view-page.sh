@@ -3,7 +3,7 @@
 # opens web/view/index.html?selftest=1 and waits for its verdict, VIEW-OK.
 # The self-test runs the page's own module: init, the fixture fetches, the frame loop,
 # key handling through dispatched KeyboardEvents, the picker; it reads the canvas back as
-# RGB (a black frame fails, so does a JS error), and times a 640 x 400 frame of two
+# RGB (a black frame fails, so does a JS error), and times frames of several sizes of two
 # fixtures in wasm (printed as BENCH). scripts/view-page-drive.mjs drives Chrome over
 # the DevTools protocol in real time.
 # A screenshot goes to .reports/view-page.png.
