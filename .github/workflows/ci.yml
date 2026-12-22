@@ -15,6 +15,10 @@ jobs:
           components: rustfmt, clippy
           targets: wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            .
+            tools/sounds
       - name: File sizes
         run: bash scripts/check-size.sh
       - name: Format
@@ -23,6 +27,12 @@ jobs:
         run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Test
         run: cargo test --workspace
+      - name: The sounds, by their own tool
+        run: |
+          cargo fmt --manifest-path tools/sounds/Cargo.toml --check
+          cargo clippy --release --all-targets --manifest-path tools/sounds/Cargo.toml -- -D warnings
+          cargo test --release --manifest-path tools/sounds/Cargo.toml
+          cargo run --release --manifest-path tools/sounds/Cargo.toml -- --check
       - name: Install wasm-pack
         run: curl -sSf https://rustwasm.github.io/wasm-pack/installer/init.sh | sh
       - name: The page in headless Chrome

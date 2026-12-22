@@ -59,6 +59,7 @@ Serve the page locally:
 
 ```sh
 wasm-pack build crates/nethacked-view-web --release --target web --out-dir ../../web/view/pkg
+wasm-pack build tools/sounds --release --target web --out-dir ../../web/view/pkg-sounds   # for sounds.html only
 python3 -m http.server --directory web 8000   # then open http://127.0.0.1:8000/view/
 ```
 
@@ -70,10 +71,14 @@ cargo run --release --manifest-path tools/sounds/Cargo.toml   # or: ... -- --che
 bash scripts/view-maps.sh
 ```
 
+`web/view/sounds.html` plays every sound and changes it by ear. Its export is
+a new `assets/sounds.toml`: put it in place, then run the two commands above.
+
 A recipe's `fx` is the value of `?fx=` in a link of
 [pfxr's page](https://achtaitaipai.github.io/pfxr/), so a sound can be made
 there. The tool uses `rfxr` from
-[fxed](https://github.com/dmytro-yemelianov/fxed); nothing else does.
+[fxed](https://github.com/dmytro-yemelianov/fxed), and so does
+that page, which is the same crate as wasm; the engine and the view do not.
 
 ## Rules
 

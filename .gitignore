@@ -1,5 +1,6 @@
 /target/
 /web/view/pkg/
+/web/view/pkg-sounds/
 /.reports/
 .DS_Store
 __pycache__/

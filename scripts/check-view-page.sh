@@ -32,6 +32,8 @@ fi
 
 wasm-pack build crates/nethacked-view-web --release --target web --out-dir ../../web/view/pkg >/dev/null
 rm -f web/view/pkg/.gitignore
+wasm-pack build tools/sounds --release --target web --out-dir ../../web/view/pkg-sounds >/dev/null
+rm -f web/view/pkg-sounds/.gitignore
 
 port=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')
 tmp=$(mktemp -d)
@@ -45,9 +47,11 @@ done
 
 url="http://127.0.0.1:$port/view/index.html?selftest=1"
 gallery_url="http://127.0.0.1:$port/view/gallery.html?selftest=1"
+sounds_url="http://127.0.0.1:$port/view/sounds.html?selftest=1"
 mkdir -p .reports
 if node scripts/view-page-drive.mjs "$chrome" "$url" .reports/view-page.png \
   && node scripts/view-page-drive.mjs "$chrome" "$gallery_url" .reports/gallery.png --full \
+  && node scripts/view-page-drive.mjs "$chrome" "$sounds_url" .reports/sounds.png \
   && node scripts/view-page-drive.mjs "$chrome" "${url%\?*}" .reports/tap.png --tap; then
   echo "check-view-page: ok"
   exit 0
