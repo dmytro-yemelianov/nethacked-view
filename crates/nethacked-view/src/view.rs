@@ -7,6 +7,7 @@
 use crate::assets::Assets;
 use crate::bar::Layout;
 use crate::effects::{self, Queue};
+use crate::hall::{self, Open};
 use crate::hud;
 use crate::modal::{self, Modal};
 use crate::motion::Motion;
@@ -71,6 +72,10 @@ pub struct View {
     /// A game's words over the picture.
     pub(crate) words: Words,
     pub(crate) frozen: Option<Frozen>,
+    /// The hall of heroes, before a game; its methods live in `hall.rs`.
+    pub(crate) hall: Option<Open>,
+    /// What is left of the dark a game begins in, in microseconds.
+    pub(crate) veil: u32,
     /// Where the HUD goes; its methods live in `bar.rs`.
     pub(crate) layout: Layout,
     /// Whether the HUD has the small map; a page may have its own.
@@ -100,6 +105,8 @@ impl View {
             modal: None,
             words: Words::default(),
             frozen: None,
+            hall: None,
+            veil: 0,
             layout: Layout::default(),
             map: true,
         }
@@ -192,6 +199,10 @@ impl View {
             return;
         }
         self.motion.advance(us);
+        self.veil = self.veil.saturating_sub(us);
+        if let Some(open) = &mut self.hall {
+            open.advance(us);
+        }
         let part = self.part_ms.saturating_add(us);
         self.part_ms = part % 1000;
         let ms = part / 1000;
@@ -212,7 +223,12 @@ impl View {
 
     /// A tween or an effect still plays.
     pub fn busy(&self) -> bool {
-        self.pending.is_some() || self.queue.playing() || !self.motion.done()
+        let hall = self.hall.as_ref().is_some_and(|o| !o.still());
+        self.pending.is_some()
+            || self.queue.playing()
+            || !self.motion.done()
+            || hall
+            || self.veil > 0
     }
 
     pub(crate) fn camera(&self, sc: &Scene) -> Camera {
@@ -257,7 +273,12 @@ impl View {
     /// it: the world does not tick, so the two are the same every frame.
     pub fn render(&mut self, canvas: &mut Canvas) {
         if self.modal.is_none() {
-            self.draw_world(canvas, true);
+            if !self.draw_hall(canvas) {
+                self.draw_world(canvas, true);
+            }
+            if self.veil > 0 {
+                hall::veil(canvas, &self.assets, self.veil);
+            }
             if canvas.pixels.len() >= canvas.width * canvas.height {
                 sheet::draw(canvas, &self.assets, &self.words);
             }

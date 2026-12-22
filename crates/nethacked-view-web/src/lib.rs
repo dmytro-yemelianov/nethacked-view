@@ -154,6 +154,28 @@ impl ViewPage {
         });
     }
 
+    /// Opens the hall of heroes (`Hall` as JSON) before hero `chosen`, or
+    /// changes it; an empty text closes it.
+    pub fn set_hall(&mut self, json: &str, chosen: usize) -> Result<(), String> {
+        let hall = match json {
+            "" => None,
+            _ => Some(serde_json::from_str(json).map_err(|e| format!("a broken hall: {e}"))?),
+        };
+        self.view.set_hall(hall, chosen);
+        Ok(())
+    }
+
+    /// The eye goes into the chosen picture; the time it takes, in ms.
+    pub fn hall_enter(&mut self) -> u32 {
+        self.view.hall_enter()
+    }
+
+    /// The hero whose portrait is at a point of the frame; -1 for none.
+    pub fn hall_at(&self, x: i32, y: i32) -> i32 {
+        let at = self.view.hall_at(self.width, self.height, x, y);
+        at.map_or(-1, |i| i as i32)
+    }
+
     /// The number of the sheet's line at a point of the frame; -1 for none.
     pub fn sheet_line(&self, x: i32, y: i32) -> i32 {
         let at = self.view.sheet_line(self.width, self.height, x, y);

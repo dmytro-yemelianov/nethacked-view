@@ -1,7 +1,7 @@
 // The first-person view inside another page: a game's. The page gives scenes and asks for steps
 // and turns; the art, the size and the frames are this module's.
 import init, { ViewPage } from './pkg/nethacked_view_web.js';
-import { ArtStore, sceneKeys } from './art.js';
+import { ArtStore, hallKeys, sceneKeys } from './art.js';
 import { createPresenter } from './present.js';
 import { Frames, Sizer } from './size.js';
 
@@ -17,6 +17,12 @@ export async function firstPerson(canvas, stage, done) {
   const uploaded = new Set();
   const frames = new Frames(page, presenter, sizer);
   let shown = false, last = null, hud = true, heard = () => {};
+
+  // The engine's pixel under a pointer event.
+  const under = (e) => {
+    const r = canvas.getBoundingClientRect();
+    return [Math.floor((e.clientX - r.left) / r.width * page.width()), Math.floor((e.clientY - r.top) / r.height * page.height())];
+  };
 
   const frame = (now) => {
     if (!shown) return;
@@ -72,10 +78,18 @@ export async function firstPerson(canvas, stage, done) {
     },
     sheetRows: (cols) => page.sheet_rows(cols),
     // The number of the sheet's line under a pointer event; -1 for none.
-    sheetLine(e) {
-      const r = canvas.getBoundingClientRect();
-      return page.sheet_line(Math.floor((e.clientX - r.left) / r.width * page.width()), Math.floor((e.clientY - r.top) / r.height * page.height()));
+    sheetLine: (e) => page.sheet_line(...under(e)),
+    // The hall of heroes, where a game begins (engine `Hall`): `{ title, heroes, hints }` before
+    // hero `chosen`; null closes it.
+    hall(hall, chosen = 0) {
+      page.set_hall(hall ? JSON.stringify(hall) : '', chosen);
+      frames.touch();
+      if (hall) art.uploadKeys(page, hallKeys(hall), uploaded);
     },
+    // The eye goes into the chosen picture; the time it takes, in ms.
+    hallEnter: () => page.hall_enter(),
+    // The number of the hero under a pointer event; -1 for none.
+    hallAt: (e) => page.hall_at(...under(e)),
     // The picture alone, for a small window: no bar, compass or map.
     bare(on) { hud = !on; frames.touch(); },
     choose: (lines) => sizer.choose(lines),

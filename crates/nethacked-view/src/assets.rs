@@ -217,6 +217,13 @@ impl Assets {
         if let Some(t) = self.art.get(&look.key) {
             return Some(t);
         }
+        // A hero of a race with no portrait has the human's of the role.
+        if let Some(LookKind::Hero { .. }) = look.kind() {
+            let role = look.key.rsplit_once(':')?.0;
+            let female = self.art.get(&format!("{role}:human#f"));
+            let any = || self.art.get(&format!("{role}:human"));
+            return female.filter(|_| look.female).or_else(any);
+        }
         if let Some(LookKind::Statue(name)) = look.kind() {
             if look.female {
                 if let Some(t) = self.art.get(&format!("mon:{name}#f")) {

@@ -52,7 +52,7 @@ pub fn viewport(h: usize) -> Option<usize> {
 }
 
 /// The bar's stone: speckled slate, under a bronze edge.
-fn stone(p: &mut Pen, y0: i32) {
+pub(crate) fn stone(p: &mut Pen, y0: i32) {
     let (u, w, h) = (p.unit as i32, p.c.width as i32, p.c.height as i32);
     for y in (y0..h).step_by(u as usize) {
         for x in (0..w).step_by(u as usize) {

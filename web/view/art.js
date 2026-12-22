@@ -32,6 +32,12 @@ export function sceneKeys(scene) {
       if (look.female) keys.add(`${m}#f`);
       keys.add(m);
     }
+    // A race with no portrait shows the human's of the role (engine `art_for`).
+    if (look.key.startsWith('hero:')) {
+      const m = look.key.replace(/:[^:]*$/, ':human');
+      if (look.female) keys.add(`${m}#f`);
+      keys.add(m);
+    }
   };
   for (const c of scene.creatures || []) addLook(c.look);
   for (const cell of scene.cells || []) if (cell.objects) addLook(cell.objects.top);
@@ -42,6 +48,14 @@ export function sceneKeys(scene) {
     for (const look of [main, off, gloves]) addLook(look);
   }
   for (const item of (scene.hud && scene.hud.inventory) || []) addLook(item.look);
+  return keys;
+}
+
+// The look keys of a hall of heroes.
+export function hallKeys({ heroes }) {
+  const creatures = heroes.map((h) => ({ look: h.pet }));
+  const keys = sceneKeys({ creatures });
+  for (const h of heroes) for (const k of sceneKeys({ hero: { face: h.face, hands: h } })) keys.add(k);
   return keys;
 }
 
