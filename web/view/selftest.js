@@ -1,6 +1,7 @@
 // The page's self-test (?selftest=1), run by scripts/check-view-page.sh in headless Chrome.
 import { litShare as litOf } from './present.js';
 import { REPEAT_MS } from './keys.js';
+import { firstPerson } from './embed.js';
 import { fit } from './size.js';
 
 const $ = (id) => document.getElementById(id);
@@ -33,6 +34,33 @@ async function bench({ ViewPage, sceneKeys }, art, name, w, h) {
   const ms = (performance.now() - t0) / n;
   page.free();
   return ms;
+}
+
+// embed.js as a game uses it: scenes as text, a hidden stage, a second game.
+async function embedded() {
+  const stage = document.createElement('div'), canvas = document.createElement('canvas');
+  stage.style.cssText = 'position:fixed;inset:0;display:none';
+  stage.append(canvas);
+  document.body.append(stage);
+  const view = await firstPerson(canvas, stage);
+  const scene = await (await fetch('fixtures/hands.json')).json();
+  const at = (seq, turn) => JSON.stringify({ ...scene, seq, turn });
+  view.take(at(5, 50));
+  view.take(at(6, 51));
+  stage.style.display = 'block';
+  view.show(true);
+  await new Promise((resolve) => setTimeout(resolve, 200));
+  expect(view.size()[0] > 640, `the embedded view did not take its stage's size: ${view.size()}`);
+  expect(litOf(view.pixels()) > 0.1, 'the embedded view is black');
+  expect(view.facing() === 'k' && view.step('forward') === 'k' && view.step('left') === 'h', 'steps are off');
+  view.turn(2);
+  expect(view.step('forward') === 'l', 'a step does not follow the turn');
+  let refused = false;
+  try { view.take(JSON.stringify({ ...scene, contract: 99 })); } catch { refused = true; }
+  expect(refused, 'a scene of another contract was taken');
+  view.take(at(1, 1)); // another game
+  view.show(false);
+  stage.remove();
 }
 
 function setLines(app, value) {
@@ -260,6 +288,7 @@ export async function selftest(app, page) {
   app.hudSelect.onchange();
   setLines(app, 'auto');
   await nextFrames(app, 2);
+  await embedded();
   const lines = [`PRESENT ${app.presenter.backend}`];
   for (const n of ['fixtures/lit_room', 'fixtures/shop']) {
     for (const [w, h] of [[320, 200], [640, 400], [1280, 800], [1920, 1200]]) {
