@@ -43,5 +43,6 @@ pub use status::*;
 /// Version 2 added the hero's hands (`Hero.hands`) and the inventory
 /// (`Hud.inventory`) for the first-person hands and the inventory modal.
 /// Version 3 added what the status bar shows: the hero's face
-/// (`Hero.face`), and hunger, burden and conditions (`Hud`). Versions 1 and 2 are tagged `scene-v1` and `scene-v2`.
-pub const CONTRACT: u32 = 3;
+/// (`Hero.face`), and hunger, burden and conditions (`Hud`). Version 4 added
+/// blows that land (`Effect::Strike`). Each is tagged `scene-v` and its number.
+pub const CONTRACT: u32 = 4;

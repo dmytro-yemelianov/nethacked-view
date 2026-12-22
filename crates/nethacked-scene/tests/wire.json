@@ -379,7 +379,7 @@
       },
       {}
     ],
-    "contract": 3,
+    "contract": 4,
     "creatures": [
       {
         "at": [
@@ -647,6 +647,21 @@
           0
         ],
         "kind": "shield"
+      },
+      {
+        "at": [
+          0,
+          0
+        ],
+        "kind": "strike"
+      },
+      {
+        "at": [
+          0,
+          0
+        ],
+        "kind": "strike",
+        "lethal": true
       }
     ],
     "hero": {

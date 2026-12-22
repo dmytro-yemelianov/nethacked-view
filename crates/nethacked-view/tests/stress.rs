@@ -144,7 +144,7 @@ fn effect(r: &mut Rng, l: &Level) -> Effect {
         ));
     }
     let at = path[0];
-    match r.below(6) {
+    match r.below(7) {
         0 => Effect::Beam {
             ray: r.pick(&[Ray::Fire, Ray::Lightning, Ray::Death]),
             path,
@@ -159,6 +159,10 @@ fn effect(r: &mut Rng, l: &Level) -> Effect {
         },
         3 => Effect::Dig { path },
         4 => Effect::Flash { path },
+        5 => Effect::Strike {
+            at,
+            lethal: r.pick(&[true, false]),
+        },
         _ => Effect::Shield { at },
     }
 }

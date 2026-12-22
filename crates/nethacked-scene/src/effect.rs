@@ -55,6 +55,14 @@ pub enum Effect {
     Flash { path: Vec<Pos> },
     /// A resistance's sparkle on a square (`S_ss1` to `S_ss4`, `shieldeff`).
     Shield { at: Pos },
+    /// A blow that landed on what stands on a square the hero sees, or on
+    /// the hero. C draws nothing for it; the messages say it. It tells no
+    /// more than they do: never how much it hurt.
+    Strike {
+        at: Pos,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        lethal: bool,
+    },
 }
 
 impl Effect {
@@ -65,7 +73,9 @@ impl Effect {
             | Effect::Flight { path, .. }
             | Effect::Dig { path }
             | Effect::Flash { path } => path.clone(),
-            Effect::Explosion { at, .. } | Effect::Shield { at } => vec![*at],
+            Effect::Explosion { at, .. } | Effect::Shield { at } | Effect::Strike { at, .. } => {
+                vec![*at]
+            }
         }
     }
 }

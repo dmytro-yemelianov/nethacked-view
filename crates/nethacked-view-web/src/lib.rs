@@ -2,7 +2,7 @@
 //! and its palette out. The page scales the picture and draws the text.
 
 use nethacked_scene::Dir8;
-use nethacked_view::{scene_from_json, Assets, Canvas, Layout, Rel, View};
+use nethacked_view::{scene_from_json, sheet_fit, Assets, Canvas, Layout, Rel, View, Words};
 use wasm_bindgen::prelude::*;
 
 #[wasm_bindgen]
@@ -137,6 +137,34 @@ impl ViewPage {
         self.view.set_map(on);
     }
 
+    /// A game's words over the picture: a message, and a sheet's lines (a tab
+    /// before a line makes it a heading). Empty texts show nothing.
+    pub fn set_words(&mut self, said: &str, sheet: &str) {
+        let line = |l: &str| match l.strip_prefix('\t') {
+            Some(head) => (head.to_string(), true),
+            None => (l.to_string(), false),
+        };
+        self.view.set_words(Words {
+            said: said.to_string(),
+            sheet: if sheet.is_empty() {
+                Vec::new()
+            } else {
+                sheet.split('\n').map(line).collect()
+            },
+        });
+    }
+
+    /// The number of the sheet's line at a point of the frame; -1 for none.
+    pub fn sheet_line(&self, x: i32, y: i32) -> i32 {
+        let at = self.view.sheet_line(self.width, self.height, x, y);
+        at.map_or(-1, |i| i as i32)
+    }
+
+    /// How many lines of `cols` letters a sheet has room for.
+    pub fn sheet_rows(&self, cols: usize) -> usize {
+        sheet_fit(self.width, self.height, cols).1
+    }
+
     /// Opens the inventory modal, or closes it.
     pub fn inventory_toggle(&mut self) {
         self.view.inventory_toggle();
@@ -245,7 +273,7 @@ impl ViewPage {
 mod tests {
     use super::*;
 
-    const SCENE: &str = r#"{"contract":3,"seq":1,"turn":1,
+    const SCENE: &str = r#"{"contract":4,"seq":1,"turn":1,
       "level":{"key":1,"width":3,"height":3,"theme":"main"},
       "cells":[{},{},{},{},{"terrain":{"kind":"floor"},"seen":true,"lit":true},{},{},{},{}],
       "hero":{"at":[1,1]},"hud":{"messages":["hi"]}}"#;
@@ -280,7 +308,7 @@ mod tests {
         let mut p = ViewPage::new(64, 40);
         assert!(p.take("{").is_err());
         assert!(p
-            .take(&SCENE.replace("\"contract\":3", "\"contract\":7"))
+            .take(&SCENE.replace("\"contract\":4", "\"contract\":7"))
             .is_err());
     }
 

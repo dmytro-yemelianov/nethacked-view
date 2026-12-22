@@ -14,7 +14,7 @@ scene, lives in NetHackED and pins this contract by a tag.
 
 | Path | What |
 |---|---|
-| `crates/nethacked-scene` | The contract, version 3 (`CONTRACT`). Its JSON form is pinned byte for byte by `tests/wire.json`. |
+| `crates/nethacked-scene` | The contract, version 4 (`CONTRACT`). Its JSON form is pinned byte for byte by `tests/wire.json`. |
 | `crates/nethacked-view` | The engine and its tests: `render`, `View`, the sketch notation, fixtures and goldens. The `nethacked-view-snap` binary is here too. |
 | `crates/nethacked-view-web` | WebAssembly bindings for the page. |
 | `web/view/` | The page. It walks the fixtures with W A S D, Q E, the arrows or `hjklyubn`. |

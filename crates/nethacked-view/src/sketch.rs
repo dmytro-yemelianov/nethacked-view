@@ -16,6 +16,7 @@
 //! engraving X Y            gas X Y
 //! beam ray x,y x,y ...     flight key ch color x,y ...   dig x,y ...
 //! flash x,y ...            explosion blast X Y           shield X Y
+//! strike X Y [lethal]
 //! blind | underwater | hallu | lev | riding | engulfed key ch color
 //! vitals hp hp_max pw pw_max ac xl depth gold
 //! message TEXT...          status TEXT...
@@ -314,6 +315,10 @@ fn directive(sc: &mut Scene, line: &str) -> Result<(), String> {
             at: pos(&w, 2)?,
         }),
         "shield" => sc.effects.push(Effect::Shield { at: pos(&w, 1)? }),
+        "strike" => sc.effects.push(Effect::Strike {
+            at: pos(&w, 1)?,
+            lethal: w.get(3) == Some(&"lethal"),
+        }),
         "blind" => sc.hero.blind = true,
         "underwater" => sc.hero.underwater = true,
         "hallu" => sc.hero.hallucinating = true,

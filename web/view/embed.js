@@ -64,6 +64,18 @@ export async function firstPerson(canvas, stage, done) {
     setHud: (name) => { page.set_hud(name); frames.touch(); },
     // Whether the HUD has the engine's small map: a game may lay its own there.
     setMap: (on) => { page.set_map(on); frames.touch(); },
+    // The game's words in the engine's pixels: the message, and the lines of a menu, a text or
+    // the keys (`heads`: the numbers of the lines that are headings). A sheet covers the message.
+    words(said, sheet = [], heads = []) {
+      page.set_words(said, sheet.map((l, i) => (heads.includes(i) ? `\t${l}` : l || ' ')).join('\n'));
+      frames.touch();
+    },
+    sheetRows: (cols) => page.sheet_rows(cols),
+    // The number of the sheet's line under a pointer event; -1 for none.
+    sheetLine(e) {
+      const r = canvas.getBoundingClientRect();
+      return page.sheet_line(Math.floor((e.clientX - r.left) / r.width * page.width()), Math.floor((e.clientY - r.top) / r.height * page.height()));
+    },
     // The picture alone, for a small window: no bar, compass or map.
     bare(on) { hud = !on; frames.touch(); },
     choose: (lines) => sizer.choose(lines),

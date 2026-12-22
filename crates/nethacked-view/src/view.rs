@@ -12,8 +12,18 @@ use crate::modal::{self, Modal};
 use crate::motion::Motion;
 use crate::palette;
 use crate::render::{half_fov, render, Camera, Canvas};
+use crate::sheet::{self, Words};
 use nethacked_scene::trig;
 use nethacked_scene::{check_pair, Dir8, Scene};
+
+/// Nothing in the world moved between the two scenes.
+fn same_world(a: &Scene, b: &Scene) -> bool {
+    a.turn == b.turn
+        && a.level == b.level
+        && a.hero == b.hero
+        && a.creatures == b.creatures
+        && a.cells == b.cells
+}
 
 /// A step key relative to the facing.
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
@@ -58,6 +68,8 @@ pub struct View {
     /// The inventory modal, when open, and the frozen frame under it. The
     /// modal's own methods live in `modal.rs`.
     pub(crate) modal: Option<Modal>,
+    /// A game's words over the picture.
+    pub(crate) words: Words,
     pub(crate) frozen: Option<Frozen>,
     /// Where the HUD goes; its methods live in `bar.rs`.
     pub(crate) layout: Layout,
@@ -86,6 +98,7 @@ impl View {
             part_ms: 0,
             pal,
             modal: None,
+            words: Words::default(),
             frozen: None,
             layout: Layout::default(),
             map: true,
@@ -98,13 +111,23 @@ impl View {
         scene.check()?;
         if let Some(last) = self.pending.as_ref().or(self.scene.as_ref()) {
             check_pair(last, &scene)?;
+            // Only drawn again, or with other words: what plays goes on.
+            if self.queue.playing() && scene.effects.is_empty() && same_world(last, &scene) {
+                if self.pending.is_some() {
+                    self.pending = Some(scene);
+                } else {
+                    self.apply(scene);
+                }
+                return Ok(());
+            }
         }
         self.finish_effects();
         let queue = Queue::new(&scene.effects);
-        if self.scene.is_some() && !scene.effects.is_empty() {
+        if self.scene.is_some() && scene.effects.iter().any(effects::waits) {
             self.pending = Some(scene);
         } else {
-            // The first scene has nothing to play before: its effects play over it.
+            // The first scene has nothing to play before, and blows hold
+            // nothing up: they play over it.
             self.apply(scene);
         }
         self.queue = queue;
@@ -205,9 +228,7 @@ impl View {
         cam.doors = self.motion.doors();
         cam.glide = self.motion.creatures();
         if self.queue.playing() {
-            let (fx, flash) = effects::draw(&self.queue, &self.assets.c16, self.clock);
-            cam.fx = fx;
-            cam.flash = flash;
+            effects::draw(&self.queue, sc.hero.at, &mut cam);
         }
         cam
     }
@@ -237,6 +258,9 @@ impl View {
     pub fn render(&mut self, canvas: &mut Canvas) {
         if self.modal.is_none() {
             self.draw_world(canvas, true);
+            if canvas.pixels.len() >= canvas.width * canvas.height {
+                sheet::draw(canvas, &self.assets, &self.words);
+            }
             return;
         };
         let (w, h) = (canvas.width, canvas.height);

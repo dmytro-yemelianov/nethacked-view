@@ -5,13 +5,14 @@ use crate::flat;
 use crate::hands;
 use crate::light::Lit;
 use crate::palette::KEY;
+use crate::particles::Fx;
 use crate::raycast::{cast, Basis, Column, Hit, Layer, Surf};
 use crate::sprites;
 use crate::stairs;
 use crate::states;
 use crate::underfoot;
 use nethacked_scene::trig;
-use nethacked_scene::{Dir8, Pos, Scene};
+use nethacked_scene::{Dir8, Look, Pos, Scene};
 
 /// An indexed picture to draw into.
 pub struct Canvas<'a> {
@@ -20,21 +21,13 @@ pub struct Canvas<'a> {
     pub pixels: &'a mut [u8],
 }
 
-/// A light or a spark in the world: an effect's part, drawn as a billboard.
-#[derive(Copy, Clone, Debug, PartialEq)]
-pub struct Fx {
+/// A thing in flight: its look, where it is, and how high.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Flying {
+    pub look: Look,
     pub x: f32,
     pub y: f32,
-    /// Height of the centre above the floor, in squares.
     pub float: f32,
-    /// Diameter in squares.
-    pub size: f32,
-    /// Palette index.
-    pub color: u8,
-    /// Drawn as dither: a spark and not a glow.
-    pub spark: bool,
-    /// Drawn as this symbol instead of a disc (a thing in flight).
-    pub glyph: Option<char>,
 }
 
 /// Where the eye is. Positions are in squares: square (x, y) spans
@@ -50,9 +43,13 @@ pub struct Camera {
     pub doors: Vec<(Pos, f32)>,
     /// Creatures drawn off their square: (index in `scene.creatures`, x, y).
     pub glide: Vec<(usize, f32, f32)>,
+    /// The blocks of the effects that play.
     pub fx: Vec<Fx>,
+    pub flying: Option<Flying>,
     /// A white flare, 0 to 1.
     pub flash: f32,
+    /// How freshly the hero was hit, 1 to 0: red at the picture's edges.
+    pub hurt: f32,
     /// The hands' unit in pixels, when the picture is only a part of the
     /// frame; `None` takes it from the picture's height.
     pub unit: Option<usize>,
@@ -71,7 +68,9 @@ impl Camera {
             doors: Vec::new(),
             glide: Vec::new(),
             fx: Vec::new(),
+            flying: None,
             flash: 0.0,
+            hurt: 0.0,
             unit: None,
             half_fov: HALF_FOV,
         }
@@ -257,7 +256,7 @@ pub fn render(scene: &Scene, cam: &Camera, assets: &Assets, time_ms: u32, canvas
     if let Some(look) = &scene.hero.engulfed {
         states::engulfed(look, assets, time_ms, canvas);
         hands::draw(canvas, assets, scene.hero.hands.as_ref(), cam.unit);
-        states::flash(assets, cam.flash, canvas);
+        states::struck(assets, cam, canvas);
         return;
     }
     let fr = Frame::new(scene, cam, assets, time_ms, w, h);

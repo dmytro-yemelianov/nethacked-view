@@ -2,8 +2,8 @@
 
 use crate::assets::Assets;
 use crate::palette::map;
-use crate::render::{Canvas, Frame};
-use crate::texture::{fbm, hash};
+use crate::render::{Camera, Canvas, Frame};
+use crate::texture::{fbm, rnd};
 use nethacked_scene::trig;
 use nethacked_scene::Look;
 
@@ -37,18 +37,28 @@ pub fn engulfed(look: &Look, a: &Assets, time: u32, canvas: &mut Canvas) {
     }
 }
 
-/// A white flare, as dither.
-pub fn flash(a: &Assets, amount: f32, canvas: &mut Canvas) {
-    if amount <= 0.0 {
+/// What the hero feels: a white flare, and red at the edges after a blow.
+/// Both are dither in blocks of the hands' own size.
+pub fn struck(a: &Assets, cam: &Camera, canvas: &mut Canvas) {
+    if cam.flash <= 0.0 && cam.hurt <= 0.0 {
         return;
     }
-    let white = a.c16[15];
-    let cut = (amount.min(1.0) * 255.0) as u32;
-    let w = canvas.width;
-    for y in 0..canvas.height {
-        for x in 0..w {
-            if hash(x as i32, y as i32, 5) & 255 < cut {
-                canvas.pixels[y * w + x] = white;
+    let (w, h) = (canvas.width, canvas.height);
+    let unit = cam.unit.unwrap_or(h / 200).max(1);
+    let flare = cam.flash.min(1.0);
+    let red = |f: f32| crate::palette::shade(crate::palette::RAMP_RED, f);
+    for y in 0..h {
+        let by = y / unit;
+        // How near the block is to the top or the bottom, then to a side.
+        let v = ((by * unit) as f32 / h as f32 - 0.5).abs() * 2.0;
+        for (bx, run) in canvas.pixels[y * w..][..w].chunks_mut(unit).enumerate() {
+            let u = ((bx * unit) as f32 / w as f32 - 0.5).abs() * 2.0;
+            let edge = (u.max(v) - 0.7).max(0.0) / 0.3;
+            let chance = rnd(bx as i32, by as i32, 5);
+            if chance < flare {
+                run.fill(a.c16[15]);
+            } else if chance < edge * cam.hurt.min(1.0) {
+                run.fill(red(0.35 + 0.4 * edge));
             }
         }
     }
@@ -81,5 +91,5 @@ pub fn finish(fr: &Frame, canvas: &mut Canvas) {
             }
         }
     }
-    flash(fr.assets, fr.cam.flash, canvas);
+    struck(fr.assets, fr.cam, canvas);
 }

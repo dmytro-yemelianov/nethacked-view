@@ -27,10 +27,10 @@ mod tests {
     #[test]
     fn another_version_says_so_before_anything_else() {
         // Terrain and fields this version never heard of.
-        let e = scene_from_json(r#"{"contract":4,"cells":[{"terrain":{"kind":"marsh"}}]}"#);
+        let e = scene_from_json(r#"{"contract":5,"cells":[{"terrain":{"kind":"marsh"}}]}"#);
         assert_eq!(
             e.unwrap_err(),
-            format!("the scene is of contract 4, this view reads contract {CONTRACT}")
+            format!("the scene is of contract 5, this view reads contract {CONTRACT}")
         );
         assert!(scene_from_json("{}").unwrap_err().contains("no contract"));
         for bad in ["", "null", "[]", "{", "7"] {
