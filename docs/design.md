@@ -296,7 +296,8 @@ They stand on the floor at the scale their art gives.
   - Stairs have a volume (`stairs.rs`). Up stairs are a flight of steps
     into a lit hole in the ceiling; down stairs are steps into the floor
     with a rail on three sides. The contract does not say which way a
-    flight runs, so all run north. What stands on up stairs stands
+    flight runs, so the squares about it do (`flight.rs`): its foot is at
+    an open side, across from a wall if there is one. What stands on up stairs stands
     halfway up. A branch staircase's steps have yellow edges. A ladder
     has a hole in the ceiling or in the floor. The hero's own square is
     never in the picture, so what the hero stands on is drawn along the

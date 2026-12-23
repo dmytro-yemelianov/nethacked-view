@@ -17,6 +17,7 @@ mod compass;
 mod corner;
 mod effects;
 mod flat;
+mod flight;
 pub mod font;
 mod ground;
 mod hall;

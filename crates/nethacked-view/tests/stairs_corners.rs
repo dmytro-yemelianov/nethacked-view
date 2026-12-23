@@ -138,3 +138,47 @@ fn the_hero_sees_the_stairs_underfoot_whichever_way_they_look() {
         }
     }
 }
+
+/// Stairs by each wall of a room, seen from two squares into the room.
+#[test]
+fn a_flight_by_a_wall_opens_to_the_room() {
+    let walls = [
+        (Dir8::N, "#######\n#..?..#\n#.....#\n#.....#\n#######", 3, 1),
+        (Dir8::S, "#######\n#.....#\n#.....#\n#..?..#\n#######", 3, 3),
+        (
+            Dir8::W,
+            "######\n#....#\n#....#\n#?...#\n#....#\n######",
+            1,
+            3,
+        ),
+        (
+            Dir8::E,
+            "######\n#....#\n#....#\n#...?#\n#....#\n######",
+            4,
+            3,
+        ),
+    ];
+    for c in ['<', '>'] {
+        let mut changed = Vec::new();
+        for (dir, map, x, y) in walls {
+            let (dx, dy) = match dir {
+                Dir8::N => (0.0, 2.0),
+                Dir8::S => (0.0, -2.0),
+                Dir8::W => (2.0, 0.0),
+                _ => (-2.0, 0.0),
+            };
+            let of = |c: char| {
+                let map = map.replace('?', &c.to_string());
+                let sc = sketch::parse(&format!("map\n{map}\nend\nhero 1 1\n")).unwrap();
+                let mut cam = Camera::at(&sc, dir);
+                (cam.x, cam.y) = (x as f32 + 0.5 + dx, y as f32 + 0.5 + dy);
+                draw(&sc, &cam)
+            };
+            changed.push(differing(&of(c), &of('.')) as i32);
+        }
+        // The same flight from the same side takes the same part of the picture.
+        for n in &changed {
+            assert!((n - changed[0]).abs() < changed[0] / 20, "{c}: {changed:?}");
+        }
+    }
+}
