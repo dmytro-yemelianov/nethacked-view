@@ -14,7 +14,7 @@ use crate::stairs;
 use crate::states;
 use crate::underfoot;
 use nethacked_scene::trig;
-use nethacked_scene::{Dir8, Look, Pos, Scene};
+use nethacked_scene::{Dir8, Hands, Look, Pos, Scene};
 
 /// An indexed picture to draw into.
 pub struct Canvas<'a> {
@@ -52,6 +52,9 @@ pub struct Camera {
     pub flash: f32,
     /// How freshly the hero was hit, 1 to 0: red at the picture's edges.
     pub hurt: f32,
+    /// The hands while a thing thrown from them flies; `None` takes the
+    /// scene's.
+    pub hands: Option<Hands>,
     /// The hands' unit in pixels, when the picture is only a part of the
     /// frame; `None` takes it from the picture's height.
     pub unit: Option<usize>,
@@ -80,6 +83,7 @@ impl Camera {
             flying: None,
             flash: 0.0,
             hurt: 0.0,
+            hands: None,
             unit: None,
             half_fov: HALF_FOV,
             down: 0.0,
@@ -278,9 +282,10 @@ pub fn render(scene: &Scene, cam: &Camera, assets: &Assets, time_ms: u32, canvas
     if w < 8 || h < 8 || canvas.pixels.len() < w * h {
         return;
     }
+    let held = cam.hands.as_ref().or(scene.hero.hands.as_ref());
     if let Some(look) = &scene.hero.engulfed {
         states::engulfed(look, assets, time_ms, canvas);
-        hands::draw(canvas, assets, scene.hero.hands.as_ref(), cam.unit);
+        hands::draw(canvas, assets, held, cam.unit);
         states::struck(assets, cam, canvas);
         return;
     }
@@ -297,7 +302,7 @@ pub fn render(scene: &Scene, cam: &Camera, assets: &Assets, time_ms: u32, canvas
     if cam.down < 1.0 {
         // The hands go down out of the picture as the eye does.
         let sunk = (cam.down * h as f32 * 0.5) as i32;
-        hands::draw_sunk(canvas, assets, scene.hero.hands.as_ref(), cam.unit, sunk);
+        hands::draw_sunk(canvas, assets, held, cam.unit, sunk);
     }
     states::finish(&fr, canvas);
 }

@@ -17,7 +17,7 @@ use crate::render::{half_fov, render, Camera, Canvas, Frame};
 use crate::sheet::{self, Words};
 use crate::sounds::{Heard, Sounds};
 use nethacked_scene::trig;
-use nethacked_scene::{check_pair, Dir8, Pos, Scene};
+use nethacked_scene::{check_pair, Dir8, Hands, Pos, Scene};
 use std::cell::Cell;
 
 /// Nothing in the world moved between the two scenes.
@@ -318,6 +318,17 @@ impl View {
             || self.veil > 0
     }
 
+    /// The hands of `sc` without what was just thrown from them.
+    fn throwing(&self, sc: &Scene) -> Option<Hands> {
+        let hands = sc.hero.hands.as_ref()?;
+        let then = self.pending.as_ref()?.hero.hands.as_ref()?.main.as_ref();
+        let main = self.queue.in_hand(sc.hero.at, hands.main.as_ref(), then)?;
+        Some(Hands {
+            main: main.cloned(),
+            ..hands.clone()
+        })
+    }
+
     pub(crate) fn camera(&self, sc: &Scene) -> Camera {
         let mut cam = Camera::at(sc, self.facing);
         (cam.x, cam.y, cam.angle) = self.motion.eye();
@@ -334,6 +345,7 @@ impl View {
         cam.glide = self.motion.creatures();
         if self.queue.playing() {
             effects::draw(&self.queue, sc.hero.at, &mut cam);
+            cam.hands = self.throwing(sc);
         }
         cam
     }

@@ -8,7 +8,7 @@
 use crate::particles;
 use crate::render::{Camera, Flying};
 use nethacked_scene::trig;
-use nethacked_scene::{Effect, Pos};
+use nethacked_scene::{Effect, Look, Pos};
 
 pub const CAP_MS: u32 = 1500;
 const BEAM_MS: u32 = 25;
@@ -49,6 +49,12 @@ fn holds(e: &Effect) -> u32 {
 /// The scene that brought `e` shows only when it is over.
 pub fn waits(e: &Effect) -> bool {
     !matches!(e, Effect::Strike { .. })
+}
+
+/// A thing in flight is the thing in hand. A corpse goes by its creature in
+/// the world and by its own name in a hand.
+fn same_thing(flying: &Look, held: &Look) -> bool {
+    flying.key == held.key || held.key == "obj:food:corpse" && flying.key.starts_with("body:")
 }
 
 /// The effects of one scene, timed: start, length, effect.
@@ -106,6 +112,32 @@ impl Queue {
 
     pub fn playing(&self) -> bool {
         self.elapsed < self.total
+    }
+
+    /// What the main hand holds while the effects play, when no longer what
+    /// it `held`: a thing thrown from it, by the hero at `hero`, is gone from
+    /// the hand as its flight begins. `then` is what the hand holds after.
+    /// One that comes back is in the hand again only when it is there.
+    pub fn in_hand<'a>(
+        &self,
+        hero: Pos,
+        held: Option<&Look>,
+        then: Option<&'a Look>,
+    ) -> Option<Option<&'a Look>> {
+        let held = held?;
+        let flights = self.items.iter().filter_map(|(s, d, e)| match e {
+            Effect::Flight { look, path } if same_thing(look, held) => {
+                Some((*s, s + d, *path.first()?, *path.last()?))
+            }
+            _ => None,
+        });
+        let mut flights = flights.skip_while(|(_, _, first, _)| !first.touches(hero));
+        let (_, _, out, _) = flights.next().filter(|f| f.0 <= self.elapsed)?;
+        // The way back ends where the way out began; the next of a volley
+        // begins there too.
+        let back = flights.find(|(_, _, first, last)| *last == out && *first != out);
+        let away = back.is_some_and(|(_, end, _, _)| self.elapsed < end);
+        Some(then.filter(|_| !away))
     }
 
     /// The effects now playing, each with its natural-time clock and how
