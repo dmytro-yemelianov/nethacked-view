@@ -6,8 +6,10 @@
 //! the hero carries, nothing more; using and dropping belong to the game.
 
 use crate::assets::Assets;
+use crate::billboards::pictured;
 use crate::font;
 use crate::hud::Pen;
+use crate::palette::KEY;
 use crate::render::Canvas;
 use crate::view::View;
 use nethacked_scene::{InvItem, Look};
@@ -44,6 +46,19 @@ pub fn scrolled(selected: usize, scroll: usize, len: usize) -> usize {
 /// A look's picture in the row: the art at `side` pixels, or the fallback
 /// symbol at the same size.
 pub(crate) fn picture(p: &mut Pen, look: &Look, x: i32, y: i32, side: i32) {
+    if !look.state.is_plain() {
+        let art = pictured(p.a, look);
+        for yy in 0..side {
+            for xx in 0..side {
+                let at = |k: i32| (k as f32 + 0.5) / side as f32;
+                let v = art.at(at(xx), at(yy));
+                if v != KEY {
+                    p.rect(x + xx, y + yy, 1, 1, v);
+                }
+            }
+        }
+        return;
+    }
     match p.a.art_for(look) {
         Some(tex) => tex.blit(p.c, x, y, side),
         None => {

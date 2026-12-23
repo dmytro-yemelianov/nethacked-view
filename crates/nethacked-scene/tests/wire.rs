@@ -105,14 +105,82 @@ fn cells() -> Vec<Cell> {
         feature: Some(Feature::Grave),
         trap: Some(Trap::Pit),
         objects: Some(Objects {
-            top: Look::new("obj:gem:red", '*', 1),
+            top: Look::new("obj:gem:red", '*', 1).with(full_state()),
             pile: true,
         }),
         engraving: true,
         gas: true,
     });
+    cells.extend(state_variants());
     cells.push(Cell::default());
     cells
+}
+
+/// Every field of a state, whether or not one object could have them all.
+fn full_state() -> ItemState {
+    ItemState {
+        lit: true,
+        used: true,
+        candles: 7,
+        wear: vec![
+            Wear {
+                how: WearKind::Rusty,
+                level: 1,
+            },
+            Wear {
+                how: WearKind::Corroded,
+                level: 3,
+            },
+        ],
+        proof: true,
+        greased: true,
+        poisoned: true,
+        diluted: true,
+        eaten: true,
+        buc: Some(Buc::Blessed),
+        lock: Some(Lock::Unlocked),
+        open: true,
+        trapped: true,
+        empty: true,
+        count: Some(12),
+        shop: Some(Shop::ForSale),
+    }
+}
+
+/// The variants `full_state` leaves out.
+fn state_variants() -> Vec<Cell> {
+    let state = |how, buc, lock, shop| ItemState {
+        wear: vec![Wear { how, level: 2 }],
+        buc,
+        lock: Some(lock),
+        shop: Some(shop),
+        ..ItemState::default()
+    };
+    [
+        state(
+            WearKind::Burnt,
+            Some(Buc::Uncursed),
+            Lock::Locked,
+            Shop::Unpaid,
+        ),
+        state(
+            WearKind::Cracked,
+            Some(Buc::Cursed),
+            Lock::Broken,
+            Shop::NoCharge,
+        ),
+        state(WearKind::Rotted, None, Lock::Locked, Shop::Unpaid),
+    ]
+    .into_iter()
+    .map(|st| Cell {
+        terrain: Some(Terrain::Floor),
+        objects: Some(Objects {
+            top: Look::new("obj:tool:chest", '(', 3).with(st),
+            pile: false,
+        }),
+        ..Cell::default()
+    })
+    .collect()
 }
 
 fn creatures() -> Vec<Creature> {

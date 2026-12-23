@@ -82,6 +82,7 @@ fn write_png(
 fn run() -> Result<(), String> {
     let mut it = std::env::args().skip(1).peekable();
     let (mut input, mut out, mut face, mut json) = (None, None, Dir8::N, false);
+    let mut said = String::new();
     let (mut tick, mut assets_dir) = (0u32, None::<String>);
     let mut inventory = None::<usize>;
     let mut pick = None::<usize>;
@@ -111,6 +112,8 @@ fn run() -> Result<(), String> {
                 let n = |s: &str| s.parse().map_err(|_| "bad mark");
                 mark = Some(Pos::new(n(x)?, n(y)?));
             }
+            // What the game says, on its scroll.
+            "--say" => said = val()?,
             "--json" => json = true,
             "--tick" => tick = val()?.parse().map_err(|_| "bad tick")?,
             "--pick" => pick = Some(val()?.parse().map_err(|_| "bad --pick")?),
@@ -160,6 +163,12 @@ fn run() -> Result<(), String> {
     if let Some(sel) = inventory {
         view.inventory_toggle();
         view.inventory_move(sel as i32);
+    }
+    if !said.is_empty() {
+        view.set_words(Words {
+            said,
+            ..Words::default()
+        });
     }
     if let Some(row) = pick {
         ask(&mut view, row);

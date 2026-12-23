@@ -2,6 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::item::ItemState;
 use crate::scene::{is_false, Pos};
 
 /// How a thing looks to the hero: a key into the view's art, and a symbol
@@ -49,6 +50,10 @@ pub struct Look {
     /// The female picture; only on a `mon:`, `statue:` or `hero:` key.
     #[serde(default, skip_serializing_if = "is_false")]
     pub female: bool,
+    /// What the hero knows of the object's state; only on an `obj:`, `body:`
+    /// or `statue:` key.
+    #[serde(default, skip_serializing_if = "ItemState::is_plain")]
+    pub state: ItemState,
 }
 
 /// The object classes of a `obj:` key: defsym.h:466-484, in C's order.
@@ -96,12 +101,19 @@ impl Look {
             ch,
             color,
             female: false,
+            state: ItemState::default(),
         }
     }
 
     /// The same look, its female picture.
     pub fn female(mut self) -> Look {
         self.female = true;
+        self
+    }
+
+    /// The same look in this state.
+    pub fn with(mut self, state: ItemState) -> Look {
+        self.state = state;
         self
     }
 
@@ -148,6 +160,16 @@ impl Look {
                 "look {:?}: only a monster, a statue or the hero is female",
                 self.key
             ));
+        }
+        let living = matches!(
+            self.kind(),
+            Some(LookKind::Monster(_) | LookKind::Hero { .. })
+        );
+        if living && !self.state.is_plain() {
+            return Some(format!("look {:?}: only an object has a state", self.key));
+        }
+        if let Some(e) = self.state.check() {
+            return Some(format!("look {:?}: {e}", self.key));
         }
         if self.ch.is_control() {
             return Some(format!(
