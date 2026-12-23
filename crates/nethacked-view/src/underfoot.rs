@@ -3,8 +3,12 @@
 //! the hero stands on is drawn along the picture's foot, behind the hands:
 //! steps up into light, or a kerbed way down into the dark. It is low, so
 //! that it hides floor and not what comes at the hero.
+//!
+//! A box or a bag the hero looks into stands there too, at the left of the
+//! main hand, while it is open; what lies closed is seen by looking down.
 
-use crate::palette::{map, shade, RAMP_BROWN, RAMP_YELLOW};
+use crate::billboards::pictured;
+use crate::palette::{map, shade, KEY, RAMP_BROWN, RAMP_YELLOW};
 use crate::render::{Canvas, Frame};
 use crate::stairs::{step, stone};
 use nethacked_scene::Feature;
@@ -15,6 +19,12 @@ const HIGH: f32 = 34.0;
 const FOOT: f32 = 118.0;
 const TOP: f32 = 84.0;
 const STEPS: f32 = 5.0;
+
+/// The side of an open box's picture, its middle from the frame's middle and
+/// how far it goes under the frame's foot, in the same units.
+const BOX: i32 = 104;
+const BOX_X: i32 = -62;
+const BOX_LOW: i32 = 6;
 
 /// The row of the `i`th edge from the foot, 0 to 1 of the height: edges
 /// draw together as they go away.
@@ -83,9 +93,43 @@ fn pixel(f: Feature, up: f32, side: f32, (x, y): (i32, i32), fr: &Frame, m: usiz
     }
 }
 
-/// Draws what the hero stands on. It comes up as the eye comes to the
-/// square's middle.
+/// Draws the box or the bag the hero looks into (`state.open`).
+fn open_box(fr: &Frame, canvas: &mut Canvas, unit: i32) {
+    let Some(cell) = fr.scene.cell(fr.scene.hero.at) else {
+        return;
+    };
+    let Some(look) = cell.objects.as_ref().map(|o| &o.top) else {
+        return;
+    };
+    let m = fr.lit.cell_map(cell, 0.5);
+    if !look.state.open || m == map::BLACK {
+        return;
+    }
+    let art = pictured(fr.assets, look);
+    let (w, h) = (fr.w as i32, fr.h as i32);
+    let side = BOX * unit;
+    let (left, top) = (w / 2 + BOX_X * unit - side / 2, h + BOX_LOW * unit - side);
+    for y in top.max(0)..h {
+        for x in left.max(0)..(left + side).min(w) {
+            let at = |k: i32| (k as f32 + 0.5) / side as f32;
+            let v = art.at(at(x - left), at(y - top));
+            if v != KEY {
+                canvas.pixels[(y * w + x) as usize] = fr.assets.maps[m][v as usize];
+            }
+        }
+    }
+}
+
+/// Draws what the hero stands on, and the box she looks into over it.
 pub fn draw(fr: &Frame, canvas: &mut Canvas) {
+    let unit = fr.cam.unit.unwrap_or(fr.h / 200).max(1) as i32;
+    stands_on(fr, canvas, unit);
+    open_box(fr, canvas, unit);
+}
+
+/// Draws the stairs or the ladder underfoot. It comes up as the eye comes to the
+/// square's middle.
+fn stands_on(fr: &Frame, canvas: &mut Canvas, unit: i32) {
     let at = fr.scene.hero.at;
     let Some(cell) = fr.scene.cell(at).filter(|c| c.terrain.is_some()) else {
         return;
@@ -96,7 +140,6 @@ pub fn draw(fr: &Frame, canvas: &mut Canvas) {
     }
     let (dx, dy) = (fr.cam.x - at.x as f32 - 0.5, fr.cam.y - at.y as f32 - 0.5);
     let come = 1.0 - (dx * dx + dy * dy).sqrt().min(1.0);
-    let unit = fr.cam.unit.unwrap_or(fr.h / 200).max(1) as i32;
     let m = fr.lit.cell_map(cell, 0.5);
     if m == map::BLACK {
         return;
