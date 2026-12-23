@@ -1,11 +1,12 @@
 //! The status bar: the second HUD layout (card W7).
 //!
-//! The world, the hands, the compass and the map are drawn into the frame's
-//! top rows, and the bar takes the 32 units under them. Nothing covers the
+//! The world, the hands and the map are drawn into the frame's top rows, and
+//! the bar, the compass in it, takes the 32 units under them. Nothing covers the
 //! picture's bottom corners. The bar shows only what the scene already has.
 
 use crate::assets::Assets;
 use crate::badges;
+use crate::compass;
 use crate::hud::{self, Pen};
 use crate::modal::picture;
 use crate::palette::{RAMP_BLUE, RAMP_RED, RAMP_SLATE, RAMP_TAN};
@@ -110,16 +111,36 @@ fn status_rows(status: &[String], rows: usize, cols: usize, last: usize) -> Vec<
     out
 }
 
-/// The numbers in the right panel, two to a line.
-fn numbers(p: &mut Pen, v: &Vitals, x: i32, y: i32, step: i32) {
+/// The numbers in the right panel, two to a line, in `w` pixels.
+fn numbers(p: &mut Pen, v: &Vitals, x: i32, y: i32, w: i32, step: i32) {
+    let u = p.unit as i32;
     let rows = [
         [format!("AC {}", v.ac), format!("XL {}", v.xl)],
         [format!("D {}", v.depth), format!("${}", v.gold)],
     ];
+    let first = rows.iter().map(|r| r[0].len()).max().unwrap_or(0).max(5);
+    let second = (first as i32 + 1) * 8 * u;
     for (i, [l, r]) in rows.iter().enumerate() {
         let y = y + i as i32 * step;
         p.text(x, y, l, p.a.c16[11]);
-        p.text(x + 7 * 8 * p.unit as i32, y, r, p.a.c16[11]);
+        // A hoard is written small rather than over the compass.
+        let long = second + p.width(r) > w;
+        let (size, down) = if long {
+            ((u / 2).max(1), 2 * u)
+        } else {
+            (u, 0)
+        };
+        p.text_at(x + second, y + down, size, r, p.a.c16[11]);
+    }
+}
+
+/// The strip's height for a unit of `u` pixels.
+fn strip_height(u: i32) -> i32 {
+    let small = (u / 2).max(1);
+    if u >= 2 {
+        18 * small
+    } else {
+        10 * small
     }
 }
 
@@ -130,7 +151,7 @@ fn strip(p: &mut Pen, hud: &Hud, x: i32, y: i32, w: i32) -> i32 {
     let u = p.unit as i32;
     let small = (u / 2).max(1);
     let rows = if u >= 2 { 2 } else { 1 };
-    let h = rows * 8 * small + 2 * small;
+    let h = strip_height(u);
     p.rect(x, y, w, h, 0);
     let cols = ((w - 2 * u) / (8 * small)).max(0) as usize;
     let status: Vec<String> = hud
@@ -152,6 +173,14 @@ fn strip(p: &mut Pen, hud: &Hud, x: i32, y: i32, w: i32) -> i32 {
         col += word.len() + 1;
     }
     h
+}
+
+/// The compass's middle and radius: at the right end of the right panel.
+fn compass_at(w: i32, h: i32, y0: i32, u: i32) -> ((i32, i32), i32) {
+    let end = if w >= 320 * u { trim::END * u } else { 0 };
+    let ph = h - y0 - 2 * u - strip_height(u);
+    let r = ph / 2 - u;
+    ((w - end - 2 * u - r - u, h - ph / 2), r)
 }
 
 /// Draws the bar into the frame's rows from `y0` down.
@@ -180,7 +209,7 @@ fn draw(canvas: &mut Canvas, a: &Assets, sc: &Scene, y0: i32, unit: usize, time:
     let ty = top + u + (step - 7 * u) / 2;
     if let Some(v) = &sc.hud.vitals {
         gauges(&mut p, v, left + 3 * u, ty, side - 6 * u, step);
-        numbers(&mut p, v, rx + 4 * u, ty, step);
+        numbers(&mut p, v, rx + 3 * u, ty, side - ph - 3 * u, step);
     }
     let s = ph - 2 * u;
     if let Some(face) = &sc.hero.face {
@@ -235,6 +264,15 @@ impl View {
     /// The whole frame in the bar layout: the picture in the top rows, the
     /// bar under it. False, and nothing drawn, when the frame is too low or
     /// the bar would be empty.
+    /// How much of a frame `h` high the picture takes: all, or what the bar
+    /// leaves.
+    pub(crate) fn picture_height(&self, sc: &Scene, h: usize) -> usize {
+        if self.layout != Layout::Bar || silent(sc) {
+            return h;
+        }
+        viewport(h).unwrap_or(h)
+    }
+
     pub(crate) fn draw_barred(&self, canvas: &mut Canvas, sc: &Scene) -> bool {
         if silent(sc) {
             return false;
@@ -255,7 +293,6 @@ impl View {
         };
         render(sc, &cam, &self.assets, self.clock, &mut top);
         let eye = self.map.then_some((cam.x, cam.y));
-        let dial = self.dial();
         hud::corners(
             &mut top,
             &self.assets,
@@ -263,7 +300,7 @@ impl View {
             cam.angle,
             eye,
             unit.max(1),
-            dial,
+            false,
         );
         let of = (w, h, trim::sway(self.clock));
         let kept = self.bar.take().filter(|k| k.of == of);
@@ -274,6 +311,13 @@ impl View {
         });
         canvas.pixels[w * vh..w * h].copy_from_slice(&kept.px);
         self.bar.set(Some(kept));
+        let (at, r) = compass_at(w as i32, h as i32, vh as i32, unit.max(1) as i32);
+        let mut p = Pen {
+            c: canvas,
+            a: &self.assets,
+            unit: unit.max(1),
+        };
+        compass::dial(&mut p, cam.angle, at, r);
         true
     }
 }

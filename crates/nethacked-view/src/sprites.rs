@@ -42,26 +42,46 @@ fn fog_map(fr: &Frame, t: Tint, ty: f32) -> Option<usize> {
     Some(map::LIGHT + level as usize)
 }
 
-fn draw_one(fr: &Frame, tall: &mut Tall, zbuf: &[f32], masked: &mut Masked, p: &Placed) {
+/// Where a billboard is in the picture: its left, its top, its width and its
+/// height in pixels.
+fn bounds(fr: &Frame, p: &Placed) -> (f32, f32, f32, f32) {
     let s = &p.s;
     let k = fr.proj / p.ty;
     let (wpx, hpx) = (s.w * k, s.h * k);
     let sx = fr.w as f32 / 2.0 * (1.0 + p.cx);
-    let (top, bottom) = match s.anchor {
-        Anchor::BottomCenter => {
-            let b = fr.horizon + (fr.cam.eye - s.float) * k;
-            (b - hpx, b)
-        }
-        Anchor::Center => {
-            let mid = fr.horizon + (fr.cam.eye - s.float - s.h * 0.5) * k;
-            (mid - hpx * 0.5, mid + hpx * 0.5)
-        }
-        Anchor::TopCenter => {
-            let t = fr.horizon + (fr.cam.eye - s.float - s.h) * k;
-            (t, t + hpx)
-        }
+    let foot = fr.horizon + (fr.cam.eye - s.float) * k;
+    let top = match s.anchor {
+        Anchor::BottomCenter => foot - hpx,
+        Anchor::Center => foot - s.h * 0.5 * k - hpx * 0.5,
+        Anchor::TopCenter => foot - s.h * k,
     };
-    let (x0, y0) = (sx - wpx / 2.0, top);
+    (sx - wpx / 2.0, top, wpx, hpx)
+}
+
+/// The nearest billboard with a point at pixel `(x, y)`, and its depth.
+/// `wall` is the depth of the column's wall.
+pub fn under<'a>(fr: &Frame<'a>, x: usize, y: usize, wall: f32) -> Option<(f32, Sprite<'a>)> {
+    let hit = |p: &Placed| {
+        let (x0, y0, w, h) = bounds(fr, p);
+        let (u, v) = ((x as f32 + 0.5 - x0) / w, (y as f32 + 0.5 - y0) / h);
+        let (u, v) = if p.s.lying { (v, 1.0 - u) } else { (u, v) };
+        (p.s.nodepth || p.ty < wall + p.s.slack)
+            && (0.0..1.0).contains(&u)
+            && (0.0..1.0).contains(&v)
+            && p.s.texels().at(u, v) != KEY
+    };
+    gather(fr)
+        .into_iter()
+        .filter_map(|s| project(fr, s))
+        .filter(hit)
+        .min_by(|a, b| a.ty.total_cmp(&b.ty))
+        .map(|p| (p.ty, p.s))
+}
+
+fn draw_one(fr: &Frame, tall: &mut Tall, zbuf: &[f32], masked: &mut Masked, p: &Placed) {
+    let s = &p.s;
+    let k = fr.proj / p.ty;
+    let (x0, y0, wpx, hpx) = bounds(fr, p);
     let ceil_clip = if s.clip_ceil {
         fr.horizon - (fr.assets.scales.ceiling - fr.cam.eye) * k
     } else {
@@ -71,6 +91,7 @@ fn draw_one(fr: &Frame, tall: &mut Tall, zbuf: &[f32], masked: &mut Masked, p: &
     let fog = fog_map(fr, s.tint, p.ty).map(|m| &fr.assets.maps[m]);
     let xa = x0.max(0.0) as usize;
     let xb = ((x0 + wpx).max(0.0) as usize).min(fr.w);
+    let bottom = y0 + hpx;
     let ya = y0.max(ceil_clip).max(0.0) as usize;
     let yb = (bottom.max(0.0) as usize).min(fr.h);
     let beat = (fr.time / 160) as usize;

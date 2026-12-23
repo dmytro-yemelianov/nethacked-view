@@ -2,6 +2,7 @@
 
 use crate::assets::Assets;
 use crate::flat;
+use crate::gaze;
 use crate::hands;
 use crate::light::Lit;
 use crate::palette::KEY;
@@ -56,6 +57,10 @@ pub struct Camera {
     pub unit: Option<usize>,
     /// Half the horizontal field of view, in radians.
     pub half_fov: f32,
+    /// How far the hero looks down at the ground underfoot, 0 to 1.
+    pub down: f32,
+    /// The square the player points at.
+    pub mark: Option<Pos>,
 }
 
 impl Camera {
@@ -74,6 +79,8 @@ impl Camera {
             hurt: 0.0,
             unit: None,
             half_fov: HALF_FOV,
+            down: 0.0,
+            mark: None,
         }
     }
 }
@@ -108,17 +115,16 @@ pub struct Frame<'a> {
 }
 
 impl<'a> Frame<'a> {
-    fn new(
+    pub(crate) fn new(
         scene: &'a Scene,
         cam: &'a Camera,
         assets: &'a Assets,
         time: u32,
-        w: usize,
-        h: usize,
+        (w, h): (usize, usize),
+        horizon: f32,
     ) -> Frame<'a> {
         let basis = Basis::new(cam.x, cam.y, cam.angle, cam.half_fov);
         let proj = (w as f32 / 2.0) / trig::tan(cam.half_fov);
-        let horizon = (h / 2) as f32;
         let floor_d = (0..h)
             .map(|y| cam.eye * proj / (y as f32 + 0.5 - horizon).max(0.01))
             .collect();
@@ -273,12 +279,20 @@ pub fn render(scene: &Scene, cam: &Camera, assets: &Assets, time_ms: u32, canvas
         states::struck(assets, cam, canvas);
         return;
     }
-    let fr = Frame::new(scene, cam, assets, time_ms, w, h);
+    let (cam, horizon) = &cam.leaned(w, h);
+    let fr = Frame::new(scene, cam, assets, time_ms, (w, h), *horizon);
     let mut tall = Tall::new(w, h);
     let (zbuf, masked) = draw_room(&fr, &mut tall);
     sprites::draw_all(&fr, &mut tall, &zbuf, masked);
     tall.lay(canvas);
-    underfoot::draw(&fr, canvas);
-    hands::draw(canvas, assets, scene.hero.hands.as_ref(), cam.unit);
+    if cam.down == 0.0 {
+        underfoot::draw(&fr, canvas);
+    }
+    gaze::mark(&fr, canvas);
+    if cam.down < 1.0 {
+        // The hands go down out of the picture as the eye does.
+        let sunk = (cam.down * h as f32 * 0.5) as i32;
+        hands::draw_sunk(canvas, assets, scene.hero.hands.as_ref(), cam.unit, sunk);
+    }
     states::finish(&fr, canvas);
 }

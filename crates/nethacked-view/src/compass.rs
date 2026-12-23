@@ -1,4 +1,4 @@
-//! The compass: a brass one at the picture's top. Its card turns under a
+//! The compass: a brass one in the bar, or at the picture's top without it. Its card turns under a
 //! fixed mark, so what is at the mark is the way the hero looks, and the
 //! needle's red half always points north.
 
@@ -35,11 +35,16 @@ fn card(n: f32, e: f32) -> u8 {
     RAMP_TAN * 16 + 14
 }
 
-/// Draws it over the picture; `angle` is the eye's.
+/// Draws it over the picture's top; `angle` is the eye's.
 pub(crate) fn draw(p: &mut Pen, angle: f32) {
     let u = p.unit as i32;
     let r = (RADIUS * u).min(p.c.width as i32 / 6);
-    let (cx, cy) = (p.c.width as i32 / 2, TOP * u + r);
+    dial(p, angle, (p.c.width as i32 / 2, TOP * u + r), r);
+}
+
+/// Draws it round a point, `r` pixels to its rim.
+pub(crate) fn dial(p: &mut Pen, angle: f32, (cx, cy): (i32, i32), r: i32) {
+    let u = p.unit as i32;
     // North on the screen, where up is the way the eye looks.
     let up = |way: f32| way - angle - std::f32::consts::FRAC_PI_2;
     let north = up(Dir8::N.angle());
@@ -63,12 +68,17 @@ pub(crate) fn draw(p: &mut Pen, angle: f32) {
         }
     }
     let size = (u / 2).max(1);
+    // A small dial has no room for letters: the red end is the north.
+    let names = if r < 14 * size { 0 } else { 4 };
     for (way, name) in [
         (Dir8::N, "N"),
         (Dir8::E, "E"),
         (Dir8::S, "S"),
         (Dir8::W, "W"),
-    ] {
+    ]
+    .into_iter()
+    .take(names)
+    {
         let at = up(way.angle());
         let far = r as f32 * 0.62;
         let x = cx + (trig::cos(at) * far).round() as i32 - 7 * size / 2;

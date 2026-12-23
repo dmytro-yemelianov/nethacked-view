@@ -237,8 +237,8 @@ fn the_hud_draws_bars_a_compass_and_a_map() {
     let white = v.assets().c16[15];
     assert!((380..400).any(|y| (0..120).any(|x| px[y * 640 + x] == white)));
     assert!(
-        (0..20).any(|y| (200..440).any(|x| px[y * 640 + x] == white)),
-        "compass"
+        (356..366).any(|y| (570..596).any(|x| px[y * 640 + x] == white)),
+        "the compass's mark, in the bar"
     );
     // The map: the top right corner, 21 cells of 6 pixels. It differs from
     // the bare world all over, and its middle holds the white arrow.

@@ -233,6 +233,14 @@ fn rows(fr: &Frame, a: f32, b: f32) -> std::ops::Range<usize> {
     a..(b.max(0.0) as usize).min(fr.h).max(a)
 }
 
+/// Whether a slab's column covers row `y`.
+pub fn covers(fr: &Frame, s: &Slab, y: usize) -> bool {
+    let row = |z: f32, t: f32| fr.horizon + (fr.cam.eye - z) * fr.proj / t.max(0.01);
+    let top = row(s.z.1, s.near).min(row(s.z.1, s.far));
+    let bot = row(s.z.0, s.near).max(row(s.z.0, s.far));
+    (top..bot).contains(&(y as f32 + 0.5))
+}
+
 /// Draws one slab's column: its near face, and its top or its underside.
 pub fn draw(fr: &Frame, col: &mut [u8], x: usize, s: &Slab) {
     let y_of = |z: f32, t: f32| fr.horizon + (fr.cam.eye - z) * fr.proj / t.max(0.01);

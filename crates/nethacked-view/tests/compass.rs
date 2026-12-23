@@ -1,4 +1,4 @@
-//! The compass over the picture.
+//! The compass in the bar.
 
 mod common;
 use common::*;
@@ -12,7 +12,7 @@ fn the_compass_needle_points_north() {
     let mut v = View::new(Assets::builtin());
     v.take(fixture("lit_room")).unwrap();
     // The dial's middle and radius at 640 x 400, and red in the palette.
-    let (cx, cy, reach) = (320i32, 38i32, 14i32);
+    let (cx, cy, reach) = (583i32, 379i32, 8i32);
     for (i, d) in Dir8::ALL.into_iter().enumerate() {
         v.set_facing(d);
         let mut px = vec![0u8; 640 * 400];

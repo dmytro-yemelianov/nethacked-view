@@ -73,6 +73,13 @@ export async function firstPerson(canvas, stage, done) {
     step: (name) => page.step(name),
     // Turns by eighths, clockwise. No game time.
     turn: (eighths) => page.turn(eighths),
+    // Looks down at what lies underfoot, or up again. No game time; a step looks up by itself.
+    lookDown(on) { page.look_down(on); frames.touch(); },
+    // Frames a square of the scene, `[x, y]`, and looks at it; without `look` the picture stands
+    // still, as it must under a pointer. null looks ahead again.
+    mark(at, look = true) { page.set_mark(...(at ?? [-1, -1]), look); frames.touch(); },
+    // The square under a pointer event as `[x, y]`; null for none.
+    squareAt(e) { const at = page.square_at(...under(e)); return at.length ? [...at] : null; },
     skip: () => page.skip_effects(),
     // `f([x, y, angle])` hears where the eye is at each frame drawn: a game's own map goes along.
     onFrame(f) { heard = f; },
