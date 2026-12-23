@@ -157,3 +157,36 @@ fn the_rim_is_quiet_in_the_hand() {
     assert_eq!(count(&blessed), count(&plain));
     assert!(count(&ahead(a, "obj:weapon:quarterstaff;blessed")) > 0);
 }
+
+/// The box or the bag the hero looks into stands at the picture's foot; one
+/// that is shut does not.
+#[test]
+fn the_box_she_looks_into_is_seen_underfoot() {
+    let shot = |thing: &str| {
+        let mut sc = fixture("lit_room");
+        sc.creatures.clear();
+        sc.hero.hands = None;
+        let at = sc.hero.at.y as usize * sc.level.width as usize + sc.hero.at.x as usize;
+        let mut other = sketch::parse(&format!("map\n@\nend\nobj 0 0 {thing} ( 3")).unwrap();
+        sc.cells[at].objects = other.cells[0].objects.take();
+        let cam = Camera::at(&sc, nethacked_scene::Dir8::N);
+        let mut pixels = vec![0; W * H];
+        let mut canvas = Canvas {
+            width: W,
+            height: H,
+            pixels: &mut pixels,
+        };
+        render(&sc, &cam, real_art(), 0, &mut canvas);
+        pixels
+    };
+    for kind in ["obj:tool:chest", "obj:tool:large_box", "obj:tool:bag"] {
+        let (shut, open) = (shot(kind), shot(&format!("{kind};open")));
+        let changed: Vec<usize> = (0..W * H).filter(|&i| shut[i] != open[i]).collect();
+        assert!(changed.len() > 1000, "{kind}: {}", changed.len());
+        // at the foot and left of the main hand, clear of what comes at her
+        assert!(
+            changed.iter().all(|i| i / W > H / 4 && i % W < W * 2 / 3),
+            "{kind}"
+        );
+    }
+}
