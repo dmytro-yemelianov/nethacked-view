@@ -1,14 +1,15 @@
 //! Stairs and ladders as things with a volume: a flight of steps that climbs
 //! into a hole in the ceiling, a flight that goes down into the floor.
 //!
-//! The contract does not say which way a flight runs (C has no such thing),
-//! so all run north: up stairs climb to the north, down stairs descend to it.
+//! All is worked out for a flight that runs north, its foot at the south;
+//! `flight.rs` says where the foot is, and the ray is turned to suit.
 
+use crate::flight::Foot;
 use crate::palette::{map, shade, KEY, RAMP_GRAY, RAMP_TAN, RAMP_YELLOW};
 use crate::raycast::{Basis, Layer};
 use crate::render::Frame;
 use crate::texture::{hash, TexId};
-use nethacked_scene::{Cell, Feature};
+use nethacked_scene::{Cell, Feature, Scene};
 
 /// West, north, east and south edges, in parts of the square.
 type Rect = (f32, f32, f32, f32);
@@ -166,7 +167,9 @@ impl Shapes {
 }
 
 /// Adds the slabs of square `m`'s feature on the ray `r`, near to far.
+#[allow(clippy::too_many_arguments)]
 pub fn slabs(
+    scene: &Scene,
     shapes: &Shapes,
     b: &Basis,
     r: (f32, f32),
@@ -176,9 +179,15 @@ pub fn slabs(
     out: &mut Vec<Layer>,
 ) {
     let Some(f) = cell.feature else { return };
-    let p = (b.px - m.0 as f32, b.py - m.1 as f32);
+    let shapes = shapes.of(f);
+    if shapes.is_empty() {
+        return;
+    }
+    let foot = Foot::of(scene, m);
+    let p = foot.point((b.px - m.0 as f32, b.py - m.1 as f32));
+    let r = foot.ray(r);
     let from = out.len();
-    for s in shapes.of(f) {
+    for s in shapes {
         let Some((near, far, side)) = cross(p, r, s.r).filter(|c| c.0 > 0.02) else {
             continue;
         };
@@ -192,7 +201,7 @@ pub fn slabs(
             far,
             z: s.z,
             u: at,
-            side,
+            side: side != foot.across(),
             map: lit.cell_map(cell, near),
             wood: s.wood,
             branch: is_branch(f),
@@ -273,19 +282,22 @@ pub fn draw(fr: &Frame, col: &mut [u8], x: usize, s: &Slab) {
 
 /// What shows through a hole in the ground or the ceiling of a square.
 pub struct Hole {
+    foot: Foot,
     r: Rect,
     steps: usize,
     ladder: bool,
     high: bool,
 }
 
-pub fn hole(f: Option<Feature>, ceil: bool) -> Option<Hole> {
+/// The hole of square `m`, whose feature is `f`.
+pub fn hole(scene: &Scene, m: (i32, i32), f: Option<Feature>, ceil: bool) -> Option<Hole> {
     let (up, ladder) = match f? {
         Feature::Stairs { up, .. } => (up, false),
         Feature::Ladder { up, .. } => (up, true),
         _ => return None,
     };
-    (up == ceil).then_some(Hole {
+    (up == ceil).then(|| Hole {
+        foot: Foot::of(scene, m),
         r: match (ladder, up) {
             (true, _) => HOLE_LADDER,
             (false, true) => HOLE_UP,
@@ -322,6 +334,7 @@ impl Hole {
         ceil: bool,
         m: usize,
     ) -> Option<u8> {
+        let (r, (u, v)) = (self.foot.ray(r), self.foot.point((u, v)));
         let q = self.r;
         if u <= q.0 || u >= q.2 || v <= q.1 || v >= q.3 {
             return None;

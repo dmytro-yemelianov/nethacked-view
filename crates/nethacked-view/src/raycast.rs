@@ -378,7 +378,7 @@ pub fn cast(
                 x_face,
                 false,
             ))),
-            _ => stairs::slabs(shapes, b, r, m, cell, lit, &mut masked),
+            _ => stairs::slabs(scene, shapes, b, r, m, cell, lit, &mut masked),
         }
         from = Some(cell);
     }

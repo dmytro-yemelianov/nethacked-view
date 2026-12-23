@@ -85,7 +85,7 @@ impl<'a> Ground<'a> {
         g.ceil = ceil_tex(t, scene);
         g.var = (hash(x, y, 79) & 3) as usize;
         g.glow = t == Terrain::Lava;
-        g.holes = [false, true].map(|ceil| stairs::hole(cell.feature, ceil));
+        g.holes = [false, true].map(|ceil| stairs::hole(scene, (x, y), cell.feature, ceil));
         g.decals[0] = cell.trap.and_then(trap_decal);
         if cell.engraving {
             g.decals[1] = Some((TexId::DecalEngraving, 255));
