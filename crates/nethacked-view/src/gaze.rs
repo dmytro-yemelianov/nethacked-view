@@ -32,6 +32,7 @@ impl Camera {
         c.eye = to(self.eye, RAISED);
         c.half_fov = to(self.half_fov, WIDE.max(self.half_fov));
         let proj = (w as f32 / 2.0) / trig::tan(c.half_fov);
+        c.behind = (BACK * t - 0.5).max(0.0);
         (c.clone(), to(mid, h as f32 - c.eye * proj / NEAR))
     }
 }

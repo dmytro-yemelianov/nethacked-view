@@ -201,3 +201,39 @@ fn a_frame_under_the_pointer_moves_nothing() {
         assert!(changed < 8000);
     }
 }
+
+/// The eye that looks down is behind the hero: in the wall, when the hero has
+/// their back to it.
+#[test]
+fn walls_behind_the_hero_hide_nothing() {
+    let mut v = View::new(Assets::builtin());
+    let mut seen = |x: u16, y: u16, d: Dir8| {
+        let at = |more: &str| {
+            let s = format!("map\n{ROOM}\nend\nhero {x} {y}\nvitals 9 9 2 2 6 1 1 0\n{more}");
+            sketch::parse(&s).unwrap()
+        };
+        let sword = format!("obj {x} {y} obj:weapon:long_sword ) 6\n");
+        let with = shown(&mut v, at(&sword), d, true);
+        differing(&with, &shown(&mut v, at(""), d, true)).len()
+    };
+    let whole = seen(4, 3, Dir8::N);
+    for d in Dir8::ALL {
+        for (x, y) in [(1, 5), (7, 1), (4, 5)] {
+            let n = seen(x, y, d);
+            assert!(n * 10 >= whole * 9, "{x},{y} {d:?}: {n} of {whole}");
+        }
+    }
+}
+
+#[test]
+fn a_creature_behind_the_hero_is_not_in_the_way() {
+    let mut v = View::new(Assets::builtin());
+    let pet = room("mon 4 4 mon:kitten f 15 pet track 5\n");
+    let with = shown(&mut v, pet, Dir8::N, true);
+    let without = shown(&mut v, room(""), Dir8::N, true);
+    let world = |p: &(i32, i32)| p.0 < 480 && p.1 < 320;
+    assert_eq!(
+        differing(&with, &without).into_iter().filter(world).count(),
+        0
+    );
+}

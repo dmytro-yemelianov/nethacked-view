@@ -15,6 +15,8 @@ pub struct Basis {
     pub py: f32,
     pub dir: (f32, f32),
     pub plane: (f32, f32),
+    /// `Camera::behind`.
+    pub behind: f32,
 }
 
 impl Basis {
@@ -26,6 +28,7 @@ impl Basis {
             py,
             dir,
             plane: (-dir.1 * k, dir.0 * k),
+            behind: 0.0,
         }
     }
 
@@ -322,6 +325,46 @@ impl Entry<'_> {
     }
 }
 
+/// Rays from an eye that stands behind the hero, in a wall: that wall is cut
+/// away. A ray goes on in it till it comes out on open ground.
+struct Cutaway {
+    on: bool,
+}
+
+impl Cutaway {
+    fn new(scene: &Scene, b: &Basis, m: (i32, i32)) -> Cutaway {
+        let door = matches!(terrain_at(scene, m), Some(Terrain::Door { .. }));
+        Cutaway {
+            on: b.behind > 0.0 && (door || is_block(scene, m)),
+        }
+    }
+
+    /// Whether the ray, going from solid square `was` into solid square `m`,
+    /// is still in the wall it began in. Where the open ground beside that
+    /// wall ends, another wall stands: it reaches to here.
+    fn passes(&self, scene: &Scene, was: (i32, i32), m: (i32, i32), step: (i32, i32)) -> bool {
+        let beside = |(x, y): (i32, i32)| {
+            if was.0 == m.0 {
+                (x + step.0, y)
+            } else {
+                (x, y + step.1)
+            }
+        };
+        self.on && (is_block(scene, beside(was)) || !is_block(scene, beside(m)))
+    }
+}
+
+fn terrain_at(scene: &Scene, m: (i32, i32)) -> Option<Terrain> {
+    if m.0 < 0 || m.1 < 0 {
+        return None;
+    }
+    scene.cell(Pos::new(m.0 as u16, m.1 as u16))?.terrain
+}
+
+fn is_block(scene: &Scene, m: (i32, i32)) -> bool {
+    terrain_at(scene, m).is_none_or(blocks)
+}
+
 /// Casts the ray of column coordinate `cx`.
 pub fn cast(
     scene: &Scene,
@@ -342,13 +385,18 @@ pub fn cast(
     };
     let mut from = scene.cell(Pos::new(d.m.0.max(0) as u16, d.m.1.max(0) as u16));
     let mut masked = Vec::new();
+    let mut cutaway = Cutaway::new(scene, b, d.m);
     // On its way between two squares the eye may stand in a cut corner.
-    if let Through::Cut(..) = corner::enter(scene, d.m, (b.px, b.py), r, (b.px, b.py)) {
-        if let Some(h) = e.solid(d.m, from, from, 0.0, false) {
-            return Column::new(h, masked);
+    if !cutaway.on {
+        let eye = (b.px, b.py);
+        if let Through::Cut(..) = corner::enter(scene, d.m, eye, r, eye) {
+            if let Some(h) = e.solid(d.m, from, from, 0.0, false) {
+                return Column::new(h, masked);
+            }
         }
     }
     for _ in 0..96 {
+        let was = d.m;
         let (t, x_face) = d.advance();
         let m = d.m;
         let cell = if m.0 < 0 || m.1 < 0 {
@@ -358,11 +406,19 @@ pub fn cast(
         };
         let terrain = cell.and_then(|c| c.terrain);
         let (Some(cell), Some(terrain), false) = (cell, terrain, terrain.is_none_or(blocks)) else {
+            if cutaway.passes(scene, was, m, d.step) {
+                continue;
+            }
             match e.solid(m, cell, from, t, x_face) {
                 Some(h) => return Column::new(h, masked),
                 None => continue,
             }
         };
+        cutaway.on = false;
+        if t < b.behind && scene.hero.at != Pos::new(m.0 as u16, m.1 as u16) {
+            from = Some(cell);
+            continue;
+        }
         match terrain {
             Terrain::Door { open, wall } => {
                 if let Some(h) = e.door(m, cell, from, open, wall) {

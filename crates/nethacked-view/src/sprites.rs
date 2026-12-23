@@ -20,7 +20,7 @@ fn project<'a>(fr: &Frame, s: Sprite<'a>) -> Option<Placed<'a>> {
     let inv = 1.0 / (b.plane.0 * b.dir.1 - b.dir.0 * b.plane.1);
     let tx = inv * (b.dir.1 * dx - b.dir.0 * dy);
     let ty = inv * (-b.plane.1 * dx + b.plane.0 * dy);
-    (ty > 0.1).then(|| Placed { s, ty, cx: tx / ty })
+    (ty > b.behind.max(0.1)).then(|| Placed { s, ty, cx: tx / ty })
 }
 
 fn tint_map(fr: &Frame, t: Tint, ty: f32) -> Option<usize> {
