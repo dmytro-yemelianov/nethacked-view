@@ -2,8 +2,8 @@
 
 mod common;
 use common::*;
-use nethacked_scene::{Effect, Pos, Ray, Scene};
-use nethacked_view::{Assets, View};
+use nethacked_scene::{Dir8, Effect, Pos, Ray, Scene};
+use nethacked_view::{Assets, Canvas, View};
 
 fn view_of(s: Scene) -> View {
     let mut v = View::new(Assets::builtin());
@@ -74,4 +74,73 @@ fn a_blow_plays_over_the_scene_it_made() {
     assert_eq!(v.scene().unwrap().seq, b.seq, "a blow holds nothing up");
     v.tick(1500);
     assert!(!v.busy());
+}
+
+/// The hero of `hands` throws what is in the main hand east and looks west,
+/// so only the hands can change. `paths` are the flights' columns, `after`
+/// whether the hand holds it in the end. Gives, each 40 ms, whether the
+/// picture shows it held.
+fn thrown(v: &mut View, paths: &[&[u16]], after: bool) -> Vec<bool> {
+    let a = fixture("hands");
+    let held = a.hero.hands.as_ref().unwrap().main.clone().unwrap();
+    let mut b = next(&a);
+    if !after {
+        b.hero.hands.as_mut().unwrap().main = None;
+    }
+    let mut empty = a.clone();
+    empty.hero.hands.as_mut().unwrap().main = None;
+    for p in paths {
+        b.effects.push(Effect::Flight {
+            look: held.clone(),
+            path: p.iter().map(|&x| Pos::new(x, a.hero.at.y)).collect(),
+        });
+    }
+    let shot = |v: &View| {
+        let mut px = vec![0; 96 * 60];
+        v.render_world(&mut Canvas {
+            width: 96,
+            height: 60,
+            pixels: &mut px,
+        });
+        px
+    };
+    let west = |v: &mut View, s: Scene| {
+        v.reset();
+        v.take(s).unwrap();
+        v.set_facing(Dir8::W);
+        shot(v)
+    };
+    let none = west(v, empty);
+    let full = west(v, a);
+    assert_ne!(full, none);
+    v.take(b).unwrap();
+    let mut out = Vec::new();
+    while v.busy() {
+        let px = shot(v);
+        assert!(px == full || px == none, "only the hand changes");
+        out.push(px == full);
+        v.tick(40);
+    }
+    out.push(shot(v) == full);
+    out
+}
+
+#[test]
+fn a_thrown_weapon_leaves_the_hand_as_it_flies() {
+    let x = fixture("hands").hero.at.x;
+    let v = &mut View::new(Assets::builtin());
+    let out = [x + 1, x + 2, x + 3];
+    let back = [x + 2, x + 1];
+    // Gone for good: empty from the first picture on.
+    assert!(thrown(v, &[&out], false).iter().all(|h| !h));
+    // One of many: the next is in the hand at once.
+    assert!(thrown(v, &[&out, &out], true).iter().all(|h| *h));
+    // It comes back: empty until it is there.
+    assert_eq!(
+        thrown(v, &[&out, &back], true),
+        [false, false, false, false, false, true]
+    );
+    // Another's throw of the same kind of thing takes nothing from the hand.
+    let theirs = [x + 3, x + 2, x + 1];
+    assert!(thrown(v, &[&theirs], true).iter().all(|h| *h));
 }
