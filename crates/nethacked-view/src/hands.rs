@@ -8,7 +8,7 @@
 //! the same pixels everywhere.
 
 use crate::assets::Assets;
-use crate::billboards::pictured;
+use crate::billboards::{pictured, Texels};
 use crate::font;
 use crate::palette::{KEY, RAMP_BROWN, RAMP_FLESH, RAMP_GRAY};
 use crate::render::Canvas;
@@ -233,7 +233,10 @@ fn glyph(c: &mut Canvas, ch: char, cx: i32, bottom: i32, side: i32, v: u8) {
 /// none. The hand is drawn over the lower part of it.
 fn holds(c: &mut Canvas, a: &Assets, look: &Look, cx: i32, bottom: i32, side: i32) {
     if !look.state.is_plain() {
-        let art = pictured(a, look);
+        let mut art = pictured(a, look);
+        if let Texels::Dressed(d) = &mut art {
+            d.hold();
+        }
         for yy in 0..side {
             for xx in 0..side {
                 let at = |k: i32| (k as f32 + 0.5) / side as f32;

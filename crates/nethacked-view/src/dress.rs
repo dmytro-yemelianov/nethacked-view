@@ -61,6 +61,8 @@ pub struct Dressed<'a> {
     /// The tops flames stand on.
     wicks: Vec<(i32, i32)>,
     signs: Vec<Placed>,
+    /// In a hand, right before the eye all the time: its rim is quiet.
+    held: bool,
 }
 
 fn at(base: &Texels, u: i32, v: i32) -> u8 {
@@ -112,6 +114,7 @@ pub fn dress<'a>(base: Texels<'a>, look: &'a Look) -> Texels<'a> {
         b,
         wicks: Vec::new(),
         signs: Vec::new(),
+        held: false,
     };
     if st.lit {
         d.wicks = d.tops();
@@ -174,6 +177,11 @@ fn signs(st: &ItemState, b: (i32, i32, i32, i32)) -> Vec<Placed> {
 }
 
 impl Dressed<'_> {
+    /// The same thing in a hand.
+    pub fn hold(&mut self) {
+        self.held = true;
+    }
+
     /// The picture's own pixel, after what changes its shape.
     fn shape(&self, u: i32, v: i32) -> u8 {
         let (x0, y0, x1, y1) = self.b;
@@ -375,21 +383,24 @@ impl Dressed<'_> {
         if solid(px) {
             return self.worn(u, v, px);
         }
-        let halo = match self.st.buc {
-            Some(Buc::Blessed) => ink(RAMP_CYAN, 15),
-            Some(Buc::Cursed) => ink(RAMP_PURPLE, 13),
+        let halo = match (self.st.buc, self.held) {
+            (Some(Buc::Blessed), false) => ink(RAMP_CYAN, 15),
+            (Some(Buc::Blessed), true) => ink(RAMP_CYAN, 8),
+            (Some(Buc::Cursed), false) => ink(RAMP_PURPLE, 13),
+            (Some(Buc::Cursed), true) => ink(RAMP_PURPLE, 8),
             _ => return px,
         };
         let edge = [
-            (-2, 0),
-            (2, 0),
-            (0, -2),
-            (0, 2),
             (-1, 0),
             (1, 0),
             (0, -1),
             (0, 1),
+            (-2, 0),
+            (2, 0),
+            (0, -2),
+            (0, 2),
         ];
+        let edge = if self.held { &edge[..4] } else { &edge[..] };
         if edge.iter().any(|(x, y)| solid(self.shape(u + x, v + y))) {
             halo
         } else {
