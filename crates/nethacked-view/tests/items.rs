@@ -129,3 +129,31 @@ fn the_hand_and_the_pack_show_the_state() {
         assert!(frame(true, pack) != frame(false, pack), "pack: {pack}");
     }
 }
+
+/// In the hand a blessing is before the eye all the time: its rim shows, but
+/// not in the bright ink it has on the floor.
+#[test]
+fn the_rim_is_quiet_in_the_hand() {
+    let a = real_art();
+    let hand = |words: &str| {
+        let src =
+            format!("map\n###\n#@#\n###\nend\nhands main obj:weapon:quarterstaff{words} ) 3\n");
+        let scene = sketch::parse(&src).unwrap();
+        let cam = Camera::at(&scene, nethacked_scene::Dir8::N);
+        let mut px = vec![0u8; W * H];
+        let mut canvas = Canvas {
+            width: W,
+            height: H,
+            pixels: &mut px,
+        };
+        render(&scene, &cam, a, 0, &mut canvas);
+        px
+    };
+    let (plain, blessed, cursed) = (hand(""), hand(";blessed"), hand(";cursed"));
+    assert!(plain != blessed && plain != cursed && blessed != cursed);
+    let cyan = nethacked_view::palette::RAMP_CYAN;
+    let bright = |p: u8| p / 16 == cyan && p % 16 > 10;
+    let count = |px: &[u8]| px.iter().filter(|p| bright(**p)).count();
+    assert_eq!(count(&blessed), count(&plain));
+    assert!(count(&ahead(a, "obj:weapon:quarterstaff;blessed")) > 0);
+}
