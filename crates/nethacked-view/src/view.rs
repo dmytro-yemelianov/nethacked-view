@@ -344,7 +344,7 @@ impl View {
         cam.doors = self.motion.doors();
         cam.glide = self.motion.creatures();
         if self.queue.playing() {
-            effects::draw(&self.queue, sc.hero.at, &mut cam);
+            effects::draw(&self.queue, sc, self.pending.as_ref(), &mut cam);
             cam.hands = self.throwing(sc);
         }
         cam
