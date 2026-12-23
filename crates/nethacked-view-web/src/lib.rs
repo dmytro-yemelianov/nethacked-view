@@ -1,7 +1,7 @@
 //! A `View` for a page: scene JSON in, keys and ticks in, an indexed buffer
 //! and its palette out. The page scales the picture and draws the text.
 
-use nethacked_scene::Dir8;
+use nethacked_scene::{Dir8, Pos};
 use nethacked_view::{
     font, scene_from_json, sheet_fit, Assets, Canvas, Layout, Rel, View, Words, SOUND_KEYS,
 };
@@ -132,6 +132,25 @@ impl ViewPage {
     /// Turns by eighths of a turn (positive: clockwise). No game time.
     pub fn turn(&mut self, eighths: i32) {
         self.view.turn(eighths);
+    }
+
+    /// Looks down at what lies underfoot, or up again. No game time.
+    pub fn look_down(&mut self, on: bool) {
+        self.view.look_down(on);
+    }
+
+    /// Frames the square `(x, y)` and, if `look`, looks at it; a square off
+    /// the map looks ahead again.
+    pub fn set_mark(&mut self, x: i32, y: i32, look: bool) {
+        let on = |v: i32| u16::try_from(v).ok();
+        let at = on(x).zip(on(y)).map(|(x, y)| Pos::new(x, y));
+        self.view.set_mark(at, look);
+    }
+
+    /// The square at a point of the frame as `[x, y]`; empty for none.
+    pub fn square_at(&self, x: i32, y: i32) -> Vec<u16> {
+        let at = self.view.square_at(self.width, self.height, x, y);
+        at.map_or(Vec::new(), |p| vec![p.x, p.y])
     }
 
     /// Where the HUD goes: `overlay` or `bar`.

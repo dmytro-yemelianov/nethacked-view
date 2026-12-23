@@ -300,8 +300,14 @@ They stand on the floor at the scale their art gives.
     an open side, across from a wall if there is one. What stands on up stairs stands
     halfway up. A branch staircase's steps have yellow edges. A ladder
     has a hole in the ceiling or in the floor. The hero's own square is
-    never in the picture, so what the hero stands on is drawn along the
+    not in the picture ahead, so what the hero stands on is drawn along the
     picture's foot, behind the hands (`underfoot.rs`).
+- **Looking down and pointing (`gaze.rs`).** `look_down` takes the eye a
+  step back, up and down, till the hero's own square and the next one fill
+  the picture; the hands go out of it. `set_mark` frames a square and looks
+  at it, down if it is near, and `square_at` says which square is under a
+  pointer. The facing stays, no game time goes by, and a step looks ahead
+  again.
   - Holes, trap doors and pits are floor decals.
   - Other known traps are floor decals. A web and a magic portal are
     billboards.
@@ -391,7 +397,7 @@ panel breaks its lines and takes the rows it needs (`hall_panel.rs`).
 The engine draws:
 
 - the bars and numbers from `vitals`, in its ASCII font;
-- a compass with the facing (since 2026-12-22 a round one, `docs/reports/compass.md`);
+- a compass with the facing (since 2026-12-22 a round one, `docs/reports/compass.md`); in the bar since 2026-12-23, over the picture without it;
 - a small map in a corner, drawn from the scene's known squares, with the
   hero as an arrow.
 

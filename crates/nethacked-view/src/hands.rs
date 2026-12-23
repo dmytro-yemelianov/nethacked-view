@@ -249,8 +249,22 @@ fn holds(c: &mut Canvas, a: &Assets, look: &Look, cx: i32, bottom: i32, side: i3
 /// stands behind its fingers, the thumb over it. The off hand shows only
 /// with `hands.off`.
 pub fn draw(c: &mut Canvas, a: &Assets, hands: Option<&Hands>, unit: Option<usize>) {
+    draw_sunk(c, a, hands, unit, 0);
+}
+
+/// The same, `sunk` pixels lower.
+pub fn draw_sunk(
+    c: &mut Canvas,
+    a: &Assets,
+    hands: Option<&Hands>,
+    unit: Option<usize>,
+    sunk: i32,
+) {
     let Some(hands) = hands else { return };
-    let l = layout(c.width, c.height, unit);
+    let mut l = layout(c.width, c.height, unit);
+    for y in [&mut l.fy, &mut l.grip, &mut l.oy, &mut l.obottom] {
+        *y += sunk;
+    }
     let st = style(hands.gloves.as_ref());
     if let Some(item) = &hands.main {
         holds(c, a, item, l.fx + 12 * l.cell, l.grip, l.side);

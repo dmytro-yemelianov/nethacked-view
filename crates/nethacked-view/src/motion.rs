@@ -1,6 +1,7 @@
 //! What glides between two scenes: the eye along the hero's way, the turn,
 //! the creatures and the doors.
 
+use crate::gaze::nearest;
 use crate::stairs;
 use crate::tween::Glide;
 use nethacked_scene::{Cell, Dir8, Pos, Scene, Terrain};
@@ -12,6 +13,8 @@ use std::f32::consts::{FRAC_PI_4, TAU};
 /// from the last in full motion, and a walk is one motion.
 pub const HERO_MS: u32 = 180;
 pub const TURN_MS: u32 = 180;
+/// Down to what lies underfoot, or up again.
+pub const LOOK_MS: u32 = 240;
 pub const DOOR_MS: u32 = 150;
 pub const CREATURE_MS: u32 = 180;
 /// Steps the eye may owe the hero before it gives up and jumps.
@@ -129,6 +132,8 @@ struct Door {
 
 pub struct Motion {
     angle: Glide,
+    /// How far the hero looks down.
+    down: Glide,
     walk: Walk,
     creatures: Vec<Creature>,
     doors: Vec<Door>,
@@ -138,6 +143,7 @@ impl Motion {
     pub fn new(facing: Dir8) -> Motion {
         Motion {
             angle: Glide::at(facing.angle()),
+            down: Glide::at(0.0),
             walk: Walk::at((0.0, 0.0)),
             creatures: Vec::new(),
             doors: Vec::new(),
@@ -225,8 +231,26 @@ impl Motion {
         self.angle = now.onward(now.to + eighths as f32 * FRAC_PI_4, TURN_MS);
     }
 
+    /// Looks `angle`'s way, the shorter way round, and down or up.
+    pub fn look(&mut self, angle: f32, down: bool) {
+        let to = nearest(angle, self.angle.value());
+        if to != self.angle.to {
+            self.angle = self.angle.onward(to, TURN_MS);
+        }
+        let to = down as u8 as f32;
+        if to != self.down.to {
+            self.down = self.down.onward(to, LOOK_MS);
+        }
+    }
+
+    /// How far the hero looks down now, and whether they mean to.
+    pub fn down(&self) -> (f32, bool) {
+        (self.down.value(), self.down.to > 0.0)
+    }
+
     pub fn advance(&mut self, us: u32) {
         self.angle.advance(us);
+        self.down.advance(us);
         self.walk.advance(us);
         for c in &mut self.creatures {
             c.x.advance(us);
@@ -243,6 +267,7 @@ impl Motion {
 
     pub fn done(&self) -> bool {
         self.angle.done()
+            && self.down.done()
             && self.walk.along.done()
             && self.creatures.is_empty()
             && self.doors.is_empty()

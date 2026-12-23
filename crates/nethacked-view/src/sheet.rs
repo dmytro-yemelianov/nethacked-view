@@ -69,12 +69,18 @@ fn wrapped(text: &str, cols: usize) -> Vec<String> {
     out
 }
 
-/// The message under the compass, from the left, clear of the corner where a
+/// The first unit under a page's own buttons.
+const TOP: i32 = 14;
+
+/// The message at the picture's top, under the compass if there is one, from the left, clear of the corner where a
 /// map may be.
-fn say(p: &mut Pen, text: &str) {
+fn say(p: &mut Pen, text: &str, dial: bool) {
     let u = p.unit as i32;
     let s = (u * 3 / 4).max(1);
-    let (top, cols) = (compass::UNDER * u, p.c.width as i32 * 7 / 10 / (8 * s));
+    let (top, cols) = (
+        if dial { compass::UNDER } else { TOP } * u,
+        p.c.width as i32 * 7 / 10 / (8 * s),
+    );
     for (i, line) in wrapped(text, cols.max(8) as usize).iter().enumerate() {
         let y = top + i as i32 * (LINE + 1) * s;
         let wide = line.chars().count() as i32 * 8 * s;
@@ -164,8 +170,9 @@ fn sheet(p: &mut Pen, words: &Words, pack: &[InvItem]) {
     }
 }
 
-/// Draws what there is of the words over the picture; `pack` is the hero's.
-pub fn draw(canvas: &mut Canvas, a: &Assets, words: &Words, pack: &[InvItem]) {
+/// Draws what there is of the words over the picture; `pack` is the hero's,
+/// `dial` says whether the compass is over it.
+pub fn draw(canvas: &mut Canvas, a: &Assets, words: &Words, pack: &[InvItem], dial: bool) {
     let mut p = Pen {
         unit: (canvas.height / 200).max(1),
         c: canvas,
@@ -174,7 +181,7 @@ pub fn draw(canvas: &mut Canvas, a: &Assets, words: &Words, pack: &[InvItem]) {
     if !words.sheet.is_empty() {
         sheet(&mut p, words, pack);
     } else if !words.said.is_empty() {
-        say(&mut p, &words.said);
+        say(&mut p, &words.said, dial);
     }
 }
 
@@ -244,7 +251,7 @@ mod tests {
                 height: h,
                 pixels: &mut px,
             };
-            draw(&mut canvas, &a, &words, &[]);
+            draw(&mut canvas, &a, &words, &[], true);
             let u = h / 200;
             let drawn = |&i: &usize| px[i] != 200;
             assert!((0..w * h).any(|i| drawn(&i)));
@@ -294,6 +301,7 @@ mod tests {
                 &a,
                 &words,
                 &[],
+                true,
             );
             let bar = viewport(400).unwrap() * 640;
             assert!(px[bar..].iter().all(|v| *v == 200), "{n} lines");

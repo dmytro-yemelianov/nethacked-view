@@ -19,6 +19,7 @@ mod effects;
 mod flat;
 mod flight;
 pub mod font;
+mod gaze;
 mod ground;
 mod hall;
 mod hands;

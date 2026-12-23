@@ -7,16 +7,17 @@
 use crate::assets::Assets;
 use crate::bar::{Kept, Layout};
 use crate::effects::{self, Queue};
+use crate::gaze;
 use crate::hall::{self, Open};
 use crate::hud;
 use crate::modal::{self, Modal};
 use crate::motion::Motion;
 use crate::palette;
-use crate::render::{half_fov, render, Camera, Canvas};
+use crate::render::{half_fov, render, Camera, Canvas, Frame};
 use crate::sheet::{self, Words};
 use crate::sounds::{Heard, Sounds};
 use nethacked_scene::trig;
-use nethacked_scene::{check_pair, Dir8, Scene};
+use nethacked_scene::{check_pair, Dir8, Pos, Scene};
 use std::cell::Cell;
 
 /// Nothing in the world moved between the two scenes.
@@ -85,6 +86,8 @@ pub struct View {
     pub(crate) bar: Cell<Option<Kept>>,
     /// Whether the HUD has the small map; a page may have its own.
     pub(crate) map: bool,
+    /// The square the player points at.
+    mark: Option<Pos>,
 }
 
 /// The frame the modal opened over: the world does not move under the panel.
@@ -116,6 +119,7 @@ impl View {
             layout: Layout::default(),
             bar: Cell::new(None),
             map: true,
+            mark: None,
         }
     }
 
@@ -156,6 +160,9 @@ impl View {
         self.bar.set(None);
         let old = self.scene.take();
         let same = old.as_ref().filter(|o| o.level.key == new.level.key);
+        if same.is_none_or(|o| o.hero.at != new.hero.at) {
+            self.look_ahead();
+        }
         self.motion.follow(same, &new);
         match same {
             Some(old) => self.sounds.change(old, &new),
@@ -196,6 +203,7 @@ impl View {
 
     /// Sets the facing with no glide.
     pub fn set_facing(&mut self, d: Dir8) {
+        self.mark = None;
         self.facing = d;
         self.motion.face(d);
     }
@@ -203,9 +211,60 @@ impl View {
     /// Turns by `eighths` eighths of a turn, clockwise when positive. It
     /// costs no game time and yields no direction.
     pub fn turn(&mut self, eighths: i32) {
+        if self.mark.is_some() {
+            self.look_ahead();
+        }
         let e = (eighths.rem_euclid(8) + 3) % 8 - 3;
         self.facing = self.facing.turned(e);
         self.motion.turn(e);
+    }
+
+    fn look_ahead(&mut self) {
+        self.mark = None;
+        self.motion.look(self.facing.angle(), false);
+    }
+
+    /// Looks down at what lies underfoot, or up again. It costs no game
+    /// time; a step looks up by itself.
+    pub fn look_down(&mut self, on: bool) {
+        self.mark = None;
+        self.motion.look(self.facing.angle(), on);
+    }
+
+    /// Frames a square and looks at it, down if it is near; `None` looks
+    /// ahead again. The facing stays. Without `look` it is only framed, and
+    /// the picture stands still, as it must under a pointer.
+    pub fn set_mark(&mut self, at: Option<Pos>, look: bool) {
+        let hero = self.scene.as_ref().map(|s| s.hero.at);
+        let (Some(at), Some(hero)) = (at, hero) else {
+            return self.look_ahead();
+        };
+        self.mark = Some(at);
+        if !look {
+            return;
+        }
+        let (dx, dy) = (at.x as f32 - hero.x as f32, at.y as f32 - hero.y as f32);
+        let angle = if at == hero {
+            self.facing.angle()
+        } else {
+            trig::atan2(dy, dx)
+        };
+        self.motion.look(angle, at == hero || at.touches(hero));
+    }
+
+    /// The square at a point of a frame `w` by `h`; `None` over the HUD's bar
+    /// or off the map.
+    pub fn square_at(&self, w: usize, h: usize, x: i32, y: i32) -> Option<Pos> {
+        let sc = self.scene.as_ref()?;
+        let tall = self.picture_height(sc, h);
+        if w < 8 || !(0..w as i32).contains(&x) || !(0..tall as i32).contains(&y) {
+            return None;
+        }
+        let mut cam = self.camera(sc);
+        cam.half_fov = half_fov(w, h);
+        let (cam, horizon) = cam.leaned(w, tall);
+        let fr = Frame::new(sc, &cam, &self.assets, self.clock, (w, tall), horizon);
+        gaze::square_at(&fr, x as usize, y as usize)
     }
 
     /// The compass step a key means, through the facing.
@@ -269,6 +328,8 @@ impl View {
         } else {
             0.5
         };
+        cam.down = self.motion.down().0;
+        cam.mark = self.mark;
         cam.doors = self.motion.doors();
         cam.glide = self.motion.creatures();
         if self.queue.playing() {
@@ -277,9 +338,9 @@ impl View {
         cam
     }
 
-    /// Whether the compass shows: no window lies over it.
+    /// Whether the compass shows: no window and nothing underfoot lies there.
     pub(crate) fn dial(&self) -> bool {
-        self.modal.is_none() && self.words.sheet.is_empty()
+        self.modal.is_none() && self.words.sheet.is_empty() && !self.motion.down().1
     }
 
     /// The world and, when `hud`, the HUD over it. The modal plays no part:
@@ -314,7 +375,8 @@ impl View {
             }
             if canvas.pixels.len() >= canvas.width * canvas.height {
                 let pack = self.scene.as_ref().map_or(&[][..], |s| &s.hud.inventory);
-                sheet::draw(canvas, &self.assets, &self.words, pack);
+                let dial = self.layout == Layout::Overlay;
+                sheet::draw(canvas, &self.assets, &self.words, pack, dial);
             }
             return;
         };
@@ -389,6 +451,7 @@ impl View {
         self.scene = None;
         self.pending = None;
         self.queue = Queue::default();
+        self.mark = None;
         self.sounds = Sounds::default();
         self.facing = Dir8::N;
         self.motion = Motion::new(Dir8::N);

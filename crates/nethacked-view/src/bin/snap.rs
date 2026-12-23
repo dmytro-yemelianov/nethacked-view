@@ -10,10 +10,12 @@
 //!
 //! `--pick N` asks what to throw, with the inventory as the list and its row N picked.
 //!
+//! `--down` looks down at what lies underfoot; `--mark X,Y` points at a square.
+//!
 //! `--facing` is a direction name (`n`, `se`, ...) or C's index 0 to 7
 //! (W, NW, N, NE, E, SE, S, SW).
 
-use nethacked_scene::{Dir8, Scene};
+use nethacked_scene::{Dir8, Pos, Scene};
 use nethacked_view::{Assets, Canvas, Layout, View, Words};
 use std::io::Write;
 
@@ -83,6 +85,7 @@ fn run() -> Result<(), String> {
     let (mut tick, mut assets_dir) = (0u32, None::<String>);
     let mut inventory = None::<usize>;
     let mut pick = None::<usize>;
+    let (mut down, mut mark) = (false, None::<Pos>);
     let mut hud = Layout::default();
     let (mut size, mut scale) = (nethacked_view::DEFAULT_SIZE, 1usize);
     while let Some(a) = it.next() {
@@ -101,6 +104,13 @@ fn run() -> Result<(), String> {
             "--assets" => assets_dir = Some(val()?),
             "--hud" => hud = Layout::named(&val()?)?,
             "--out" => out = Some(val()?),
+            "--down" => down = true,
+            "--mark" => {
+                let v = val()?;
+                let (x, y) = v.split_once(',').ok_or("mark is X,Y")?;
+                let n = |s: &str| s.parse().map_err(|_| "bad mark");
+                mark = Some(Pos::new(n(x)?, n(y)?));
+            }
             "--json" => json = true,
             "--tick" => tick = val()?.parse().map_err(|_| "bad tick")?,
             "--pick" => pick = Some(val()?.parse().map_err(|_| "bad --pick")?),
@@ -138,6 +148,14 @@ fn run() -> Result<(), String> {
     view.set_hud(hud);
     view.take(scene).map_err(|e| format!("{e:?}"))?;
     view.set_facing(face);
+    if down {
+        view.look_down(true);
+        view.tick(1000);
+    }
+    if mark.is_some() {
+        view.set_mark(mark, true);
+        view.tick(1000);
+    }
     view.tick(tick);
     if let Some(sel) = inventory {
         view.inventory_toggle();
