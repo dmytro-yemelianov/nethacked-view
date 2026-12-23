@@ -26,15 +26,16 @@ fn project<'a>(fr: &Frame, s: Sprite<'a>) -> Option<Placed<'a>> {
 fn tint_map(fr: &Frame, t: Tint, ty: f32) -> Option<usize> {
     match t {
         Tint::At(p) => Some(fr.lit.thing_map(p, ty)),
+        Tint::Coming(p, lit) => Some(fr.lit.glide_map(p, lit, ty)),
         Tint::Fixed(m) => Some(m),
         Tint::Bright => None,
     }
 }
 
 /// The water's fog for a sprite whose tint does not carry it: `Tint::At`
-/// goes through `Lit::map_for`, the others are darkened here.
+/// and `Tint::Coming` go through `Lit::map_for`, the others are darkened here.
 fn fog_map(fr: &Frame, t: Tint, ty: f32) -> Option<usize> {
-    if !fr.lit.fog || matches!(t, Tint::At(_)) || ty <= 1.0 {
+    if !fr.lit.fog || matches!(t, Tint::At(_) | Tint::Coming(..)) || ty <= 1.0 {
         return None;
     }
     let level = (31.0 - (ty - 1.0) * 9.0).max(0.0);

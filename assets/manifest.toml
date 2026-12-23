@@ -101,15 +101,6 @@ mode = "billboard"
 source = "mflux:schnell-q4:5dbbc1968020"
 
 [[entry]]
-key = "tex:stairs_up"
-file = "assets/art/tex-stairs-up.png"
-anchor = "bottom_center"
-scale = 1.0
-float = 0.0
-mode = "billboard"
-source = "mflux:schnell-q4:89d5fe642e2a"
-
-[[entry]]
 key = "tex:throne"
 file = "assets/art/tex-throne.png"
 anchor = "bottom_center"

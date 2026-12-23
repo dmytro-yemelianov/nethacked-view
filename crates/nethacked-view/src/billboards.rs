@@ -4,11 +4,12 @@ use crate::assets::Assets;
 use crate::font;
 use crate::ground::trap_decal;
 use crate::manifest::Anchor;
+use crate::motion::centre;
 use crate::palette::{map, KEY};
 use crate::render::Frame;
 use crate::stairs;
 use crate::texture::{TexId, Texture};
-use nethacked_scene::{Feature, Look, LookKind, Pos, Sense, Trap};
+use nethacked_scene::{Cell, Feature, Look, LookKind, Pos, Sense, Trap};
 
 #[derive(Copy, Clone)]
 pub enum Src<'a> {
@@ -25,6 +26,8 @@ pub enum Src<'a> {
 pub enum Tint {
     /// Lit as the square `Pos` is.
     At(Pos),
+    /// On the way to the square `Pos`, with this much of a lit square's light.
+    Coming(Pos, f32),
     Fixed(usize),
     Bright,
 }
@@ -231,15 +234,17 @@ fn creature<'a>(fr: &Frame<'a>, i: usize, out: &mut Vec<Sprite<'a>>) {
     }
     let slack = own_block(fr, c.at);
     let from = out.len();
-    let (x, y) = fr
-        .cam
-        .glide
-        .iter()
-        .find(|g| g.0 == i)
-        .map_or((c.at.x as f32 + 0.5, c.at.y as f32 + 0.5), |g| (g.1, g.2));
+    let on = |c: &Cell| stairs::lift(c.feature);
+    let (x, y, lift, tint) = match fr.cam.glide.iter().find(|g| g.index == i) {
+        Some(g) => (g.x, g.y, g.lift, Tint::Coming(c.at, g.lit)),
+        None => {
+            let (x, y) = centre(c.at);
+            (x, y, fr.scene.cell(c.at).map_or(0.0, on), Tint::At(c.at))
+        }
+    };
     match (c.sense, &c.look) {
         (Sense::Seen, Some(look)) => {
-            out.push(look_sprite(a, look, x, y, Tint::At(c.at)));
+            out.push(look_sprite(a, look, x, y, tint));
             if c.pet {
                 let mut m = Sprite::new(x, y, 0.16, Src::Glyph('\u{2665}', a.c16[1]), Tint::Bright);
                 m.float = 0.85;
@@ -276,7 +281,6 @@ fn creature<'a>(fr: &Frame<'a>, i: usize, out: &mut Vec<Sprite<'a>>) {
         }
         _ => {}
     }
-    let lift = fr.scene.cell(c.at).map_or(0.0, |c| stairs::lift(c.feature));
     for sp in &mut out[from..] {
         sp.slack = slack;
         sp.float += lift;

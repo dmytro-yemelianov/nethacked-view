@@ -5,7 +5,7 @@
 //! pixels on every machine.
 
 use crate::assets::Assets;
-use crate::bar::Layout;
+use crate::bar::{Kept, Layout};
 use crate::effects::{self, Queue};
 use crate::hall::{self, Open};
 use crate::hud;
@@ -17,6 +17,7 @@ use crate::sheet::{self, Words};
 use crate::sounds::{Heard, Sounds};
 use nethacked_scene::trig;
 use nethacked_scene::{check_pair, Dir8, Scene};
+use std::cell::Cell;
 
 /// Nothing in the world moved between the two scenes.
 fn same_world(a: &Scene, b: &Scene) -> bool {
@@ -80,6 +81,8 @@ pub struct View {
     pub(crate) veil: u32,
     /// Where the HUD goes; its methods live in `bar.rs`.
     pub(crate) layout: Layout,
+    /// The bar's own pixels, while they are good.
+    pub(crate) bar: Cell<Option<Kept>>,
     /// Whether the HUD has the small map; a page may have its own.
     pub(crate) map: bool,
 }
@@ -111,6 +114,7 @@ impl View {
             hall: None,
             veil: 0,
             layout: Layout::default(),
+            bar: Cell::new(None),
             map: true,
         }
     }
@@ -149,6 +153,7 @@ impl View {
         // A new scene is the world moving on: the modal's frame is stale.
         self.modal = None;
         self.frozen = None;
+        self.bar.set(None);
         let old = self.scene.take();
         let same = old.as_ref().filter(|o| o.level.key == new.level.key);
         self.motion.follow(same, &new);
@@ -371,6 +376,7 @@ impl View {
     }
 
     pub fn assets_mut(&mut self) -> &mut Assets {
+        self.bar.set(None);
         &mut self.assets
     }
 
@@ -379,6 +385,7 @@ impl View {
     pub fn reset(&mut self) {
         self.modal = None;
         self.frozen = None;
+        self.bar.set(None);
         self.scene = None;
         self.pending = None;
         self.queue = Queue::default();

@@ -42,6 +42,11 @@ impl<'a> Lit<'a> {
             let cap = Self::seen_level(false, dist) - 1.0;
             (map::MEMORY, (20.0 - dist).min(cap).clamp(1.0, 20.0))
         };
+        self.fogged(base, level, dist)
+    }
+
+    /// The map of a light level, less what the water takes on the way.
+    fn fogged(&self, base: usize, level: f32, dist: f32) -> usize {
         let level = if self.fog {
             (level - (dist - 1.0).max(0.0) * 9.0).max(0.0)
         } else {
@@ -75,6 +80,18 @@ impl<'a> Lit<'a> {
         }
     }
 
+    /// The map for a creature that comes to square `p`, `lit` of the way from
+    /// a dark square to a lit one.
+    pub fn glide_map(&self, p: Pos, lit: f32, dist: f32) -> usize {
+        match self.scene.cell(p) {
+            Some(c) if c.terrain.is_some() && c.seen && !self.blind => {
+                let (dark, bright) = (Self::seen_level(false, dist), Self::seen_level(true, dist));
+                self.fogged(map::LIGHT, dark + (bright - dark) * lit, dist)
+            }
+            _ => self.thing_map(p, dist),
+        }
+    }
+
     /// The map for a wall's face: the wall's own sight, the light of the
     /// square the face looks into. North-south faces are a step darker.
     pub fn face_map(
@@ -102,5 +119,26 @@ impl<'a> Lit<'a> {
             map::LIGHT
         };
         floor + (m - floor).saturating_sub(step)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_glide_ends_in_the_light_of_its_square() {
+        let mut sc = crate::sketch::parse("map\n####\n#@.#\n####\nend\n").unwrap();
+        let (at, w) = (Pos::new(2, 1), sc.level.width as usize);
+        for (blind, fog) in [(false, false), (false, true), (true, false)] {
+            (sc.hero.blind, sc.hero.underwater) = (blind, fog);
+            for (lit, share) in [(false, 0.0), (true, 1.0)] {
+                sc.cells[w + 2].lit = lit;
+                let l = Lit::new(&sc);
+                for d in [0.5, 1.5, 4.0, 9.0] {
+                    assert_eq!(l.glide_map(at, share, d), l.thing_map(at, d));
+                }
+            }
+        }
     }
 }

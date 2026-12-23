@@ -110,10 +110,6 @@ FURNITURE_DESCRIPTIONS = {
         "An upright weathered wooden dungeon ladder with two thick side rails and "
         "horizontal tied rungs"
     ),
-    "tex:stairs_up": (
-        "A carved grey stone dungeon staircase leading upward, stacked wide flat steps "
-        "ascending to the right"
-    ),
     "tex:web": (
         "A dense silver-grey tangled giant spider web stretched taut with radial spokes "
         "and concentric silk rings"

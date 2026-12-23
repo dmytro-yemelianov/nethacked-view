@@ -42,8 +42,8 @@ pub struct Camera {
     pub eye: f32,
     /// Doors in the middle of a swing: (square, 0 closed to 1 open).
     pub doors: Vec<(Pos, f32)>,
-    /// Creatures drawn off their square: (index in `scene.creatures`, x, y).
-    pub glide: Vec<(usize, f32, f32)>,
+    /// Creatures drawn off their square: on their way to it.
+    pub glide: Vec<crate::motion::Gliding>,
     /// The blocks of the effects that play.
     pub fx: Vec<Fx>,
     pub flying: Option<Flying>,

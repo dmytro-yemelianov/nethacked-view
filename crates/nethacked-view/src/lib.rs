@@ -50,6 +50,7 @@ pub use assets::Assets;
 pub use bar::{viewport, Layout};
 pub use hall::{Hall, HallHero};
 pub use manifest::{ScaleSettings, DEFAULT_SCALES};
+pub use motion::Gliding;
 pub use particles::Fx;
 pub use render::{render, Camera, Canvas, Flying, HALF_FOV};
 pub use sheet::{fit as sheet_fit, Words};
