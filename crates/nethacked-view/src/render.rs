@@ -59,6 +59,9 @@ pub struct Camera {
     pub half_fov: f32,
     /// How far the hero looks down at the ground underfoot, 0 to 1.
     pub down: f32,
+    /// How deep the picture is up to the hero, when the eye stands behind
+    /// them: what is nearer is not in the way.
+    pub behind: f32,
     /// The square the player points at.
     pub mark: Option<Pos>,
 }
@@ -80,6 +83,7 @@ impl Camera {
             unit: None,
             half_fov: HALF_FOV,
             down: 0.0,
+            behind: 0.0,
             mark: None,
         }
     }
@@ -123,7 +127,8 @@ impl<'a> Frame<'a> {
         (w, h): (usize, usize),
         horizon: f32,
     ) -> Frame<'a> {
-        let basis = Basis::new(cam.x, cam.y, cam.angle, cam.half_fov);
+        let mut basis = Basis::new(cam.x, cam.y, cam.angle, cam.half_fov);
+        basis.behind = cam.behind;
         let proj = (w as f32 / 2.0) / trig::tan(cam.half_fov);
         let floor_d = (0..h)
             .map(|y| cam.eye * proj / (y as f32 + 0.5 - horizon).max(0.01))
