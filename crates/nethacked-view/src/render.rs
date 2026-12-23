@@ -14,7 +14,7 @@ use crate::stairs;
 use crate::states;
 use crate::underfoot;
 use nethacked_scene::trig;
-use nethacked_scene::{Dir8, Hands, Look, Pos, Scene};
+use nethacked_scene::{Dir8, Hands, Look, Objects, Pos, Scene};
 
 /// An indexed picture to draw into.
 pub struct Canvas<'a> {
@@ -29,7 +29,8 @@ pub struct Flying {
     pub look: Look,
     pub x: f32,
     pub y: f32,
-    pub float: f32,
+    /// `None` when it rolls on the ground.
+    pub float: Option<f32>,
 }
 
 /// Where the eye is. Positions are in squares: square (x, y) spans
@@ -48,6 +49,8 @@ pub struct Camera {
     /// The blocks of the effects that play.
     pub fx: Vec<Fx>,
     pub flying: Option<Flying>,
+    /// What squares have instead of what the scene says lies there.
+    pub left: Vec<(Pos, Option<Objects>)>,
     /// A white flare, 0 to 1.
     pub flash: f32,
     /// How freshly the hero was hit, 1 to 0: red at the picture's edges.
@@ -81,6 +84,7 @@ impl Camera {
             glide: Vec::new(),
             fx: Vec::new(),
             flying: None,
+            left: Vec::new(),
             flash: 0.0,
             hurt: 0.0,
             hands: None,

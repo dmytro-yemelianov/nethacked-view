@@ -144,3 +144,53 @@ fn a_thrown_weapon_leaves_the_hand_as_it_flies() {
     let theirs = [x + 3, x + 2, x + 1];
     assert!(thrown(v, &[&theirs], true).iter().all(|h| *h));
 }
+
+/// A boulder that a trap lets go rolls over the ground from where it lay;
+/// one that someone throws flies.
+#[test]
+fn a_boulder_rolls_on_the_ground() {
+    let mut a = fixture("lit_room");
+    a.creatures.clear();
+    let hero = a.hero.at;
+    let look = nethacked_scene::Look::new("obj:rock:boulder", '0', 7);
+    let path: Vec<Pos> = (0..3).map(|i| Pos::new(hero.x + 1 + i, hero.y)).collect();
+    let w = a.level.width as usize;
+    let cell = |p: Pos| p.y as usize * w + p.x as usize;
+    let lies = Some(nethacked_scene::Objects {
+        top: look.clone(),
+        pile: false,
+    });
+    for p in &path {
+        a.cells[cell(*p)].objects = None;
+    }
+    let mut empty = View::new(Assets::builtin());
+    empty.take(a.clone()).unwrap();
+    empty.set_facing(Dir8::E);
+    a.cells[cell(path[2])].objects = lies.clone();
+    let shot = |v: &View| {
+        let (width, height) = (160, 100);
+        let mut pixels = vec![0; width * height];
+        v.render_world(&mut Canvas {
+            width,
+            height,
+            pixels: &mut pixels,
+        });
+        pixels
+    };
+    // From two squares ahead towards the hero's side, away from the eye.
+    let mut b = next(&a);
+    b.cells[cell(path[2])].objects = None;
+    let away: Vec<Pos> = [path[2], Pos::new(path[2].x, path[2].y + 1)].to_vec();
+    b.cells[cell(away[1])].objects = lies;
+    b.effects = vec![Effect::Flight { look, path: away }];
+    let mut v = view_of(a);
+    v.set_facing(Dir8::E);
+    let still = shot(&v);
+    v.take(b).unwrap();
+    assert!(shot(&v) == still, "it begins where it lay, on the ground");
+    v.tick(60);
+    let rolling = shot(&v);
+    assert!(rolling != still && rolling != shot(&empty));
+    v.tick(200);
+    assert!(!v.busy());
+}

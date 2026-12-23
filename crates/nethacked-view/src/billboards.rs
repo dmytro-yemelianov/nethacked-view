@@ -341,7 +341,8 @@ fn square<'a>(fr: &Frame<'a>, p: Pos, out: &mut Vec<Sprite<'a>>) {
         Some(Trap::MagicPortal) => out.push(Sprite::new(x, y, 1.0, tex(a, TexId::Portal), tint)),
         _ => {}
     }
-    if let Some(o) = &c.objects {
+    let left = fr.cam.left.iter().find(|(at, _)| *at == p);
+    if let Some(o) = left.map_or(&c.objects, |(_, o)| o) {
         let boulder = o.top.key.ends_with(":boulder");
         if o.pile && !boulder {
             out.push(look_sprite(a, &o.top, x + 0.2, y + 0.15, tint));
@@ -394,7 +395,10 @@ pub fn gather<'a>(fr: &Frame<'a>) -> Vec<Sprite<'a>> {
     }
     if let Some(f) = &fr.cam.flying {
         let mut sp = look_sprite(fr.assets, &f.look, f.x, f.y, Tint::Bright);
-        sp.float = f.float - sp.h / 2.0;
+        match f.float {
+            Some(float) => sp.float = float - sp.h / 2.0,
+            None => sp.tint = Tint::At(Pos::new(f.x as u16, f.y as u16)),
+        }
         out.push(sp);
     }
     for f in &fr.cam.fx {

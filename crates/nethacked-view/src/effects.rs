@@ -8,11 +8,13 @@
 use crate::particles;
 use crate::render::{Camera, Flying};
 use nethacked_scene::trig;
-use nethacked_scene::{Effect, Look, Pos};
+use nethacked_scene::{Effect, Look, Objects, Pos, Scene};
 
 pub const CAP_MS: u32 = 1500;
 const BEAM_MS: u32 = 25;
 const FLIGHT_MS: u32 = 40;
+/// A boulder is slower, thrown or rolling.
+const BOULDER_MS: u32 = 90;
 const EXPLOSION_MS: u32 = 450;
 const DIG_MS: u32 = 20;
 const FLASH_MS: u32 = 140;
@@ -28,6 +30,7 @@ pub fn duration(e: &Effect) -> u32 {
     let n = |p: &Vec<Pos>| p.len() as u32;
     match e {
         Effect::Beam { path, .. } => BEAM_MS * n(path) + FADE_MS,
+        Effect::Flight { look, path } if boulder(look) => BOULDER_MS * n(path).max(1),
         Effect::Flight { path, .. } => FLIGHT_MS * n(path).max(1),
         Effect::Explosion { .. } => EXPLOSION_MS,
         Effect::Dig { path } => DIG_MS * n(path) + FADE_MS,
@@ -49,6 +52,24 @@ fn holds(e: &Effect) -> u32 {
 /// The scene that brought `e` shows only when it is over.
 pub fn waits(e: &Effect) -> bool {
     !matches!(e, Effect::Strike { .. })
+}
+
+/// A boulder is as large on its way as at rest.
+pub fn boulder(look: &Look) -> bool {
+    look.key == "obj:rock:boulder"
+}
+
+/// Whether a boulder on its way rolls: one that is thrown begins at someone,
+/// who stands right behind the first square of the way.
+fn rolls(sc: &Scene, look: &Look, path: &[Pos]) -> bool {
+    let &[a, b, ..] = path else {
+        return boulder(look);
+    };
+    let back = |a: u16, b: u16| (2 * a).checked_sub(b);
+    let from = back(a.x, b.x).zip(back(a.y, b.y));
+    let from = from.map(|(x, y)| Pos::new(x, y));
+    let someone = Some(sc.hero.at) == from || sc.creatures.iter().any(|c| Some(c.at) == from);
+    boulder(look) && !someone
 }
 
 /// A thing in flight is the thing in hand. A corpse goes by its creature in
@@ -140,6 +161,22 @@ impl Queue {
         Some(then.filter(|_| !away))
     }
 
+    /// The squares whose top thing is on its way, and what they have after:
+    /// what is launched from the floor lies there no more.
+    fn left(&self, sc: &Scene, then: Option<&Scene>) -> Vec<(Pos, Option<Objects>)> {
+        let Some(then) = then else { return Vec::new() };
+        let begun = self.items.iter().filter(|(s, _, _)| *s <= self.elapsed);
+        let left = begun.filter_map(|(_, _, e)| match e {
+            Effect::Flight { look, path } => {
+                let at = *path.first()?;
+                let top = &sc.cell(at)?.objects.as_ref()?.top;
+                (top.key == look.key).then(|| (at, then.cell(at).and_then(|c| c.objects.clone())))
+            }
+            _ => None,
+        });
+        left.collect()
+    }
+
     /// The effects now playing, each with its natural-time clock and how
     /// much of it is over, 0 to 1.
     pub fn current(&self) -> impl Iterator<Item = (&Effect, u32, f32)> {
@@ -153,9 +190,11 @@ impl Queue {
     }
 }
 
-/// Puts what the effects now playing add to the picture into `cam`. `hero`
-/// is the hero's square: a blow there is felt, not seen.
-pub fn draw(q: &Queue, hero: Pos, cam: &mut Camera) {
+/// Puts what the effects now playing add to the picture of `sc` into `cam`;
+/// `then` is the scene after them. A blow at the hero is felt, not seen.
+pub fn draw(q: &Queue, sc: &Scene, then: Option<&Scene>, cam: &mut Camera) {
+    let hero = sc.hero.at;
+    cam.left = q.left(sc, then);
     for (e, t, f) in q.current() {
         match e {
             Effect::Beam { ray, path } => {
@@ -165,12 +204,13 @@ pub fn draw(q: &Queue, hero: Pos, cam: &mut Camera) {
             Effect::Flight { look, path } => {
                 let last = path.len().saturating_sub(1) as f32;
                 let ((x, y), _) = particles::along(path, f * last);
+                // A throw rises a little and comes down.
+                let float = 0.45 + 0.12 * trig::sin(f * std::f32::consts::PI) - 0.2 * f * f;
                 cam.flying = Some(Flying {
                     look: look.clone(),
                     x,
                     y,
-                    // A throw rises a little and comes down.
-                    float: 0.45 + 0.12 * trig::sin(f * std::f32::consts::PI) - 0.2 * f * f,
+                    float: (!rolls(sc, look, path)).then_some(float),
                 });
             }
             Effect::Explosion { blast, at } => cam.fx.extend(particles::explosion(*blast, *at, f)),
