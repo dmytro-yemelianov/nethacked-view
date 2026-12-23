@@ -40,7 +40,7 @@ function sceneForKey(key) {
     }
   }
   const sc = {
-    contract: 4, seq: 1, turn: 1,
+    contract: 5, seq: 1, turn: 1,
     level: { key: 1, width: W, height: H, theme: 'main' },
     cells, hero: { at: [2, 3] }, creatures: [], effects: [], hud: {},
   };

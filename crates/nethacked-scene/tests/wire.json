@@ -368,7 +368,34 @@
           "top": {
             "ch": "*",
             "color": 1,
-            "key": "obj:gem:red"
+            "key": "obj:gem:red",
+            "state": {
+              "buc": "blessed",
+              "candles": 7,
+              "count": 12,
+              "diluted": true,
+              "eaten": true,
+              "empty": true,
+              "greased": true,
+              "lit": true,
+              "lock": "unlocked",
+              "open": true,
+              "poisoned": true,
+              "proof": true,
+              "shop": "for_sale",
+              "trapped": true,
+              "used": true,
+              "wear": [
+                {
+                  "how": "rusty",
+                  "level": 1
+                },
+                {
+                  "how": "corroded",
+                  "level": 3
+                }
+              ]
+            }
           }
         },
         "seen": true,
@@ -377,9 +404,77 @@
         },
         "trap": "pit"
       },
+      {
+        "objects": {
+          "top": {
+            "ch": "(",
+            "color": 3,
+            "key": "obj:tool:chest",
+            "state": {
+              "buc": "uncursed",
+              "lock": "locked",
+              "shop": "unpaid",
+              "wear": [
+                {
+                  "how": "burnt",
+                  "level": 2
+                }
+              ]
+            }
+          }
+        },
+        "terrain": {
+          "kind": "floor"
+        }
+      },
+      {
+        "objects": {
+          "top": {
+            "ch": "(",
+            "color": 3,
+            "key": "obj:tool:chest",
+            "state": {
+              "buc": "cursed",
+              "lock": "broken",
+              "shop": "no_charge",
+              "wear": [
+                {
+                  "how": "cracked",
+                  "level": 2
+                }
+              ]
+            }
+          }
+        },
+        "terrain": {
+          "kind": "floor"
+        }
+      },
+      {
+        "objects": {
+          "top": {
+            "ch": "(",
+            "color": 3,
+            "key": "obj:tool:chest",
+            "state": {
+              "lock": "locked",
+              "shop": "unpaid",
+              "wear": [
+                {
+                  "how": "rotted",
+                  "level": 2
+                }
+              ]
+            }
+          }
+        },
+        "terrain": {
+          "kind": "floor"
+        }
+      },
       {}
     ],
-    "contract": 4,
+    "contract": 5,
     "creatures": [
       {
         "at": [
@@ -788,7 +883,7 @@
       "height": 1,
       "key": 9,
       "theme": "knox",
-      "width": 56
+      "width": 59
     },
     "seq": 4,
     "turn": 120

@@ -4,15 +4,15 @@
 
 use crate::assets::Assets;
 use crate::bar::viewport;
-use crate::compass;
 use crate::hud::Pen;
 use crate::modal::picture;
 use crate::render::Canvas;
+use crate::scroll::say;
 use crate::view::View;
 use nethacked_scene::InvItem;
 
 /// A line's height in glyph pixels: the glyph and the space under it.
-const LINE: i32 = 10;
+pub(crate) const LINE: i32 = 10;
 /// The letters a thing's picture takes before its line.
 const PICTURE: usize = 3;
 
@@ -49,7 +49,7 @@ pub fn fit(w: usize, h: usize, cols: usize) -> (usize, usize) {
 }
 
 /// `text` in lines of at most `cols` letters, broken at spaces where it can be.
-fn wrapped(text: &str, cols: usize) -> Vec<String> {
+pub(crate) fn wrapped(text: &str, cols: usize) -> Vec<String> {
     let mut out = vec![String::new()];
     let mut len = 0;
     for word in text.split_whitespace() {
@@ -67,26 +67,6 @@ fn wrapped(text: &str, cols: usize) -> Vec<String> {
         len += n;
     }
     out
-}
-
-/// The first unit under a page's own buttons.
-const TOP: i32 = 14;
-
-/// The message at the picture's top, under the compass if there is one, from the left, clear of the corner where a
-/// map may be.
-fn say(p: &mut Pen, text: &str, dial: bool) {
-    let u = p.unit as i32;
-    let s = (u * 3 / 4).max(1);
-    let (top, cols) = (
-        if dial { compass::UNDER } else { TOP } * u,
-        p.c.width as i32 * 7 / 10 / (8 * s),
-    );
-    for (i, line) in wrapped(text, cols.max(8) as usize).iter().enumerate() {
-        let y = top + i as i32 * (LINE + 1) * s;
-        let wide = line.chars().count() as i32 * 8 * s;
-        p.dim(2 * u, y - s, wide + 2 * s, (LINE + 1) * s);
-        p.text_at(2 * u + s, y, s, line, p.a.c16[15]);
-    }
 }
 
 /// Where a sheet is on a frame: its corner, its size, a glyph pixel's size,
@@ -240,10 +220,15 @@ mod tests {
     #[test]
     fn a_message_is_clear_of_the_compass_and_the_map() {
         let a = Assets::builtin();
-        for (w, h) in [(640usize, 400usize), (1280, 800), (400, 640)] {
+        for (w, h, n) in [
+            (640usize, 400usize, 3),
+            (1280, 800, 3),
+            (400, 640, 3),
+            (640, 400, 90),
+        ] {
             let mut px = vec![200u8; w * h];
             let words = Words {
-                said: "You are a neutral human Valkyrie. ".repeat(3),
+                said: "You are a neutral human Valkyrie. ".repeat(n),
                 ..Words::default()
             };
             let mut canvas = Canvas {
@@ -258,6 +243,8 @@ mod tests {
             assert!(!(0..w * 37 * u).any(|i| drawn(&i)), "{w}x{h}: over it");
             let right = (0..w * h).filter(|i| i % w > w * 3 / 4);
             assert!(!right.clone().any(|i| drawn(&i)), "{w}x{h}: at the map");
+            let bar = viewport(h).unwrap_or(h);
+            assert!(!(bar * w..w * h).any(|i| drawn(&i)), "{w}x{h}: on the bar");
         }
     }
 

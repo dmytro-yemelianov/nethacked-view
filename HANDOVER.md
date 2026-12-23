@@ -63,6 +63,7 @@ in terms of screen cells or characters.
 | Bar by default | The owner's choice of 2026-12-22; the overlay stays in the page's selector and `--hud overlay` | `5fb2ea7` |
 | Hardening | Random allowed scenes against the view, real bot games against the contract, the key vocabulary in the contract crate, the page's WebGL path tested for the first time (`docs/reports/hardening.md`) | `5003aa1` |
 | Page fills the window, wide field of view, controls | `9200fbc` | `docs/reports/fullscreen.md` |
+| Contract 5 | `CONTRACT` 5: `Look.state` (`ItemState`, `item.rs`): what the hero knows of an object's state. `dress.rs` paints it over any picture on the floor, in the hand and in the pack; the example is `fixtures/items.sketch`. What the game says is on a parchment scroll (`scroll.rs`) | this pull request |
 
 Frame times in headless Chrome (wasm):
 
@@ -81,7 +82,7 @@ CI is green on `origin/main` (`5665349`), and the page is live at
 
 ### Next
 
-- **Sounds of what is not seen**: contract 5, from C's `Soundeffect` calls
+- **Sounds of what is not seen**: contract 6, from C's `Soundeffect` calls
   (NetHackED marks them `not modelled`). The sounds of what is seen are
   done (`docs/reports/sound.md`); `tools/sounds` pins `rfxr` in the public
   repository `fxed` by commit.

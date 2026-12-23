@@ -54,6 +54,14 @@ inventory 4 3d3295dc1e9e0afe
 inventory 5 27efc84dc4636c12
 inventory 6 f0f5fc03128a5ff8
 inventory 7 163e4218c0853cb3
+items 0 edb8984b0cb4693a
+items 1 9a480dee84789add
+items 2 f4dc5deb1788ad9e
+items 3 5efa18441f0b5ea8
+items 4 c7399662ac863cad
+items 5 2589eb0ca52e10f8
+items 6 9ac483380823a2c6
+items 7 eb3995a7bd749ef3
 lit_room 0 2baeff26209107b5
 lit_room 1 599c7ddce1de3888
 lit_room 2 f4add2eeb159df5e

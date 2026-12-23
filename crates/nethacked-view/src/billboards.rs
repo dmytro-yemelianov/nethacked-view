@@ -1,6 +1,7 @@
 //! What the scene puts on billboards: things, creatures, furniture, traps.
 
 use crate::assets::Assets;
+use crate::dress::{dress, Dressed};
 use crate::font;
 use crate::ground::trap_decal;
 use crate::manifest::Anchor;
@@ -40,6 +41,8 @@ pub struct Sprite<'a> {
     pub h: f32,
     pub float: f32,
     pub src: Src<'a>,
+    /// The look whose state is painted over the picture.
+    pub look: Option<&'a Look>,
     pub tint: Tint,
     /// Laid on its side.
     pub lying: bool,
@@ -63,6 +66,7 @@ impl<'a> Sprite<'a> {
             h: size,
             float: 0.0,
             src,
+            look: None,
             tint,
             lying: false,
             nodepth: false,
@@ -75,7 +79,17 @@ impl<'a> Sprite<'a> {
 
     /// The sprite's own pixels, ready to be read many times.
     pub fn texels(&self) -> Texels<'a> {
-        match self.src {
+        let own = self.src.texels();
+        match self.look {
+            Some(look) => dress(own, look),
+            None => own,
+        }
+    }
+}
+
+impl<'a> Src<'a> {
+    fn texels(self) -> Texels<'a> {
+        match self {
             Src::Art(t) => Texels::Art(t),
             Src::Disc(c) => Texels::Disc(c),
             Src::Flat(c) => Texels::Flat(c),
@@ -104,6 +118,15 @@ pub enum Texels<'a> {
     Diamond(u8),
     Disc(u8),
     Flat(u8),
+    /// Any of the others in an object's state.
+    Dressed(Dressed<'a>),
+}
+
+/// A look's picture in its state, or its fallback symbol.
+pub fn pictured<'a>(a: &'a Assets, look: &'a Look) -> Texels<'a> {
+    let color = a.c16[look.color.min(15) as usize];
+    let src = a.art_for(look).map_or(Src::Glyph(look.ch, color), Src::Art);
+    dress(src.texels(), look)
 }
 
 impl Texels<'_> {
@@ -120,6 +143,7 @@ impl Texels<'_> {
                     KEY
                 }
             }
+            Texels::Dressed(d) => d.at(u, v),
             Texels::Flat(c) => *c,
             Texels::Diamond(c) => ink(font::diamond(u, v), *c),
             Texels::Disc(c) => {
@@ -150,7 +174,7 @@ fn look_scale(a: &Assets, name: &str, default: f32) -> (f32, bool) {
     }
 }
 
-fn look_sprite<'a>(a: &'a Assets, look: &Look, x: f32, y: f32, tint: Tint) -> Sprite<'a> {
+fn look_sprite<'a>(a: &'a Assets, look: &'a Look, x: f32, y: f32, tint: Tint) -> Sprite<'a> {
     let color = a.c16[look.color.min(15) as usize];
     let loaded = a.art_for(look).map(Src::Art);
     let glyph = loaded.unwrap_or(Src::Glyph(look.ch, color));
@@ -209,6 +233,12 @@ fn look_sprite<'a>(a: &'a Assets, look: &Look, x: f32, y: f32, tint: Tint) -> Sp
     };
     s.anchor = anchor;
     s.clip_ceil = true;
+    if !look.state.is_plain() {
+        s.look = Some(look);
+        if look.state.lit {
+            s.tint = Tint::Bright;
+        }
+    }
     s
 }
 
@@ -315,6 +345,13 @@ fn square<'a>(fr: &Frame<'a>, p: Pos, out: &mut Vec<Sprite<'a>>) {
         let boulder = o.top.key.ends_with(":boulder");
         if o.pile && !boulder {
             out.push(look_sprite(a, &o.top, x + 0.2, y + 0.15, tint));
+        }
+        // A stack stands as two or three of its kind.
+        let more = o.top.state.count.map_or(0, |n| n.min(3) as usize - 1);
+        for (dx, dy) in [(-0.11, -0.06), (0.1, -0.12)].iter().take(more) {
+            if !boulder {
+                out.push(look_sprite(a, &o.top, x + dx, y + dy, tint));
+            }
         }
         out.push(look_sprite(a, &o.top, x, y, tint));
     }

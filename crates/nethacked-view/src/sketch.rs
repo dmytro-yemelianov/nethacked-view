@@ -12,6 +12,7 @@
 //! hero X Y     the hero, if the map has no `@`
 //! mon X Y key ch color [seen|detected|unseen|warn N] [pet] [female] [track N]
 //! obj X Y key ch color [pile]
+//!              a key may carry its state: `obj:tool:chest;locked;trapped`
 //! trap X Y name            name as in the contract, snake_case (pit, hole)
 //! engraving X Y            gas X Y
 //! beam ray x,y x,y ...     flight key ch color x,y ...   dig x,y ...
@@ -145,7 +146,49 @@ fn look(w: &[&str], i: usize) -> Result<Look, String> {
         .get(i + 1)
         .and_then(|s| s.chars().next())
         .ok_or("missing ch")?;
-    Ok(Look::new(key, ch, num(w.get(i + 2), "colour")?))
+    let mut words = key.split(';');
+    let name = words.next().unwrap_or_default().to_string();
+    let mut look = Look::new(name, ch, num(w.get(i + 2), "colour")?);
+    for word in words {
+        state(&mut look.state, word)?;
+    }
+    Ok(look)
+}
+
+/// One word of an object's state, written after its key: `obj:tool:chest;locked;trapped`,
+/// `obj:weapon:dagger;rusty2;x3` (level 2, three of them), `...;candles7`.
+fn state(st: &mut ItemState, word: &str) -> Result<(), String> {
+    match word {
+        "lit" => st.lit = true,
+        "used" => st.used = true,
+        "proof" => st.proof = true,
+        "greased" => st.greased = true,
+        "poisoned" => st.poisoned = true,
+        "diluted" => st.diluted = true,
+        "eaten" => st.eaten = true,
+        "open" => st.open = true,
+        "trapped" => st.trapped = true,
+        "empty" => st.empty = true,
+        _ => {
+            if let Some(n) = word.strip_prefix("candles") {
+                st.candles = num(Some(&n), "candles")?;
+            } else if let Some(n) = word.strip_prefix('x') {
+                st.count = Some(num(Some(&n), "count")?);
+            } else if let Ok(buc) = name(Some(&word)) {
+                st.buc = Some(buc);
+            } else if let Ok(lock) = name(Some(&word)) {
+                st.lock = Some(lock);
+            } else if let Ok(shop) = name(Some(&word.replace(' ', "_").as_str())) {
+                st.shop = Some(shop);
+            } else {
+                let how = word.trim_end_matches(|c: char| c.is_ascii_digit());
+                let level = num(Some(&&word[how.len()..]), "level of wear")?;
+                let how = name(Some(&how))?;
+                st.wear.push(Wear { how, level });
+            }
+        }
+    }
+    Ok(())
 }
 
 fn name<T: serde::de::DeserializeOwned>(s: Option<&&str>) -> Result<T, String> {

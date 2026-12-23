@@ -8,6 +8,7 @@
 //! the same pixels everywhere.
 
 use crate::assets::Assets;
+use crate::billboards::pictured;
 use crate::font;
 use crate::palette::{KEY, RAMP_BROWN, RAMP_FLESH, RAMP_GRAY};
 use crate::render::Canvas;
@@ -231,6 +232,19 @@ fn glyph(c: &mut Canvas, ch: char, cx: i32, bottom: i32, side: i32, v: u8) {
 /// What a hand holds: the look's art, or the fallback symbol when there is
 /// none. The hand is drawn over the lower part of it.
 fn holds(c: &mut Canvas, a: &Assets, look: &Look, cx: i32, bottom: i32, side: i32) {
+    if !look.state.is_plain() {
+        let art = pictured(a, look);
+        for yy in 0..side {
+            for xx in 0..side {
+                let at = |k: i32| (k as f32 + 0.5) / side as f32;
+                let v = art.at(at(xx), at(yy));
+                if v != KEY {
+                    rect(c, cx - side / 2 + xx, bottom - side + yy, 1, 1, v);
+                }
+            }
+        }
+        return;
+    }
     match a.art_for(look) {
         Some(tex) => sprite(c, tex, cx, bottom, side),
         None => glyph(

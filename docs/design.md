@@ -110,17 +110,18 @@ it.
       the fallback symbols and the HUD's numbers. A symbol outside ASCII
       is drawn as a plain marker.
 
-## The contract: `nethacked-scene`, version 3
+## The contract: `nethacked-scene`, version 5
 
 Version 1 is tagged `scene-v1`; version 2, `scene-v2`, added the hero's hands
-(`Hero.hands`) and the inventory (`Hud.inventory`); version 3 (this) added
+(`Hero.hands`) and the inventory (`Hud.inventory`); version 3 added
 the hero's face (`Hero.face`), and `Hud.hunger`, `Hud.burden` and
-`Hud.conditions`. Rings (`uleft`,
+`Hud.conditions`; version 4, a blow that lands (`strike`); version 5 (this),
+the state of an object (`Look.state`). Rings (`uleft`,
 `uright`) and the light in hand wait for a later version.
 
 The types live in `crates/nethacked-scene/src/` (`scene.rs`, `look.rs`,
 `effect.rs`). The rules live in
-`src/check.rs`: `Scene::check` for one scene and `check_pair` for two in a row.
+`src/check.rs` and `src/item.rs`: `Scene::check` for one scene and `check_pair` for two in a row.
 The wire form is serde JSON. Its field names are part of the contract, and
 `crates/nethacked-scene/tests/contract.rs` `the_wire_form_is_fixed`
 serializes one scene that sets every field and uses every variant, plus the
@@ -154,7 +155,8 @@ wire form on purpose means a new `CONTRACT` number and a new `wire.json`.
 
 | Type | What it says | C source |
 |---|---|---|
-| `Look` | `key` (grammar above), `ch`, `color` (0 to 15), `female` (only `mon:`, `statue:` and `hero:`) | defsym.h:466-484 (object classes); display.h:499-511 and :535-537 (`GLYPH_MON_FEM_OFF`, `GLYPH_STATUE_FEM_OFF`) |
+| `Look` | `key` (grammar above), `ch`, `color` (0 to 15), `female` (only `mon:`, `statue:` and `hero:`), `state` (never on `mon:` and `hero:`) | defsym.h:466-484 (object classes); display.h:499-511 and :535-537 (`GLYPH_MON_FEM_OFF`, `GLYPH_STATUE_FEM_OFF`) |
+| `ItemState` | what the hero knows of an object, each field left out when there is nothing to tell: `lit`, `used`, `candles`, `wear` (a list of `how`: `rusty`, `burnt`, `cracked`, `corroded`, `rotted`, with `level` 1 to 3), `proof`, `greased`, `poisoned`, `diluted`, `eaten`, `buc`, `lock` (`locked`, `unlocked`, `broken`), `open`, `trapped`, `empty`, `count` (from 2), `shop` (`for_sale`, `unpaid`, `no_charge`) | obj.h `struct obj`; objnam.c:1143-1190, :1231-1680 (`doname`) |
 | `Creature` | `at`, `sense`, `look`, `pet`, `ridden`, `track` | |
 | `Sense` | `seen`, `detected`, `warning{level 0-5}`, `unseen` ("I") | sym.h:174 |
 | `Effect` | `beam{ray, path}`, `flight{look, path}`, `explosion{blast, at}` (3 × 3), `dig{path}`, `flash{path}`, `shield{at}`, `strike{at, lethal}` | zap.c:45-52 (`ZT_MAGIC_MISSILE` to `ZT_ACID`), display.h:316-322 (`EXPL_DARK` to `EXPL_FROSTY`), explode.c:214 |
@@ -163,7 +165,7 @@ wire form on purpose means a new `CONTRACT` number and a new `wire.json`.
 **What `Scene::check` enforces**
 
 - **The scene as a whole:**
-  - the version is 3;
+  - the version is 5;
   - no condition is told twice;
   - the hero's face keeps the key grammar and is a hero or a monster;
   - the cells fill the level exactly;
@@ -176,7 +178,9 @@ wire form on purpose means a new `CONTRACT` number and a new `wire.json`.
     engraving;
   - furniture stands on floor or corridor;
   - every look keeps the key grammar, a colour from 0 to 15, and a fallback
-    symbol that is not a control character.
+    symbol that is not a control character;
+  - a state keeps its bounds: wear of level 1 to 3, one kind from each of
+    C's two groups, at most 7 candles, no box both open and locked.
 - **Creatures:**
   - at most one per square, and none on the hero's square except the
     steed;
@@ -358,7 +362,7 @@ a host plays the files. The whole design:
 - A step sounds with feet on the ground, a door only in the hero's sight.
 - A deaf hero hears nothing.
 - What the hero hears and does not see (C's `Soundeffect`, sndprocs.h)
-  is not in the scene. It would be contract 5.
+  is not in the scene. It would be contract 6.
 
 ### A game's words
 

@@ -24,6 +24,7 @@
 mod check;
 mod dir;
 mod effect;
+mod item;
 mod keys;
 mod look;
 mod scene;
@@ -33,6 +34,7 @@ pub mod trig;
 pub use check::check_pair;
 pub use dir::Dir8;
 pub use effect::*;
+pub use item::*;
 pub use keys::known_keys;
 pub use look::*;
 pub use scene::*;
@@ -44,5 +46,6 @@ pub use status::*;
 /// (`Hud.inventory`) for the first-person hands and the inventory modal.
 /// Version 3 added what the status bar shows: the hero's face
 /// (`Hero.face`), and hunger, burden and conditions (`Hud`). Version 4 added
-/// blows that land (`Effect::Strike`). Each is tagged `scene-v` and its number.
-pub const CONTRACT: u32 = 4;
+/// blows that land (`Effect::Strike`). Version 5 added the state of an
+/// object (`Look.state`). Each is tagged `scene-v` and its number.
+pub const CONTRACT: u32 = 5;

@@ -48,6 +48,34 @@ fn thing(r: &mut Rng) -> Look {
         r.pick(&[')', ' ', 'ї', '龍']),
         r.below(16) as u8,
     )
+    .with(state(r))
+}
+
+/// Any state the contract lets through, sensible for the thing or not.
+fn state(r: &mut Rng) -> ItemState {
+    if r.chance(2) {
+        return ItemState::default();
+    }
+    let how = r.pick(&[WearKind::Rusty, WearKind::Cracked, WearKind::Rotted]);
+    let level = 1 + r.below(3) as u8;
+    ItemState {
+        lit: r.chance(3),
+        used: r.chance(3),
+        candles: r.below(8) as u8,
+        wear: vec![Wear { how, level }],
+        proof: r.chance(3),
+        greased: r.chance(3),
+        poisoned: r.chance(3),
+        diluted: r.chance(3),
+        eaten: r.chance(3),
+        buc: r.pick(&[None, Some(Buc::Blessed), Some(Buc::Cursed)]),
+        lock: r.pick(&[None, Some(Lock::Unlocked), Some(Lock::Broken)]),
+        open: r.chance(3),
+        trapped: r.chance(3),
+        empty: r.chance(3),
+        count: r.pick(&[None, Some(2), Some(u32::MAX)]),
+        shop: r.pick(&[None, Some(Shop::ForSale), Some(Shop::NoCharge)]),
+    }
 }
 
 fn being(r: &mut Rng) -> Look {
