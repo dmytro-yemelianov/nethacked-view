@@ -37,10 +37,10 @@ pub fn engulfed(look: &Look, a: &Assets, time: u32, canvas: &mut Canvas) {
     }
 }
 
-/// What the hero feels: a white flare, and red at the edges after a blow.
+/// What the hero feels: a white flare, and red at the edge a blow came from.
 /// Both are dither in blocks of the hands' own size.
 pub fn struck(a: &Assets, cam: &Camera, canvas: &mut Canvas) {
-    if cam.flash <= 0.0 && cam.hurt <= 0.0 {
+    if cam.flash <= 0.0 && cam.hurt.none() {
         return;
     }
     let (w, h) = (canvas.width, canvas.height);
@@ -49,15 +49,14 @@ pub fn struck(a: &Assets, cam: &Camera, canvas: &mut Canvas) {
     let red = |f: f32| crate::palette::shade(crate::palette::RAMP_RED, f);
     for y in 0..h {
         let by = y / unit;
-        // How near the block is to the top or the bottom, then to a side.
-        let v = ((by * unit) as f32 / h as f32 - 0.5).abs() * 2.0;
+        let v = ((by * unit) as f32 / h as f32 - 0.5) * 2.0;
         for (bx, run) in canvas.pixels[y * w..][..w].chunks_mut(unit).enumerate() {
-            let u = ((bx * unit) as f32 / w as f32 - 0.5).abs() * 2.0;
-            let edge = (u.max(v) - 0.7).max(0.0) / 0.3;
+            let u = ((bx * unit) as f32 / w as f32 - 0.5) * 2.0;
+            let (red_here, edge) = cam.hurt.at(u, v);
             let chance = rnd(bx as i32, by as i32, 5);
             if chance < flare {
                 run.fill(a.c16[15]);
-            } else if chance < edge * cam.hurt.min(1.0) {
+            } else if chance < red_here {
                 run.fill(red(0.35 + 0.4 * edge));
             }
         }

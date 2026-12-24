@@ -397,3 +397,53 @@ fn a_flurry_goes_no_further_than_a_blow() {
     let other = Effect::Lunge { track: 2, at: hero };
     assert!(at(vec![other], 100) != at(vec![one], 100));
 }
+
+/// How many of the picture's pixels a blow reddens at the left, the right,
+/// the top and the bottom, half way down or across each edge.
+fn reddened(facing: Dir8, told: bool) -> [usize; 4] {
+    let hero = fixture("lunge").hero.at;
+    let lunge = Effect::Lunge { track: 1, at: hero };
+    let blow = Effect::Strike {
+        at: hero,
+        lethal: false,
+    };
+    let shot = |effects: Vec<Effect>| {
+        let (calm, b) = lunged(effects);
+        let mut v = view_of(calm);
+        v.set_facing(facing);
+        v.take(b).unwrap();
+        v.tick(100);
+        seen(&v)
+    };
+    let (calm, hurt) = if told {
+        (shot(vec![lunge.clone()]), shot(vec![lunge, blow]))
+    } else {
+        // The blow alone lands at once, and the creature stays where it is.
+        (shot(vec![]), shot(vec![blow]))
+    };
+    let (w, h) = (320, 200);
+    let count = |x: std::ops::Range<usize>, y: std::ops::Range<usize>| {
+        let at = y.flat_map(|y| x.clone().map(move |x| y * w + x));
+        at.filter(|i| calm[*i] != hurt[*i]).count()
+    };
+    let (mx, my) = (w / 3..w * 2 / 3, h / 3..h * 2 / 3);
+    [
+        count(0..w / 10, my.clone()),
+        count(w * 9 / 10..w, my),
+        count(mx.clone(), 0..h / 10),
+        count(mx, h * 9 / 10..h),
+    ]
+}
+
+/// The jackal is north of the hero.
+#[test]
+fn a_blow_reddens_the_edge_it_came_from() {
+    for (facing, side) in [(Dir8::E, 0), (Dir8::W, 1), (Dir8::N, 2), (Dir8::S, 3)] {
+        let red = reddened(facing, true);
+        for (n, count) in red.iter().enumerate() {
+            assert_eq!(*count > 0, n == side, "{facing:?}: {red:?}");
+        }
+    }
+    let red = reddened(Dir8::E, false);
+    assert!(red.iter().all(|n| *n > 0), "from nobody known: {red:?}");
+}
