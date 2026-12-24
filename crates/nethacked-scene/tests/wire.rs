@@ -248,6 +248,14 @@ fn effects() -> Vec<Effect> {
                 at: Pos::new(0, 0),
                 lethal: true,
             },
+            Effect::Kick {
+                at: Pos::new(0, 0),
+                boots: None,
+            },
+            Effect::Kick {
+                at: Pos::new(0, 0),
+                boots: Some(Look::new("obj:armor:high boots", '[', 3)),
+            },
         ])
         .collect()
 }
@@ -401,7 +409,8 @@ fn every_variant_is_listed(
         | Effect::Dig { .. }
         | Effect::Flash { .. }
         | Effect::Shield { .. }
-        | Effect::Strike { .. } => 0,
+        | Effect::Strike { .. }
+        | Effect::Kick { .. } => 0,
     };
     match se {
         Sense::Seen | Sense::Detected | Sense::Warning { .. } | Sense::Unseen => 0,

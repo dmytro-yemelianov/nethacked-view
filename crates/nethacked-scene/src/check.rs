@@ -202,7 +202,11 @@ impl Scene {
         if squares.windows(2).any(|w| !w[0].touches(w[1])) {
             bad.push(format!("effect {i}: the path jumps"));
         }
-        if let Effect::Flight { look, .. } = e {
+        if let Effect::Flight { look, .. }
+        | Effect::Kick {
+            boots: Some(look), ..
+        } = e
+        {
             bad.extend(look.check_key().map(|err| format!("effect {i}: {err}")));
         }
     }

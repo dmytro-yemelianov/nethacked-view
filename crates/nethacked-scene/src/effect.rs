@@ -63,6 +63,15 @@ pub enum Effect {
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         lethal: bool,
     },
+    /// The hero's kick (dokick.c `dokick`) at a square next to where they
+    /// stood, whatever it met there: a hero afloat recoils from it. What it sends flying and whom it hurts are effects of
+    /// their own, after it.
+    Kick {
+        at: Pos,
+        /// What the hero wears on the feet (C `uarmf`).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        boots: Option<Look>,
+    },
 }
 
 impl Effect {
@@ -73,9 +82,10 @@ impl Effect {
             | Effect::Flight { path, .. }
             | Effect::Dig { path }
             | Effect::Flash { path } => path.clone(),
-            Effect::Explosion { at, .. } | Effect::Shield { at } | Effect::Strike { at, .. } => {
-                vec![*at]
-            }
+            Effect::Explosion { at, .. }
+            | Effect::Shield { at }
+            | Effect::Strike { at, .. }
+            | Effect::Kick { at, .. } => vec![*at],
         }
     }
 }

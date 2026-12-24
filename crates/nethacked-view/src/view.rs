@@ -88,6 +88,8 @@ pub struct View {
     pub(crate) map: bool,
     /// The square the player points at.
     mark: Option<Pos>,
+    /// The hero looks aside, at what they kick.
+    glance: bool,
 }
 
 /// The frame the modal opened over: the world does not move under the panel.
@@ -120,6 +122,7 @@ impl View {
             bar: Cell::new(None),
             map: true,
             mark: None,
+            glance: false,
         }
     }
 
@@ -149,8 +152,27 @@ impl View {
             self.apply(scene);
         }
         self.queue = queue;
+        self.glance_at_kick();
         self.hear_effects();
         Ok(())
+    }
+
+    /// A kick aside is looked at while it plays. The facing stays.
+    fn glance_at_kick(&mut self) {
+        let Some(hero) = self.scene.as_ref().map(|s| s.hero.at) else {
+            return;
+        };
+        let at = self.queue.kick().filter(|at| *at != hero);
+        let Some(at) = at else { return };
+        let (dx, dy) = (at.x as f32 - hero.x as f32, at.y as f32 - hero.y as f32);
+        self.motion.look(trig::atan2(dy, dx), false);
+        self.glance = true;
+    }
+
+    fn end_glance(&mut self) {
+        if std::mem::take(&mut self.glance) {
+            self.motion.look(self.facing.angle(), false);
+        }
     }
 
     fn apply(&mut self, new: Scene) {
@@ -174,6 +196,7 @@ impl View {
 
     fn finish_effects(&mut self) {
         self.queue = Queue::default();
+        self.end_glance();
         if let Some(p) = self.pending.take() {
             self.apply(p);
         }
@@ -204,6 +227,7 @@ impl View {
     /// Sets the facing with no glide.
     pub fn set_facing(&mut self, d: Dir8) {
         self.mark = None;
+        self.glance = false;
         self.facing = d;
         self.motion.face(d);
     }
@@ -211,6 +235,7 @@ impl View {
     /// Turns by `eighths` eighths of a turn, clockwise when positive. It
     /// costs no game time and yields no direction.
     pub fn turn(&mut self, eighths: i32) {
+        self.end_glance();
         if self.mark.is_some() {
             self.look_ahead();
         }
@@ -464,6 +489,7 @@ impl View {
         self.pending = None;
         self.queue = Queue::default();
         self.mark = None;
+        self.glance = false;
         self.sounds = Sounds::default();
         self.facing = Dir8::N;
         self.motion = Motion::new(Dir8::N);

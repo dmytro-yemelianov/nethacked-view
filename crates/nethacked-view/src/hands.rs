@@ -21,9 +21,9 @@ fn shade(ramp: u8, s: u8) -> u8 {
 }
 
 /// The hand's material: the palette ramp it is drawn in and its middle shade.
-struct Style {
-    ramp: u8,
-    base: u8,
+pub(crate) struct Style {
+    pub ramp: u8,
+    pub base: u8,
 }
 
 /// Bare skin, or the gloves the look names: steel for gauntlets (C's
@@ -65,7 +65,7 @@ const BACK_W: i32 = 25;
 const BACK_ROWS: i32 = 16;
 
 /// The palette entry for a letter of the art.
-fn ink(st: &Style, ch: u8) -> Option<u8> {
+pub(crate) fn ink(st: &Style, ch: u8) -> Option<u8> {
     let off: i32 = match ch {
         b'o' => -7,
         b'2' => -3,
@@ -159,12 +159,22 @@ struct Layout {
     obottom: i32,
 }
 
+/// The hands' unit in pixels.
+fn unit_of(h: usize, unit: Option<usize>) -> i32 {
+    unit.unwrap_or((h / 200).max(1)) as i32
+}
+
+/// One art pixel, in pixels.
+pub(crate) fn cell(h: usize, unit: Option<usize>) -> i32 {
+    128 * unit_of(h, unit) / 64
+}
+
 /// The main hand sits in the gap between the HUD's two bottom panels, its
 /// item rising from behind it; the shield stands at the left.
 fn layout(w: usize, h: usize, unit: Option<usize>) -> Layout {
-    let u = unit.unwrap_or((h / 200).max(1)) as i32;
+    let u = unit_of(h, unit);
     let side = 128 * u;
-    let cell = (side / 64).max(1);
+    let cell = cell(h, unit);
     Layout {
         cell,
         fx: w as i32 / 2 - 12 * cell,
@@ -188,7 +198,7 @@ fn run(c: &mut Canvas, x0: i32, x1: i32, y: i32, v: u8) {
 }
 
 /// A filled rectangle, clamped.
-fn rect(c: &mut Canvas, x: i32, y: i32, w: i32, h: i32, v: u8) {
+pub(crate) fn rect(c: &mut Canvas, x: i32, y: i32, w: i32, h: i32, v: u8) {
     for yy in y..y + h {
         run(c, x, x + w, yy, v);
     }
@@ -264,19 +274,8 @@ fn holds(c: &mut Canvas, a: &Assets, look: &Look, cx: i32, bottom: i32, side: i3
 /// Draws the hands of the scene over the picture; nothing when the scene
 /// does not know of them. The main hand is always there; what it holds
 /// stands behind its fingers, the thumb over it. The off hand shows only
-/// with `hands.off`.
-pub fn draw(c: &mut Canvas, a: &Assets, hands: Option<&Hands>, unit: Option<usize>) {
-    draw_sunk(c, a, hands, unit, 0);
-}
-
-/// The same, `sunk` pixels lower.
-pub fn draw_sunk(
-    c: &mut Canvas,
-    a: &Assets,
-    hands: Option<&Hands>,
-    unit: Option<usize>,
-    sunk: i32,
-) {
+/// with `hands.off`. All of it is `sunk` pixels lower than at rest.
+pub fn draw(c: &mut Canvas, a: &Assets, hands: Option<&Hands>, unit: Option<usize>, sunk: i32) {
     let Some(hands) = hands else { return };
     let mut l = layout(c.width, c.height, unit);
     for y in [&mut l.fy, &mut l.grip, &mut l.oy, &mut l.obottom] {

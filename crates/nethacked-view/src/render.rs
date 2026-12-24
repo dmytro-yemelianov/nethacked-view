@@ -2,6 +2,7 @@
 
 use crate::assets::Assets;
 use crate::flat;
+use crate::foot::{self, Kick};
 use crate::gaze;
 use crate::hands;
 use crate::light::Lit;
@@ -58,6 +59,8 @@ pub struct Camera {
     /// The hands while a thing thrown from them flies; `None` takes the
     /// scene's.
     pub hands: Option<Hands>,
+    /// The hero's kick under way.
+    pub kick: Option<Kick>,
     /// The hands' unit in pixels, when the picture is only a part of the
     /// frame; `None` takes it from the picture's height.
     pub unit: Option<usize>,
@@ -88,6 +91,7 @@ impl Camera {
             flash: 0.0,
             hurt: 0.0,
             hands: None,
+            kick: None,
             unit: None,
             half_fov: HALF_FOV,
             down: 0.0,
@@ -279,6 +283,17 @@ fn draw_room(fr: &Frame, tall: &mut Tall) -> (Vec<f32>, Vec<Vec<Layer>>) {
     (zbuf, masked)
 }
 
+/// The hands, `sunk` pixels down, and the leg that kicks: the hands make way
+/// for it.
+fn limbs(c: &mut Canvas, a: &Assets, held: Option<&Hands>, cam: &Camera, sunk: i32) {
+    let out = cam.kick.as_ref().map_or(0.0, |k| k.out);
+    let aside = (out * c.height as f32 * 0.3) as i32;
+    hands::draw(c, a, held, cam.unit, sunk + aside);
+    if let Some(kick) = &cam.kick {
+        foot::draw(c, kick, cam.unit);
+    }
+}
+
 /// Renders `scene` as seen from `cam` into `canvas`. `time_ms` drives the
 /// animation of water, lava and shimmer; nothing else is read.
 pub fn render(scene: &Scene, cam: &Camera, assets: &Assets, time_ms: u32, canvas: &mut Canvas) {
@@ -289,7 +304,7 @@ pub fn render(scene: &Scene, cam: &Camera, assets: &Assets, time_ms: u32, canvas
     let held = cam.hands.as_ref().or(scene.hero.hands.as_ref());
     if let Some(look) = &scene.hero.engulfed {
         states::engulfed(look, assets, time_ms, canvas);
-        hands::draw(canvas, assets, held, cam.unit);
+        limbs(canvas, assets, held, cam, 0);
         states::struck(assets, cam, canvas);
         return;
     }
@@ -306,7 +321,7 @@ pub fn render(scene: &Scene, cam: &Camera, assets: &Assets, time_ms: u32, canvas
     if cam.down < 1.0 {
         // The hands go down out of the picture as the eye does.
         let sunk = (cam.down * h as f32 * 0.5) as i32;
-        hands::draw_sunk(canvas, assets, held, cam.unit, sunk);
+        limbs(canvas, assets, held, cam, sunk);
     }
     states::finish(&fr, canvas);
 }

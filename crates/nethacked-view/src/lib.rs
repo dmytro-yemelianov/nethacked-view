@@ -20,6 +20,7 @@ mod effects;
 mod flat;
 mod flight;
 pub mod font;
+mod foot;
 mod gaze;
 mod ground;
 mod hall;
@@ -52,6 +53,7 @@ mod wire;
 
 pub use assets::Assets;
 pub use bar::{viewport, Layout};
+pub use foot::Kick;
 pub use hall::{Hall, HallHero};
 pub use manifest::{ScaleSettings, DEFAULT_SCALES};
 pub use motion::Gliding;
