@@ -474,7 +474,7 @@
       },
       {}
     ],
-    "contract": 5,
+    "contract": 6,
     "creatures": [
       {
         "at": [
@@ -757,6 +757,25 @@
         ],
         "kind": "strike",
         "lethal": true
+      },
+      {
+        "at": [
+          0,
+          0
+        ],
+        "kind": "kick"
+      },
+      {
+        "at": [
+          0,
+          0
+        ],
+        "boots": {
+          "ch": "[",
+          "color": 3,
+          "key": "obj:armor:high boots"
+        },
+        "kind": "kick"
       }
     ],
     "hero": {

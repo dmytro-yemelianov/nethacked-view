@@ -6,11 +6,12 @@ use crate::motion::centre;
 use nethacked_scene::{trig, Blast, Condition, Effect, Pos, Ray, Scene, Terrain};
 
 /// Every sound's key. Each has its recipe in `assets/sounds.toml`.
-pub const SOUND_KEYS: [&str; 25] = [
+pub const SOUND_KEYS: [&str; 26] = [
     "step",
     "door_open",
     "door_close",
     "throw",
+    "kick",
     "dig",
     "flash",
     "shield",
@@ -164,6 +165,7 @@ fn of_effect(e: &Effect, hero: Pos) -> Cue {
         Effect::Dig { path } => ("dig", path.first().copied()),
         Effect::Flash { path } => ("flash", path.first().copied()),
         Effect::Explosion { blast, at } => (of_blast(*blast), Some(*at)),
+        Effect::Kick { .. } => ("kick", None),
         Effect::Shield { at } => ("shield", Some(*at)),
         Effect::Strike { at, .. } if *at == hero => ("hurt", None),
         Effect::Strike { at, lethal: true } => ("kill", Some(*at)),

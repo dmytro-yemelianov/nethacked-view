@@ -62,6 +62,14 @@ items 4 c7399662ac863cad
 items 5 2589eb0ca52e10f8
 items 6 9ac483380823a2c6
 items 7 eb3995a7bd749ef3
+kick 0 14455e5ac66cce44
+kick 1 e9df97b5b4753476
+kick 2 2863d8c537902fa8
+kick 3 0423e60246c1ee11
+kick 4 68d55b36789d72bf
+kick 5 15f95f39cf3ef37c
+kick 6 191f91d6d3ac5d31
+kick 7 9cb418b40184d552
 lit_room 0 2baeff26209107b5
 lit_room 1 599c7ddce1de3888
 lit_room 2 f4add2eeb159df5e

@@ -1,0 +1,16 @@
+# The hero in high boots kicks a jackal, and it is hurt.
+map
+############
+#..........#
+#..........#
+#..........#
+#...@......#
+#..........#
+############
+end
+mon 4 3 mon:jackal d 6
+hands main obj:weapon:long_sword ) 6
+face hero:valkyrie:human @ 15 female
+kick 4 3 obj:armor:high_boots [ 3
+strike 4 3
+vitals 16 16 2 2 6 1 1 0

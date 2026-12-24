@@ -160,7 +160,7 @@ fn square(r: &mut Rng, l: &Level) -> Pos {
     )
 }
 
-fn effect(r: &mut Rng, l: &Level) -> Effect {
+fn effect(r: &mut Rng, l: &Level, hero: Pos) -> Effect {
     let mut path = vec![square(r, l)];
     for _ in 0..r.pick(&[0, 1, 7, 300]) {
         let p = path[path.len() - 1];
@@ -172,7 +172,7 @@ fn effect(r: &mut Rng, l: &Level) -> Effect {
         ));
     }
     let at = path[0];
-    match r.below(7) {
+    match r.below(8) {
         0 => Effect::Beam {
             ray: r.pick(&[Ray::Fire, Ray::Lightning, Ray::Death]),
             path,
@@ -190,6 +190,10 @@ fn effect(r: &mut Rng, l: &Level) -> Effect {
         5 => Effect::Strike {
             at,
             lethal: r.pick(&[true, false]),
+        },
+        6 if l.width > 1 => Effect::Kick {
+            at: Pos::new(hero.x.checked_sub(1).unwrap_or(1), hero.y),
+            boots: r.chance(2).then(|| thing(r)),
         },
         _ => Effect::Shield { at },
     }
@@ -283,7 +287,7 @@ fn scene(r: &mut Rng, level: Level, seq: u64) -> Scene {
         });
     }
     sc.effects = (0..r.pick(&[0, 0, 1, 9]))
-        .map(|_| effect(r, &sc.level))
+        .map(|_| effect(r, &sc.level, sc.hero.at))
         .collect();
     sc.hud = hud(r);
     sc

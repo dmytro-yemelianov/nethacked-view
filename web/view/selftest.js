@@ -90,7 +90,7 @@ async function sounds(app) {
   };
   await walker.load('fixtures/lit_room');
   press(window, 'h', 'KeyH');
-  await until(() => ears.loaded === 75, `${ears.loaded} of 75 sounds came`);
+  await until(() => ears.loaded === 78, `${ears.loaded} of 78 sounds came`);
   await until(() => ears.running(), 'the sound did not start');
   await nextFrames(app, 2);
   await until(() => !walker.page.busy(), 'the step does not end');

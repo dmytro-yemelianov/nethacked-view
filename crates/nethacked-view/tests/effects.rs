@@ -194,3 +194,68 @@ fn a_boulder_rolls_on_the_ground() {
     v.tick(200);
     assert!(!v.busy());
 }
+
+/// A kick at the hero's east, and what is there is killed by it.
+fn kicked(a: &Scene) -> Scene {
+    let mut b = next(a);
+    let at = Pos::new(a.hero.at.x + 1, a.hero.at.y);
+    b.creatures.clear();
+    b.effects = vec![
+        Effect::Kick { at, boots: None },
+        Effect::Strike { at, lethal: true },
+    ];
+    b
+}
+
+#[test]
+fn a_kick_lands_before_what_it_does_shows() {
+    let a = fixture("kick");
+    let b = kicked(&a);
+    let mut v = view_of(a);
+    v.set_facing(Dir8::E);
+    v.take_sounds();
+    v.take(b.clone()).unwrap();
+    let keys = |v: &mut View| v.take_sounds().iter().map(|h| h.key).collect::<Vec<_>>();
+    assert_eq!(keys(&mut v), ["kick"]);
+    v.tick(100);
+    assert!(keys(&mut v).is_empty(), "the foot is not there yet");
+    v.tick(40);
+    assert_eq!(keys(&mut v), ["kill"]);
+    assert!(!v.scene().unwrap().creatures.is_empty());
+    v.tick(400);
+    assert!(!v.busy());
+    assert_eq!(v.scene().unwrap().seq, b.seq);
+}
+
+#[test]
+fn a_kick_aside_is_looked_at_and_the_facing_stays() {
+    let a = fixture("kick");
+    let b = kicked(&a);
+    let mut v = view_of(a);
+    v.set_facing(Dir8::S);
+    v.take(b).unwrap();
+    v.tick(200);
+    assert!((v.eye().2 - Dir8::E.angle()).abs() < 1e-3, "{:?}", v.eye());
+    assert_eq!(v.facing(), Dir8::S);
+    v.tick(1000);
+    v.tick(1000);
+    assert!((v.eye().2 - Dir8::S.angle()).abs() < 1e-3, "{:?}", v.eye());
+}
+
+/// A hero afloat is pushed off by the kick: the scene after it has them
+/// elsewhere, and the look aside is still at what was kicked.
+#[test]
+fn a_kick_may_push_the_hero_off() {
+    let a = fixture("kick");
+    let mut b = kicked(&a);
+    b.hero.at.x -= 2;
+    let mut v = view_of(a);
+    v.set_facing(Dir8::N);
+    v.take(b.clone()).unwrap();
+    v.tick(200);
+    assert!((v.eye().2 - Dir8::E.angle()).abs() < 1e-3, "{:?}", v.eye());
+    v.tick(1000);
+    v.tick(1000);
+    assert_eq!(v.scene().unwrap().hero.at, b.hero.at);
+    assert!((v.eye().2 - Dir8::N.angle()).abs() < 1e-3, "{:?}", v.eye());
+}

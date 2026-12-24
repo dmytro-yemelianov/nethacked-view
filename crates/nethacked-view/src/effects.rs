@@ -5,6 +5,7 @@
 //! Blows hold nothing up: they overlap, and play over the scene they made.
 //! All together they take at most [`CAP_MS`]; a longer queue is sped up.
 
+use crate::foot::Kick;
 use crate::particles;
 use crate::render::{Camera, Flying};
 use nethacked_scene::trig;
@@ -22,6 +23,10 @@ const SHIELD_MS: u32 = 300;
 const STRIKE_MS: u32 = 260;
 /// The next blow of a turn starts this long after the one before.
 const STRIKE_GAP_MS: u32 = 70;
+/// A kick, and when in it the foot is there: what it does begins then.
+const KICK_MS: u32 = 340;
+const KICK_LANDS_MS: u32 = 130;
+const KICK_BACK_MS: u32 = 190;
 /// What a beam leaves behind lives this long.
 const FADE_MS: u32 = 240;
 
@@ -37,15 +42,28 @@ pub fn duration(e: &Effect) -> u32 {
         Effect::Flash { .. } => FLASH_MS,
         Effect::Shield { .. } => SHIELD_MS,
         Effect::Strike { .. } => STRIKE_MS,
+        Effect::Kick { .. } => KICK_MS,
     }
 }
 
 /// How long the effect after `e` waits for it.
 fn holds(e: &Effect) -> u32 {
-    if waits(e) {
-        duration(e)
+    match e {
+        Effect::Strike { .. } => STRIKE_GAP_MS,
+        Effect::Kick { .. } => KICK_LANDS_MS,
+        _ => duration(e),
+    }
+}
+
+/// How far out the leg is, `t` milliseconds into a kick: out fast, there for
+/// a moment, and back.
+fn leg(t: u32) -> f32 {
+    if t < KICK_LANDS_MS {
+        let left = 1.0 - t as f32 / KICK_LANDS_MS as f32;
+        1.0 - left * left
     } else {
-        STRIKE_GAP_MS
+        let back = t.saturating_sub(KICK_BACK_MS) as f32 / (KICK_MS - KICK_BACK_MS) as f32;
+        1.0 - back * back
     }
 }
 
@@ -129,6 +147,14 @@ impl Queue {
         // The starts never go down.
         self.given = self.items.partition_point(|(s, _, _)| *s <= self.elapsed);
         self.items[from..self.given].iter().map(|(_, _, e)| e)
+    }
+
+    /// The square of a kick that plays or will.
+    pub fn kick(&self) -> Option<Pos> {
+        self.items.iter().find_map(|(_, _, e)| match e {
+            Effect::Kick { at, .. } => Some(*at),
+            _ => None,
+        })
     }
 
     pub fn playing(&self) -> bool {
@@ -217,6 +243,12 @@ pub fn draw(q: &Queue, sc: &Scene, then: Option<&Scene>, cam: &mut Camera) {
             Effect::Dig { path } => cam.fx.extend(particles::dig(path, t, DIG_MS, FADE_MS)),
             Effect::Flash { .. } => cam.flash = cam.flash.max(1.0 - f),
             Effect::Shield { at } => cam.fx.extend(particles::shield(*at, f)),
+            Effect::Kick { boots, .. } => {
+                cam.kick = Some(Kick {
+                    out: leg(t),
+                    boots: boots.clone(),
+                });
+            }
             Effect::Strike { at, .. } if *at == hero => cam.hurt = cam.hurt.max(1.0 - f),
             Effect::Strike { at, lethal } => {
                 let eye = (cam.x, cam.y);
