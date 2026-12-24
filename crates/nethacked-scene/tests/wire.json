@@ -474,7 +474,7 @@
       },
       {}
     ],
-    "contract": 7,
+    "contract": 8,
     "creatures": [
       {
         "at": [
@@ -772,6 +772,14 @@
         ],
         "kind": "swing",
         "off": true
+      },
+      {
+        "at": [
+          0,
+          0
+        ],
+        "kind": "lunge",
+        "track": 2
       },
       {
         "at": [

@@ -72,6 +72,15 @@ pub enum Effect {
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         off: bool,
     },
+    /// A creature's blow in melee (mhitu.c `mattacku`, mhitm.c `mattackm`)
+    /// at the hero or at another creature, or at the square where it takes
+    /// its target to be. That it hurt is an effect of its own, after it;
+    /// alone it is a miss.
+    Lunge {
+        /// The `track` of the one who strikes, a creature of this scene.
+        track: u32,
+        at: Pos,
+    },
     /// The hero's kick (dokick.c `dokick`) at a square next to where they
     /// stood, whatever it met there: a hero afloat recoils from it. What it sends flying and whom it hurts are effects of
     /// their own, after it.
@@ -95,6 +104,7 @@ impl Effect {
             | Effect::Shield { at }
             | Effect::Strike { at, .. }
             | Effect::Swing { at, .. }
+            | Effect::Lunge { at, .. }
             | Effect::Kick { at, .. } => vec![*at],
         }
     }

@@ -6,6 +6,7 @@
 //! All together they take at most [`CAP_MS`]; a longer queue is sped up.
 
 use crate::foot::Kick;
+use crate::motion;
 use crate::particles;
 use crate::render::{Camera, Flying};
 use crate::swing::{SWING_LANDS_MS, SWING_MS};
@@ -28,6 +29,12 @@ const STRIKE_GAP_MS: u32 = 70;
 const KICK_MS: u32 = 340;
 const KICK_LANDS_MS: u32 = 130;
 const KICK_BACK_MS: u32 = 190;
+/// A creature's blow: there, a moment there, and back; and how far it comes,
+/// in squares.
+const LUNGE_MS: u32 = 260;
+const LUNGE_LANDS_MS: u32 = 90;
+const LUNGE_BACK_MS: u32 = 120;
+const LUNGE_FAR: f32 = 0.38;
 /// What a beam leaves behind lives this long.
 const FADE_MS: u32 = 240;
 
@@ -45,6 +52,7 @@ pub fn duration(e: &Effect) -> u32 {
         Effect::Strike { .. } => STRIKE_MS,
         Effect::Kick { .. } => KICK_MS,
         Effect::Swing { .. } => SWING_MS,
+        Effect::Lunge { .. } => LUNGE_MS,
     }
 }
 
@@ -54,25 +62,26 @@ fn holds(e: &Effect) -> u32 {
         Effect::Strike { .. } => STRIKE_GAP_MS,
         Effect::Kick { .. } => KICK_LANDS_MS,
         Effect::Swing { .. } => SWING_LANDS_MS,
+        Effect::Lunge { .. } => LUNGE_LANDS_MS,
         _ => duration(e),
     }
 }
 
-/// How far out the leg is, `t` milliseconds into a kick: out fast, there for
-/// a moment, and back.
-fn leg(t: u32) -> f32 {
-    if t < KICK_LANDS_MS {
-        let left = 1.0 - t as f32 / KICK_LANDS_MS as f32;
+/// How far out a leg or a creature is at `t`: out fast, there from `lands`
+/// to `back`, and home at `end`.
+fn reach(t: u32, lands: u32, back: u32, end: u32) -> f32 {
+    if t < lands {
+        let left = 1.0 - t as f32 / lands as f32;
         1.0 - left * left
     } else {
-        let back = t.saturating_sub(KICK_BACK_MS) as f32 / (KICK_MS - KICK_BACK_MS) as f32;
-        1.0 - back * back
+        let gone = t.saturating_sub(back) as f32 / (end - back) as f32;
+        1.0 - gone * gone
     }
 }
 
 /// The scene that brought `e` shows only when it is over.
 pub fn waits(e: &Effect) -> bool {
-    !matches!(e, Effect::Strike { .. })
+    !matches!(e, Effect::Strike { .. } | Effect::Lunge { .. })
 }
 
 /// A boulder is as large on its way as at rest.
@@ -118,7 +127,7 @@ impl Queue {
             natural = natural.max(at + duration(e) as u64);
             // A blow is seen to land, and the hand goes back over what it did.
             shows = match e {
-                Effect::Strike { .. } => shows,
+                Effect::Strike { .. } | Effect::Lunge { .. } => shows,
                 Effect::Swing { .. } => shows.max(at + SWING_LANDS_MS as u64),
                 _ => shows.max(at + duration(e) as u64),
             };
@@ -233,11 +242,35 @@ impl Queue {
     }
 }
 
+/// The creatures that strike come nearer to whom they strike at. Of one's
+/// blows that overlap, the one that is further out counts.
+fn lunges(q: &Queue, sc: &Scene, cam: &mut Camera) {
+    let mut out: Vec<(usize, Pos, f32)> = Vec::new();
+    for (e, t, _) in q.current() {
+        let Effect::Lunge { track, at } = e else {
+            continue;
+        };
+        let who = sc.creatures.iter().position(|c| c.track == Some(*track));
+        // Over the scene before, the one who strikes may not be in sight yet.
+        let Some(who) = who else { continue };
+        let far = LUNGE_FAR * reach(t, LUNGE_LANDS_MS, LUNGE_BACK_MS, LUNGE_MS);
+        match out.iter_mut().find(|o| o.0 == who) {
+            Some(o) if o.2 >= far => {}
+            Some(o) => *o = (who, *at, far),
+            None => out.push((who, *at, far)),
+        }
+    }
+    for (who, at, far) in out {
+        motion::lunge(&mut cam.glide, sc, who, at, far);
+    }
+}
+
 /// Puts what the effects now playing add to the picture of `sc` into `cam`;
 /// `then` is the scene after them. A blow at the hero is felt, not seen.
 pub fn draw(q: &Queue, sc: &Scene, then: Option<&Scene>, cam: &mut Camera) {
     let hero = sc.hero.at;
     cam.left = q.left(sc, then);
+    lunges(q, sc, cam);
     for (e, t, f) in q.current() {
         match e {
             Effect::Beam { ray, path } => {
@@ -262,9 +295,10 @@ pub fn draw(q: &Queue, sc: &Scene, then: Option<&Scene>, cam: &mut Camera) {
             Effect::Shield { at } => cam.fx.extend(particles::shield(*at, f)),
             Effect::Swing { off: false, .. } => cam.swings.main = Some(t),
             Effect::Swing { off: true, .. } => cam.swings.off = Some(t),
+            Effect::Lunge { .. } => {}
             Effect::Kick { boots, .. } => {
                 cam.kick = Some(Kick {
-                    out: leg(t),
+                    out: reach(t, KICK_LANDS_MS, KICK_BACK_MS, KICK_MS),
                     boots: boots.clone(),
                 });
             }

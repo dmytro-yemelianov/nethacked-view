@@ -293,6 +293,13 @@ fn scene(r: &mut Rng, level: Level, seq: u64) -> Scene {
     sc.effects = (0..r.pick(&[0, 0, 1, 9]))
         .map(|_| effect(r, &sc.level, sc.hero.at))
         .collect();
+    for c in &sc.creatures {
+        if let Some(track) = c.track.filter(|_| r.chance(3)) {
+            let any = square(r, &sc.level);
+            let at = r.pick(&[sc.hero.at, c.at, any]);
+            sc.effects.push(Effect::Lunge { track, at });
+        }
+    }
     sc.hud = hud(r);
     sc
 }

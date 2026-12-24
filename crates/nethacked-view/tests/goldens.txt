@@ -78,6 +78,14 @@ lit_room 4 18768e737d35ed46
 lit_room 5 05601b08e0017c4e
 lit_room 6 8a11b7ba332dd8b4
 lit_room 7 fc3cc4da8d97b25e
+lunge 0 10f3bd16cd5ec1f2
+lunge 1 62eb684c0e6ed118
+lunge 2 ebd23d6c2f47eb27
+lunge 3 9c8369c8f017c39b
+lunge 4 e27dec0c301ff9df
+lunge 5 9b9b15205dbfdce0
+lunge 6 7f4f3e88ac7aa232
+lunge 7 a0015499f6a9461f
 mines 0 124091b46252ebbf
 mines 1 b7e8c370c79afa89
 mines 2 e4e76b6d3c24ae78

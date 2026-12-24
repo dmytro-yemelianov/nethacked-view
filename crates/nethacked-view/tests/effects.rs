@@ -318,3 +318,82 @@ fn the_hand_that_strikes_moves() {
         assert!(shot(&v) == rest);
     }
 }
+
+/// What `v` shows, 320 by 200, with no HUD.
+fn seen(v: &View) -> Vec<u8> {
+    let mut px = vec![0; 320 * 200];
+    v.render_world(&mut Canvas {
+        width: 320,
+        height: 200,
+        pixels: &mut px,
+    });
+    px
+}
+
+/// The fixture's scene with no effects, and one after it with `effects`.
+fn lunged(effects: Vec<Effect>) -> (Scene, Scene) {
+    let mut calm = fixture("lunge");
+    calm.effects.clear();
+    let mut b = next(&calm);
+    b.effects = effects;
+    (calm, b)
+}
+
+#[test]
+fn a_creature_that_strikes_comes_nearer_and_goes_back() {
+    let hero = fixture("lunge").hero.at;
+    let (calm, b) = lunged(vec![Effect::Lunge { track: 1, at: hero }]);
+    let mut v = view_of(calm);
+    v.set_facing(Dir8::N);
+    v.take_sounds();
+    let rest = seen(&v);
+    let seq = b.seq;
+    v.take(b).unwrap();
+    assert_eq!(v.scene().unwrap().seq, seq, "it plays over its own scene");
+    let keys: Vec<_> = v.take_sounds().iter().map(|h| h.key).collect();
+    assert_eq!(keys, ["swing"], "a miss is heard and does not hurt");
+    v.tick(100);
+    assert!(seen(&v) != rest);
+    v.tick(1000);
+    assert!(!v.busy() && seen(&v) == rest);
+}
+
+#[test]
+fn it_hurts_when_the_creature_is_there() {
+    let hero = fixture("lunge").hero.at;
+    let (calm, b) = lunged(vec![
+        Effect::Lunge { track: 1, at: hero },
+        Effect::Strike {
+            at: hero,
+            lethal: false,
+        },
+    ]);
+    let mut v = view_of(calm);
+    v.take(b).unwrap();
+    v.take_sounds();
+    v.tick(80);
+    assert!(v.take_sounds().is_empty());
+    v.tick(20);
+    let keys: Vec<_> = v.take_sounds().iter().map(|h| h.key).collect();
+    assert_eq!(keys, ["hurt"]);
+}
+
+/// Blows of one creature that overlap do not add up, and one whose blow is
+/// the only one leaves the other where it stands.
+#[test]
+fn a_flurry_goes_no_further_than_a_blow() {
+    let hero = fixture("lunge").hero.at;
+    let one = Effect::Lunge { track: 1, at: hero };
+    let at = |effects: Vec<Effect>, ms: u32| {
+        let (calm, b) = lunged(effects);
+        let mut v = view_of(calm);
+        v.set_facing(Dir8::N);
+        v.take(b).unwrap();
+        v.tick(ms);
+        seen(&v)
+    };
+    // The second is there, the first half way home.
+    assert!(at(vec![one.clone(); 2], 190) == at(vec![one.clone()], 100));
+    let other = Effect::Lunge { track: 2, at: hero };
+    assert!(at(vec![other], 100) != at(vec![one], 100));
+}

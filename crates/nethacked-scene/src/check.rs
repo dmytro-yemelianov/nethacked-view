@@ -202,6 +202,11 @@ impl Scene {
         if squares.windows(2).any(|w| !w[0].touches(w[1])) {
             bad.push(format!("effect {i}: the path jumps"));
         }
+        if let Effect::Lunge { track, .. } = e {
+            if !self.creatures.iter().any(|c| c.track == Some(*track)) {
+                bad.push(format!("effect {i}: nobody here has track {track}"));
+            }
+        }
         if let Effect::Flight { look, .. }
         | Effect::Kick {
             boots: Some(look), ..

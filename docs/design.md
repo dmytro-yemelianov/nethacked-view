@@ -110,14 +110,15 @@ it.
       the fallback symbols and the HUD's numbers. A symbol outside ASCII
       is drawn as a plain marker.
 
-## The contract: `nethacked-scene`, version 7
+## The contract: `nethacked-scene`, version 8
 
 Version 1 is tagged `scene-v1`; version 2, `scene-v2`, added the hero's hands
 (`Hero.hands`) and the inventory (`Hud.inventory`); version 3 added
 the hero's face (`Hero.face`), and `Hud.hunger`, `Hud.burden` and
 `Hud.conditions`; version 4, a blow that lands (`strike`); version 5,
 the state of an object (`Look.state`); version 6, the hero's kick
-(`kick`); version 7 (this), the hero's blow (`swing`). Rings (`uleft`,
+(`kick`); version 7, the hero's blow (`swing`); version 8 (this), a
+creature's blow (`lunge`). Rings (`uleft`,
 `uright`) and the light in hand wait for a later version.
 
 The types live in `crates/nethacked-scene/src/` (`scene.rs`, `look.rs`,
@@ -160,7 +161,7 @@ wire form on purpose means a new `CONTRACT` number and a new `wire.json`.
 | `ItemState` | what the hero knows of an object, each field left out when there is nothing to tell: `lit`, `used`, `candles`, `wear` (a list of `how`: `rusty`, `burnt`, `cracked`, `corroded`, `rotted`, with `level` 1 to 3), `proof`, `greased`, `poisoned`, `diluted`, `eaten`, `buc`, `lock` (`locked`, `unlocked`, `broken`), `open`, `trapped`, `empty`, `count` (from 2), `shop` (`for_sale`, `unpaid`, `no_charge`) | obj.h `struct obj`; objnam.c:1143-1190, :1231-1680 (`doname`) |
 | `Creature` | `at`, `sense`, `look`, `pet`, `ridden`, `track` | |
 | `Sense` | `seen`, `detected`, `warning{level 0-5}`, `unseen` ("I") | sym.h:174 |
-| `Effect` | `beam{ray, path}`, `flight{look, path}`, `explosion{blast, at}` (3 × 3), `dig{path}`, `flash{path}`, `shield{at}`, `strike{at, lethal}`, `kick{at, boots}`, `swing{at, off}` | zap.c:45-52 (`ZT_MAGIC_MISSILE` to `ZT_ACID`), display.h:316-322 (`EXPL_DARK` to `EXPL_FROSTY`), explode.c:214 |
+| `Effect` | `beam{ray, path}`, `flight{look, path}`, `explosion{blast, at}` (3 × 3), `dig{path}`, `flash{path}`, `shield{at}`, `strike{at, lethal}`, `kick{at, boots}`, `swing{at, off}`, `lunge{track, at}` | zap.c:45-52 (`ZT_MAGIC_MISSILE` to `ZT_ACID`), display.h:316-322 (`EXPL_DARK` to `EXPL_FROSTY`), explode.c:214 |
 | `Dir8` | W, NW, N, NE, E, SE, S, SW; `delta`, `key`, `turned` | decl.c:77-78, cmd.c:3346 (`sdir`) |
 
 **What `Scene::check` enforces**
@@ -344,6 +345,10 @@ They stand on the floor at the scale their art gives.
     goes in, a fist goes out; the second weapon's or punch's is the left
     hand. It lands after 100 ms, and then the scene shows and what it did
     begins, while the hand goes back. With no blow after it, it missed.
+  - **lunge:** a creature strikes at the hero or at another: it leaps up to
+    0.38 of a square towards its target in 90 ms and goes back, over the
+    scene that brought it. Blows that overlap do not add up. The `strike`
+    after it begins as it lands; with none, it missed.
   - **kick:** the hero's leg comes from the lower right, the sole ahead
     (`foot.rs`): bare, in leather or in steel, by what is worn. It is there
     after 130 ms, and what it does (a flight, a blow) begins then. The hands

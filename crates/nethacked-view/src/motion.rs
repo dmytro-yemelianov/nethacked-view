@@ -17,6 +17,8 @@ pub const TURN_MS: u32 = 180;
 pub const LOOK_MS: u32 = 240;
 pub const DOOR_MS: u32 = 150;
 pub const CREATURE_MS: u32 = 180;
+/// How high a creature leaps for each square it lunges.
+const LEAP: f32 = 0.4;
 /// Steps the eye may owe the hero before it gives up and jumps.
 const MAX_QUEUED_STEPS: usize = 16;
 
@@ -123,6 +125,41 @@ pub struct Gliding {
     pub lift: f32,
     /// How much of a lit square's light falls on it, 0 to 1.
     pub lit: f32,
+}
+
+impl Gliding {
+    /// At rest on its square of `sc`.
+    fn still(sc: &Scene, index: usize) -> Gliding {
+        let at = sc.creatures[index].at;
+        let ((x, y), (lift, lit)) = (centre(at), ground(sc, at));
+        Gliding {
+            index,
+            x,
+            y,
+            lift,
+            lit,
+        }
+    }
+}
+
+/// Moves a creature of `sc`, glide or no glide, by `far` of a square from
+/// where it is towards the middle of `to`, with a small leap: a low one would
+/// be lost behind the hands.
+pub fn lunge(glide: &mut Vec<Gliding>, sc: &Scene, index: usize, to: Pos, far: f32) {
+    let i = glide.iter().position(|g| g.index == index);
+    let i = i.unwrap_or_else(|| {
+        glide.push(Gliding::still(sc, index));
+        glide.len() - 1
+    });
+    let g = &mut glide[i];
+    let (tx, ty) = centre(to);
+    let (dx, dy) = (tx - g.x, ty - g.y);
+    let d = (dx * dx + dy * dy).sqrt();
+    // Never past the middle of the way: it does not run its target through.
+    let f = far.min(d / 2.0) / d.max(1e-3);
+    g.x += dx * f;
+    g.y += dy * f;
+    g.lift += far * LEAP;
 }
 
 struct Door {

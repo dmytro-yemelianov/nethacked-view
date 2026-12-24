@@ -210,6 +210,16 @@ fn one_creature_per_square_and_none_on_the_hero() {
 }
 
 #[test]
+fn a_blow_is_of_someone_here() {
+    let mut s = room();
+    let at = s.hero.at;
+    s.effects = vec![Effect::Lunge { track: 7, at }];
+    s.check().unwrap();
+    s.effects = vec![Effect::Lunge { track: 8, at }];
+    broken(&s, "nobody here has track 8");
+}
+
+#[test]
 fn a_track_names_one_creature() {
     let mut s = room();
     let mut other = s.creatures[0].clone();
