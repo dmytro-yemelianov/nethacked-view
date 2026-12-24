@@ -118,6 +118,14 @@ strike 4 941270f24d2f0604
 strike 5 9b9b15205dbfdce0
 strike 6 7f4f3e88ac7aa232
 strike 7 a0015499f6a9461f
+swing 0 37c6c491216615d2
+swing 1 962f4492079d433c
+swing 2 e80c807df670b0d1
+swing 3 c745e92ed3254c8b
+swing 4 7c962b8f5028467c
+swing 5 de16596bf7046368
+swing 6 496c42f4f82a4d6a
+swing 7 ea8b1dc457f8ccfa
 temple 0 eba5109144efb8d7
 temple 1 b712e705cf9e3f52
 temple 2 143eb966cfa65e37

@@ -353,7 +353,7 @@ impl ViewPage {
 mod tests {
     use super::*;
 
-    const SCENE: &str = r#"{"contract":6,"seq":1,"turn":1,
+    const SCENE: &str = r#"{"contract":7,"seq":1,"turn":1,
       "level":{"key":1,"width":3,"height":3,"theme":"main"},
       "cells":[{},{},{},{},{"terrain":{"kind":"floor"},"seen":true,"lit":true},{},{},{},{}],
       "hero":{"at":[1,1]},"hud":{"messages":["hi"]}}"#;
@@ -409,7 +409,7 @@ mod tests {
         assert_eq!(p.sounds(), r#"[{"gain":1.0,"key":"step","pan":0.0}]"#);
         assert_eq!(p.sounds(), "[]");
         let keys: Vec<String> = serde_json::from_str(&sound_keys()).unwrap();
-        assert_eq!(keys.len(), 26);
+        assert_eq!(keys.len(), 27);
     }
 
     #[test]
@@ -417,7 +417,7 @@ mod tests {
         let mut p = ViewPage::new(64, 40);
         assert!(p.take("{").is_err());
         assert!(p
-            .take(&SCENE.replace("\"contract\":6", "\"contract\":999"))
+            .take(&SCENE.replace("\"contract\":7", "\"contract\":999"))
             .is_err());
     }
 

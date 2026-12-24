@@ -172,7 +172,7 @@ fn effect(r: &mut Rng, l: &Level, hero: Pos) -> Effect {
         ));
     }
     let at = path[0];
-    match r.below(8) {
+    match r.below(9) {
         0 => Effect::Beam {
             ray: r.pick(&[Ray::Fire, Ray::Lightning, Ray::Death]),
             path,
@@ -194,6 +194,10 @@ fn effect(r: &mut Rng, l: &Level, hero: Pos) -> Effect {
         6 if l.width > 1 => Effect::Kick {
             at: Pos::new(hero.x.checked_sub(1).unwrap_or(1), hero.y),
             boots: r.chance(2).then(|| thing(r)),
+        },
+        7 => Effect::Swing {
+            at,
+            off: r.chance(2),
         },
         _ => Effect::Shield { at },
     }

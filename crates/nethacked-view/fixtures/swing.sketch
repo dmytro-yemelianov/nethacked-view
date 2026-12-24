@@ -1,0 +1,18 @@
+# The hero strikes a gnome with an axe, and it is hurt.
+map
+############
+#..........#
+#..........#
+#..........#
+#...@......#
+#..........#
+############
+end
+mon 4 3 mon:gnome G 3
+hands main obj:weapon:axe ) 6
+hands off obj:weapon:dagger ) 6
+face hero:samurai:human @ 15
+swing 4 3
+strike 4 3
+swing 4 3 off
+vitals 15 15 2 2 4 1 1 0

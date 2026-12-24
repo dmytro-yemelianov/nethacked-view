@@ -64,7 +64,8 @@ in terms of screen cells or characters.
 | Hardening | Random allowed scenes against the view, real bot games against the contract, the key vocabulary in the contract crate, the page's WebGL path tested for the first time (`docs/reports/hardening.md`) | `5003aa1` |
 | Page fills the window, wide field of view, controls | `9200fbc` | `docs/reports/fullscreen.md` |
 | Contract 5 | `CONTRACT` 5: `Look.state` (`ItemState`, `item.rs`): what the hero knows of an object's state. `dress.rs` paints it over any picture on the floor, in the hand and in the pack; the example is `fixtures/items.sketch`. What the game says is on a parchment scroll (`scroll.rs`) | this pull request |
-| Contract 6 | `CONTRACT` 6: `Effect::Kick`, the hero's kick at a next square and what is worn on the feet. `foot.rs` draws the leg; the example is `fixtures/kick.sketch` | this pull request |
+| Contract 6 | `CONTRACT` 6: `Effect::Kick`, the hero's kick at a next square and what is worn on the feet. `foot.rs` draws the leg; the example is `fixtures/kick.sketch` | PR #40 |
+| Contract 7 | `CONTRACT` 7: `Effect::Swing`, the hero's blow with either hand. `swing.rs` moves the hand; the example is `fixtures/swing.sketch` | this pull request |
 
 Frame times in headless Chrome (wasm):
 

@@ -63,6 +63,15 @@ pub enum Effect {
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         lethal: bool,
     },
+    /// The hero's blow (uhitm.c `hitum`) with what is in a hand, or with the
+    /// hand, at a square next to where they stood. That it hurt is an effect
+    /// of its own, after it; alone it is a miss.
+    Swing {
+        at: Pos,
+        /// The other hand's: the second weapon's, or the second punch.
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        off: bool,
+    },
     /// The hero's kick (dokick.c `dokick`) at a square next to where they
     /// stood, whatever it met there: a hero afloat recoils from it. What it sends flying and whom it hurts are effects of
     /// their own, after it.
@@ -85,6 +94,7 @@ impl Effect {
             Effect::Explosion { at, .. }
             | Effect::Shield { at }
             | Effect::Strike { at, .. }
+            | Effect::Swing { at, .. }
             | Effect::Kick { at, .. } => vec![*at],
         }
     }

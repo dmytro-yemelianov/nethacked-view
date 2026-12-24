@@ -362,6 +362,10 @@ fn directive(sc: &mut Scene, line: &str) -> Result<(), String> {
             at: pos(&w, 1)?,
             lethal: w.get(3) == Some(&"lethal"),
         }),
+        "swing" => sc.effects.push(Effect::Swing {
+            at: pos(&w, 1)?,
+            off: w.get(3) == Some(&"off"),
+        }),
         "kick" => sc.effects.push(Effect::Kick {
             at: pos(&w, 1)?,
             boots: w.get(3).map(|_| look(&w, 3)).transpose()?,

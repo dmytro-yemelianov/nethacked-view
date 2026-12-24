@@ -259,3 +259,62 @@ fn a_kick_may_push_the_hero_off() {
     assert_eq!(v.scene().unwrap().hero.at, b.hero.at);
     assert!((v.eye().2 - Dir8::N.angle()).abs() < 1e-3, "{:?}", v.eye());
 }
+
+#[test]
+fn a_blow_shows_what_it_did_as_it_lands() {
+    let a = fixture("kick");
+    let mut b = kicked(&a);
+    let at = Pos::new(a.hero.at.x + 1, a.hero.at.y);
+    b.effects[0] = Effect::Swing { at, off: false };
+    let mut v = view_of(a.clone());
+    v.set_facing(Dir8::E);
+    v.take_sounds();
+    v.take(b.clone()).unwrap();
+    let keys = |v: &mut View| v.take_sounds().iter().map(|h| h.key).collect::<Vec<_>>();
+    assert_eq!(keys(&mut v), ["swing"]);
+    v.tick(90);
+    assert_eq!(v.scene().unwrap().seq, a.seq);
+    v.tick(20);
+    assert_eq!(keys(&mut v), ["kill"]);
+    assert_eq!(v.scene().unwrap().seq, b.seq, "the hand goes back over it");
+    assert!(v.busy());
+    v.tick(1000);
+    assert!(!v.busy());
+}
+
+/// Each hand moves by itself, and is at rest again after.
+#[test]
+fn the_hand_that_strikes_moves() {
+    let a = fixture("swing");
+    let shot = |v: &View| {
+        let mut px = vec![0; 320 * 200];
+        v.render_world(&mut Canvas {
+            width: 320,
+            height: 200,
+            pixels: &mut px,
+        });
+        px
+    };
+    let differs = |a: &[u8], b: &[u8], xs: std::ops::Range<usize>| {
+        (100..200).any(|y| xs.clone().any(|x| a[y * 320 + x] != b[y * 320 + x]))
+    };
+    for off in [false, true] {
+        let mut calm = a.clone();
+        calm.effects.clear();
+        let mut b = next(&calm);
+        b.effects = vec![Effect::Swing {
+            at: Pos::new(a.hero.at.x, a.hero.at.y - 1),
+            off,
+        }];
+        let mut v = view_of(calm);
+        v.set_facing(Dir8::N);
+        let rest = shot(&v);
+        v.take(b).unwrap();
+        v.tick(50);
+        let up = shot(&v);
+        assert_eq!(differs(&rest, &up, 0..60), off);
+        assert_eq!(differs(&rest, &up, 130..220), !off);
+        v.tick(1000);
+        assert!(shot(&v) == rest);
+    }
+}

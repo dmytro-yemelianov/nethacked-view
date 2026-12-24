@@ -248,6 +248,14 @@ fn effects() -> Vec<Effect> {
                 at: Pos::new(0, 0),
                 lethal: true,
             },
+            Effect::Swing {
+                at: Pos::new(0, 0),
+                off: false,
+            },
+            Effect::Swing {
+                at: Pos::new(0, 0),
+                off: true,
+            },
             Effect::Kick {
                 at: Pos::new(0, 0),
                 boots: None,
@@ -410,6 +418,7 @@ fn every_variant_is_listed(
         | Effect::Flash { .. }
         | Effect::Shield { .. }
         | Effect::Strike { .. }
+        | Effect::Swing { .. }
         | Effect::Kick { .. } => 0,
     };
     match se {

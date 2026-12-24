@@ -13,6 +13,7 @@ use crate::raycast::{cast, Basis, Column, Hit, Layer, Surf};
 use crate::sprites;
 use crate::stairs;
 use crate::states;
+use crate::swing::Swings;
 use crate::underfoot;
 use nethacked_scene::trig;
 use nethacked_scene::{Dir8, Hands, Look, Objects, Pos, Scene};
@@ -59,6 +60,8 @@ pub struct Camera {
     /// The hands while a thing thrown from them flies; `None` takes the
     /// scene's.
     pub hands: Option<Hands>,
+    /// The hero's blows under way.
+    pub swings: Swings,
     /// The hero's kick under way.
     pub kick: Option<Kick>,
     /// The hands' unit in pixels, when the picture is only a part of the
@@ -91,6 +94,7 @@ impl Camera {
             flash: 0.0,
             hurt: 0.0,
             hands: None,
+            swings: Swings::default(),
             kick: None,
             unit: None,
             half_fov: HALF_FOV,
@@ -288,7 +292,7 @@ fn draw_room(fr: &Frame, tall: &mut Tall) -> (Vec<f32>, Vec<Vec<Layer>>) {
 fn limbs(c: &mut Canvas, a: &Assets, held: Option<&Hands>, cam: &Camera, sunk: i32) {
     let out = cam.kick.as_ref().map_or(0.0, |k| k.out);
     let aside = (out * c.height as f32 * 0.3) as i32;
-    hands::draw(c, a, held, cam.unit, sunk + aside);
+    hands::draw(c, a, held, cam.unit, sunk + aside, cam.swings);
     if let Some(kick) = &cam.kick {
         foot::draw(c, kick, cam.unit);
     }

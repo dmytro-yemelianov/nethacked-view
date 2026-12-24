@@ -44,6 +44,7 @@ mod sounds;
 mod sprites;
 mod stairs;
 mod states;
+mod swing;
 pub mod texture;
 mod trim;
 mod tween;
@@ -61,6 +62,7 @@ pub use particles::Fx;
 pub use render::{render, Camera, Canvas, Flying, HALF_FOV};
 pub use sheet::{fit as sheet_fit, Words};
 pub use sounds::{Heard, SOUND_KEYS};
+pub use swing::Swings;
 pub use view::{Rel, View};
 pub use wire::scene_from_json;
 

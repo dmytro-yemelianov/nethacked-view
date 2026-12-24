@@ -7,7 +7,7 @@ const GROUPS = {
   All: () => true,
   Beams: (key) => key.startsWith('beam_'),
   Blasts: (key) => key.startsWith('blast_'),
-  Blows: (key) => ['hit', 'kill', 'hurt', 'kick'].includes(key),
+  Blows: (key) => ['hit', 'kill', 'hurt', 'kick', 'swing'].includes(key),
   Others: (key) => !['Beams', 'Blasts', 'Blows'].some((g) => GROUPS[g](key)),
 };
 const PFXR = 'https://achtaitaipai.github.io/pfxr/?fx=';

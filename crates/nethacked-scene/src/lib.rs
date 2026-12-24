@@ -47,5 +47,6 @@ pub use status::*;
 /// Version 3 added what the status bar shows: the hero's face
 /// (`Hero.face`), and hunger, burden and conditions (`Hud`). Version 4 added
 /// blows that land (`Effect::Strike`). Version 5 added the state of an
-/// object (`Look.state`). Version 6 added the hero's kick (`Effect::Kick`). Each is tagged `scene-v` and its number.
-pub const CONTRACT: u32 = 6;
+/// object (`Look.state`). Version 6 added the hero's kick (`Effect::Kick`). Version 7 added
+/// the hero's blow (`Effect::Swing`). Each is tagged `scene-v` and its number.
+pub const CONTRACT: u32 = 7;

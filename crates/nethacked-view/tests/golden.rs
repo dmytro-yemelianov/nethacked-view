@@ -135,6 +135,6 @@ fn fixtures_match_their_golden_hashes() {
 }
 
 #[test]
-fn there_are_sixteen_fixtures() {
-    assert_eq!(fixture_names().len(), 16);
+fn there_are_seventeen_fixtures() {
+    assert_eq!(fixture_names().len(), 17);
 }

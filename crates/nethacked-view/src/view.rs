@@ -88,7 +88,7 @@ pub struct View {
     pub(crate) map: bool,
     /// The square the player points at.
     mark: Option<Pos>,
-    /// The hero looks aside, at what they kick.
+    /// The hero looks aside, at what they kick or strike.
     glance: bool,
 }
 
@@ -152,17 +152,17 @@ impl View {
             self.apply(scene);
         }
         self.queue = queue;
-        self.glance_at_kick();
+        self.glance_at_aim();
         self.hear_effects();
         Ok(())
     }
 
-    /// A kick aside is looked at while it plays. The facing stays.
-    fn glance_at_kick(&mut self) {
+    /// A kick or a blow aside is looked at while it plays. The facing stays.
+    fn glance_at_aim(&mut self) {
         let Some(hero) = self.scene.as_ref().map(|s| s.hero.at) else {
             return;
         };
-        let at = self.queue.kick().filter(|at| *at != hero);
+        let at = self.queue.aim().filter(|at| *at != hero);
         let Some(at) = at else { return };
         let (dx, dy) = (at.x as f32 - hero.x as f32, at.y as f32 - hero.y as f32);
         self.motion.look(trig::atan2(dy, dx), false);
@@ -321,6 +321,11 @@ impl View {
         if self.queue.playing() {
             self.queue.elapsed = self.queue.elapsed.saturating_add(ms);
             self.hear_effects();
+            if self.queue.shown() {
+                if let Some(p) = self.pending.take() {
+                    self.apply(p);
+                }
+            }
             if !self.queue.playing() {
                 self.finish_effects();
             }
