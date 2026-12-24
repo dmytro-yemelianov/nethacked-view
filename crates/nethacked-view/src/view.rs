@@ -13,6 +13,7 @@ use crate::hud;
 use crate::modal::{self, Modal};
 use crate::motion::Motion;
 use crate::palette;
+use crate::rel::Rel;
 use crate::render::{half_fov, render, Camera, Canvas, Frame};
 use crate::sheet::{self, Words};
 use crate::sounds::{Heard, Sounds};
@@ -27,35 +28,6 @@ fn same_world(a: &Scene, b: &Scene) -> bool {
         && a.hero == b.hero
         && a.creatures == b.creatures
         && a.cells == b.cells
-}
-
-/// A step key relative to the facing.
-#[derive(Copy, Clone, Debug, PartialEq, Eq)]
-pub enum Rel {
-    Forward,
-    Back,
-    Left,
-    Right,
-    ForwardLeft,
-    ForwardRight,
-    BackLeft,
-    BackRight,
-}
-
-impl Rel {
-    /// Eighths of a turn, clockwise, from the facing to the step.
-    pub fn eighths(self) -> i32 {
-        match self {
-            Rel::Forward => 0,
-            Rel::ForwardRight => 1,
-            Rel::Right => 2,
-            Rel::BackRight => 3,
-            Rel::Back => 4,
-            Rel::BackLeft => 5,
-            Rel::Left => 6,
-            Rel::ForwardLeft => 7,
-        }
-    }
 }
 
 pub struct View {

@@ -36,6 +36,7 @@ mod portrait;
 mod proc_tex;
 mod quoin;
 mod raycast;
+mod rel;
 mod render;
 mod scroll;
 mod sheet;
@@ -59,11 +60,12 @@ pub use hall::{Hall, HallHero};
 pub use manifest::{ScaleSettings, DEFAULT_SCALES};
 pub use motion::Gliding;
 pub use particles::Fx;
+pub use rel::Rel;
 pub use render::{render, Camera, Canvas, Flying, HALF_FOV};
 pub use sheet::{fit as sheet_fit, Words};
 pub use sounds::{Heard, SOUND_KEYS};
 pub use swing::Swings;
-pub use view::{Rel, View};
+pub use view::View;
 pub use wire::scene_from_json;
 
 /// The engine's default picture size.
