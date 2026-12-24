@@ -168,6 +168,7 @@ fn of_effect(e: &Effect, hero: Pos) -> Cue {
         Effect::Explosion { blast, at } => (of_blast(*blast), Some(*at)),
         Effect::Kick { .. } => ("kick", None),
         Effect::Swing { .. } => ("swing", None),
+        Effect::Lunge { at, .. } => ("swing", Some(*at).filter(|at| *at != hero)),
         Effect::Shield { at } => ("shield", Some(*at)),
         Effect::Strike { at, .. } if *at == hero => ("hurt", None),
         Effect::Strike { at, lethal: true } => ("kill", Some(*at)),

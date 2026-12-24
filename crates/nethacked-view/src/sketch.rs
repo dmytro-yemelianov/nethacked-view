@@ -366,6 +366,10 @@ fn directive(sc: &mut Scene, line: &str) -> Result<(), String> {
             at: pos(&w, 1)?,
             off: w.get(3) == Some(&"off"),
         }),
+        "lunge" => sc.effects.push(Effect::Lunge {
+            track: num(w.get(1), "track")?,
+            at: pos(&w, 2)?,
+        }),
         "kick" => sc.effects.push(Effect::Kick {
             at: pos(&w, 1)?,
             boots: w.get(3).map(|_| look(&w, 3)).transpose()?,

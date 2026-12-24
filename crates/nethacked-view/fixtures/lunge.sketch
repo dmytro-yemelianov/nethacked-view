@@ -1,0 +1,18 @@
+# A jackal bites the hero, and a kitten strikes at another and misses.
+map
+############
+#..........#
+#..........#
+#..........#
+#...@......#
+#..........#
+############
+end
+mon 4 3 mon:jackal d 3 track 1
+mon 5 1 mon:jackal d 3
+mon 6 1 mon:kitten f 15 pet track 2
+face hero:samurai:human @ 15
+lunge 1 4 4
+strike 4 4
+lunge 2 5 1
+vitals 11 15 2 2 4 1 1 0
