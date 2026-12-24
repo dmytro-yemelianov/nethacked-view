@@ -5,6 +5,7 @@ use crate::flat;
 use crate::foot::{self, Kick};
 use crate::gaze;
 use crate::hands;
+use crate::hurt::Hurt;
 use crate::light::Lit;
 use crate::palette::KEY;
 use crate::particles::Fx;
@@ -55,8 +56,8 @@ pub struct Camera {
     pub left: Vec<(Pos, Option<Objects>)>,
     /// A white flare, 0 to 1.
     pub flash: f32,
-    /// How freshly the hero was hit, 1 to 0: red at the picture's edges.
-    pub hurt: f32,
+    /// How freshly the hero was hit, and from where.
+    pub hurt: Hurt,
     /// The hands while a thing thrown from them flies; `None` takes the
     /// scene's.
     pub hands: Option<Hands>,
@@ -92,7 +93,7 @@ impl Camera {
             flying: None,
             left: Vec::new(),
             flash: 0.0,
-            hurt: 0.0,
+            hurt: Hurt::default(),
             hands: None,
             swings: Swings::default(),
             kick: None,

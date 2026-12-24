@@ -6,6 +6,7 @@
 //! All together they take at most [`CAP_MS`]; a longer queue is sped up.
 
 use crate::foot::Kick;
+use crate::hurt::{self, Origin};
 use crate::motion;
 use crate::particles;
 use crate::render::{Camera, Flying};
@@ -112,6 +113,8 @@ fn same_thing(flying: &Look, held: &Look) -> bool {
 #[derive(Clone, Debug, Default)]
 pub struct Queue {
     items: Vec<(u32, u32, Effect)>,
+    /// Where each of the items, if a blow, came from.
+    origins: Vec<Option<Origin>>,
     /// When the scene that brought them shows.
     shows: u32,
     pub elapsed: u32,
@@ -145,16 +148,18 @@ impl Queue {
             }
         };
         let mut at = 0u64;
-        let mut items = Vec::new();
-        for e in effects {
+        let (mut items, mut origins) = (Vec::new(), Vec::new());
+        for (n, e) in effects.iter().enumerate() {
             let (from, end) = (scale(at), scale(at + duration(e) as u64));
             if end > from {
                 items.push((from, end - from, e.clone()));
+                origins.push(hurt::origin(&effects[..=n]));
             }
             at += holds(e) as u64;
         }
         Queue {
             items,
+            origins,
             shows: scale(shows),
             elapsed: 0,
             total: scale(natural),
@@ -265,12 +270,24 @@ fn lunges(q: &Queue, sc: &Scene, cam: &mut Camera) {
     }
 }
 
+/// The blows at the hero now felt redden the edges they came from.
+fn hurts(q: &Queue, sc: &Scene, cam: &mut Camera) {
+    for ((s, d, e), from) in q.items.iter().zip(&q.origins) {
+        let on = q.elapsed >= *s && q.elapsed < s + d;
+        if on && matches!(e, Effect::Strike { at, .. } if *at == sc.hero.at) {
+            let fresh = 1.0 - (q.elapsed - s) as f32 / *d as f32;
+            cam.hurt = cam.hurt.and(hurt::felt(*from, sc, cam.angle, fresh));
+        }
+    }
+}
+
 /// Puts what the effects now playing add to the picture of `sc` into `cam`;
 /// `then` is the scene after them. A blow at the hero is felt, not seen.
 pub fn draw(q: &Queue, sc: &Scene, then: Option<&Scene>, cam: &mut Camera) {
     let hero = sc.hero.at;
     cam.left = q.left(sc, then);
     lunges(q, sc, cam);
+    hurts(q, sc, cam);
     for (e, t, f) in q.current() {
         match e {
             Effect::Beam { ray, path } => {
@@ -302,7 +319,7 @@ pub fn draw(q: &Queue, sc: &Scene, then: Option<&Scene>, cam: &mut Camera) {
                     boots: boots.clone(),
                 });
             }
-            Effect::Strike { at, .. } if *at == hero => cam.hurt = cam.hurt.max(1.0 - f),
+            Effect::Strike { at, .. } if *at == hero => {}
             Effect::Strike { at, lethal } => {
                 let eye = (cam.x, cam.y);
                 cam.fx.extend(particles::strike(*at, *lethal, eye, f));

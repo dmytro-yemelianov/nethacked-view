@@ -26,6 +26,7 @@ mod ground;
 mod hall;
 mod hands;
 mod hud;
+mod hurt;
 mod light;
 pub mod manifest;
 pub mod modal;

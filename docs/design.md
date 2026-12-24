@@ -354,8 +354,11 @@ They stand on the floor at the scale their art gives.
     after 130 ms, and what it does (a flight, a blow) begins then. The hands
     make way. A kick aside is looked at while it plays; the facing stays.
   - **strike:** sparks off what was hit, and dust when it died. On the hero:
-    red at the picture's edges. Blows overlap and hold nothing up: they play
-    over the scene that brought them.
+    red at the picture's edge the blow came from (`hurt.rs`): the top is
+    ahead, the bottom behind, two edges for a slanting one. The side is that
+    of the lunge, the flight or the ray told before it; with none, all four.
+    Blows overlap and hold nothing up: they play over the scene that brought
+    them.
 
   Effects are worked out, not drawn by hand (`particles.rs`): blocks on a
   grid of 1/64 of a square, a texel of the walls, in the palette's own
