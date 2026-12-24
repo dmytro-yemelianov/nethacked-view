@@ -474,7 +474,7 @@
       },
       {}
     ],
-    "contract": 6,
+    "contract": 7,
     "creatures": [
       {
         "at": [
@@ -757,6 +757,21 @@
         ],
         "kind": "strike",
         "lethal": true
+      },
+      {
+        "at": [
+          0,
+          0
+        ],
+        "kind": "swing"
+      },
+      {
+        "at": [
+          0,
+          0
+        ],
+        "kind": "swing",
+        "off": true
       },
       {
         "at": [

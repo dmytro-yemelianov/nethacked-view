@@ -14,13 +14,13 @@ const lit = (cv) => cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).
 
 export async function check() {
   const source = await (await fetch('assets/sounds.toml')).text();
-  must(cards.length === 26, `${cards.length} cards`);
+  must(cards.length === 27, `${cards.length} cards`);
   const t = performance.now();
   for (const c of cards) {
     must(lit(c.canvas), `${c.key}: no wave`);
     c.shipped.forEach((wav, i) => must(same(wav, bake(c.key, c.was.fx, c.was.peak, i + 1)), `${c.key}-${i + 1}: not as baked`));
   }
-  const ms = ((performance.now() - t) / 78).toFixed(1);
+  const ms = ((performance.now() - t) / 81).toFixed(1);
   must(exported() === source && $('export').disabled, 'an export with nothing changed');
 
   const hit = cards.find((c) => c.key === 'hit');
@@ -59,8 +59,8 @@ export async function check() {
 
   const shown = () => cards.filter((c) => !c.el.hidden).length;
   const groups = [...$('groups').children].map((b) => { b.click(); return shown(); });
-  must(groups[0] === 26 && groups.slice(1).reduce((a, b) => a + b) === 26, `groups ${groups}`);
+  must(groups[0] === 27 && groups.slice(1).reduce((a, b) => a + b) === 27, `groups ${groups}`);
   $('groups').firstChild.click();
   must(document.documentElement.scrollWidth <= innerWidth, 'wider than the window');
-  return `SOUNDS ${cards.length} sounds, 78 files as baked here, ${ms} ms each`;
+  return `SOUNDS ${cards.length} sounds, 81 files as baked here, ${ms} ms each`;
 }

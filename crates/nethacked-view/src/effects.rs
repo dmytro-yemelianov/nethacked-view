@@ -8,6 +8,7 @@
 use crate::foot::Kick;
 use crate::particles;
 use crate::render::{Camera, Flying};
+use crate::swing::{SWING_LANDS_MS, SWING_MS};
 use nethacked_scene::trig;
 use nethacked_scene::{Effect, Look, Objects, Pos, Scene};
 
@@ -43,6 +44,7 @@ pub fn duration(e: &Effect) -> u32 {
         Effect::Shield { .. } => SHIELD_MS,
         Effect::Strike { .. } => STRIKE_MS,
         Effect::Kick { .. } => KICK_MS,
+        Effect::Swing { .. } => SWING_MS,
     }
 }
 
@@ -51,6 +53,7 @@ fn holds(e: &Effect) -> u32 {
     match e {
         Effect::Strike { .. } => STRIKE_GAP_MS,
         Effect::Kick { .. } => KICK_LANDS_MS,
+        Effect::Swing { .. } => SWING_LANDS_MS,
         _ => duration(e),
     }
 }
@@ -100,6 +103,8 @@ fn same_thing(flying: &Look, held: &Look) -> bool {
 #[derive(Clone, Debug, Default)]
 pub struct Queue {
     items: Vec<(u32, u32, Effect)>,
+    /// When the scene that brought them shows.
+    shows: u32,
     pub elapsed: u32,
     pub total: u32,
     /// How many of the items [`Queue::due`] gave.
@@ -108,9 +113,15 @@ pub struct Queue {
 
 impl Queue {
     pub fn new(effects: &[Effect]) -> Queue {
-        let (mut at, mut natural) = (0u64, 0u64);
+        let (mut at, mut natural, mut shows) = (0u64, 0u64, 0u64);
         for e in effects {
             natural = natural.max(at + duration(e) as u64);
+            // A blow is seen to land, and the hand goes back over what it did.
+            shows = match e {
+                Effect::Strike { .. } => shows,
+                Effect::Swing { .. } => shows.max(at + SWING_LANDS_MS as u64),
+                _ => shows.max(at + duration(e) as u64),
+            };
             at += holds(e) as u64;
         }
         // Over the cap, every effect runs faster by the same factor. The
@@ -135,6 +146,7 @@ impl Queue {
         }
         Queue {
             items,
+            shows: scale(shows),
             elapsed: 0,
             total: scale(natural),
             given: 0,
@@ -149,10 +161,15 @@ impl Queue {
         self.items[from..self.given].iter().map(|(_, _, e)| e)
     }
 
-    /// The square of a kick that plays or will.
-    pub fn kick(&self) -> Option<Pos> {
+    /// Whether the scene that brought the effects shows now.
+    pub fn shown(&self) -> bool {
+        self.elapsed >= self.shows
+    }
+
+    /// The square of a kick or a blow that plays or will.
+    pub fn aim(&self) -> Option<Pos> {
         self.items.iter().find_map(|(_, _, e)| match e {
-            Effect::Kick { at, .. } => Some(*at),
+            Effect::Kick { at, .. } | Effect::Swing { at, .. } => Some(*at),
             _ => None,
         })
     }
@@ -243,6 +260,8 @@ pub fn draw(q: &Queue, sc: &Scene, then: Option<&Scene>, cam: &mut Camera) {
             Effect::Dig { path } => cam.fx.extend(particles::dig(path, t, DIG_MS, FADE_MS)),
             Effect::Flash { .. } => cam.flash = cam.flash.max(1.0 - f),
             Effect::Shield { at } => cam.fx.extend(particles::shield(*at, f)),
+            Effect::Swing { off: false, .. } => cam.swings.main = Some(t),
+            Effect::Swing { off: true, .. } => cam.swings.off = Some(t),
             Effect::Kick { boots, .. } => {
                 cam.kick = Some(Kick {
                     out: leg(t),

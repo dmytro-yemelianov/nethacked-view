@@ -12,6 +12,7 @@ use crate::billboards::{pictured, Texels};
 use crate::font;
 use crate::palette::{KEY, RAMP_BROWN, RAMP_FLESH, RAMP_GRAY};
 use crate::render::Canvas;
+use crate::swing::{self, Swings};
 use nethacked_scene::Hands;
 use nethacked_scene::Look;
 
@@ -62,7 +63,8 @@ const THUMB: [&str; 11] = [
 ];
 /// The back of the hand and the forearm: its width and height in art pixels.
 const BACK_W: i32 = 25;
-const BACK_ROWS: i32 = 16;
+/// Long enough for an arm that strikes; at rest most of it is below the frame.
+const BACK_ROWS: i32 = 60;
 
 /// The palette entry for a letter of the art.
 pub(crate) fn ink(st: &Style, ch: u8) -> Option<u8> {
@@ -271,36 +273,74 @@ fn holds(c: &mut Canvas, a: &Assets, look: &Look, cx: i32, bottom: i32, side: i3
     }
 }
 
-/// Draws the hands of the scene over the picture; nothing when the scene
-/// does not know of them. The main hand is always there; what it holds
-/// stands behind its fingers, the thumb over it. The off hand shows only
-/// with `hands.off`. All of it is `sunk` pixels lower than at rest.
-pub fn draw(c: &mut Canvas, a: &Assets, hands: Option<&Hands>, unit: Option<usize>, sunk: i32) {
-    let Some(hands) = hands else { return };
-    let mut l = layout(c.width, c.height, unit);
-    for y in [&mut l.fy, &mut l.grip, &mut l.oy, &mut l.obottom] {
-        *y += sunk;
-    }
-    let st = style(hands.gloves.as_ref());
+/// The main hand: what it holds stands behind its fingers, the thumb over it.
+fn main_hand(c: &mut Canvas, a: &Assets, hands: &Hands, l: &Layout) {
     if let Some(item) = &hands.main {
         holds(c, a, item, l.fx + 12 * l.cell, l.grip, l.side);
     }
-    let main = At {
+    let at = At {
         x: l.fx,
         y: l.fy,
         cell: l.cell,
         flip: false,
     };
-    fist(c, &st, main, true);
+    fist(c, &style(hands.gloves.as_ref()), at, true);
+}
+
+fn off_hand(c: &mut Canvas, a: &Assets, hands: &Hands, l: &Layout) {
     if let Some(item) = &hands.off {
         holds(c, a, item, l.ox + 12 * l.cell, l.obottom, l.side);
-        let off = At {
-            x: l.ox,
-            y: l.oy,
-            cell: l.cell,
-            flip: true,
+    }
+    let at = At {
+        x: l.ox,
+        y: l.oy,
+        cell: l.cell,
+        flip: true,
+    };
+    fist(c, &style(hands.gloves.as_ref()), at, false);
+}
+
+/// Draws the hands of the scene over the picture; nothing when the scene
+/// does not know of them. The main hand is always there. The off hand shows
+/// only with `hands.off`, or when it strikes. All of it is `sunk` pixels
+/// lower than at rest.
+pub fn draw(
+    c: &mut Canvas,
+    a: &Assets,
+    hands: Option<&Hands>,
+    unit: Option<usize>,
+    sunk: i32,
+    swings: Swings,
+) {
+    let Some(hands) = hands else { return };
+    let mut l = layout(c.width, c.height, unit);
+    for y in [&mut l.fy, &mut l.grip, &mut l.oy, &mut l.obottom] {
+        *y += sunk;
+    }
+    let mut hand = |t: Option<u32>, left: bool| {
+        let (draw, held, x, y): (fn(&mut Canvas, &Assets, &Hands, &Layout), _, _, _) = if left {
+            (off_hand, &hands.off, l.ox, l.oy)
+        } else {
+            (main_hand, &hands.main, l.fx, l.fy)
         };
-        fist(c, &st, off, false);
+        let Some(t) = t else {
+            return draw(c, a, hands, &l);
+        };
+        // Below the frame is what a raised arm brings into it.
+        let (width, height) = (c.width, c.height + (BACK_ROWS * l.cell) as usize);
+        let mut pixels = vec![KEY; width * height];
+        let mut rest = Canvas {
+            width,
+            height,
+            pixels: &mut pixels,
+        };
+        draw(&mut rest, a, hands, &l);
+        let fist = (x + 12 * l.cell, y + 8 * l.cell);
+        swing::lay(c, &rest, swing::pose(held.as_ref(), t), fist, l.cell, left);
+    };
+    hand(swings.main, false);
+    if hands.off.is_some() || swings.off.is_some() {
+        hand(swings.off, true);
     }
 }
 
