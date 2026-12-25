@@ -307,8 +307,13 @@ They stand on the floor at the scale their art gives.
     an open side, across from a wall if there is one. What stands on up stairs stands
     halfway up. A branch staircase's steps have yellow edges. A ladder
     has a hole in the ceiling or in the floor. The hero's own square is
-    not in the picture ahead, so what the hero stands on is drawn along the
-    picture's foot, behind the hands (`underfoot.rs`).
+    not in the picture ahead, so over stairs or a ladder the eye leans by
+    itself (`gaze.rs`), most of the way it goes to look down: the hero
+    sees the very flight that stands there, and it turns as the world does.
+    A flight up is sunk when the hero does not look up it, or when there is
+    open ground beyond it (`stairs.rs`), so
+    that it hides nobody. An open box is drawn along the picture's foot
+    (`underfoot.rs`).
 - **Looking down and pointing (`gaze.rs`).** `look_down` takes the eye a
   step back, up and down, till the hero's own square and the next one fill
   the picture; the hands go out of it. `set_mark` frames a square and looks

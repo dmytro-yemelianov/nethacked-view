@@ -43,6 +43,17 @@ impl Foot {
         best.0
     }
 
+    /// Whether one could stand beyond the upper end of the flight on `(x, y)`.
+    pub fn open_beyond(self, scene: &Scene, (x, y): (i32, i32)) -> bool {
+        let (dx, dy) = match self {
+            South => (0, -1),
+            West => (1, 0),
+            North => (0, 1),
+            East => (-1, 0),
+        };
+        open(scene, x + dx, y + dy) == 2
+    }
+
     /// A direction on the map as a flight sees it that runs north.
     pub fn ray(self, (x, y): (f32, f32)) -> (f32, f32) {
         match self {

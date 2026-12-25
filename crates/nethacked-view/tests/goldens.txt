@@ -78,14 +78,14 @@ kick 4 f60e6a51469a81b3
 kick 5 3e5b79cfa212cbfd
 kick 6 374d239d25291772
 kick 7 5cfc7571b9399592
-lit_room 0 2baeff26209107b5
+lit_room 0 0ffdf9aea771dc88
 lit_room 1 599c7ddce1de3888
 lit_room 2 f4add2eeb159df5e
 lit_room 3 c9e033782da58831
 lit_room 4 18768e737d35ed46
 lit_room 5 05601b08e0017c4e
 lit_room 6 8a11b7ba332dd8b4
-lit_room 7 fc3cc4da8d97b25e
+lit_room 7 9ba7b76ee31cfc0d
 lunge 0 10f3bd16cd5ec1f2
 lunge 1 62eb684c0e6ed118
 lunge 2 ebd23d6c2f47eb27
@@ -123,7 +123,7 @@ sokoban 1 2ce1be4037229fe4
 sokoban 2 0df3efc60ac2fa45
 sokoban 3 97d8859081e62061
 sokoban 4 589cc2183b51d993
-sokoban 5 4f2e9f7df2b364b0
+sokoban 5 5617da9e8fafba3d
 sokoban 6 b72712349b9a9d17
 sokoban 7 96ff4ace593bbeb8
 strike 0 10f3bd16cd5ec1f2

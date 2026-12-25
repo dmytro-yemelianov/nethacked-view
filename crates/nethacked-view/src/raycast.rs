@@ -17,6 +17,8 @@ pub struct Basis {
     pub plane: (f32, f32),
     /// `Camera::behind`.
     pub behind: f32,
+    /// `Camera::back`.
+    pub back: f32,
 }
 
 impl Basis {
@@ -29,6 +31,7 @@ impl Basis {
             dir,
             plane: (-dir.1 * k, dir.0 * k),
             behind: 0.0,
+            back: 0.0,
         }
     }
 
@@ -41,6 +44,13 @@ impl Basis {
         let side = (dy * self.dir.0 - dx * self.dir.1).abs();
         // The edge of the view leans: a square's reach is longer along it.
         deep > -1.0 && side < deep.max(0.0) * k + 1.0 + k
+    }
+
+    /// The square the hero is over: on the way between two it is not yet, or
+    /// no more, the scene's.
+    pub fn own(&self) -> (i32, i32) {
+        let at = |p: f32, d: f32| (p + self.back * d).floor() as i32;
+        (at(self.px, self.dir.0), at(self.py, self.dir.1))
     }
 
     /// The ray of column coordinate `cx` (-1 left, +1 right). Its dot with
@@ -415,7 +425,7 @@ pub fn cast(
             }
         };
         cutaway.on = false;
-        if t < b.behind && scene.hero.at != Pos::new(m.0 as u16, m.1 as u16) {
+        if t < b.behind && b.own() != m {
             from = Some(cell);
             continue;
         }

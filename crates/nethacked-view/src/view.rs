@@ -269,7 +269,7 @@ impl View {
         }
         let mut cam = self.camera(sc);
         cam.half_fov = half_fov(w, h);
-        let (cam, horizon) = cam.leaned(w, tall);
+        let (cam, horizon) = cam.leaned(sc, w, tall);
         let fr = Frame::new(sc, &cam, &self.assets, self.clock, (w, tall), horizon);
         gaze::square_at(&fr, x as usize, y as usize)
     }
