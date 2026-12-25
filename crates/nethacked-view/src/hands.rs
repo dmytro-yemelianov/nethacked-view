@@ -7,9 +7,9 @@
 
 use crate::assets::Assets;
 use crate::billboards::{pictured, Texels};
-use crate::fist::{self, Cover, Side};
+use crate::fist::{self, Cover, Side, Whose};
 use crate::font;
-use crate::palette::KEY;
+use crate::palette::{KEY, RAMP_FLESH};
 use crate::render::Canvas;
 use crate::swing::{self, Pose, Swings};
 use nethacked_scene::Hands;
@@ -219,10 +219,16 @@ fn held(c: &mut Canvas, a: &Assets, item: &Look, l: &Layout, (x, y): (i32, i32))
 }
 
 /// The arm, its fingers closed over what it holds.
-fn arm(c: &mut Canvas, hands: &Hands, item: Option<&Look>, l: &Layout, left: bool) {
-    let side = item.map_or(Side::Back, |_| Side::Grip);
-    let pic = fist::picture(cover(hands.gloves.as_ref()), side);
-    fist::draw(c, pic, l.fist(left), l.side * 2 / 3, left);
+fn arm(c: &mut Canvas, (hands, whose): (&Hands, Whose), holds: bool, l: &Layout, left: bool) {
+    let side = if holds { Side::Grip } else { Side::Back };
+    let cover = cover(hands.gloves.as_ref());
+    let pic = fist::picture(whose, cover, side);
+    // the arm above a glove is of the hero's skin
+    let skin = match cover {
+        Cover::Leather => whose.ramp(),
+        _ => RAMP_FLESH,
+    };
+    fist::draw(c, pic, l.fist(left), l.side * 2 / 3, skin, left);
 }
 
 /// Draws the hands of the scene over the picture; nothing when the scene
@@ -236,6 +242,7 @@ pub fn draw(
     unit: Option<usize>,
     sunk: i32,
     swings: Swings,
+    whose: Whose,
 ) {
     let Some(hands) = hands else { return };
     let mut l = layout(c.width, c.height, unit);
@@ -248,7 +255,7 @@ pub fn draw(
             if let Some(item) = item {
                 held(c, a, item, &l, at);
             }
-            return arm(c, hands, item, &l, left);
+            return arm(c, (hands, whose), item.is_some(), &l, left);
         };
         // Below the frame is what a raised arm brings into it.
         let (width, height) = (c.width, c.height + (BELOW * l.cell) as usize);
@@ -267,7 +274,9 @@ pub fn draw(
         if let Some(item) = item {
             lay(pose, &|c| held(c, a, item, &l, at));
         }
-        lay(pose.of_the_arm(), &|c| arm(c, hands, item, &l, left));
+        lay(pose.of_the_arm(), &|c| {
+            arm(c, (hands, whose), item.is_some(), &l, left)
+        });
     };
     show(swings.main, false);
     if hands.off.is_some() || swings.off.is_some() {

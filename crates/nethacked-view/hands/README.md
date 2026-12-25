@@ -14,15 +14,19 @@ A hand has the grid of the thing it holds (64 pixels to a picture's side) and
 every second shade of two ramps of the palette, so that it is of one piece
 with the sprites.
 
+`skin-grip` and `skin-back` are a man's arm. `tools/sprites/races.py` makes of
+them the bare hands of every race and sex, `<race>[-f]-grip.hand` and
+`-back.hand`, and gives the options below itself.
+
 ## skin-grip
 
-Seed 11, options `--fist 262,170 --turn -45 --cover skin`.
+Seed 11, options `--fist 262,170 --turn -45`.
 
 > One man's right arm raised, forearm rising from the bottom edge, closed fist at the top, seen from the back of the hand, four curled fingers with knuckles, five digits, anatomically correct. Painted sprite for a 1990s first-person fantasy game, digitized realistic painting, smooth volumetric shading, warm light from above, deep brown shadows, visible knuckles, tendons and veins, natural tan skin, no outline. Plain flat solid green background (#00FF00), completely empty. No text, no border, no sleeve, no jewelry, no second hand, no weapon.
 
 ## skin-back
 
-Seed 11, options `--mirror --fist 268,175 --turn -30 --cover skin`.
+Seed 11, options `--mirror --fist 268,175 --turn -30`.
 
 > First-person view of my own right hand: one muscular man's right forearm coming in from the lower right corner, tight closed fist seen from the back and thumb side, as if gripping an invisible sword handle, thumb wrapped over the fingers. Painted sprite for a 1990s first-person fantasy game, digitized realistic painting, smooth volumetric shading, warm light from above, deep brown shadows, visible knuckles, tendons and veins, natural tan skin, no outline. Plain flat solid green background (#00FF00), completely empty. No text, no border, no sleeve, no jewelry, no second hand, no weapon.
 

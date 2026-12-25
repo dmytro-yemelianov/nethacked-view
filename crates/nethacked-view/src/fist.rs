@@ -6,8 +6,9 @@
 //! span begins, how long it is, and its pixels. The numbers are 16 bits,
 //! little end first.
 
-use crate::palette::KEY;
+use crate::palette::{KEY, RAMP_BROWN, RAMP_FLESH, RAMP_MOSS, RAMP_TAN};
 use crate::render::Canvas;
+use nethacked_scene::{Look, LookKind, RACES};
 
 /// What covers the hand.
 #[derive(Copy, Clone, Debug, PartialEq)]
@@ -25,11 +26,57 @@ pub(crate) enum Side {
     Back,
 }
 
+/// Whose hand it is: a race of [`nethacked_scene::RACES`], and the sex.
+#[derive(Copy, Clone, Debug, Default, PartialEq)]
+pub(crate) struct Whose {
+    race: usize,
+    female: bool,
+}
+
+impl Whose {
+    /// The hero of the scene; one with no face is a human.
+    pub fn of(face: Option<&Look>) -> Whose {
+        let race = match face.and_then(Look::kind) {
+            Some(LookKind::Hero { race, .. }) => RACES.iter().position(|r| *r == race),
+            _ => None,
+        };
+        Whose {
+            race: race.unwrap_or(0),
+            female: face.is_some_and(|f| f.female),
+        }
+    }
+
+    /// The ramp of the skin's light parts.
+    pub fn ramp(self) -> u8 {
+        match RACES[self.race] {
+            "elf" => RAMP_TAN,
+            "gnome" => RAMP_BROWN,
+            "orc" => RAMP_MOSS,
+            _ => RAMP_FLESH,
+        }
+    }
+}
+
+macro_rules! skins {
+    ($($name:literal),*) => {
+        [$([
+            include_bytes!(concat!("../hands/", $name, "-grip.hand")) as &[u8],
+            include_bytes!(concat!("../hands/", $name, "-back.hand")) as &[u8],
+        ]),*]
+    };
+}
+
+/// Bare hands in the order of the races, a man's and a woman's of each.
+static SKINS: [[&[u8]; 2]; 10] = skins!(
+    "human", "human-f", "elf", "elf-f", "dwarf", "dwarf-f", "gnome", "gnome-f", "orc", "orc-f"
+);
+
 /// The right hand's picture.
-pub(crate) fn picture(cover: Cover, side: Side) -> &'static [u8] {
+pub(crate) fn picture(whose: Whose, cover: Cover, side: Side) -> &'static [u8] {
     match (cover, side) {
-        (Cover::Skin, Side::Grip) => include_bytes!("../hands/skin-grip.hand"),
-        (Cover::Skin, Side::Back) => include_bytes!("../hands/skin-back.hand"),
+        (Cover::Skin, _) => {
+            SKINS[whose.race * 2 + whose.female as usize][(side == Side::Back) as usize]
+        }
         (Cover::Leather, _) => include_bytes!("../hands/leather.hand"),
         (Cover::Steel, Side::Grip) => include_bytes!("../hands/steel-grip.hand"),
         (Cover::Steel, Side::Back) => include_bytes!("../hands/steel-back.hand"),
@@ -54,8 +101,9 @@ pub fn pack(w: usize, h: usize, fist: (u16, u16), px: &[u8]) -> Vec<u8> {
 }
 
 /// Draws a packed picture with its fist at `at`, mirrored for the left hand:
-/// `side` pixels are 64 of its own, the grid of a held thing's picture.
-pub(crate) fn draw(c: &mut Canvas, pic: &[u8], at: (i32, i32), side: i32, left: bool) {
+/// `side` pixels are 64 of its own, the grid of a held
+/// thing's picture. Skin is painted in the ramp `skin`.
+pub(crate) fn draw(c: &mut Canvas, pic: &[u8], at: (i32, i32), side: i32, skin: u8, left: bool) {
     let num = |i: usize| u16::from_le_bytes([pic[i], pic[i + 1]]) as i32;
     let (rows, fx, fy) = (num(2), num(4), num(6));
     let mut next = 8;
@@ -77,6 +125,11 @@ pub(crate) fn draw(c: &mut Canvas, pic: &[u8], at: (i32, i32), side: i32, left: 
                 let i = i.clamp(0, len - 1);
                 let v = span[i as usize];
                 if v != KEY {
+                    let v = if v >> 4 == RAMP_FLESH {
+                        skin << 4 | v & 15
+                    } else {
+                        v
+                    };
                     c.pixels[y as usize * c.width + x as usize] = v;
                 }
             }
@@ -95,7 +148,7 @@ mod tests {
             height: 8,
             pixels: &mut pixels,
         };
-        draw(&mut c, pic, (4, 4), side, left);
+        draw(&mut c, pic, (4, 4), side, RAMP_FLESH, left);
         pixels
     }
 
@@ -114,14 +167,31 @@ mod tests {
         assert_eq!(out[4 * 8..5 * 8], [3, 3, K, K, 4, 4, 5, 5]);
     }
 
+    /// A small fist on a long arm, so that a blow never shows the arm's end.
     #[test]
     fn every_hand_has_an_arm_that_reaches_down() {
-        for cover in [Cover::Skin, Cover::Leather, Cover::Steel] {
-            for side in [Side::Grip, Side::Back] {
-                let pic = picture(cover, side);
-                let num = |i: usize| u16::from_le_bytes([pic[i], pic[i + 1]]);
-                assert!(num(3 * 2) < num(2) / 2, "{cover:?} {side:?}");
+        for (race, female) in (0..RACES.len()).flat_map(|r| [(r, false), (r, true)]) {
+            let whose = Whose { race, female };
+            for cover in [Cover::Skin, Cover::Leather, Cover::Steel] {
+                for side in [Side::Grip, Side::Back] {
+                    let pic = picture(whose, cover, side);
+                    let num = |i: usize| u16::from_le_bytes([pic[i], pic[i + 1]]);
+                    assert!(num(3 * 2) < num(2) / 3, "{whose:?} {cover:?} {side:?}");
+                }
             }
         }
+    }
+
+    #[test]
+    fn a_hero_has_the_hand_of_the_race_and_sex() {
+        let mut face = Look::new("hero:ranger:elf", '@', 15);
+        face.female = true;
+        let hers = Whose::of(Some(&face));
+        assert_eq!((hers.race, hers.female), (1, true));
+        assert_eq!(Whose::of(None), Whose::default());
+        let mut all: Vec<&[u8]> = SKINS.iter().flatten().copied().collect();
+        all.sort();
+        all.dedup();
+        assert_eq!(all.len(), 20, "no two hands are the same");
     }
 }

@@ -3,6 +3,7 @@
 use crate::assets::Assets;
 use crate::death;
 use crate::fall::Falling;
+use crate::fist::Whose;
 use crate::flat;
 use crate::foot::{self, Kick};
 use crate::gaze;
@@ -301,7 +302,7 @@ fn draw_room(fr: &Frame, tall: &mut Tall) -> (Vec<f32>, Vec<Vec<Layer>>) {
 
 /// The hands, `sunk` pixels down, and the leg that kicks: the hands make way
 /// for it.
-fn limbs(c: &mut Canvas, a: &Assets, held: Option<&Hands>, cam: &Camera) {
+fn limbs(c: &mut Canvas, a: &Assets, held: Option<&Hands>, cam: &Camera, whose: Whose) {
     // The hands go down out of the picture as the eye does.
     let down = cam.down.max(cam.slump);
     if down >= 1.0 {
@@ -310,9 +311,9 @@ fn limbs(c: &mut Canvas, a: &Assets, held: Option<&Hands>, cam: &Camera) {
     let sunk = (down * c.height as f32 * 0.5) as i32;
     let out = cam.kick.as_ref().map_or(0.0, |k| k.out);
     let aside = (out * c.height as f32 * 0.3) as i32;
-    hands::draw(c, a, held, cam.unit, sunk + aside, cam.swings);
+    hands::draw(c, a, held, cam.unit, sunk + aside, cam.swings, whose);
     if let Some(kick) = &cam.kick {
-        foot::draw(c, kick, cam.unit);
+        foot::draw(c, kick, cam.unit, whose.ramp());
     }
 }
 
@@ -324,10 +325,11 @@ pub fn render(scene: &Scene, cam: &Camera, assets: &Assets, time_ms: u32, canvas
         return;
     }
     let unit = cam.unit.unwrap_or(h / 200).max(1);
+    let whose = Whose::of(scene.hero.face.as_ref());
     let held = cam.hands.as_ref().or(scene.hero.hands.as_ref());
     if let Some(look) = &scene.hero.engulfed {
         states::engulfed(look, assets, time_ms, canvas);
-        limbs(canvas, assets, held, cam);
+        limbs(canvas, assets, held, cam, whose);
         states::struck(assets, cam, canvas);
         death::gloom(assets, cam.gloom, unit, canvas);
         return;
@@ -342,7 +344,7 @@ pub fn render(scene: &Scene, cam: &Camera, assets: &Assets, time_ms: u32, canvas
         underfoot::draw(&fr, canvas);
     }
     gaze::mark(&fr, canvas);
-    limbs(canvas, assets, held, cam);
+    limbs(canvas, assets, held, cam, whose);
     states::finish(&fr, canvas);
     death::gloom(assets, cam.gloom, unit, canvas);
 }

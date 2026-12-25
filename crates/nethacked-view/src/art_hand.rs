@@ -21,7 +21,7 @@ pub struct Cut {
 }
 
 /// How far below the picture its last row goes on, for an arm that is raised.
-const LONGER: f32 = 420.0;
+const LONGER: f32 = 620.0;
 /// How much further from the middle the light and the dark are put: a small
 /// picture needs it.
 const CONTRAST: f32 = 1.2;
@@ -52,6 +52,8 @@ fn painted(pal: &[[u8; 3]; 256], ramps: [u8; 2], rgb: [f32; 3]) -> u8 {
 /// The arm in `rgba`, packed.
 pub fn hand(w: u32, h: u32, rgba: &[u8], cut: Cut) -> Vec<u8> {
     let (wf, hf) = (w as f32, h as f32);
+    // a picture with clear pixels is keyed already, and may be of green skin
+    let keyed = rgba.chunks_exact(4).any(|p| p[3] == 0);
     let fist_x = if cut.mirror {
         wf - cut.fist.0
     } else {
@@ -69,9 +71,12 @@ pub fn hand(w: u32, h: u32, rgba: &[u8], cut: Cut) -> Vec<u8> {
         let sx = if cut.mirror { wf - 1.0 - sx } else { sx }.max(0.0);
         let sy = sy.min(hf - 2.0);
         let p = &rgba[((sy as u32 * w + sx as u32) * 4) as usize..][..4];
+        let [r, g, b] = [p[0] as f32, p[1] as f32, p[2] as f32];
+        if keyed {
+            return (p[3] > 0).then_some([r, g, b]);
+        }
         // green light on the arm's edge
-        let g = (p[1] as f32).min(p[0] as f32);
-        (!is_green(p)).then_some([p[0] as f32, g, p[2] as f32])
+        (!is_green(p)).then_some([r, g.min(r), b])
     };
     let pal = palette();
     let reach = ((hf + LONGER) * cut.scale) as i32;

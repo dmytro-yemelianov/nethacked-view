@@ -2,7 +2,7 @@
 //! [--eyes 32] <in.png> --out <out.png>`: deterministic art post-processor.
 //! `clean` clears the backdrop left on a finished sprite. `--turn DEG` turns the
 //! picture clockwise first. `--mode hand --fist X,Y --turn DEG --scale S [--mirror]
-//! --cover skin|leather|steel --light L`
+//! --cover skin|leather|steel|elf|gnome|orc --light L`
 //! makes an arm on green into one of the engine's hands (`hands/*.hand`).
 
 use nethacked_view::art_hand::{hand, Cut};
@@ -13,7 +13,7 @@ use nethacked_view::art_proc::{
 };
 use nethacked_view::art_turn::turned;
 use nethacked_view::manifest::decode_png_rgba;
-use nethacked_view::palette::{RAMP_BROWN, RAMP_FLESH, RAMP_GRAY, RAMP_SLATE};
+use nethacked_view::palette::{RAMP_BROWN, RAMP_FLESH, RAMP_GRAY, RAMP_MOSS, RAMP_SLATE, RAMP_TAN};
 use std::path::Path;
 
 fn run() -> Result<(), String> {
@@ -45,6 +45,9 @@ fn run() -> Result<(), String> {
                 ramps = match val()?.as_str() {
                     "skin" | "leather" => [RAMP_FLESH, RAMP_BROWN],
                     "steel" => [RAMP_GRAY, RAMP_SLATE],
+                    "elf" => [RAMP_TAN; 2],
+                    "gnome" => [RAMP_BROWN; 2],
+                    "orc" => [RAMP_MOSS; 2],
                     c => return Err(format!("no cover {c}")),
                 }
             }
