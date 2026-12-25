@@ -46,14 +46,14 @@ gehennom 4 d4c0dc433cc6c60b
 gehennom 5 1d599e4d27dcbfc5
 gehennom 6 d5af7aec68ddf2f9
 gehennom 7 bc14bf992bf5d0a7
-hands 0 bfd16a5de3bcb15d
-hands 1 cbdfd25585544a77
-hands 2 6a9ea8e73f6a3f8c
-hands 3 217ddb11b0ce2667
-hands 4 5a8ede02dedd6888
-hands 5 a3de414b7aa638bf
-hands 6 6fa7fa494b335ade
-hands 7 d49eabe15e6803c2
+hands 0 8b30f4b7848f78eb
+hands 1 07bef0ce00336250
+hands 2 946896f729eaaa82
+hands 3 bc190197940fc078
+hands 4 be965da44af6d369
+hands 5 d21ce69c26f56f32
+hands 6 c07298e94f30a155
+hands 7 6b7c5ad33be0212a
 inventory 0 eda989a4848eeb0e
 inventory 1 edb7218d20775e2a
 inventory 2 300c40145e92ebb5
@@ -156,7 +156,7 @@ bar lit_room 200 283fe66f8687d649
 bar lit_room 400 acacac01777f4e73
 bar shop 200 98404b3fdff3ca1a
 bar shop 400 1e7b8056f8589be1
-bar hands 200 40ca6e21b30f47e4
-bar hands 400 476aef4d71946fde
+bar hands 200 dab9cececaaa2a38
+bar hands 400 c43192ee34f0dd81
 bar inventory 200 48be8719d54145c6
 bar inventory 400 db210a8b0044c78c

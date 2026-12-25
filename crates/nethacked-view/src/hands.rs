@@ -186,8 +186,19 @@ fn by_the_end(a: &Assets, look: &Look) -> bool {
 /// The ends of the bows' names; a crossbow is not one.
 const BOWS: [&str; 3] = [":bow", " bow", ":yumi"];
 
+/// A shield is on the arm: it hides the hand.
+fn is_shield(item: &Look) -> bool {
+    item.key
+        .strip_prefix("obj:armor:")
+        .is_some_and(|n| n.contains("shield"))
+}
+
 /// Draws `item` in the fist at (`x`, `y`).
 fn held(c: &mut Canvas, a: &Assets, item: &Look, l: &Layout, (x, y): (i32, i32)) {
+    if is_shield(item) {
+        let side = l.side * 7 / 8;
+        return holds(c, a, item, x, y + side * 5 / 8, side);
+    }
     if !by_the_end(a, item) {
         // it stands out of the fist by the greater part
         let side = l.side * 3 / 4;
@@ -234,11 +245,20 @@ pub fn draw(
     let mut show = |t: Option<u32>, left: bool| {
         let item = if left { &hands.off } else { &hands.main }.as_ref();
         let at = l.fist(left);
-        let Some(t) = t else {
+        let thing = |c: &mut Canvas| {
             if let Some(item) = item {
                 held(c, a, item, &l, at);
             }
-            return arm(c, (hands, whose), item.is_some(), &l, left);
+        };
+        let hand = |c: &mut Canvas| arm(c, (hands, whose), item.is_some(), &l, left);
+        let shield = item.is_some_and(is_shield);
+        let Some(t) = t else {
+            if shield {
+                hand(c);
+                return thing(c);
+            }
+            thing(c);
+            return hand(c);
         };
         // Below the frame is what a raised arm brings into it.
         let (width, height) = (c.width, c.height + (BELOW * l.cell) as usize);
@@ -254,12 +274,13 @@ pub fn draw(
             draw(&mut rest);
             swing::lay(c, &rest, pose, at, grid, left);
         };
-        if let Some(item) = item {
-            lay(pose, &|c| held(c, a, item, &l, at));
+        if shield {
+            lay(pose.of_the_arm(), &hand);
+            lay(pose, &thing);
+        } else {
+            lay(pose, &thing);
+            lay(pose.of_the_arm(), &hand);
         }
-        lay(pose.of_the_arm(), &|c| {
-            arm(c, (hands, whose), item.is_some(), &l, left)
-        });
     };
     show(swings.main, false);
     if hands.off.is_some() || swings.off.is_some() {
@@ -343,6 +364,36 @@ mod tests {
         for key in ["obj:weapon:bow", "obj:weapon:long bow", "obj:potion:ruby"] {
             assert!(!by_the_end(&a, &Look::new(key, ')', 6)), "{key}");
         }
+    }
+
+    /// A shield is before the hand: what the hand wears is not seen there.
+    #[test]
+    fn a_shield_hides_the_hand() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let mut a = Assets::builtin();
+        a.load_dir(&root).unwrap();
+        let at = layout(W, H, None).off;
+        let there = |off: &str, gloves: Option<&str>| {
+            let look = |key: &str| Look::new(key, '[', 7);
+            let hands = Hands {
+                off: Some(look(off)),
+                gloves: gloves.map(look),
+                ..Hands::default()
+            };
+            let mut pixels = vec![KEY; W * H];
+            let mut c = Canvas {
+                width: W,
+                height: H,
+                pixels: &mut pixels,
+            };
+            let (none, whose) = (Swings::default(), Whose::default());
+            draw(&mut c, &a, Some(&hands), None, 0, none, whose);
+            pixels[at.1 as usize * W + at.0 as usize]
+        };
+        let steel = Some("obj:armor:gauntlets of power");
+        let (shield, dagger) = ("obj:armor:small shield", "obj:weapon:dagger");
+        assert_eq!(there(shield, None), there(shield, steel));
+        assert_ne!(there(dagger, None), there(dagger, steel));
     }
 
     /// Gloves change the material: leather is darker than skin, steel gray.

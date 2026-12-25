@@ -6350,6 +6350,621 @@ magenta_residual = 3
 palette_colors = 45
 
 [[art]]
+key = "obj:armor:Uruk-hai shield"
+file = "assets/art/obj-armor-uruk-hai-shield.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One tall black iron orc shield with a pointed bottom seen straight from the front, standing upright, whole, one big white open hand print painted on it, battered dark iron rim.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "9b9bc9a7b6650fd025c407102d41480b0730fe495491a13b1c69d1ae8b727cc7"
+raw_size = "512x512"
+raw_bytes = 113329
+out_bytes = 5609
+opaque_pct = 42.9
+bbox = "36x64"
+magenta_residual = 0
+palette_colors = 32
+
+[[art]]
+key = "obj:armor:dwarvish roundshield"
+file = "assets/art/obj-armor-dwarvish-roundshield.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One large heavy round dwarven shield seen straight from the front, standing upright, whole, thick gray iron, gold ring of angular knotwork, big gold boss in the middle.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "d07a9a9eb44910a1321587b886d781d436ed30db1e26f806b680bc37053b1e7f"
+raw_size = "512x512"
+raw_bytes = 164547
+out_bytes = 9259
+opaque_pct = 76.1
+bbox = "64x63"
+magenta_residual = 0
+palette_colors = 92
+
+[[art]]
+key = "obj:armor:elven shield"
+file = "assets/art/obj-armor-elven-shield.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One tall leaf-shaped elven shield seen straight from the front, standing upright, whole, deep blue field with green leaf ornament, thin silver rim.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "b8cbd406e8eb692b623b0025de2830881251f535238a2ce3495458bd5b198e44"
+raw_size = "512x512"
+raw_bytes = 116893
+out_bytes = 5404
+opaque_pct = 39.4
+bbox = "37x64"
+magenta_residual = 0
+palette_colors = 33
+
+[[art]]
+key = "obj:armor:large shield"
+file = "assets/art/obj-armor-large-shield.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One large steel kite shield of a knight seen straight from the front, standing upright, whole, polished gray steel, raised rim with rivets, a raised cross ridge.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "ada7eabb35ec25d6dabfe4bb955c9f22496e0e5e33f3d39cf583f28719adb2dd"
+raw_size = "512x512"
+raw_bytes = 116969
+out_bytes = 6126
+opaque_pct = 49.3
+bbox = "41x64"
+magenta_residual = 0
+palette_colors = 18
+
+[[art]]
+key = "obj:armor:orcish shield"
+file = "assets/art/obj-armor-orcish-shield.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One crude round iron orc shield seen straight from the front, standing upright, whole, one big glowing red eye painted in the middle, rusty dark red iron, short spikes on the rim.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "3c3f0b46265e6edceb9870c8afaf62d6815cda4b4290de1fe21122d8d11c3514"
+raw_size = "512x512"
+raw_bytes = 116496
+out_bytes = 8427
+opaque_pct = 74.4
+bbox = "63x64"
+magenta_residual = 0
+palette_colors = 82
+
+[[art]]
+key = "obj:armor:shield of drain resistance"
+file = "assets/art/obj-armor-shield-of-drain-resistance.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One round wooden shield seen straight from the front, standing upright, whole, dark walnut planks, bronze rim, a carved pale skull in the middle.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "ecaf9a49020ae528ea4cc27cb3a71cc43eb046eec5f9d6b166fcc4ba65e7d477"
+raw_size = "512x512"
+raw_bytes = 114790
+out_bytes = 9299
+opaque_pct = 78.3
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 66
+
+[[art]]
+key = "obj:armor:shield of reflection"
+file = "assets/art/obj-armor-shield-of-reflection.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One polished silver mirror shield seen straight from the front, standing upright, whole, round, bright shining silver like a mirror, white highlights, fine engraved silver rim.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "e5526770a72147f9b79fe82e835fbd5882ba300d630c5cc611e02ed068b49c9c"
+raw_size = "512x512"
+raw_bytes = 134273
+out_bytes = 8822
+opaque_pct = 69.1
+bbox = "57x64"
+magenta_residual = 0
+palette_colors = 21
+
+[[art]]
+key = "obj:armor:shield of shock resistance"
+file = "assets/art/obj-armor-shield-of-shock-resistance.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One round wooden shield seen straight from the front, standing upright, whole, light oak planks, copper rim, a yellow lightning bolt painted across it.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "49ab5a3284585d34f3a9464d9eb6f8329f7297780c8f8891b6ac1f851fe2b57a"
+raw_size = "512x512"
+raw_bytes = 114065
+out_bytes = 9948
+opaque_pct = 78.2
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 55
+
+[[art]]
+key = "obj:armor:small shield"
+file = "assets/art/obj-armor-small-shield.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One small round wooden shield seen straight from the front, standing upright, whole, brown oak planks, dark iron rim, round iron boss in the middle.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "ca7d96196f804f785baca96a1391e1f99056fce365d11f328c6d6010254977cb"
+raw_size = "512x512"
+raw_bytes = 93034
+out_bytes = 9087
+opaque_pct = 77.3
+bbox = "63x64"
+magenta_residual = 0
+palette_colors = 56
+
+[[art]]
+key = "obj:food:C-ration"
+file = "assets/art/obj-food-c-ration.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One olive green army food can, closed, plain with no letters.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "2be9b328d0d6df22c3230fc7a0a3f97c1a76e77aff657b8fa14f01f090c58867"
+raw_size = "512x512"
+raw_bytes = 57808
+out_bytes = 5415
+opaque_pct = 64.4
+bbox = "44x64"
+magenta_residual = 0
+palette_colors = 33
+
+[[art]]
+key = "obj:food:K-ration"
+file = "assets/art/obj-food-k-ration.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One small tan cardboard army ration box, closed, plain with no letters.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "c2d8f9f23e6e512565b619852d2617dd33aa25dd309c0bbc96b1b5acf703367b"
+raw_size = "512x512"
+raw_bytes = 37081
+out_bytes = 5455
+opaque_pct = 87.8
+bbox = "64x58"
+magenta_residual = 0
+palette_colors = 19
+
+[[art]]
+key = "obj:food:apple"
+file = "assets/art/obj-food-apple.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One single red apple with a short stem.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "9d6b16bc5ccca70833d7123e267d8baf75a7e05e68fb8d11f0d83ad8cfd4fefa"
+raw_size = "512x512"
+raw_bytes = 54418
+out_bytes = 5808
+opaque_pct = 63.5
+bbox = "57x64"
+magenta_residual = 0
+palette_colors = 31
+
+[[art]]
+key = "obj:food:banana"
+file = "assets/art/obj-food-banana.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One single yellow banana.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "1fc083897177d8e6cead36edeec50aba1c767d0419b68f2795852e300483be15"
+raw_size = "512x512"
+raw_bytes = 19149
+out_bytes = 4367
+opaque_pct = 32.9
+bbox = "59x64"
+magenta_residual = 0
+palette_colors = 28
+
+[[art]]
+key = "obj:food:candy bar"
+file = "assets/art/obj-food-candy-bar.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One chocolate candy bar half out of its bright blue wrapper, no letters.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "3da2078e337bac39664d35f977efc193e2edd605fe5ee7b7b24b7155424fd48c"
+raw_size = "512x512"
+raw_bytes = 86193
+out_bytes = 4801
+opaque_pct = 31.9
+bbox = "64x39"
+magenta_residual = 0
+palette_colors = 62
+
+[[art]]
+key = "obj:food:carrot"
+file = "assets/art/obj-food-carrot.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One single orange carrot with its leafy tops, upright.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "64576b58d037bea7a618cd3dd41d4ea16d0c9eb383df4eafbb894f6d3e6c295b"
+raw_size = "512x512"
+raw_bytes = 50267
+out_bytes = 3402
+opaque_pct = 15.3
+bbox = "21x64"
+magenta_residual = 0
+palette_colors = 27
+
+[[art]]
+key = "obj:food:clove of garlic"
+file = "assets/art/obj-food-clove-of-garlic.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One single white garlic bulb with a purple tinge.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "e8ca90fb0b0e2c072af7d409106a6f3003b66f63ac82bb68f1efda1807a396d7"
+raw_size = "512x512"
+raw_bytes = 181162
+out_bytes = 5760
+opaque_pct = 34.9
+bbox = "44x62"
+magenta_residual = 0
+palette_colors = 30
+
+[[art]]
+key = "obj:food:cram ration"
+file = "assets/art/obj-food-cram-ration.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One thick square hard brown biscuit with small holes, a hardtack cracker.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "18043ea7c064d9e5d45091d5aae17e45a6ffea0389ed8fb55abc660c1e170a5e"
+raw_size = "512x512"
+raw_bytes = 65738
+out_bytes = 7935
+opaque_pct = 91.7
+bbox = "64x62"
+magenta_residual = 0
+palette_colors = 23
+
+[[art]]
+key = "obj:food:cream pie"
+file = "assets/art/obj-food-cream-pie.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One whole round pie heaped with white whipped cream, golden crust, seen from the side.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "5a65df989c6fee0aeead4f89f2db3a1e992ec23200561f4e08795c885dfd1049"
+raw_size = "512x512"
+raw_bytes = 92470
+out_bytes = 6452
+opaque_pct = 57.5
+bbox = "64x55"
+magenta_residual = 0
+palette_colors = 33
+
+[[art]]
+key = "obj:food:egg"
+file = "assets/art/obj-food-egg.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One single whole white egg, upright.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "c6901d2762e28fb699990f6d46e62969904a3b97f0e5cff499bfc5e4dc6a6e59"
+raw_size = "512x512"
+raw_bytes = 39144
+out_bytes = 4832
+opaque_pct = 56.3
+bbox = "47x64"
+magenta_residual = 0
+palette_colors = 10
+
+[[art]]
+key = "obj:food:enormous meatball"
+file = "assets/art/obj-food-enormous-meatball.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One gigantic round brown roasted meatball, glossy, with a rough crust.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "2e8b9926499fcd06b4846ce49b0c65d86cd5716dbe65aa90c2b922c03520da84"
+raw_size = "512x512"
+raw_bytes = 101208
+out_bytes = 7165
+opaque_pct = 72.4
+bbox = "64x60"
+magenta_residual = 0
+palette_colors = 25
+
+[[art]]
+key = "obj:food:eucalyptus leaf"
+file = "assets/art/obj-food-eucalyptus-leaf.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One single long narrow blue-gray eucalyptus leaf with a middle vein, upright.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "74dba9c2c9fc66ff731990099e48805192d5affa55bf397e8bdee018e4e783b4"
+raw_size = "512x512"
+raw_bytes = 43394
+out_bytes = 2760
+opaque_pct = 11.1
+bbox = "16x64"
+magenta_residual = 0
+palette_colors = 18
+
+[[art]]
+key = "obj:food:food ration"
+file = "assets/art/obj-food-food-ration.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One bundle of travel food: a loaf of brown bread, a wedge of yellow cheese and dried meat tied with string on a cloth.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "e46a2969b76b5b1e45c1f0a15b8d0343ad70505c5f8fc8bba95aad97d7aa5754"
+raw_size = "512x512"
+raw_bytes = 70180
+out_bytes = 7161
+opaque_pct = 52.6
+bbox = "64x51"
+magenta_residual = 0
+palette_colors = 60
+
+[[art]]
+key = "obj:food:fortune cookie"
+file = "assets/art/obj-food-fortune-cookie.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One single folded golden brown fortune cookie.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "88c4ab3da4810a8ebe6784e248fe02dd1e3f94eec877783a01200def389da570"
+raw_size = "512x512"
+raw_bytes = 35489
+out_bytes = 5466
+opaque_pct = 44.2
+bbox = "64x55"
+magenta_residual = 0
+palette_colors = 25
+
+[[art]]
+key = "obj:food:glob of black pudding"
+file = "assets/art/obj-food-glob-of-black-pudding.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One wet glob of glossy black tar jelly with white highlights, a round shiny black blob.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "efc0c50bc0370803428dd715139ef736fa27770e3157402803229132ff51863f"
+raw_size = "512x512"
+raw_bytes = 63460
+out_bytes = 5708
+opaque_pct = 71.9
+bbox = "64x61"
+magenta_residual = 0
+palette_colors = 35
+
+[[art]]
+key = "obj:food:glob of brown pudding"
+file = "assets/art/obj-food-glob-of-brown-pudding.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One wet glob of brown jelly, a round shiny brown blob.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "8bac5659395345968d15d5f223318435eb89ec3c92825d0c4de56299ba8553d1"
+raw_size = "512x512"
+raw_bytes = 60432
+out_bytes = 6333
+opaque_pct = 74.2
+bbox = "64x62"
+magenta_residual = 0
+palette_colors = 28
+
+[[art]]
+key = "obj:food:glob of gray ooze"
+file = "assets/art/obj-food-glob-of-gray-ooze.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One wet glob of gray slime, a round shiny gray blob.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "4a14d2a97ceef82d52c7bd768a9ebb5108fedd4fc4c9c98321ebfa8b27216cc1"
+raw_size = "512x512"
+raw_bytes = 73239
+out_bytes = 6412
+opaque_pct = 69.3
+bbox = "64x59"
+magenta_residual = 0
+palette_colors = 19
+
+[[art]]
+key = "obj:food:glob of green slime"
+file = "assets/art/obj-food-glob-of-green-slime.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One wet glob of bright yellow-green slime, a round shiny blob.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "e195aa5f5240b323bcc4e28794f6791c4bb2d0e7f4c4a17f7b6b1d60b08537b7"
+raw_size = "512x512"
+raw_bytes = 53238
+out_bytes = 6607
+opaque_pct = 74.4
+bbox = "64x62"
+magenta_residual = 0
+palette_colors = 26
+
+[[art]]
+key = "obj:food:kelp frond"
+file = "assets/art/obj-food-kelp-frond.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One long wavy frond of dark olive brown kelp seaweed, upright.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "cc2ac44835d55aed647741068cf942928eea5f9116db9e63218726ec8dd436bc"
+raw_size = "512x512"
+raw_bytes = 49432
+out_bytes = 4246
+opaque_pct = 14.0
+bbox = "29x64"
+magenta_residual = 0
+palette_colors = 14
+
+[[art]]
+key = "obj:food:lembas wafer"
+file = "assets/art/obj-food-lembas-wafer.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One square flat pale golden waybread wafer lying on an open silver leaf wrapping.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "258bfd6ef90fce765350c7761f1b10b3b2950d3bef6585c4669c8fad2b8dcf21"
+raw_size = "512x512"
+raw_bytes = 115587
+out_bytes = 8425
+opaque_pct = 64.5
+bbox = "64x47"
+magenta_residual = 0
+palette_colors = 62
+
+[[art]]
+key = "obj:food:lump of royal jelly"
+file = "assets/art/obj-food-lump-of-royal-jelly.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One shiny lump of golden yellow jelly on a piece of honeycomb.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "515f08a3b99512f2bd7a59a74ebe740126ed7394e4970fced5a1d7db0cdef04a"
+raw_size = "512x512"
+raw_bytes = 57878
+out_bytes = 6344
+opaque_pct = 59.1
+bbox = "64x52"
+magenta_residual = 0
+palette_colors = 24
+
+[[art]]
+key = "obj:food:meat ring"
+file = "assets/art/obj-food-meat-ring.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One thick ring of brown roasted meat with a round hole in the middle, a meat doughnut.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "ffad774fbd807902427c8424388e723bf2fdb0c8eb58559e55ce869824ddc868"
+raw_size = "512x512"
+raw_bytes = 74307
+out_bytes = 7209
+opaque_pct = 66.3
+bbox = "64x63"
+magenta_residual = 0
+palette_colors = 26
+
+[[art]]
+key = "obj:food:meat stick"
+file = "assets/art/obj-food-meat-stick.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One long thin stick of brown dried meat, a jerky stick, upright.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "beba4433a3223f8d1f2e17c1669556434963a7386f8414d555448ce856ec0851"
+raw_size = "512x512"
+raw_bytes = 37179
+out_bytes = 3309
+opaque_pct = 16.3
+bbox = "14x64"
+magenta_residual = 0
+palette_colors = 25
+
+[[art]]
+key = "obj:food:meatball"
+file = "assets/art/obj-food-meatball.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One single round brown roasted meatball.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "8e4292fb3c70e9b8bac469510756b740257e112a6098681d1beadf984c141c43"
+raw_size = "512x512"
+raw_bytes = 57788
+out_bytes = 6170
+opaque_pct = 70.3
+bbox = "64x60"
+magenta_residual = 0
+palette_colors = 16
+
+[[art]]
+key = "obj:food:melon"
+file = "assets/art/obj-food-melon.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One single whole round watermelon with dark stripes.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "01c37124aa7ccf87fb9b38304d14e58e54d55d8099a224092ed4af4c639d4ab7"
+raw_size = "512x512"
+raw_bytes = 96002
+out_bytes = 8082
+opaque_pct = 76.2
+bbox = "64x63"
+magenta_residual = 0
+palette_colors = 65
+
+[[art]]
+key = "obj:food:orange"
+file = "assets/art/obj-food-orange.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One single whole orange fruit, bright orange peel.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "8797879846c76957ca60692e6b02f981c619737771193ed437afeb247762dd4b"
+raw_size = "512x512"
+raw_bytes = 54096
+out_bytes = 6394
+opaque_pct = 72.8
+bbox = "63x64"
+magenta_residual = 0
+palette_colors = 33
+
+[[art]]
+key = "obj:food:pancake"
+file = "assets/art/obj-food-pancake.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One single thick round golden pancake, seen from the side at an angle.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "f33f04810e6755c39f4c71cb6111f8f886bf650674c39a1097fb0a2d6ff9c33c"
+raw_size = "512x512"
+raw_bytes = 76012
+out_bytes = 7551
+opaque_pct = 77.3
+bbox = "64x63"
+magenta_residual = 0
+palette_colors = 16
+
+[[art]]
+key = "obj:food:pear"
+file = "assets/art/obj-food-pear.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One single yellow pear with a short stem.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "031290b7d8b5bd7962922e9761139d1236ad3989fa7f6911cbd77383e764a8a0"
+raw_size = "512x512"
+raw_bytes = 39087
+out_bytes = 4284
+opaque_pct = 36.4
+bbox = "40x64"
+magenta_residual = 0
+palette_colors = 26
+
+[[art]]
+key = "obj:food:slime mold"
+file = "assets/art/obj-food-slime-mold.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One lumpy bright yellow slime mold growing on a small piece of brown bark.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "a1b45010f7a9edea06db6a88763e279efb974e0cadfbf19959ff91dbbf26e2ff"
+raw_size = "512x512"
+raw_bytes = 68477
+out_bytes = 7510
+opaque_pct = 64.7
+bbox = "57x64"
+magenta_residual = 0
+palette_colors = 49
+
+[[art]]
+key = "obj:food:sprig of wolfsbane"
+file = "assets/art/obj-food-sprig-of-wolfsbane.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One sprig of purple wolfsbane flowers, hooded purple blossoms on one stem, upright.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "750e12af97992bdac6410ee76a05f0daa630e79d88f0ff85d6e2b5a531ca50d5"
+raw_size = "512x512"
+raw_bytes = 182876
+out_bytes = 2603
+opaque_pct = 7.1
+bbox = "10x63"
+magenta_residual = 0
+palette_colors = 42
+
+[[art]]
+key = "obj:food:tin"
+file = "assets/art/obj-food-tin.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One closed plain silver tin can without a label, ribbed sides.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "0076dfc5eea899a49a5f00ba72f101d5d39f26e4f774da597b21ad488ffb76bd"
+raw_size = "512x512"
+raw_bytes = 86032
+out_bytes = 8636
+opaque_pct = 64.4
+bbox = "44x64"
+magenta_residual = 0
+palette_colors = 24
+
+[[art]]
+key = "obj:food:tripe ration"
+file = "assets/art/obj-food-tripe-ration.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One raw piece of pale honeycomb beef tripe, folded, tied with string.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
+raw_sha256 = "26bbd77a0c773ca9d4648f8602db9d8666bff5ad4a7b9242fca221db7e237681"
+raw_size = "512x512"
+raw_bytes = 50179
+out_bytes = 7682
+opaque_pct = 48.6
+bbox = "48x64"
+magenta_residual = 0
+palette_colors = 36
+
+[[art]]
 key = "obj:potion:ruby"
 file = "assets/art/obj-potion-ruby.png"
 model = "mflux:schnell-q4"
