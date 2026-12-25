@@ -474,7 +474,7 @@
       },
       {}
     ],
-    "contract": 8,
+    "contract": 9,
     "creatures": [
       {
         "at": [
@@ -807,6 +807,7 @@
         0
       ],
       "blind": true,
+      "dead": true,
       "engulfed": {
         "ch": "j",
         "color": 3,

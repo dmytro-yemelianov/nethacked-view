@@ -247,6 +247,7 @@ fn scene(r: &mut Rng, level: Level, seq: u64) -> Scene {
     sc.hero.hallucinating = r.chance(6);
     sc.hero.levitating = r.chance(6);
     sc.hero.riding = r.chance(4);
+    sc.hero.dead = r.chance(6);
     let held = |r: &mut Rng| r.chance(2).then(|| thing(r));
     sc.hero.hands = r.chance(2).then(|| Hands {
         main: held(r),

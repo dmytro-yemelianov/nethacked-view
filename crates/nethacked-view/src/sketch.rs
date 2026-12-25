@@ -18,7 +18,7 @@
 //! beam ray x,y x,y ...     flight key ch color x,y ...   dig x,y ...
 //! flash x,y ...            explosion blast X Y           shield X Y
 //! strike X Y [lethal]
-//! blind | underwater | hallu | lev | riding | engulfed key ch color
+//! blind | underwater | hallu | lev | riding | dead | engulfed key ch color
 //! vitals hp hp_max pw pw_max ac xl depth gold
 //! message TEXT...          status TEXT...
 //! hunger NAME   burden NAME   cond NAME...   (`hungry`, `burdened`, `confused`)
@@ -379,6 +379,7 @@ fn directive(sc: &mut Scene, line: &str) -> Result<(), String> {
         "hallu" => sc.hero.hallucinating = true,
         "lev" => sc.hero.levitating = true,
         "riding" => sc.hero.riding = true,
+        "dead" => sc.hero.dead = true,
         "engulfed" => sc.hero.engulfed = Some(look(&w, 1)?),
         "vitals" => sc.hud.vitals = Some(vitals(&w)?),
         "hunger" => sc.hud.hunger = name(w.get(1))?,

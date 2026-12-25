@@ -267,6 +267,10 @@ pub struct Hero {
     pub levitating: bool,
     #[serde(default, skip_serializing_if = "is_false")]
     pub riding: bool,
+    /// The game ended with the hero's death (C `done(how)` up to
+    /// `GENOCIDED`). One saved by an amulet is not dead.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub dead: bool,
     /// The hands, when the hero holds or wears something on them.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hands: Option<Hands>,
@@ -287,6 +291,7 @@ impl Hero {
             hallucinating: false,
             levitating: false,
             riding: false,
+            dead: false,
             hands: None,
             face: None,
         }

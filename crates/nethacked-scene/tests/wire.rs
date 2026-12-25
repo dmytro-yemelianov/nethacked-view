@@ -323,6 +323,7 @@ fn everything() -> Scene {
         hallucinating: true,
         levitating: true,
         riding: true,
+        dead: true,
         hands: Some(Hands {
             main: Some(Look::new("obj:weapon:long sword", ')', 6)),
             off: Some(Look::new("obj:armor:small shield", '[', 7)),

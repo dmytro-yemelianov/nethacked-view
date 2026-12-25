@@ -166,7 +166,7 @@ impl View {
                 self.sounds.change(old, &new);
             }
             None => {
-                self.falls.clear();
+                self.falls.arrive(&new, old.is_none());
                 self.sounds.leave();
             }
         }
@@ -332,6 +332,11 @@ impl View {
             || self.veil > 0
     }
 
+    /// The hero dies now: the game's words are not shown until it is over.
+    pub fn dying(&self) -> bool {
+        !self.falls.1.done()
+    }
+
     /// The hands of `sc` without what was just thrown from them.
     fn throwing(&self, sc: &Scene) -> Option<Hands> {
         let hands = sc.hero.hands.as_ref()?;
@@ -403,7 +408,9 @@ impl View {
             if canvas.pixels.len() >= canvas.width * canvas.height {
                 let pack = self.scene.as_ref().map_or(&[][..], |s| &s.hud.inventory);
                 let dial = self.layout == Layout::Overlay;
-                sheet::draw(canvas, &self.assets, &self.words, pack, dial);
+                if !self.dying() {
+                    sheet::draw(canvas, &self.assets, &self.words, pack, dial);
+                }
             }
             return;
         };

@@ -81,6 +81,8 @@ export async function firstPerson(canvas, stage, done) {
     // The square under a pointer event as `[x, y]`; null for none.
     squareAt(e) { const at = page.square_at(...under(e)); return at.length ? [...at] : null; },
     skip: () => page.skip_effects(),
+    // The hero dies now, for about a second: the words are not there yet, so a game takes no key.
+    dying: () => page.dying(),
     // `f([x, y, angle])` hears where the eye is at each frame drawn: a game's own map goes along.
     onFrame(f) { heard = f; },
     facing: () => page.facing_key(),

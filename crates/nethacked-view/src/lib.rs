@@ -15,6 +15,7 @@ mod bar;
 mod billboards;
 mod compass;
 mod corner;
+mod death;
 mod dress;
 mod effects;
 mod fall;

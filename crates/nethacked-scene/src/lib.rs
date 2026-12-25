@@ -49,5 +49,6 @@ pub use status::*;
 /// blows that land (`Effect::Strike`). Version 5 added the state of an
 /// object (`Look.state`). Version 6 added the hero's kick (`Effect::Kick`). Version 7 added
 /// the hero's blow (`Effect::Swing`). Version 8 added a creature's blow
-/// (`Effect::Lunge`). Each is tagged `scene-v` and its number.
-pub const CONTRACT: u32 = 8;
+/// (`Effect::Lunge`). Version 9 added
+/// the hero's death (`Hero.dead`). Each is tagged `scene-v` and its number.
+pub const CONTRACT: u32 = 9;
