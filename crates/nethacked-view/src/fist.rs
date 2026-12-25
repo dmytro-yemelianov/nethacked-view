@@ -53,9 +53,9 @@ pub fn pack(w: usize, h: usize, fist: (u16, u16), px: &[u8]) -> Vec<u8> {
     out
 }
 
-/// Draws a packed picture with its fist at `at`, two of its pixels to `unit`
-/// pixels, mirrored for the left hand.
-pub(crate) fn draw(c: &mut Canvas, pic: &[u8], at: (i32, i32), unit: i32, left: bool) {
+/// Draws a packed picture with its fist at `at`, mirrored for the left hand:
+/// `side` pixels are 64 of its own, the grid of a held thing's picture.
+pub(crate) fn draw(c: &mut Canvas, pic: &[u8], at: (i32, i32), side: i32, left: bool) {
     let num = |i: usize| u16::from_le_bytes([pic[i], pic[i + 1]]) as i32;
     let (rows, fx, fy) = (num(2), num(4), num(6));
     let mut next = 8;
@@ -63,7 +63,7 @@ pub(crate) fn draw(c: &mut Canvas, pic: &[u8], at: (i32, i32), unit: i32, left: 
         let (from, len) = (num(next), num(next + 2));
         let span = &pic[next + 4..next + 4 + len as usize];
         next += 4 + len as usize;
-        let scaled = |n: i32| (n * unit).div_euclid(2);
+        let scaled = |n: i32| (n * side).div_euclid(64);
         let (y0, y1) = (at.1 + scaled(row - fy), at.1 + scaled(row + 1 - fy));
         let (x0, x1) = (scaled(from - fx), scaled(from + len - fx));
         for y in y0.max(0)..y1.min(c.height as i32) {
@@ -72,8 +72,9 @@ pub(crate) fn draw(c: &mut Canvas, pic: &[u8], at: (i32, i32), unit: i32, left: 
                 if x < 0 || x >= c.width as i32 {
                     continue;
                 }
-                // the first pixel whose span reaches past dx
-                let i = ((dx * 2).div_euclid(unit) + fx - from).clamp(0, len - 1);
+                // the last pixel that begins at dx or before
+                let i = ((dx + 1) * 64 - 1).div_euclid(side) + fx - from;
+                let i = i.clamp(0, len - 1);
                 let v = span[i as usize];
                 if v != KEY {
                     c.pixels[y as usize * c.width + x as usize] = v;
@@ -87,14 +88,14 @@ pub(crate) fn draw(c: &mut Canvas, pic: &[u8], at: (i32, i32), unit: i32, left: 
 mod tests {
     use super::*;
 
-    fn drawn(pic: &[u8], unit: i32, left: bool) -> Vec<u8> {
+    fn drawn(pic: &[u8], side: i32, left: bool) -> Vec<u8> {
         let mut pixels = vec![KEY; 64];
         let mut c = Canvas {
             width: 8,
             height: 8,
             pixels: &mut pixels,
         };
-        draw(&mut c, pic, (4, 4), unit, left);
+        draw(&mut c, pic, (4, 4), side, left);
         pixels
     }
 
@@ -104,12 +105,12 @@ mod tests {
         const K: u8 = KEY;
         let px = [K, 1, 2, K, 3, K, 4, 5, K, 6, 7, K];
         let pic = pack(4, 3, (2, 1), &px);
-        let out = drawn(&pic, 2, false);
+        let out = drawn(&pic, 64, false);
         assert_eq!(out[3 * 8 + 2..3 * 8 + 6], [K, 1, 2, K]);
         assert_eq!(out[4 * 8 + 2..4 * 8 + 6], [3, K, 4, 5]);
-        let out = drawn(&pic, 2, true);
+        let out = drawn(&pic, 64, true);
         assert_eq!(out[4 * 8 + 2..4 * 8 + 6], [5, 4, K, 3]);
-        let out = drawn(&pic, 4, false);
+        let out = drawn(&pic, 128, false);
         assert_eq!(out[4 * 8..5 * 8], [3, 3, K, K, 4, 4, 5, 5]);
     }
 

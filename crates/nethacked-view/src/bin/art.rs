@@ -1,7 +1,8 @@
 //! `nethacked-view-art [--mode sprite|clean|texture|portrait|hand] [--size 64] [--tolerance 75]
 //! [--eyes 32] <in.png> --out <out.png>`: deterministic art post-processor.
 //! `clean` clears the backdrop left on a finished sprite. `--turn DEG` turns the
-//! picture clockwise first. `--mode hand --fist X,Y --turn DEG --scale S [--mirror]`
+//! picture clockwise first. `--mode hand --fist X,Y --turn DEG --scale S [--mirror]
+//! --cover skin|leather|steel --light L`
 //! makes an arm on green into one of the engine's hands (`hands/*.hand`).
 
 use nethacked_view::art_hand::{hand, Cut};
@@ -12,6 +13,7 @@ use nethacked_view::art_proc::{
 };
 use nethacked_view::art_turn::turned;
 use nethacked_view::manifest::decode_png_rgba;
+use nethacked_view::palette::{RAMP_BROWN, RAMP_FLESH, RAMP_GRAY, RAMP_SLATE};
 use std::path::Path;
 
 fn run() -> Result<(), String> {
@@ -19,7 +21,8 @@ fn run() -> Result<(), String> {
     let (mut input, mut out) = (None, None);
     let (mut mode, mut size, mut tol) = ("sprite".to_string(), 64u32, 75u32);
     let (mut eyes, mut turn) = (EYES, 0.0f32);
-    let (mut fist, mut scale, mut mirror) = ((256.0f32, 170.0f32), 0.42f32, false);
+    let (mut fist, mut scale, mut mirror) = ((256.0f32, 170.0f32), 0.16f32, false);
+    let (mut ramps, mut light) = ([RAMP_FLESH, RAMP_BROWN], 0.8f32);
     while let Some(a) = it.next() {
         let mut val = || it.next().ok_or_else(|| format!("{a} needs a value"));
         match a.as_str() {
@@ -37,6 +40,14 @@ fn run() -> Result<(), String> {
             }
             "--scale" => scale = val()?.parse().map_err(|_| "bad scale")?,
             "--mirror" => mirror = true,
+            "--light" => light = val()?.parse().map_err(|_| "bad light")?,
+            "--cover" => {
+                ramps = match val()?.as_str() {
+                    "skin" | "leather" => [RAMP_FLESH, RAMP_BROWN],
+                    "steel" => [RAMP_GRAY, RAMP_SLATE],
+                    c => return Err(format!("no cover {c}")),
+                }
+            }
             "--turn" => turn = val()?.parse().map_err(|_| "bad turn")?,
             "--out" => out = Some(val()?),
             s if !s.starts_with("--") => input = Some(s.to_string()),
@@ -54,6 +65,8 @@ fn run() -> Result<(), String> {
             turn,
             mirror,
             scale,
+            ramps,
+            light,
         };
         return std::fs::write(&out, hand(w, h, &rgba, cut)).map_err(|e| format!("{out}: {e}"));
     }

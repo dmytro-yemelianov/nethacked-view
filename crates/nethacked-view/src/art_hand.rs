@@ -1,7 +1,7 @@
 //! A generated picture of an arm on green, made into the engine's hand
 //! (`fist.rs`): keyed, turned, scaled and put into the palette.
 
-use crate::palette::{nearest, palette, KEY};
+use crate::palette::{luma, palette, KEY};
 use nethacked_scene::trig;
 
 /// What to take from the picture.
@@ -14,15 +14,39 @@ pub struct Cut {
     pub mirror: bool,
     /// The hand's pixels to one of the picture's.
     pub scale: f32,
+    /// The ramps of the palette it is painted in.
+    pub ramps: [u8; 2],
+    /// How bright it is made; the dungeon is darker than most pictures.
+    pub light: f32,
 }
 
 /// How far below the picture its last row goes on, for an arm that is raised.
 const LONGER: f32 = 420.0;
-/// The dungeon is darker than the picture.
-const DIM: f32 = 0.86;
+/// How much further from the middle the light and the dark are put: a small
+/// picture needs it.
+const CONTRAST: f32 = 1.2;
 
 fn is_green(p: &[u8]) -> bool {
     p[1] > p[0].saturating_add(8) && p[1] > p[2].saturating_add(12)
+}
+
+/// The nearest colour among every second shade of `ramps`, as the sprites'
+/// flat patches are.
+fn painted(pal: &[[u8; 3]; 256], ramps: [u8; 2], rgb: [f32; 3]) -> u8 {
+    let l = luma(rgb);
+    let rgb = rgb.map(|v| v + (l - 90.0) * (CONTRAST - 1.0));
+    let far = |i: &u8| -> f32 {
+        let c = pal[*i as usize];
+        (0..3)
+            .map(|k| (c[k] as f32 - rgb[k]) * (c[k] as f32 - rgb[k]))
+            .sum()
+    };
+    let shades = ramps
+        .into_iter()
+        .flat_map(|r| (1..16).step_by(2).map(move |s| r * 16 + s));
+    shades
+        .min_by(|a, b| far(a).total_cmp(&far(b)))
+        .unwrap_or(KEY)
 }
 
 /// The arm in `rgba`, packed.
@@ -65,7 +89,7 @@ pub fn hand(w: u32, h: u32, rgba: &[u8], cut: Cut) -> Vec<u8> {
             }
         }
         if hits >= 8 {
-            *out = nearest(&pal, sum.map(|v| v / hits as f32 * DIM));
+            *out = painted(&pal, cut.ramps, sum.map(|v| v / hits as f32 * cut.light));
         }
     }
     trimmed(side, &px, reach as usize)

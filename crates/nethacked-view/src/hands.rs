@@ -55,7 +55,6 @@ pub(crate) fn ink(st: &Style, ch: u8) -> Option<u8> {
 
 /// Where the hands go, in pixels.
 struct Layout {
-    unit: i32,
     /// A square of the hands' grid.
     cell: i32,
     /// The middle of each fist.
@@ -91,7 +90,6 @@ fn layout(w: usize, h: usize, unit: Option<usize>) -> Layout {
     let u = unit_of(h, unit);
     let (w, h) = (w as i32, h as i32);
     Layout {
-        unit: u,
         cell: cell(h as usize, unit),
         main: (w / 2 + 14 * u, h - 32 * u),
         off: (w * 17 / 100, h - 32 * u),
@@ -224,7 +222,7 @@ fn held(c: &mut Canvas, a: &Assets, item: &Look, l: &Layout, (x, y): (i32, i32))
 fn arm(c: &mut Canvas, hands: &Hands, item: Option<&Look>, l: &Layout, left: bool) {
     let side = item.map_or(Side::Back, |_| Side::Grip);
     let pic = fist::picture(cover(hands.gloves.as_ref()), side);
-    fist::draw(c, pic, l.fist(left), l.unit, left);
+    fist::draw(c, pic, l.fist(left), l.side * 2 / 3, left);
 }
 
 /// Draws the hands of the scene over the picture; nothing when the scene
@@ -254,7 +252,7 @@ pub fn draw(
         };
         // Below the frame is what a raised arm brings into it.
         let (width, height) = (c.width, c.height + (BELOW * l.cell) as usize);
-        let grid = (l.cell, (l.unit / 2).max(1));
+        let grid = (l.cell, (l.side / 96).max(1));
         let pose = swing::pose(item, t);
         let mut lay = |pose: Pose, draw: &dyn Fn(&mut Canvas)| {
             let mut pixels = vec![KEY; width * height];

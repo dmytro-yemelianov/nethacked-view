@@ -46,14 +46,14 @@ gehennom 4 d4c0dc433cc6c60b
 gehennom 5 1d599e4d27dcbfc5
 gehennom 6 d5af7aec68ddf2f9
 gehennom 7 bc14bf992bf5d0a7
-hands 0 dc8a92a18f0b6e9b
-hands 1 7e274757701ab193
-hands 2 67dc096861fbe2d1
-hands 3 9b813995010ee4d1
-hands 4 a5d27d503fb23819
-hands 5 f05d764e81d7c68b
-hands 6 01aa8a8cf18688d1
-hands 7 7934401b01f561bc
+hands 0 bfd16a5de3bcb15d
+hands 1 cbdfd25585544a77
+hands 2 6a9ea8e73f6a3f8c
+hands 3 217ddb11b0ce2667
+hands 4 5a8ede02dedd6888
+hands 5 a3de414b7aa638bf
+hands 6 6fa7fa494b335ade
+hands 7 d49eabe15e6803c2
 inventory 0 eda989a4848eeb0e
 inventory 1 edb7218d20775e2a
 inventory 2 300c40145e92ebb5
@@ -62,22 +62,22 @@ inventory 4 3d3295dc1e9e0afe
 inventory 5 27efc84dc4636c12
 inventory 6 f0f5fc03128a5ff8
 inventory 7 163e4218c0853cb3
-items 0 ca2617e5955cee5b
-items 1 4754305dee3fa259
-items 2 12d4a01204606205
-items 3 da2592e7eee1e107
-items 4 f3d416270be5bf01
-items 5 cfe5cec02740322a
-items 6 dfb1c33e822c50d3
-items 7 b899b1c1514f09db
-kick 0 e61c8b256fa0b854
-kick 1 daa27e19fd9a3e3f
-kick 2 352dd07f6a428f34
-kick 3 d14b6ead091f8d13
-kick 4 b76ea426201582be
-kick 5 f6db28da45fedba0
-kick 6 b65ae5ab5b094f86
-kick 7 345b0a362c97b503
+items 0 0ad7236d2e51c501
+items 1 266d71e75a51b46b
+items 2 e6de22de7b58b0eb
+items 3 13d6d316b846e79b
+items 4 cabd366675ecc1f7
+items 5 2ebd6a3815f59377
+items 6 891f35658c632b51
+items 7 4c6c8b58d5ebdf3e
+kick 0 89a26fb122a135e5
+kick 1 77af646bfe2525f7
+kick 2 0e1d31d27f8e3622
+kick 3 96c9fc5999c66c0f
+kick 4 796655c0a7998a38
+kick 5 5e35e803648bcce7
+kick 6 a380cd92d940d1e5
+kick 7 faba027a80b1bc5e
 lit_room 0 2baeff26209107b5
 lit_room 1 599c7ddce1de3888
 lit_room 2 f4add2eeb159df5e
@@ -134,14 +134,14 @@ strike 4 941270f24d2f0604
 strike 5 9b9b15205dbfdce0
 strike 6 7f4f3e88ac7aa232
 strike 7 a0015499f6a9461f
-swing 0 0eb2063d9991ab05
-swing 1 21779bc682fc652a
-swing 2 09434100c42241a8
-swing 3 216229fa5b681e7a
-swing 4 6c5e6f480f0b1e73
-swing 5 6ddab3e5426cb00e
-swing 6 b22140b5fd3cff9b
-swing 7 249fa604d1083136
+swing 0 c49cae5edbda1707
+swing 1 afb0b0a7c360f63b
+swing 2 293a371d304897ec
+swing 3 332cf3e214c7d7af
+swing 4 b82d531f64b85e95
+swing 5 c1c1179e5fed291a
+swing 6 2f02a5679e1b165c
+swing 7 920f6eb53e439353
 temple 0 eba5109144efb8d7
 temple 1 b712e705cf9e3f52
 temple 2 143eb966cfa65e37
@@ -156,7 +156,7 @@ bar lit_room 200 283fe66f8687d649
 bar lit_room 400 acacac01777f4e73
 bar shop 200 98404b3fdff3ca1a
 bar shop 400 1e7b8056f8589be1
-bar hands 200 c4393cc7f5300741
-bar hands 400 a095ba4d626df2ef
+bar hands 200 40ca6e21b30f47e4
+bar hands 400 476aef4d71946fde
 bar inventory 200 48be8719d54145c6
 bar inventory 400 db210a8b0044c78c
