@@ -8,8 +8,10 @@
 //! small pure crates only, never on the game.
 
 mod art;
+pub mod art_hand;
 pub mod art_key;
 pub mod art_proc;
+pub mod art_turn;
 mod assets;
 mod badges;
 mod bar;
@@ -20,6 +22,7 @@ mod death;
 mod dress;
 mod effects;
 mod fall;
+mod fist;
 mod flat;
 mod flight;
 pub mod font;

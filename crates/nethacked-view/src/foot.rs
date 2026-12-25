@@ -5,7 +5,7 @@
 //! of the grid at a time, so it needs no picture.
 
 use crate::hands::{self, ink, rect, Style};
-use crate::palette::{RAMP_BROWN, RAMP_FLESH, RAMP_GRAY};
+use crate::palette::{RAMP_BROWN, RAMP_GRAY};
 use crate::render::Canvas;
 use nethacked_scene::Look;
 
@@ -162,18 +162,18 @@ fn lace(x: i32, y: i32) -> u8 {
 }
 
 /// The material at a square: a low shoe ends and skin begins.
-fn style(shoe: Shoe, x: i32, y: i32) -> Style {
+fn style(shoe: Shoe, skin: u8, x: i32, y: i32) -> Style {
     let (ramp, base) = match shoe {
         Shoe::Steel => (RAMP_GRAY, 8),
-        Shoe::Low if y > 14 && up_leg(x, y) > 3 => (RAMP_FLESH, 9),
+        Shoe::Low if y > 14 && up_leg(x, y) > 3 => (skin, 9),
         Shoe::Low | Shoe::High => (RAMP_BROWN, 6),
-        Shoe::Bare => (RAMP_FLESH, 9),
+        Shoe::Bare => (skin, 9),
     };
     Style { ramp, base }
 }
 
 /// Draws the leg as far out as it is, over everything of the picture.
-pub fn draw(c: &mut Canvas, kick: &Kick, unit: Option<usize>) {
+pub fn draw(c: &mut Canvas, kick: &Kick, unit: Option<usize>, skin: u8) {
     let cell = hands::cell(c.height, unit);
     let shown = (kick.out.clamp(0.0, 1.0) * ROWS as f32) as i32;
     // In from the right, and up.
@@ -182,7 +182,7 @@ pub fn draw(c: &mut Canvas, kick: &Kick, unit: Option<usize>) {
     let shoe = shoe(kick.boots.as_ref());
     for y in 0..shown {
         for x in -12..=53 {
-            if let Some(v) = ink(&style(shoe, x, y), letter(shoe, x, y)) {
+            if let Some(v) = ink(&style(shoe, skin, x, y), letter(shoe, x, y)) {
                 let x = cx + (x + aside) * cell;
                 rect(c, x, top + y * cell, cell, cell, v);
             }
@@ -193,6 +193,7 @@ pub fn draw(c: &mut Canvas, kick: &Kick, unit: Option<usize>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::palette::RAMP_FLESH;
 
     fn drawn(out: f32, boots: Option<&str>) -> Vec<u8> {
         let mut px = vec![255u8; 320 * 200];
@@ -202,7 +203,7 @@ mod tests {
             pixels: &mut px,
         };
         let boots = boots.map(|b| Look::new(format!("obj:armor:{b}"), '[', 3));
-        draw(&mut c, &Kick { out, boots }, None);
+        draw(&mut c, &Kick { out, boots }, None, RAMP_FLESH);
         px
     }
 

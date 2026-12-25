@@ -13800,471 +13800,471 @@ source = "mflux:schnell-q4:3cb625744d32"
 
 [[entry]]
 key = "obj:weapon:arrow"
-file = "glyphs/tiles/obj-arrow.png"
+file = "assets/art/obj-weapon-arrow.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:267021b2468b"
 
 [[entry]]
 key = "obj:weapon:elven arrow"
-file = "glyphs/tiles/obj-runed-arrow-elven-arrow.png"
+file = "assets/art/obj-weapon-elven-arrow.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:e5fc202dd863"
 
 [[entry]]
 key = "obj:weapon:runed arrow"
-file = "glyphs/tiles/obj-runed-arrow-elven-arrow.png"
+file = "assets/art/obj-weapon-elven-arrow.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:e5fc202dd863"
 
 [[entry]]
 key = "obj:weapon:orcish arrow"
-file = "glyphs/tiles/obj-crude-arrow-orcish-arrow.png"
+file = "assets/art/obj-weapon-orcish-arrow.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:e7654d97f9a5"
 
 [[entry]]
 key = "obj:weapon:crude arrow"
-file = "glyphs/tiles/obj-crude-arrow-orcish-arrow.png"
+file = "assets/art/obj-weapon-orcish-arrow.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:e7654d97f9a5"
 
 [[entry]]
 key = "obj:weapon:silver arrow"
-file = "glyphs/tiles/obj-silver-arrow.png"
+file = "assets/art/obj-weapon-silver-arrow.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:fc05a3be0ed0"
 
 [[entry]]
 key = "obj:weapon:ya"
-file = "glyphs/tiles/obj-bamboo-arrow-ya.png"
+file = "assets/art/obj-weapon-ya.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:6d83c24ef51e"
 
 [[entry]]
 key = "obj:weapon:bamboo arrow"
-file = "glyphs/tiles/obj-bamboo-arrow-ya.png"
+file = "assets/art/obj-weapon-ya.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:6d83c24ef51e"
 
 [[entry]]
 key = "obj:weapon:crossbow bolt"
-file = "glyphs/tiles/obj-crossbow-bolt.png"
+file = "assets/art/obj-weapon-crossbow-bolt.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:f84328237009"
 
 [[entry]]
 key = "obj:weapon:dart"
-file = "glyphs/tiles/obj-dart.png"
+file = "assets/art/obj-weapon-dart.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:070f73b13aa0"
 
 [[entry]]
 key = "obj:weapon:shuriken"
-file = "glyphs/tiles/obj-throwing-star-shuriken.png"
+file = "assets/art/obj-weapon-shuriken.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:e3d1e6cf305c"
 
 [[entry]]
 key = "obj:weapon:throwing star"
-file = "glyphs/tiles/obj-throwing-star-shuriken.png"
+file = "assets/art/obj-weapon-shuriken.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:e3d1e6cf305c"
 
 [[entry]]
 key = "obj:weapon:boomerang"
-file = "glyphs/tiles/obj-boomerang.png"
+file = "assets/art/obj-weapon-boomerang.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:343089708ae9"
 
 [[entry]]
 key = "obj:weapon:spear"
-file = "glyphs/tiles/obj-spear.png"
+file = "assets/art/obj-weapon-spear.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:7cae140ec703"
 
 [[entry]]
 key = "obj:weapon:elven spear"
-file = "glyphs/tiles/obj-runed-spear-elven-spear.png"
+file = "assets/art/obj-weapon-elven-spear.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:5fbe91b22fa8"
 
 [[entry]]
 key = "obj:weapon:runed spear"
-file = "glyphs/tiles/obj-runed-spear-elven-spear.png"
+file = "assets/art/obj-weapon-elven-spear.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:5fbe91b22fa8"
 
 [[entry]]
 key = "obj:weapon:orcish spear"
-file = "glyphs/tiles/obj-crude-spear-orcish-spear.png"
+file = "assets/art/obj-weapon-orcish-spear.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:7775b0d6dd0b"
 
 [[entry]]
 key = "obj:weapon:crude spear"
-file = "glyphs/tiles/obj-crude-spear-orcish-spear.png"
+file = "assets/art/obj-weapon-orcish-spear.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:7775b0d6dd0b"
 
 [[entry]]
 key = "obj:weapon:dwarvish spear"
-file = "glyphs/tiles/obj-stout-spear-dwarvish-spear.png"
+file = "assets/art/obj-weapon-dwarvish-spear.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:95355c8b5b31"
 
 [[entry]]
 key = "obj:weapon:stout spear"
-file = "glyphs/tiles/obj-stout-spear-dwarvish-spear.png"
+file = "assets/art/obj-weapon-dwarvish-spear.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:95355c8b5b31"
 
 [[entry]]
 key = "obj:weapon:silver spear"
-file = "glyphs/tiles/obj-silver-spear.png"
+file = "assets/art/obj-weapon-silver-spear.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:dafb700c05ac"
 
 [[entry]]
 key = "obj:weapon:javelin"
-file = "glyphs/tiles/obj-throwing-spear-javelin.png"
+file = "assets/art/obj-weapon-javelin.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:411049be5e92"
 
 [[entry]]
 key = "obj:weapon:throwing spear"
-file = "glyphs/tiles/obj-throwing-spear-javelin.png"
+file = "assets/art/obj-weapon-javelin.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:411049be5e92"
 
 [[entry]]
 key = "obj:weapon:trident"
-file = "glyphs/tiles/obj-trident.png"
+file = "assets/art/obj-weapon-trident.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:dca123feaf4a"
 
 [[entry]]
 key = "obj:weapon:dagger"
-file = "glyphs/tiles/obj-dagger.png"
+file = "assets/art/obj-weapon-dagger.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:4100046518e1"
 
 [[entry]]
 key = "obj:weapon:elven dagger"
-file = "glyphs/tiles/obj-runed-dagger-elven-dagger.png"
+file = "assets/art/obj-weapon-elven-dagger.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:888562ebcdcc"
 
 [[entry]]
 key = "obj:weapon:runed dagger"
-file = "glyphs/tiles/obj-runed-dagger-elven-dagger.png"
+file = "assets/art/obj-weapon-elven-dagger.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:888562ebcdcc"
 
 [[entry]]
 key = "obj:weapon:orcish dagger"
-file = "glyphs/tiles/obj-crude-dagger-orcish-dagger.png"
+file = "assets/art/obj-weapon-orcish-dagger.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:137a201fd092"
 
 [[entry]]
 key = "obj:weapon:crude dagger"
-file = "glyphs/tiles/obj-crude-dagger-orcish-dagger.png"
+file = "assets/art/obj-weapon-orcish-dagger.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:137a201fd092"
 
 [[entry]]
 key = "obj:weapon:silver dagger"
-file = "glyphs/tiles/obj-silver-dagger.png"
+file = "assets/art/obj-weapon-silver-dagger.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:0ebd6e317cc2"
 
 [[entry]]
 key = "obj:weapon:athame"
-file = "glyphs/tiles/obj-athame.png"
+file = "assets/art/obj-weapon-athame.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:71d8cf7edcae"
 
 [[entry]]
 key = "obj:weapon:scalpel"
-file = "glyphs/tiles/obj-scalpel.png"
+file = "assets/art/obj-weapon-scalpel.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:d186a34a5054"
 
 [[entry]]
 key = "obj:weapon:knife"
-file = "glyphs/tiles/obj-knife.png"
+file = "assets/art/obj-weapon-knife.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:585ed1a3c442"
 
 [[entry]]
 key = "obj:weapon:stiletto"
-file = "glyphs/tiles/obj-stiletto.png"
+file = "assets/art/obj-weapon-stiletto.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:a774843764c6"
 
 [[entry]]
 key = "obj:weapon:worm tooth"
-file = "glyphs/tiles/obj-worm-tooth.png"
+file = "assets/art/obj-weapon-worm-tooth.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:950c50b65d38"
 
 [[entry]]
 key = "obj:weapon:crysknife"
-file = "glyphs/tiles/obj-crysknife.png"
+file = "assets/art/obj-weapon-crysknife.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:4b88e047af5e"
 
 [[entry]]
 key = "obj:weapon:axe"
-file = "glyphs/tiles/obj-axe.png"
+file = "assets/art/obj-weapon-axe.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:1ab653a9966b"
 
 [[entry]]
 key = "obj:weapon:battle-axe"
-file = "glyphs/tiles/obj-double-headed-axe-battle-axe.png"
+file = "assets/art/obj-weapon-battle-axe.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:79a0031c2467"
 
 [[entry]]
 key = "obj:weapon:double-headed axe"
-file = "glyphs/tiles/obj-double-headed-axe-battle-axe.png"
+file = "assets/art/obj-weapon-battle-axe.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:79a0031c2467"
 
 [[entry]]
 key = "obj:weapon:short sword"
-file = "glyphs/tiles/obj-short-sword.png"
+file = "assets/art/obj-weapon-short-sword.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:6b7bef153959"
 
 [[entry]]
 key = "obj:weapon:elven short sword"
-file = "glyphs/tiles/obj-runed-short-sword-elven-short-sword.png"
+file = "assets/art/obj-weapon-elven-short-sword.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:5abf8502e83d"
 
 [[entry]]
 key = "obj:weapon:runed short sword"
-file = "glyphs/tiles/obj-runed-short-sword-elven-short-sword.png"
+file = "assets/art/obj-weapon-elven-short-sword.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:5abf8502e83d"
 
 [[entry]]
 key = "obj:weapon:orcish short sword"
-file = "glyphs/tiles/obj-crude-short-sword-orcish-short-sword.png"
+file = "assets/art/obj-weapon-orcish-short-sword.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:b5e9e1c690fb"
 
 [[entry]]
 key = "obj:weapon:crude short sword"
-file = "glyphs/tiles/obj-crude-short-sword-orcish-short-sword.png"
+file = "assets/art/obj-weapon-orcish-short-sword.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:b5e9e1c690fb"
 
 [[entry]]
 key = "obj:weapon:dwarvish short sword"
-file = "glyphs/tiles/obj-broad-short-sword-dwarvish-short-sword.png"
+file = "assets/art/obj-weapon-dwarvish-short-sword.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:12fb6e24ffa8"
 
 [[entry]]
 key = "obj:weapon:broad short sword"
-file = "glyphs/tiles/obj-broad-short-sword-dwarvish-short-sword.png"
+file = "assets/art/obj-weapon-dwarvish-short-sword.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:12fb6e24ffa8"
 
 [[entry]]
 key = "obj:weapon:scimitar"
-file = "glyphs/tiles/obj-curved-sword-scimitar.png"
+file = "assets/art/obj-weapon-scimitar.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:53710a771f2d"
 
 [[entry]]
 key = "obj:weapon:curved sword"
-file = "glyphs/tiles/obj-curved-sword-scimitar.png"
+file = "assets/art/obj-weapon-scimitar.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:53710a771f2d"
 
 [[entry]]
 key = "obj:weapon:silver saber"
-file = "glyphs/tiles/obj-silver-saber.png"
+file = "assets/art/obj-weapon-silver-saber.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:3d3e17b20351"
 
 [[entry]]
 key = "obj:weapon:broadsword"
-file = "glyphs/tiles/obj-broadsword.png"
+file = "assets/art/obj-weapon-broadsword.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:f31b7c8e1b08"
 
 [[entry]]
 key = "obj:weapon:elven broadsword"
-file = "glyphs/tiles/obj-runed-broadsword-elven-broadsword.png"
+file = "assets/art/obj-weapon-elven-broadsword.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:8cd0f8f4e3b4"
 
 [[entry]]
 key = "obj:weapon:runed broadsword"
-file = "glyphs/tiles/obj-runed-broadsword-elven-broadsword.png"
+file = "assets/art/obj-weapon-elven-broadsword.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:8cd0f8f4e3b4"
 
 [[entry]]
 key = "obj:weapon:long sword"
@@ -14273,493 +14273,493 @@ anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:8464090d43a6"
+source = "mflux:schnell-q4:c58b1d34dbde"
 
 [[entry]]
 key = "obj:weapon:two-handed sword"
-file = "glyphs/tiles/obj-two-handed-sword.png"
+file = "assets/art/obj-weapon-two-handed-sword.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:9818410823b1"
 
 [[entry]]
 key = "obj:weapon:katana"
-file = "glyphs/tiles/obj-samurai-sword-katana.png"
+file = "assets/art/obj-weapon-katana.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:3e9fd349661f"
 
 [[entry]]
 key = "obj:weapon:samurai sword"
-file = "glyphs/tiles/obj-samurai-sword-katana.png"
+file = "assets/art/obj-weapon-katana.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:3e9fd349661f"
 
 [[entry]]
 key = "obj:weapon:tsurugi"
-file = "glyphs/tiles/obj-long-samurai-sword-tsurugi.png"
+file = "assets/art/obj-weapon-tsurugi.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:9732a410d258"
 
 [[entry]]
 key = "obj:weapon:long samurai sword"
-file = "glyphs/tiles/obj-long-samurai-sword-tsurugi.png"
+file = "assets/art/obj-weapon-tsurugi.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:9732a410d258"
 
 [[entry]]
 key = "obj:weapon:runesword"
-file = "glyphs/tiles/obj-runed-broadsword-runesword.png"
+file = "assets/art/obj-weapon-runesword.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:76a17f2fd9af"
 
 [[entry]]
 key = "obj:weapon:partisan"
-file = "glyphs/tiles/obj-vulgar-polearm-partisan.png"
+file = "assets/art/obj-weapon-partisan.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:fb09801a6942"
 
 [[entry]]
 key = "obj:weapon:vulgar polearm"
-file = "glyphs/tiles/obj-vulgar-polearm-partisan.png"
+file = "assets/art/obj-weapon-partisan.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:fb09801a6942"
 
 [[entry]]
 key = "obj:weapon:ranseur"
-file = "glyphs/tiles/obj-hilted-polearm-ranseur.png"
+file = "assets/art/obj-weapon-ranseur.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:f8d1e2c858a1"
 
 [[entry]]
 key = "obj:weapon:hilted polearm"
-file = "glyphs/tiles/obj-hilted-polearm-ranseur.png"
+file = "assets/art/obj-weapon-ranseur.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:f8d1e2c858a1"
 
 [[entry]]
 key = "obj:weapon:spetum"
-file = "glyphs/tiles/obj-forked-polearm-spetum.png"
+file = "assets/art/obj-weapon-spetum.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:2de4833a9ab6"
 
 [[entry]]
 key = "obj:weapon:forked polearm"
-file = "glyphs/tiles/obj-forked-polearm-spetum.png"
+file = "assets/art/obj-weapon-spetum.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:2de4833a9ab6"
 
 [[entry]]
 key = "obj:weapon:glaive"
-file = "glyphs/tiles/obj-single-edged-polearm-glaive.png"
+file = "assets/art/obj-weapon-glaive.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:894f5a79aaf6"
 
 [[entry]]
 key = "obj:weapon:single-edged polearm"
-file = "glyphs/tiles/obj-single-edged-polearm-glaive.png"
+file = "assets/art/obj-weapon-glaive.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:894f5a79aaf6"
 
 [[entry]]
 key = "obj:weapon:halberd"
-file = "glyphs/tiles/obj-angled-poleaxe-halberd.png"
+file = "assets/art/obj-weapon-halberd.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:bf4257680b6a"
 
 [[entry]]
 key = "obj:weapon:angled poleaxe"
-file = "glyphs/tiles/obj-angled-poleaxe-halberd.png"
+file = "assets/art/obj-weapon-halberd.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:bf4257680b6a"
 
 [[entry]]
 key = "obj:weapon:bardiche"
-file = "glyphs/tiles/obj-long-poleaxe-bardiche.png"
+file = "assets/art/obj-weapon-bardiche.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:47a1365777a1"
 
 [[entry]]
 key = "obj:weapon:long poleaxe"
-file = "glyphs/tiles/obj-long-poleaxe-bardiche.png"
+file = "assets/art/obj-weapon-bardiche.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:47a1365777a1"
 
 [[entry]]
 key = "obj:weapon:voulge"
-file = "glyphs/tiles/obj-pole-cleaver-voulge.png"
+file = "assets/art/obj-weapon-voulge.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:12321359da78"
 
 [[entry]]
 key = "obj:weapon:pole cleaver"
-file = "glyphs/tiles/obj-pole-cleaver-voulge.png"
+file = "assets/art/obj-weapon-voulge.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:12321359da78"
 
 [[entry]]
 key = "obj:weapon:fauchard"
-file = "glyphs/tiles/obj-pole-sickle-fauchard.png"
+file = "assets/art/obj-weapon-fauchard.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:36c48721abbe"
 
 [[entry]]
 key = "obj:weapon:pole sickle"
-file = "glyphs/tiles/obj-pole-sickle-fauchard.png"
+file = "assets/art/obj-weapon-fauchard.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:36c48721abbe"
 
 [[entry]]
 key = "obj:weapon:guisarme"
-file = "glyphs/tiles/obj-pruning-hook-guisarme.png"
+file = "assets/art/obj-weapon-guisarme.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:272313676780"
 
 [[entry]]
 key = "obj:weapon:pruning hook"
-file = "glyphs/tiles/obj-pruning-hook-guisarme.png"
+file = "assets/art/obj-weapon-guisarme.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:272313676780"
 
 [[entry]]
 key = "obj:weapon:bill-guisarme"
-file = "glyphs/tiles/obj-hooked-polearm-bill-guisarme.png"
+file = "assets/art/obj-weapon-bill-guisarme.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:7f7a3cb7dc99"
 
 [[entry]]
 key = "obj:weapon:hooked polearm"
-file = "glyphs/tiles/obj-hooked-polearm-bill-guisarme.png"
+file = "assets/art/obj-weapon-bill-guisarme.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:7f7a3cb7dc99"
 
 [[entry]]
 key = "obj:weapon:lucern hammer"
-file = "glyphs/tiles/obj-pronged-polearm-lucern-hammer.png"
+file = "assets/art/obj-weapon-lucern-hammer.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:f95f29bb3d6a"
 
 [[entry]]
 key = "obj:weapon:pronged polearm"
-file = "glyphs/tiles/obj-pronged-polearm-lucern-hammer.png"
+file = "assets/art/obj-weapon-lucern-hammer.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:f95f29bb3d6a"
 
 [[entry]]
 key = "obj:weapon:bec de corbin"
-file = "glyphs/tiles/obj-beaked-polearm-bec-de-corbin.png"
+file = "assets/art/obj-weapon-bec-de-corbin.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:0dc7b880f949"
 
 [[entry]]
 key = "obj:weapon:beaked polearm"
-file = "glyphs/tiles/obj-beaked-polearm-bec-de-corbin.png"
+file = "assets/art/obj-weapon-bec-de-corbin.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:0dc7b880f949"
 
 [[entry]]
 key = "obj:weapon:dwarvish mattock"
-file = "glyphs/tiles/obj-broad-pick-dwarvish-mattock.png"
+file = "assets/art/obj-weapon-dwarvish-mattock.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:bb6cd75933fe"
 
 [[entry]]
 key = "obj:weapon:broad pick"
-file = "glyphs/tiles/obj-broad-pick-dwarvish-mattock.png"
+file = "assets/art/obj-weapon-dwarvish-mattock.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:bb6cd75933fe"
 
 [[entry]]
 key = "obj:weapon:lance"
-file = "glyphs/tiles/obj-lance.png"
+file = "assets/art/obj-weapon-lance.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:936ed188bf7e"
 
 [[entry]]
 key = "obj:weapon:mace"
-file = "glyphs/tiles/obj-mace.png"
+file = "assets/art/obj-weapon-mace.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:8072cd096bb3"
 
 [[entry]]
 key = "obj:weapon:silver mace"
-file = "glyphs/tiles/obj-silver-mace.png"
+file = "assets/art/obj-weapon-silver-mace.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:8259e6367f80"
 
 [[entry]]
 key = "obj:weapon:morning star"
-file = "glyphs/tiles/obj-morning-star.png"
+file = "assets/art/obj-weapon-morning-star.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:8444a9bc8786"
 
 [[entry]]
 key = "obj:weapon:war hammer"
-file = "glyphs/tiles/obj-war-hammer.png"
+file = "assets/art/obj-weapon-war-hammer.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:5790c6eef52c"
 
 [[entry]]
 key = "obj:weapon:club"
-file = "glyphs/tiles/obj-club.png"
+file = "assets/art/obj-weapon-club.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:6a7c974887fa"
 
 [[entry]]
 key = "obj:weapon:rubber hose"
-file = "glyphs/tiles/obj-rubber-hose.png"
+file = "assets/art/obj-weapon-rubber-hose.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:12fe5a5d4df0"
 
 [[entry]]
 key = "obj:weapon:quarterstaff"
-file = "glyphs/tiles/obj-staff-quarterstaff.png"
+file = "assets/art/obj-weapon-quarterstaff.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:693af32460af"
 
 [[entry]]
 key = "obj:weapon:staff"
-file = "glyphs/tiles/obj-staff-quarterstaff.png"
+file = "assets/art/obj-weapon-quarterstaff.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:693af32460af"
 
 [[entry]]
 key = "obj:weapon:aklys"
-file = "glyphs/tiles/obj-thonged-club-aklys.png"
+file = "assets/art/obj-weapon-aklys.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:e866e14ee35a"
 
 [[entry]]
 key = "obj:weapon:thonged club"
-file = "glyphs/tiles/obj-thonged-club-aklys.png"
+file = "assets/art/obj-weapon-aklys.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:e866e14ee35a"
 
 [[entry]]
 key = "obj:weapon:flail"
-file = "glyphs/tiles/obj-flail.png"
+file = "assets/art/obj-weapon-flail.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:d03bc2016e3f"
 
 [[entry]]
 key = "obj:weapon:bullwhip"
-file = "glyphs/tiles/obj-bullwhip.png"
+file = "assets/art/obj-weapon-bullwhip.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:3a4ad7d304c9"
 
 [[entry]]
 key = "obj:weapon:bow"
-file = "glyphs/tiles/obj-bow.png"
+file = "assets/art/obj-weapon-bow.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:9eab56110f23"
 
 [[entry]]
 key = "obj:weapon:elven bow"
-file = "glyphs/tiles/obj-runed-bow-elven-bow.png"
+file = "assets/art/obj-weapon-elven-bow.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:0f0a76fa8d52"
 
 [[entry]]
 key = "obj:weapon:runed bow"
-file = "glyphs/tiles/obj-runed-bow-elven-bow.png"
+file = "assets/art/obj-weapon-elven-bow.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:0f0a76fa8d52"
 
 [[entry]]
 key = "obj:weapon:orcish bow"
-file = "glyphs/tiles/obj-crude-bow-orcish-bow.png"
+file = "assets/art/obj-weapon-orcish-bow.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:89d15b8b7c62"
 
 [[entry]]
 key = "obj:weapon:crude bow"
-file = "glyphs/tiles/obj-crude-bow-orcish-bow.png"
+file = "assets/art/obj-weapon-orcish-bow.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:89d15b8b7c62"
 
 [[entry]]
 key = "obj:weapon:yumi"
-file = "glyphs/tiles/obj-long-bow-yumi.png"
+file = "assets/art/obj-weapon-yumi.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:8a7bf0409593"
 
 [[entry]]
 key = "obj:weapon:long bow"
-file = "glyphs/tiles/obj-long-bow-yumi.png"
+file = "assets/art/obj-weapon-yumi.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:8a7bf0409593"
 
 [[entry]]
 key = "obj:weapon:sling"
-file = "glyphs/tiles/obj-sling.png"
+file = "assets/art/obj-weapon-sling.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:1d23ee7322e4"
 
 [[entry]]
 key = "obj:weapon:crossbow"
-file = "glyphs/tiles/obj-crossbow.png"
+file = "assets/art/obj-weapon-crossbow.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:9f2e24a2f223"
 
 [[entry]]
 key = "obj:armor:elven leather helm"

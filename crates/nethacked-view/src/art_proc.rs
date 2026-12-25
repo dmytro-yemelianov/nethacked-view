@@ -79,7 +79,7 @@ fn rgb_at(rgba: &[u8], w: u32, x: u32, y: u32) -> [u8; 3] {
     [rgba[o], rgba[o + 1], rgba[o + 2]]
 }
 
-fn corner_background(w: u32, h: u32, rgba: &[u8], tolerance: u32) -> [u8; 3] {
+pub fn corner_background(w: u32, h: u32, rgba: &[u8], tolerance: u32) -> [u8; 3] {
     let corners = [
         rgb_at(rgba, w, 0, 0),
         rgb_at(rgba, w, w - 1, 0),

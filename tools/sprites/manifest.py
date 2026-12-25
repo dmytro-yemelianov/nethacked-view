@@ -5,6 +5,8 @@ C's tiles come first as `source = "c-tile"` for every look key in glyphs/tiles.t
 Generated images in assets/art.toml replace the row for the same key (and a generated
 `mon:<name>` also replaces `statue:<name>` unless the statue has its own image).
 A female look (`#f`) without her own image takes the one of her kind, not C's tile.
+Weapons with one tile are one object, known or not (`runed dagger` is an `elven
+dagger`): the image of either is the image of both.
 
 Scale and float values match ScaleSettings in crates/nethacked-view/src/manifest.rs.
 """
@@ -32,6 +34,7 @@ OBJECT_SCALE = 0.35
 BOULDER_SCALE = 0.9
 BODY_SCALE = 0.7
 DEFAULT_MON_SCALE = 0.8
+SHARED = "obj:weapon:"
 LOOK_PREFIXES = ("mon:", "statue:", "body:", "obj:")
 
 FURNITURE_SCALES = {
@@ -119,12 +122,22 @@ def resolve_art(key, generated):
     return None
 
 
+def share_tiles(generated, tiles):
+    """Gives each weapon look the generated row of another with its tile. Not
+    so for potions and the like: a game shuffles what those look like."""
+    of_tile = {tiles[k]: r for k, r in generated.items() if k.startswith(SHARED) and k in tiles}
+    for key, rel in tiles.items():
+        if key.startswith(SHARED) and key not in generated and rel in of_tile:
+            generated[key] = of_tile[rel]
+
+
 def build_entries(root=ROOT):
     tiles = load_toml_opt(root / "glyphs/tiles.toml")
     looks_rows = load_toml_opt(root / "glyphs/looks.toml").get("look", [])
     looks_by_key = {r["key"]: r for r in looks_rows}
     art_rows = load_toml_opt(root / "assets/art.toml").get("art", [])
     generated = {r["key"]: r for r in art_rows}
+    share_tiles(generated, tiles)
 
     entries = []
     seen = set()

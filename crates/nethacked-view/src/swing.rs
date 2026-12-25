@@ -1,7 +1,7 @@
 //! How a hand strikes: a blade goes round, a point goes in, a fist goes out.
 //!
 //! A hand and what it holds are drawn at rest beside the picture, and laid
-//! over it turned about the fist, a square of the hands' grid at a time: the
+//! over it turned about the fist, a pixel of the hand's picture at a time: the
 //! pixels keep their size and their rows.
 
 use crate::hands::rect;
@@ -27,6 +27,17 @@ pub(crate) struct Pose {
     pub turn: f32,
     pub dx: f32,
     pub dy: f32,
+}
+
+impl Pose {
+    /// The arm's own: the wrist does most of the turning, and the elbow stays
+    /// below the picture.
+    pub fn of_the_arm(self) -> Pose {
+        Pose {
+            turn: self.turn * 0.1,
+            ..self
+        }
+    }
 }
 
 /// A pose at a time: turn in degrees, squares aside and down.
@@ -80,14 +91,15 @@ pub(crate) fn pose(held: Option<&Look>, t: u32) -> Pose {
     }
 }
 
-/// Lays `hand` over `c`, posed: turned about `pivot`, and moved, mirrored for
+/// Lays `hand` over `c`, posed: turned about `pivot`, and moved by squares of `cell` pixels, a
+/// square of `grid` at a time, mirrored for
 /// the left hand. Its clear pixels are `KEY`; it may be taller than `c`.
 pub(crate) fn lay(
     c: &mut Canvas,
     hand: &Canvas,
     pose: Pose,
     pivot: (i32, i32),
-    cell: i32,
+    (cell, grid): (i32, i32),
     left: bool,
 ) {
     let side = if left { -1.0 } else { 1.0 };
@@ -100,12 +112,12 @@ pub(crate) fn lay(
         pivot.1 as f32 + pose.dy * cell as f32,
     );
     // The grid of the hand at rest.
-    let first = |p: i32| p.rem_euclid(cell) - cell;
+    let first = |p: i32| p.rem_euclid(grid) - grid;
     let mut y = first(pivot.1);
     while y < c.height as i32 {
         let mut x = first(pivot.0);
         while x < c.width as i32 {
-            let half = cell as f32 / 2.0;
+            let half = grid as f32 / 2.0;
             let (rx, ry) = (x as f32 + half - ax, y as f32 + half - ay);
             let sx = (pivot.0 as f32 + rx * cos + ry * sin).floor() as i32;
             let sy = (pivot.1 as f32 - rx * sin + ry * cos).floor() as i32;
@@ -114,12 +126,12 @@ pub(crate) fn lay(
             if inside {
                 let v = hand.pixels[sy as usize * hand.width + sx as usize];
                 if v != KEY {
-                    rect(c, x, y, cell, cell, v);
+                    rect(c, x, y, grid, grid, v);
                 }
             }
-            x += cell;
+            x += grid;
         }
-        y += cell;
+        y += grid;
     }
 }
 

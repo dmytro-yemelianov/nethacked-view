@@ -21,6 +21,13 @@ Hard crisp edges, limited palette, strong readable silhouette, dark-fantasy ligh
 Plain flat solid magenta background (#FF00FF), completely empty behind the subject.
 No text, no labels, no frame, no border, no pedestal, no cast shadow on the background.
 
+[weapon]
+Single weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.
+Painted pixel-art item sprite for a 1990s first-person dungeon crawler.
+Hard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.
+Plain flat solid magenta background (#FF00FF), completely empty behind the weapon.
+No hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item.
+
 [texture]
 Seamless tileable square texture, top down, flat orthographic view, even lighting, no perspective.
 Painted pixel-art surface for a 1990s first-person dungeon crawler.

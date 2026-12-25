@@ -107,7 +107,7 @@ pub fn nearest(pal: &[[u8; 3]; 256], rgb: [f32; 3]) -> u8 {
     best as u8
 }
 
-fn luma(c: [f32; 3]) -> f32 {
+pub(crate) fn luma(c: [f32; 3]) -> f32 {
     0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]
 }
 

@@ -2,6 +2,7 @@
 import io
 import subprocess
 import sys
+import tomllib
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -175,6 +176,27 @@ class SpritePipelineTests(unittest.TestCase):
         ):
             self.assertEqual(manifest.resolve_art(key, art)["file"], want, key)
         self.assertIsNone(manifest.resolve_art("mon:newt#f", art))
+
+    def test_a_weapon_looks_the_same_known_or_not(self):
+        import manifest
+
+        tiles = {"obj:weapon:elven dagger": "a.png", "obj:weapon:runed dagger": "a.png",
+                 "obj:weapon:dagger": "b.png",
+                 "obj:potion:ruby": "c.png", "obj:potion:gain ability": "c.png"}
+        art = {"obj:weapon:elven dagger": {"file": "x"}, "obj:potion:ruby": {"file": "y"}}
+        manifest.share_tiles(art, tiles)
+        self.assertIn("obj:weapon:runed dagger", art)
+        self.assertEqual(len(art), 3)
+
+    def test_every_weapon_has_its_words(self):
+        from weapons import TURNS, WEAPONS
+
+        self.assertLessEqual(set(TURNS), set(WEAPONS))
+        with open(ROOT / "glyphs/tiles.toml", "rb") as f:
+            looks = set(tomllib.load(f))
+        for name, words in WEAPONS.items():
+            self.assertIn(f"obj:weapon:{name}", looks)
+            check_prompt(words, key=name)
 
     def test_manifest_check_passes(self):
         res = subprocess.run(
