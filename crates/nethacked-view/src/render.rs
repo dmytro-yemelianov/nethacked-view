@@ -89,6 +89,8 @@ pub struct Camera {
     /// How deep the picture is up to the hero, when the eye stands behind
     /// them: what is nearer is not in the way.
     pub behind: f32,
+    /// How far the eye has stepped back from the hero, when it leans.
+    pub back: f32,
     /// The square the player points at.
     pub mark: Option<Pos>,
 }
@@ -120,6 +122,7 @@ impl Camera {
             gloom: 0.0,
             down: 0.0,
             behind: 0.0,
+            back: 0.0,
             mark: None,
         }
     }
@@ -164,7 +167,7 @@ impl<'a> Frame<'a> {
         horizon: f32,
     ) -> Frame<'a> {
         let mut basis = Basis::new(cam.x, cam.y, cam.angle, cam.half_fov);
-        basis.behind = cam.behind;
+        (basis.behind, basis.back) = (cam.behind, cam.back);
         let proj = (w as f32 / 2.0) / trig::tan(cam.half_fov);
         let floor_d = (0..h)
             .map(|y| cam.eye * proj / (y as f32 + 0.5 - horizon).max(0.01))
@@ -345,7 +348,7 @@ pub fn render(scene: &Scene, cam: &Camera, assets: &Assets, time_ms: u32, canvas
         death::gloom(assets, cam.gloom, unit, canvas);
         return;
     }
-    let (cam, horizon) = &cam.leaned(w, h);
+    let (cam, horizon) = &cam.leaned(scene, w, h);
     let fr = Frame::new(scene, cam, assets, time_ms, (w, h), *horizon);
     let mut tall = Tall::new(w, h);
     let (zbuf, masked) = draw_room(&fr, &mut tall);

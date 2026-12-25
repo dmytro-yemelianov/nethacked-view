@@ -115,28 +115,60 @@ fn stairs_and_ladders_show_from_every_side() {
     }
 }
 
+/// The hero on stairs, or on bare ground, in the middle of a room.
+fn on(c: char, mon: &str) -> Scene {
+    let row = format!("#...{c}...#");
+    let map = format!("#########\n#.......#\n#.......#\n{row}\n#.......#\n#.......#\n#########");
+    sketch::parse(&format!("map\n{map}\nend\nhero 4 3\n{mon}")).unwrap()
+}
+
+/// The stairs lie on the ground and do not turn with the hero.
 #[test]
-fn the_hero_sees_the_stairs_underfoot_whichever_way_they_look() {
-    let on = |c: char| {
-        let row = format!("#..{c}..#");
-        let map = format!("#######\n#.....#\n{row}\n#.....#\n#######");
-        sketch::parse(&format!("map\n{map}\nend\nhero 3 2\n")).unwrap()
+fn the_stairs_underfoot_look_otherwise_from_every_side() {
+    let shots = |c: char| -> Vec<Vec<u8>> {
+        let sc = on(c, "");
+        let all = Dir8::ALL.iter();
+        all.map(|d| draw(&sc, &Camera::at(&sc, *d))).collect()
     };
-    let bare = on('.');
-    for dir in Dir8::ALL {
-        let plain = draw(&bare, &Camera::at(&bare, dir));
-        let mut seen: Vec<Vec<u8>> = Vec::new();
-        for c in ['<', '>', 'h', 'l'] {
-            let sc = on(c);
-            let px = draw(&sc, &Camera::at(&sc, dir));
-            assert!(differing(&px, &plain) > 400, "{c} {dir:?}");
-            // Low: whatever comes at the hero stays in sight.
-            let top = W * (H - 40);
-            assert_eq!(px[..top], plain[..top], "{c} {dir:?}");
-            assert!(seen.iter().all(|s| differing(s, &px) > 400), "{c} {dir:?}");
-            seen.push(px);
+    for c in ['<', '>', 'h', 'l'] {
+        let px = shots(c);
+        for (i, a) in px.iter().enumerate() {
+            for (k, b) in px.iter().enumerate().skip(i + 1) {
+                assert!(differing(a, b) > 2000, "{c}: {i} and {k}");
+            }
         }
     }
+}
+
+/// Whatever comes at the hero on stairs is in sight, whichever way it is.
+#[test]
+fn stairs_underfoot_hide_nobody() {
+    for c in ['<', '>', 'h', 'l'] {
+        for dir in Dir8::ALL {
+            let (dx, dy) = dir.delta();
+            let mon = format!("mon {} {} mon:jackal d 3\n", 4 + dx, 3 + dy);
+            let (sc, calm) = (on(c, &mon), on(c, ""));
+            let cam = Camera::at(&sc, dir);
+            let n = differing(&draw(&sc, &cam), &draw(&calm, &cam));
+            assert!(n > 500, "{c} {dir:?}: {n}");
+        }
+    }
+}
+
+/// The eye leans as it comes over the stairs, and does not jump at the edge.
+#[test]
+fn the_eye_comes_onto_stairs_without_a_jump() {
+    let sc = on('>', "");
+    let bare = on('.', "");
+    let at = |sc: &Scene, y: f32| {
+        let mut cam = Camera::at(sc, Dir8::N);
+        cam.y = y;
+        draw(sc, &cam)
+    };
+    // At the edge the stairs are seen as from the next square.
+    let edge = differing(&at(&sc, 4.001), &at(&sc, 3.999));
+    assert!(edge < W * H / 20, "{edge}");
+    assert!(differing(&at(&sc, 3.5), &at(&bare, 3.5)) > 5000);
 }
 
 /// Stairs by each wall of a room, seen from two squares into the room.

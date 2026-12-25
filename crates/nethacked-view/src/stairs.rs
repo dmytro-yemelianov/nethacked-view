@@ -27,6 +27,12 @@ const DEEP: f32 = 0.9;
 /// nearest the floor shows, a steep flight would hide behind its first step.
 const DROP: f32 = 0.028;
 
+/// The flight up the hero is on hides nothing that is before the hero.
+/// Whoever looks up the flight sees it as it is; seen from its upper end it
+/// is sunk to this part of its height, and across it is in between. In the
+/// open, where somebody may stand beyond it, it is as low from every side.
+const LOW: f32 = 0.3;
+
 /// A box in a square, cut by one column's ray.
 #[derive(Copy, Clone, Debug)]
 pub struct Slab {
@@ -40,6 +46,9 @@ pub struct Slab {
     map: usize,
     wood: bool,
     branch: bool,
+    /// Of a step of a flight up: its square, where the foot is, and the
+    /// step's front edge.
+    tread: Option<((i32, i32), Foot, f32)>,
 }
 
 struct Shape {
@@ -187,6 +196,19 @@ pub fn slabs(
     let p = foot.point((b.px - m.0 as f32, b.py - m.1 as f32));
     let r = foot.ray(r);
     let from = out.len();
+    let rises = matches!(f, Feature::Stairs { up: true, .. });
+    let tall = if rises && b.back > 0.0 && b.own() == m {
+        let climbs = -foot.ray(b.dir).1;
+        // As the eye steps back the flight sinks, and is not low at once.
+        let sunk = if foot.open_beyond(scene, m) {
+            1.0
+        } else {
+            0.5 * (1.0 - climbs)
+        };
+        1.0 - (1.0 - LOW) * sunk * b.back.min(1.0)
+    } else {
+        1.0
+    };
     for s in shapes {
         let Some((near, far, side)) = cross(p, r, s.r).filter(|c| c.0 > 0.02) else {
             continue;
@@ -199,12 +221,14 @@ pub fn slabs(
         out.push(Layer::Slab(Slab {
             near,
             far,
-            z: s.z,
+            // Sunk, the steps close below: their backs are one with the ground.
+            z: (s.z.0 * (tall - LOW) / (1.0 - LOW), s.z.1 * tall),
             u: at,
             side: side != foot.across(),
             map: lit.cell_map(cell, near),
             wood: s.wood,
             branch: is_branch(f),
+            tread: rises.then_some((m, foot, s.r.3)),
         }));
     }
     out[from..].sort_by(|a, b| a.dist().total_cmp(&b.dist()));
@@ -282,9 +306,21 @@ pub fn draw(fr: &Frame, col: &mut [u8], x: usize, s: &Slab) {
         let v = if s.wood {
             wood.at(u, v)
         } else {
-            stone(u, v, 0.75)
+            stone(u, v, s.tread.map_or(0.75, |t| worn(t, wx, wy)))
         };
         col[y] = table[v as usize];
+    }
+}
+
+/// The light on a step at a point of the map: its front edge is bright, and
+/// the next step's shadow is at its back, so that a flight reads from above.
+fn worn((m, foot, front): ((i32, i32), Foot, f32), x: f32, y: f32) -> f32 {
+    let (_, v) = foot.point((x - m.0 as f32, y - m.1 as f32));
+    let run = (FLIGHT.3 - FLIGHT.1) / STEPS as f32;
+    match (front - v) / run {
+        d if d < 0.2 => 0.95,
+        d if d > 0.8 => 0.35,
+        _ => 0.68,
     }
 }
 

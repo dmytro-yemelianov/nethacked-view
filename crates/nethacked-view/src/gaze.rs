@@ -6,7 +6,7 @@ use crate::raycast::{cast, Layer};
 use crate::render::{Camera, Canvas, Frame};
 use crate::sprites;
 use crate::stairs;
-use nethacked_scene::{trig, Pos};
+use nethacked_scene::{trig, Feature, Pos, Scene};
 use std::f32::consts::{PI, TAU};
 
 /// Looking down, the eye steps back, rises and sees wider, and the nearest
@@ -16,13 +16,33 @@ const BACK: f32 = 1.3;
 const RAISED: f32 = 0.9;
 const WIDE: f32 = PI / 4.0;
 const NEAR: f32 = 0.8;
+/// How much of that it takes to see the stairs one stands on.
+const PERCHED: f32 = 0.85;
+
+/// How far the eye leans for the stairs or the ladder it is over, 0 to 1:
+/// nothing at the square's edge, all in its middle.
+fn perched(scene: &Scene, x: f32, y: f32) -> f32 {
+    if x < 0.0 || y < 0.0 {
+        return 0.0;
+    }
+    let on = scene.cell(Pos::new(x as u16, y as u16));
+    if !matches!(
+        on.and_then(|c| c.feature),
+        Some(Feature::Stairs { .. } | Feature::Ladder { .. })
+    ) {
+        return 0.0;
+    }
+    let off = |v: f32| (v - v.floor() - 0.5).abs() * 2.0;
+    PERCHED * (1.0 - off(x).max(off(y)))
+}
 
 impl Camera {
-    /// The eye on its way down, and the horizon's row.
-    pub(crate) fn leaned(&self, w: usize, h: usize) -> (Camera, f32) {
+    /// The eye on its way down, or over stairs, and the horizon's row.
+    pub(crate) fn leaned(&self, scene: &Scene, w: usize, h: usize) -> (Camera, f32) {
         let mut c = self.clone();
         let mid = (h / 2) as f32;
-        let t = self.down.clamp(0.0, 1.0);
+        let over = perched(scene, self.x, self.y) * (1.0 - self.slump);
+        let t = self.down.max(over).clamp(0.0, 1.0);
         if t == 0.0 {
             return (c, mid);
         }
@@ -32,7 +52,8 @@ impl Camera {
         c.eye = to(self.eye, RAISED);
         c.half_fov = to(self.half_fov, WIDE.max(self.half_fov));
         let proj = (w as f32 / 2.0) / trig::tan(c.half_fov);
-        c.behind = (BACK * t - 0.5).max(0.0);
+        c.back = BACK * t;
+        c.behind = (c.back - 0.5).max(0.0);
         (c.clone(), to(mid, h as f32 - c.eye * proj / NEAR))
     }
 }
