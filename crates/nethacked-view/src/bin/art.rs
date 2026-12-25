@@ -1,12 +1,14 @@
 //! `nethacked-view-art [--mode sprite|clean|texture|portrait] [--size 64] [--tolerance 75]
 //! [--eyes 32] <in.png> --out <out.png>`: deterministic art post-processor.
-//! `clean` clears the backdrop left on a finished sprite.
+//! `clean` clears the backdrop left on a finished sprite. `--turn DEG` turns the
+//! picture clockwise first.
 
 use nethacked_view::art_key::clear_backdrop;
 use nethacked_view::art_proc::{
-    palette_color_count, process_portrait, process_sprite, process_texture, sprite_metrics,
-    write_rgba_png, EYES,
+    corner_background, palette_color_count, process_portrait, process_sprite, process_texture,
+    sprite_metrics, write_rgba_png, EYES,
 };
+use nethacked_view::art_turn::turned;
 use nethacked_view::manifest::decode_png_rgba;
 use std::path::Path;
 
@@ -14,7 +16,7 @@ fn run() -> Result<(), String> {
     let mut it = std::env::args().skip(1);
     let (mut input, mut out) = (None, None);
     let (mut mode, mut size, mut tol) = ("sprite".to_string(), 64u32, 75u32);
-    let mut eyes = EYES;
+    let (mut eyes, mut turn) = (EYES, 0.0f32);
     while let Some(a) = it.next() {
         let mut val = || it.next().ok_or_else(|| format!("{a} needs a value"));
         match a.as_str() {
@@ -24,6 +26,7 @@ fn run() -> Result<(), String> {
             "--eyes" => {
                 eyes = val()?.parse().ok().filter(|e| *e < 64).ok_or("bad eyes")?;
             }
+            "--turn" => turn = val()?.parse().map_err(|_| "bad turn")?,
             "--out" => out = Some(val()?),
             s if !s.starts_with("--") => input = Some(s.to_string()),
             s => return Err(format!("unknown option {s}")),
@@ -33,7 +36,12 @@ fn run() -> Result<(), String> {
         "usage: nethacked-view-art [--mode sprite|clean|texture|portrait] <in.png> --out <out.png>",
     )?;
     let out = out.ok_or("--out is needed")?;
-    let (w, h, rgba) = decode_png_rgba(Path::new(&input))?;
+    let (mut w, mut h, mut rgba) = decode_png_rgba(Path::new(&input))?;
+    if turn != 0.0 {
+        let ground = corner_background(w, h, &rgba, tol);
+        (w, rgba) = turned(w, h, &rgba, turn, ground);
+        h = w;
+    }
     let processed = match mode.as_str() {
         "sprite" | "clean" => {
             let px = if mode == "sprite" {

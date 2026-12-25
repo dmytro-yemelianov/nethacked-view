@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from heroes import hero_subject  # noqa: E402
 from nhdata import load_toml  # noqa: E402
+from weapons import WEAPONS  # noqa: E402
 
 STYLE_PATH = Path(__file__).resolve().parent / "style.txt"
 
@@ -252,8 +253,6 @@ def object_subject(key, obj, db_entries):
     material = obj["material"].replace("_", " ")
     if cls == "potion":
         subject = f"A {color} {app} potion inside a corked {material} dungeon flask."
-    elif cls == "weapon":
-        subject = f"A {app}, a {color} {material} medieval fantasy {cls}, vertical upright view."
     else:
         subject = f"A {color} {material} {app} ({cls})."
     parts = [subject]
@@ -308,8 +307,11 @@ class PromptBuilder:
         elif key.startswith("obj:"):
             _, cls, app = key.split(":", 2)
             obj = self.objects[(cls, app)]
-            subject = object_subject(key, obj, self.db)
-            prompt = f"{subject}\n\n{self.styles['object']}"
+            if cls == "weapon":
+                prompt = f"{WEAPONS[obj['name']]}.\n\n{self.styles['weapon']}"
+            else:
+                subject = object_subject(key, obj, self.db)
+                prompt = f"{subject}\n\n{self.styles['object']}"
         else:
             raise ValueError(f"unsupported prompt key {key}")
         check_prompt(prompt, key=key)

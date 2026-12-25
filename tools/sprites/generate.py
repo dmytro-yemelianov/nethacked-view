@@ -28,6 +28,7 @@ from nhdata import DEFAULT_DATA, DEFAULT_SRC, write_rows  # noqa: E402
 from heroes import HERO_EYES, hero_keys  # noqa: E402
 from manifest import build_manifest  # noqa: E402
 from prompts import FURNITURE_DESCRIPTIONS, PromptBuilder  # noqa: E402
+from weapons import turn_for  # noqa: E402
 
 DEFAULT_MODEL = "gemini-3.1-flash-image"
 DEFAULT_MFLUX_MODEL = "schnell"
@@ -253,6 +254,8 @@ def post_process(bin_path, key, raw_path, out_path):
     cmd = [str(bin_path), "--mode", mode_for(key), "--size", "64", str(raw_path), "--out", str(out_path)]
     if key in HERO_EYES:
         cmd += ["--eyes", str(HERO_EYES[key])]
+    if key.startswith("obj:weapon:"):
+        cmd += ["--turn", str(turn_for(key.split(":", 2)[2]))]
     res = subprocess.run(cmd, capture_output=True, text=True, check=False)
     if res.returncode != 0:
         raise RuntimeError(f"nethacked-view-art failed for {key}: {res.stderr.strip()}")

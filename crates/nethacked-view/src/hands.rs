@@ -273,10 +273,50 @@ fn holds(c: &mut Canvas, a: &Assets, look: &Look, cx: i32, bottom: i32, side: i3
     }
 }
 
+/// Weapons that are no long thing: the hand takes them by the middle.
+const BY_THE_MIDDLE: [&str; 14] = [
+    "shuriken",
+    "throwing star",
+    "boomerang",
+    "bullwhip",
+    "sling",
+    "rubber hose",
+    "crossbow",
+    "bow",
+    "elven bow",
+    "runed bow",
+    "orcish bow",
+    "crude bow",
+    "yumi",
+    "long bow",
+];
+
+/// Whether the hand takes `look` by its lower left end: the art of a weapon
+/// lies from there to the upper right (`tools/sprites/weapons.py`).
+fn by_the_end(a: &Assets, look: &Look) -> bool {
+    let name = look.key.strip_prefix("obj:weapon:");
+    let long = name.is_some_and(|n| !BY_THE_MIDDLE.contains(&n));
+    long && a.art_for(look).is_some()
+}
+
+/// Draws `item` in the fist whose top-left is (`x`, `y`); `bottom` is that of
+/// a thing held by the middle.
+fn held(c: &mut Canvas, a: &Assets, item: &Look, l: &Layout, (x, y): (i32, i32), bottom: i32) {
+    let (cx, cy) = (x + 12 * l.cell, y + 8 * l.cell);
+    if !by_the_end(a, item) {
+        return holds(c, a, item, cx, bottom, l.side);
+    }
+    // its end is just inside the fist, a sword's guard at the knuckles; all
+    // of it stays clear of the map
+    let side = l.side * 3 / 4;
+    let end = side / 16;
+    holds(c, a, item, cx + side / 2 - end, cy + end, side);
+}
+
 /// The main hand: what it holds stands behind its fingers, the thumb over it.
 fn main_hand(c: &mut Canvas, a: &Assets, hands: &Hands, l: &Layout) {
     if let Some(item) = &hands.main {
-        holds(c, a, item, l.fx + 12 * l.cell, l.grip, l.side);
+        held(c, a, item, l, (l.fx, l.fy), l.grip);
     }
     let at = At {
         x: l.fx,
@@ -289,7 +329,7 @@ fn main_hand(c: &mut Canvas, a: &Assets, hands: &Hands, l: &Layout) {
 
 fn off_hand(c: &mut Canvas, a: &Assets, hands: &Hands, l: &Layout) {
     if let Some(item) = &hands.off {
-        holds(c, a, item, l.ox + 12 * l.cell, l.obottom, l.side);
+        held(c, a, item, l, (l.ox, l.oy), l.obottom);
     }
     let at = At {
         x: l.ox,
@@ -399,6 +439,21 @@ mod tests {
     fn an_empty_hand_is_skin() {
         let px = frame(Some(Hands::default()));
         assert!(count(&px, RAMP_FLESH) > 2000, "the fist is flesh");
+    }
+
+    /// A sword is taken by its end, a bow and a potion by the middle; so is a
+    /// weapon that has no art and shows its symbol.
+    #[test]
+    fn a_long_weapon_is_taken_by_its_end() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let mut a = Assets::builtin();
+        let sword = Look::new("obj:weapon:long sword", ')', 6);
+        assert!(!by_the_end(&a, &sword));
+        a.load_dir(&root).unwrap();
+        assert!(by_the_end(&a, &sword));
+        for key in ["obj:weapon:bow", "obj:weapon:long bow", "obj:potion:ruby"] {
+            assert!(!by_the_end(&a, &Look::new(key, ')', 6)), "{key}");
+        }
     }
 
     /// Gloves change the material: leather is brown, gauntlets gray.

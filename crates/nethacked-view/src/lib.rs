@@ -10,6 +10,7 @@
 mod art;
 pub mod art_key;
 pub mod art_proc;
+pub mod art_turn;
 mod assets;
 mod badges;
 mod bar;
