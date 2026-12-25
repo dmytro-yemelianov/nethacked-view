@@ -2,6 +2,7 @@
 //! (`fist.rs`): keyed, turned, scaled and put into the palette.
 
 use crate::palette::{nearest, palette, KEY};
+use nethacked_scene::trig;
 
 /// What to take from the picture.
 #[derive(Copy, Clone, Debug)]
@@ -32,7 +33,8 @@ pub fn hand(w: u32, h: u32, rgba: &[u8], cut: Cut) -> Vec<u8> {
     } else {
         cut.fist.0
     };
-    let (sin, cos) = cut.turn.to_radians().sin_cos();
+    let turn = cut.turn.to_radians();
+    let (sin, cos) = (trig::sin(turn), trig::cos(turn));
     // The picture's colour at a place about the fist, in the hand's pixels.
     let sample = |x: f32, y: f32| -> Option<[f32; 3]> {
         let (x, y) = (x / cut.scale, y / cut.scale);

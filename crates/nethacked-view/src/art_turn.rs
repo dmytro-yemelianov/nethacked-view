@@ -1,12 +1,15 @@
 //! Turning a generated picture: the model draws a weapon upright, and the
 //! hand holds it by its lower left end.
 
+use nethacked_scene::trig;
+
 /// The picture turned `degrees` clockwise about its middle, on a square that
 /// holds all of it; the corners are filled with `ground`.
 pub fn turned(w: u32, h: u32, rgba: &[u8], degrees: f32, ground: [u8; 3]) -> (u32, Vec<u8>) {
     let (wf, hf) = (w as f32, h as f32);
-    let side = wf.hypot(hf).ceil() as u32;
-    let (sin, cos) = degrees.to_radians().sin_cos();
+    let side = (wf * wf + hf * hf).sqrt().ceil() as u32;
+    let turn = degrees.to_radians();
+    let (sin, cos) = (trig::sin(turn), trig::cos(turn));
     let mid = side as f32 / 2.0;
     let mut out = Vec::with_capacity((side * side * 4) as usize);
     for y in 0..side {
