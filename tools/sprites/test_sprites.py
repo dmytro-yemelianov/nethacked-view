@@ -162,6 +162,20 @@ class SpritePipelineTests(unittest.TestCase):
         with self.assertRaises(KeyError):
             hero_subject("hero:samurai:orc")
 
+    def test_a_female_without_her_own_art_takes_her_kinds(self):
+        import manifest
+
+        art = {k: {"file": k} for k in ("mon:minotaur", "mon:dwarf", "mon:dwarf#f")}
+        for key, want in (
+            ("mon:minotaur#f", "mon:minotaur"),
+            ("statue:minotaur#f", "mon:minotaur"),
+            ("mon:dwarf#f", "mon:dwarf#f"),
+            ("statue:dwarf#f", "mon:dwarf#f"),
+            ("statue:dwarf", "mon:dwarf"),
+        ):
+            self.assertEqual(manifest.resolve_art(key, art)["file"], want, key)
+        self.assertIsNone(manifest.resolve_art("mon:newt#f", art))
+
     def test_manifest_check_passes(self):
         res = subprocess.run(
             [sys.executable, str(SPRITES_DIR / "manifest.py"), "--check"],
