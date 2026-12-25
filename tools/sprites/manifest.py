@@ -4,6 +4,7 @@
 C's tiles come first as `source = "c-tile"` for every look key in glyphs/tiles.toml.
 Generated images in assets/art.toml replace the row for the same key (and a generated
 `mon:<name>` also replaces `statue:<name>` unless the statue has its own image).
+A female look (`#f`) without her own image takes the one of her kind, not C's tile.
 
 Scale and float values match ScaleSettings in crates/nethacked-view/src/manifest.rs.
 """
@@ -107,12 +108,14 @@ def make_entry(key, file_path, source, looks_by_key):
 
 
 def resolve_art(key, generated):
-    if key in generated:
-        return generated[key]
-    if key.startswith("statue:"):
-        mon_key = "mon:" + key[len("statue:"):]
-        if mon_key in generated:
-            return generated[mon_key]
+    """The generated row for a look: its own, its monster's for a statue, and
+    for a female (`#f`) without her own picture the one of her kind."""
+    base = key[:-2] if key.endswith("#f") else key
+    for k in dict.fromkeys((key, base)):
+        if k in generated:
+            return generated[k]
+        if k.startswith("statue:") and "mon:" + k[len("statue:"):] in generated:
+            return generated["mon:" + k[len("statue:"):]]
     return None
 
 

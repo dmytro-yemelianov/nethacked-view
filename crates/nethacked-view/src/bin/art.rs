@@ -1,6 +1,8 @@
-//! `nethacked-view-art [--mode sprite|texture|portrait] [--size 64] [--tolerance 75]
+//! `nethacked-view-art [--mode sprite|clean|texture|portrait] [--size 64] [--tolerance 75]
 //! [--eyes 32] <in.png> --out <out.png>`: deterministic art post-processor.
+//! `clean` clears the backdrop left on a finished sprite.
 
+use nethacked_view::art_key::clear_backdrop;
 use nethacked_view::art_proc::{
     palette_color_count, process_portrait, process_sprite, process_texture, sprite_metrics,
     write_rgba_png, EYES,
@@ -28,13 +30,21 @@ fn run() -> Result<(), String> {
         }
     }
     let input = input.ok_or(
-        "usage: nethacked-view-art [--mode sprite|texture|portrait] <in.png> --out <out.png>",
+        "usage: nethacked-view-art [--mode sprite|clean|texture|portrait] <in.png> --out <out.png>",
     )?;
     let out = out.ok_or("--out is needed")?;
     let (w, h, rgba) = decode_png_rgba(Path::new(&input))?;
     let processed = match mode.as_str() {
-        "sprite" => {
-            let px = process_sprite(w, h, &rgba, size, tol);
+        "sprite" | "clean" => {
+            let px = if mode == "sprite" {
+                process_sprite(w, h, &rgba, size, tol)
+            } else if (w, h) == (size, size) {
+                let mut px = rgba;
+                clear_backdrop(size, &mut px);
+                px
+            } else {
+                return Err(format!("clean wants a {size}x{size} sprite, not {w}x{h}"));
+            };
             let m = sprite_metrics(size, &px);
             println!(
                 "metrics: opaque_pct={:.1} bbox={}x{} magenta_residual={} palette_colors={}",
@@ -59,7 +69,7 @@ fn run() -> Result<(), String> {
         }
         other => {
             return Err(format!(
-                "unknown mode {other} (expected sprite, texture or portrait)"
+                "unknown mode {other} (expected sprite, clean, texture or portrait)"
             ))
         }
     };

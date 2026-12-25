@@ -310,6 +310,9 @@ pub fn process_sprite(w: u32, h: u32, rgba: &[u8], out_size: u32, tolerance: u32
             out[o..o + 4].copy_from_slice(&px);
         }
     }
+    if is_key_bg(bg) {
+        crate::art_key::clear_backdrop(out_size, &mut out);
+    }
     out
 }
 

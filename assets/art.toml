@@ -658,11 +658,11 @@ prompt = "A Aleax (medium yellow angel). Features: humanoid build. Lore hint: Sa
 raw_sha256 = "98df22e7ca8c9daf0ca88fea4fd675fe90a593e4282ba6515d132948440b5775"
 raw_size = "512x512"
 raw_bytes = 287639
-out_bytes = 7050
-opaque_pct = 28.2
+out_bytes = 6993
+opaque_pct = 27.0
 bbox = "42x64"
 magenta_residual = 2
-palette_colors = 32
+palette_colors = 29
 
 [[art]]
 key = "mon:Angel"
@@ -673,11 +673,11 @@ prompt = "A Angel (medium white angel). Features: winged or hovering, flies in t
 raw_sha256 = "3117c2c2bfa5efcea4348539064e5ee0e71bed26e79399783dc32eb4e26d56bd"
 raw_size = "512x512"
 raw_bytes = 264604
-out_bytes = 5954
-opaque_pct = 26.3
+out_bytes = 5937
+opaque_pct = 25.9
 bbox = "53x64"
 magenta_residual = 0
-palette_colors = 24
+palette_colors = 21
 
 [[art]]
 key = "mon:Arch Priest"
@@ -688,11 +688,11 @@ prompt = "A Arch Priest (medium white human). Features: humanoid build. Lore hin
 raw_sha256 = "6964a2a1f8ca7cec745f987ac2a61dd3493b968b331c6621e10160417a29a551"
 raw_size = "512x512"
 raw_bytes = 247443
-out_bytes = 5946
-opaque_pct = 24.6
-bbox = "30x63"
+out_bytes = 5926
+opaque_pct = 23.8
+bbox = "27x63"
 magenta_residual = 2
-palette_colors = 56
+palette_colors = 53
 
 [[art]]
 key = "mon:Archon"
@@ -703,10 +703,10 @@ prompt = "A Archon (large magenta angel). Features: winged or hovering, flies in
 raw_sha256 = "bcfc162f0063162005e020245b3ba72b0280df8ff9d6b661caef524b9116e86d"
 raw_size = "512x512"
 raw_bytes = 252215
-out_bytes = 6174
-opaque_pct = 28.2
+out_bytes = 6091
+opaque_pct = 26.7
 bbox = "58x63"
-magenta_residual = 139
+magenta_residual = 84
 palette_colors = 16
 
 [[art]]
@@ -733,11 +733,11 @@ prompt = "A Asmodeus (huge magenta demon). Features: winged or hovering, flies i
 raw_sha256 = "e4587e842389c53896c2e4804c84f07d1e94ff14a68eccbdc180de1c4a89c2a8"
 raw_size = "512x512"
 raw_bytes = 290301
-out_bytes = 6780
-opaque_pct = 37.9
+out_bytes = 6615
+opaque_pct = 35.0
 bbox = "62x56"
-magenta_residual = 123
-palette_colors = 23
+magenta_residual = 11
+palette_colors = 22
 
 [[art]]
 key = "mon:Baalzebub"
@@ -748,11 +748,11 @@ prompt = "A Baalzebub (large magenta demon). Features: winged or hovering, flies
 raw_sha256 = "a1691d8b25f203e75b78b5457e693477cefdf5cfa963d4b9f31d49e8d6afac13"
 raw_size = "512x512"
 raw_bytes = 264492
-out_bytes = 7807
-opaque_pct = 37.3
+out_bytes = 7659
+opaque_pct = 34.7
 bbox = "57x64"
-magenta_residual = 104
-palette_colors = 28
+magenta_residual = 2
+palette_colors = 25
 
 [[art]]
 key = "mon:Chromatic Dragon"
@@ -763,10 +763,10 @@ prompt = "A Chromatic Dragon (gigantic magenta dragon). Features: thick armored 
 raw_sha256 = "9b28589f37304f99404154e7aa23944bf759275a19c26b513991537f248e1c01"
 raw_size = "512x512"
 raw_bytes = 319732
-out_bytes = 9265
-opaque_pct = 46.0
+out_bytes = 9245
+opaque_pct = 45.6
 bbox = "62x58"
-magenta_residual = 103
+magenta_residual = 95
 palette_colors = 45
 
 [[art]]
@@ -793,11 +793,11 @@ prompt = "A Cyclops (huge gray giant). Features: humanoid build, giant stature. 
 raw_sha256 = "8201cc91720326d70a78ea8aa8396cb55767fd8f30a78bd211283f6323905ec8"
 raw_size = "512x512"
 raw_bytes = 250908
-out_bytes = 6705
+out_bytes = 6706
 opaque_pct = 35.0
 bbox = "44x64"
 magenta_residual = 0
-palette_colors = 27
+palette_colors = 26
 
 [[art]]
 key = "mon:Dark One"
@@ -823,11 +823,11 @@ prompt = "A Death (medium bright magenta demon). Features: winged or hovering, f
 raw_sha256 = "ec3a9a86761df7267e72820bcfa1d11bfb1923f2be16a7752acdb2a554fc05d1"
 raw_size = "512x512"
 raw_bytes = 319811
-out_bytes = 8558
-opaque_pct = 44.1
+out_bytes = 8414
+opaque_pct = 37.7
 bbox = "63x62"
-magenta_residual = 217
-palette_colors = 18
+magenta_residual = 3
+palette_colors = 17
 
 [[art]]
 key = "mon:Demogorgon"
@@ -838,11 +838,11 @@ prompt = "A Demogorgon (huge magenta demon). Features: winged or hovering, flies
 raw_sha256 = "b459a24a0db9bef58a043921636c46107964fde091092bd704043fac431f13ef"
 raw_size = "512x512"
 raw_bytes = 257816
-out_bytes = 7261
-opaque_pct = 34.8
+out_bytes = 7167
+opaque_pct = 33.0
 bbox = "62x59"
-magenta_residual = 120
-palette_colors = 21
+magenta_residual = 48
+palette_colors = 20
 
 [[art]]
 key = "mon:Dispater"
@@ -853,11 +853,11 @@ prompt = "A Dispater (medium magenta demon). Features: winged or hovering, flies
 raw_sha256 = "063553d80d202c029d7971b3807880a0a46a707d026d273e4585fd84a3e63a41"
 raw_size = "512x512"
 raw_bytes = 258521
-out_bytes = 7642
-opaque_pct = 29.8
+out_bytes = 7570
+opaque_pct = 28.3
 bbox = "62x64"
-magenta_residual = 88
-palette_colors = 13
+magenta_residual = 28
+palette_colors = 12
 
 [[art]]
 key = "mon:Famine"
@@ -898,8 +898,8 @@ prompt = "A Grand Master (medium black human). Features: humanoid build. Lore hi
 raw_sha256 = "cdc9e43b3e93d17838f4c4da16af7f065ed17b487b666525b8d9afc17b2e0b7f"
 raw_size = "512x512"
 raw_bytes = 228095
-out_bytes = 4374
-opaque_pct = 25.2
+out_bytes = 4362
+opaque_pct = 24.7
 bbox = "28x63"
 magenta_residual = 0
 palette_colors = 43
@@ -928,11 +928,11 @@ prompt = "A Grey-elf (medium gray human). Features: humanoid build. Lore hint: T
 raw_sha256 = "a5ac89025c5271bdaeb1ab00c433e8d561671d194012459c894f625243b21436"
 raw_size = "512x512"
 raw_bytes = 215532
-out_bytes = 4824
-opaque_pct = 22.0
-bbox = "32x64"
-magenta_residual = 25
-palette_colors = 29
+out_bytes = 4655
+opaque_pct = 19.4
+bbox = "24x63"
+magenta_residual = 2
+palette_colors = 27
 
 [[art]]
 key = "mon:Hippocrates"
@@ -958,8 +958,8 @@ prompt = "A Ixoth (gigantic red dragon). Features: winged or hovering, flies in 
 raw_sha256 = "0972efd9d954711dcc57855968b8b71fdefed707f8e3c0257817a3e90c4d62aa"
 raw_size = "512x512"
 raw_bytes = 348153
-out_bytes = 8481
-opaque_pct = 44.0
+out_bytes = 8496
+opaque_pct = 42.2
 bbox = "62x59"
 magenta_residual = 0
 palette_colors = 28
@@ -973,11 +973,11 @@ prompt = "A Juiblex (large bright green demon). Features: amphibious, amorphous 
 raw_sha256 = "0867ed38458ebce6045c12b2211fd2f3455ba5bdcbf5a622305bb1f4d305699f"
 raw_size = "512x512"
 raw_bytes = 311832
-out_bytes = 8032
-opaque_pct = 39.0
+out_bytes = 7818
+opaque_pct = 35.3
 bbox = "57x64"
-magenta_residual = 48
-palette_colors = 56
+magenta_residual = 0
+palette_colors = 45
 
 [[art]]
 key = "mon:Keystone Kop"
@@ -988,11 +988,11 @@ prompt = "A Keystone Kop (medium blue kop). Features: humanoid build. Lore hint:
 raw_sha256 = "274ddfef9ba2ba7aa7b9ae7a56eb5d344441fefe90f5095389a5ae773c9642ce"
 raw_size = "512x512"
 raw_bytes = 305557
-out_bytes = 8199
-opaque_pct = 40.1
+out_bytes = 8168
+opaque_pct = 39.3
 bbox = "45x64"
-magenta_residual = 28
-palette_colors = 28
+magenta_residual = 0
+palette_colors = 23
 
 [[art]]
 key = "mon:King Arthur"
@@ -1093,11 +1093,11 @@ prompt = "A Lord Surtur (huge magenta giant). Features: humanoid build, giant st
 raw_sha256 = "d006e21eab233c7728a12bfea1d0fe622edd8a6c9501a1e3b091768f877e28b1"
 raw_size = "512x512"
 raw_bytes = 289819
-out_bytes = 6573
-opaque_pct = 35.4
+out_bytes = 6493
+opaque_pct = 33.6
 bbox = "40x62"
-magenta_residual = 61
-palette_colors = 42
+magenta_residual = 9
+palette_colors = 37
 
 [[art]]
 key = "mon:Master Assassin"
@@ -1138,11 +1138,11 @@ prompt = "A Medusa (large bright green human). Features: winged or hovering, fli
 raw_sha256 = "fee1f404c65c9e08e4a48518357db99ca7420719d9f0ab124d848e6c193c8a98"
 raw_size = "512x512"
 raw_bytes = 314645
-out_bytes = 8030
-opaque_pct = 31.2
+out_bytes = 7968
+opaque_pct = 29.5
 bbox = "58x64"
-magenta_residual = 50
-palette_colors = 55
+magenta_residual = 6
+palette_colors = 50
 
 [[art]]
 key = "mon:Minion of Huhetotl"
@@ -1153,11 +1153,11 @@ prompt = "A Minion of Huhetotl (large orange demon). Features: winged or hoverin
 raw_sha256 = "a09847751b428325408634b6ee7988a1b997989d1ef2e3fc981d4056d4926e3d"
 raw_size = "512x512"
 raw_bytes = 271669
-out_bytes = 6647
-opaque_pct = 23.6
+out_bytes = 6670
+opaque_pct = 21.9
 bbox = "57x64"
 magenta_residual = 0
-palette_colors = 33
+palette_colors = 32
 
 [[art]]
 key = "mon:Mordor orc"
@@ -1168,11 +1168,11 @@ prompt = "A Mordor orc (medium blue orc). Features: humanoid build. Lore hint: O
 raw_sha256 = "9d2f4b83c53a9e8a8c2ddfd6a3e586759142bd32883b2789889a525ae3ff2c93"
 raw_size = "512x512"
 raw_bytes = 267463
-out_bytes = 6567
-opaque_pct = 34.8
-bbox = "44x63"
+out_bytes = 6622
+opaque_pct = 34.0
+bbox = "43x63"
 magenta_residual = 0
-palette_colors = 58
+palette_colors = 56
 
 [[art]]
 key = "mon:Nalzok"
@@ -1183,11 +1183,11 @@ prompt = "A Nalzok (large orange demon). Features: winged or hovering, flies in 
 raw_sha256 = "6716a030b72f88da3502027f6c8271d63a54d9f9647d4daa6397478ae1a7b91b"
 raw_size = "512x512"
 raw_bytes = 317090
-out_bytes = 8406
-opaque_pct = 48.4
+out_bytes = 8155
+opaque_pct = 42.5
 bbox = "60x64"
 magenta_residual = 0
-palette_colors = 38
+palette_colors = 36
 
 [[art]]
 key = "mon:Nazgul"
@@ -1198,11 +1198,11 @@ prompt = "A Nazgul (medium magenta wraith). Features: humanoid build, undead. Lo
 raw_sha256 = "0f42c4cd76a9b8a969b028708122b8ed6637021662b6fecec60d3090fc22cc94"
 raw_size = "512x512"
 raw_bytes = 237356
-out_bytes = 5654
-opaque_pct = 30.1
-bbox = "37x64"
+out_bytes = 5659
+opaque_pct = 29.8
+bbox = "36x64"
 magenta_residual = 0
-palette_colors = 16
+palette_colors = 14
 
 [[art]]
 key = "mon:Neferet the Green"
@@ -1228,11 +1228,11 @@ prompt = "A Norn (huge magenta human). Features: humanoid build. Lore hint: The 
 raw_sha256 = "80c9e58be012067af8fdbe1563ecde93bd78af17669907f20ca50320f0fd1eb1"
 raw_size = "512x512"
 raw_bytes = 301303
-out_bytes = 6735
-opaque_pct = 33.3
+out_bytes = 6687
+opaque_pct = 32.2
 bbox = "45x63"
-magenta_residual = 42
-palette_colors = 48
+magenta_residual = 0
+palette_colors = 46
 
 [[art]]
 key = "mon:Olog-hai"
@@ -1318,10 +1318,10 @@ prompt = "A Pestilence (medium bright magenta demon). Features: winged or hoveri
 raw_sha256 = "ed01b292d72683c17f878e7243632c4d9bb65e5f1bd52980b957fb7b33f9d1c2"
 raw_size = "512x512"
 raw_bytes = 267326
-out_bytes = 7387
-opaque_pct = 29.8
+out_bytes = 7375
+opaque_pct = 29.3
 bbox = "62x59"
-magenta_residual = 48
+magenta_residual = 30
 palette_colors = 19
 
 [[art]]
@@ -1333,10 +1333,10 @@ prompt = "A Scorpius (medium magenta spider). Features: no hands. Lore hint: Sin
 raw_sha256 = "8525faf730266528f13e465da468d4f12dbcc274e42bde1e93c7ef847bb18f01"
 raw_size = "512x512"
 raw_bytes = 250143
-out_bytes = 8544
-opaque_pct = 45.5
+out_bytes = 8516
+opaque_pct = 45.1
 bbox = "63x64"
-magenta_residual = 33
+magenta_residual = 14
 palette_colors = 29
 
 [[art]]
@@ -1393,11 +1393,11 @@ prompt = "A Uruk-hai (medium black orc). Features: humanoid build. Lore hint: Or
 raw_sha256 = "6419a38e0747bab980a8b275b8037a289d1b1e7dea304bb81e5d70132f0105f7"
 raw_size = "512x512"
 raw_bytes = 268571
-out_bytes = 6365
-opaque_pct = 37.7
-bbox = "48x62"
+out_bytes = 6238
+opaque_pct = 34.7
+bbox = "41x61"
 magenta_residual = 0
-palette_colors = 56
+palette_colors = 55
 
 [[art]]
 key = "mon:Vlad the Impaler"
@@ -1453,11 +1453,11 @@ prompt = "A Yeenoghu (large magenta demon). Features: winged or hovering, flies 
 raw_sha256 = "1f0d1e0a20e8e1c9c8ea17a346d002fdd738fb776517b8ec16d8a1557657ea4b"
 raw_size = "512x512"
 raw_bytes = 292639
-out_bytes = 7430
-opaque_pct = 34.8
+out_bytes = 7296
+opaque_pct = 31.9
 bbox = "61x60"
-magenta_residual = 125
-palette_colors = 17
+magenta_residual = 10
+palette_colors = 14
 
 [[art]]
 key = "mon:abbot"
@@ -1468,11 +1468,11 @@ prompt = "A abbot (medium white human). Features: humanoid build. Lore hint: For
 raw_sha256 = "08513adc3f98797b75c167bbdf1746a638b55abfaaf2f59f8dd2574dd4551e71"
 raw_size = "512x512"
 raw_bytes = 209826
-out_bytes = 4679
-opaque_pct = 25.2
+out_bytes = 4688
+opaque_pct = 25.1
 bbox = "25x64"
 magenta_residual = 1
-palette_colors = 52
+palette_colors = 49
 
 [[art]]
 key = "mon:acid blob"
@@ -1483,11 +1483,11 @@ prompt = "A acid blob (tiny green blob). Features: amorphous body, no limbs, no 
 raw_sha256 = "382371f5d65fc4ff8718c8bdfe758fceda897e69e3d8e46244d4416664324b18"
 raw_size = "512x512"
 raw_bytes = 219953
-out_bytes = 6524
-opaque_pct = 45.5
-bbox = "53x64"
+out_bytes = 6254
+opaque_pct = 40.7
+bbox = "51x63"
 magenta_residual = 0
-palette_colors = 58
+palette_colors = 56
 
 [[art]]
 key = "mon:acolyte"
@@ -1498,11 +1498,11 @@ prompt = "A acolyte (medium white human). Features: humanoid build. Lore hint: F
 raw_sha256 = "1e876441b945f84a6d20f054e79b872394af2cc96c1b1234b49c58ca6ce05b8a"
 raw_size = "512x512"
 raw_bytes = 260901
-out_bytes = 5829
-opaque_pct = 26.1
-bbox = "33x63"
+out_bytes = 5609
+opaque_pct = 22.7
+bbox = "31x62"
 magenta_residual = 0
-palette_colors = 41
+palette_colors = 39
 
 [[art]]
 key = "mon:air elemental"
@@ -1513,8 +1513,8 @@ prompt = "A air elemental (huge cyan elemental). Features: no limbs, no separate
 raw_sha256 = "2b353d026768f7049ef659eda005360ac58de6e9fbdaba2ec6c63feb579bfe6e"
 raw_size = "512x512"
 raw_bytes = 267615
-out_bytes = 5521
-opaque_pct = 23.0
+out_bytes = 5561
+opaque_pct = 22.7
 bbox = "33x64"
 magenta_residual = 0
 palette_colors = 16
@@ -1543,11 +1543,11 @@ prompt = "A amorous demon (medium gray demon). Features: humanoid build, winged 
 raw_sha256 = "32af572f089b97e6cf7312073b4a5f73df10219df901533cf83751abf41db058"
 raw_size = "512x512"
 raw_bytes = 287807
-out_bytes = 7725
-opaque_pct = 36.1
+out_bytes = 7655
+opaque_pct = 34.4
 bbox = "55x64"
-magenta_residual = 74
-palette_colors = 27
+magenta_residual = 5
+palette_colors = 25
 
 [[art]]
 key = "mon:ape"
@@ -1558,11 +1558,11 @@ prompt = "A ape (large brown yeti). Features: humanoid build. Lore hint: The mos
 raw_sha256 = "cd6727a2835c7ee6efea36815779a487e5f3707dfbf01ee6d7c05e92fc102d5d"
 raw_size = "512x512"
 raw_bytes = 282394
-out_bytes = 6536
-opaque_pct = 52.1
-bbox = "49x64"
-magenta_residual = 38
-palette_colors = 34
+out_bytes = 6435
+opaque_pct = 49.3
+bbox = "49x63"
+magenta_residual = 10
+palette_colors = 32
 
 [[art]]
 key = "mon:apprentice"
@@ -1573,11 +1573,11 @@ prompt = "A apprentice (medium white human). Features: humanoid build. Lore hint
 raw_sha256 = "efbca2517d011bba62cd8669ca26f065e2a19e380108d739d5b7333af2176f9a"
 raw_size = "512x512"
 raw_bytes = 210039
-out_bytes = 5215
-opaque_pct = 24.1
-bbox = "44x63"
-magenta_residual = 66
-palette_colors = 43
+out_bytes = 4975
+opaque_pct = 19.4
+bbox = "26x62"
+magenta_residual = 2
+palette_colors = 38
 
 [[art]]
 key = "mon:arch-lich"
@@ -1633,11 +1633,11 @@ prompt = "A baby black dragon (huge black dragon). Features: winged or hovering,
 raw_sha256 = "431ef7131726fee32d651cb19dc2fe14bb50dcfbaeaa5f3f91b10a6b230273a9"
 raw_size = "512x512"
 raw_bytes = 239335
-out_bytes = 7804
-opaque_pct = 47.3
+out_bytes = 7793
+opaque_pct = 47.0
 bbox = "64x59"
 magenta_residual = 0
-palette_colors = 54
+palette_colors = 50
 
 [[art]]
 key = "mon:baby blue dragon"
@@ -1648,11 +1648,11 @@ prompt = "A baby blue dragon (huge blue dragon). Features: winged or hovering, f
 raw_sha256 = "7122962a5199c3d7fae288511e39741106575df8cf47f5dd23732f15dc48e839"
 raw_size = "512x512"
 raw_bytes = 322821
-out_bytes = 7783
-opaque_pct = 37.6
+out_bytes = 7787
+opaque_pct = 37.5
 bbox = "61x62"
 magenta_residual = 0
-palette_colors = 47
+palette_colors = 45
 
 [[art]]
 key = "mon:baby crocodile"
@@ -1663,11 +1663,11 @@ prompt = "A baby crocodile (medium brown lizard). Features: aquatic, adapted to 
 raw_sha256 = "6d7ac10b5ae72e832c2c83d536f58d632766f4b8236e4a03b77b3b41d79b6681"
 raw_size = "512x512"
 raw_bytes = 199252
-out_bytes = 4356
-opaque_pct = 26.6
+out_bytes = 4199
+opaque_pct = 23.1
 bbox = "63x35"
 magenta_residual = 0
-palette_colors = 68
+palette_colors = 64
 
 [[art]]
 key = "mon:baby gold dragon"
@@ -1678,8 +1678,8 @@ prompt = "A baby gold dragon (huge yellow dragon). Features: winged or hovering,
 raw_sha256 = "8cb6927fce645b4f4c2c21ef11663e973c5cea36e2deabb0e07e5ef0ce3e32ea"
 raw_size = "512x512"
 raw_bytes = 258562
-out_bytes = 7259
-opaque_pct = 40.9
+out_bytes = 7183
+opaque_pct = 38.2
 bbox = "58x64"
 magenta_residual = 0
 palette_colors = 46
@@ -1693,11 +1693,11 @@ prompt = "A baby gray dragon (huge gray dragon). Features: winged or hovering, f
 raw_sha256 = "9cccdcde7c17ffee5ab597dc58343ed0138c66dbcf7a8ee26afa4dc2b230196b"
 raw_size = "512x512"
 raw_bytes = 253403
-out_bytes = 6769
+out_bytes = 6771
 opaque_pct = 35.9
 bbox = "54x64"
 magenta_residual = 0
-palette_colors = 29
+palette_colors = 28
 
 [[art]]
 key = "mon:baby green dragon"
@@ -1723,11 +1723,11 @@ prompt = "A baby long worm (large brown worm). Features: no limbs. Lore hint: is
 raw_sha256 = "652fcb73cb1dcd11735998ebfc16e0c61eeee60c5912f266f32afc1da3b80b7b"
 raw_size = "512x512"
 raw_bytes = 199205
-out_bytes = 5440
-opaque_pct = 34.1
-bbox = "61x64"
+out_bytes = 5065
+opaque_pct = 25.8
+bbox = "56x64"
 magenta_residual = 0
-palette_colors = 32
+palette_colors = 31
 
 [[art]]
 key = "mon:baby orange dragon"
@@ -1753,11 +1753,11 @@ prompt = "A baby purple worm (large magenta worm). Features: no limbs. Lore hint
 raw_sha256 = "4cf4e0d6a933eaf306d05c80c792f0862d60fbfe57ad0ae799b64a741845467a"
 raw_size = "512x512"
 raw_bytes = 178553
-out_bytes = 5149
-opaque_pct = 31.1
+out_bytes = 5145
+opaque_pct = 30.6
 bbox = "47x64"
 magenta_residual = 0
-palette_colors = 32
+palette_colors = 30
 
 [[art]]
 key = "mon:baby red dragon"
@@ -1768,11 +1768,11 @@ prompt = "A baby red dragon (huge red dragon). Features: winged or hovering, fli
 raw_sha256 = "df014177b26bc19e3f560c6db01b0cf67a2a3b0463794c6ce9efeeb247dd2b10"
 raw_size = "512x512"
 raw_bytes = 277760
-out_bytes = 6661
-opaque_pct = 25.4
-bbox = "52x63"
+out_bytes = 6523
+opaque_pct = 22.7
+bbox = "52x62"
 magenta_residual = 0
-palette_colors = 26
+palette_colors = 24
 
 [[art]]
 key = "mon:baby silver dragon"
@@ -1783,11 +1783,11 @@ prompt = "A baby silver dragon (huge bright cyan dragon). Features: winged or ho
 raw_sha256 = "abdc0f6f1eeff506f34bc585941faa219b6c0814314ae2bed52b8ce9ff8aa571"
 raw_size = "512x512"
 raw_bytes = 312680
-out_bytes = 7299
-opaque_pct = 33.2
-bbox = "50x64"
+out_bytes = 7179
+opaque_pct = 31.6
+bbox = "50x63"
 magenta_residual = 0
-palette_colors = 38
+palette_colors = 36
 
 [[art]]
 key = "mon:baby white dragon"
@@ -1813,10 +1813,10 @@ prompt = "A baby yellow dragon (huge yellow dragon). Features: winged or hoverin
 raw_sha256 = "f8faddcc9fcaa2c65b9b8e833cf9f7213643f1df6bda0beacf5b3f4a6a0cc910"
 raw_size = "512x512"
 raw_bytes = 291610
-out_bytes = 7812
-opaque_pct = 44.1
+out_bytes = 7782
+opaque_pct = 40.7
 bbox = "62x64"
-magenta_residual = 8
+magenta_residual = 2
 palette_colors = 45
 
 [[art]]
@@ -1828,11 +1828,11 @@ prompt = "A balrog (large red demon). Features: winged or hovering, flies in the
 raw_sha256 = "30152725b77a1f44a9526ba68c8db9ca5f1ad1c75a0cfc0738a58582b0714ec1"
 raw_size = "512x512"
 raw_bytes = 288051
-out_bytes = 6477
-opaque_pct = 36.2
-bbox = "60x55"
+out_bytes = 6374
+opaque_pct = 34.7
+bbox = "60x54"
 magenta_residual = 0
-palette_colors = 38
+palette_colors = 36
 
 [[art]]
 key = "mon:baluchitherium"
@@ -1843,11 +1843,11 @@ prompt = "A baluchitherium (large gray quadruped). Features: thick armored hide,
 raw_sha256 = "f1f4b042e0f542bdd440efcf9bea5944e93beaf301077519ac690e6a5f055401"
 raw_size = "512x512"
 raw_bytes = 268452
-out_bytes = 8006
-opaque_pct = 55.3
+out_bytes = 7981
+opaque_pct = 54.4
 bbox = "64x59"
-magenta_residual = 5
-palette_colors = 45
+magenta_residual = 0
+palette_colors = 40
 
 [[art]]
 key = "mon:barbarian"
@@ -1858,11 +1858,11 @@ prompt = "A barbarian (medium white human). Features: humanoid build. Lore hint:
 raw_sha256 = "f85bea0df101c3e1660a2e2aae9c3aec1815e40c7fe1e3731a9d944c2648dea7"
 raw_size = "512x512"
 raw_bytes = 266966
-out_bytes = 5992
-opaque_pct = 27.2
-bbox = "37x64"
+out_bytes = 5953
+opaque_pct = 26.1
+bbox = "34x64"
 magenta_residual = 0
-palette_colors = 57
+palette_colors = 54
 
 [[art]]
 key = "mon:barbed devil"
@@ -1888,11 +1888,11 @@ prompt = "A barrow wight (medium gray wraith). Features: humanoid build, undead.
 raw_sha256 = "5f93ba5a7605b26b6fa24c03a08070744b13ff564aecc0da05a6686e11ea6f9f"
 raw_size = "512x512"
 raw_bytes = 243649
-out_bytes = 5338
-opaque_pct = 20.6
-bbox = "35x64"
+out_bytes = 5144
+opaque_pct = 18.8
+bbox = "27x62"
 magenta_residual = 0
-palette_colors = 30
+palette_colors = 27
 
 [[art]]
 key = "mon:bat"
@@ -1903,7 +1903,7 @@ prompt = "A bat (tiny brown bat). Features: winged or hovering, flies in the air
 raw_sha256 = "be14ef05ad4ac89cf34ff88fd0ee511bd239d1455d6f9470530b2fe8a9d0737c"
 raw_size = "512x512"
 raw_bytes = 170478
-out_bytes = 3083
+out_bytes = 3075
 opaque_pct = 16.5
 bbox = "62x27"
 magenta_residual = 0
@@ -1918,8 +1918,8 @@ prompt = "A black dragon (gigantic black dragon). Features: winged or hovering, 
 raw_sha256 = "0bef42a72a6706d0d25937411f329f82e95ff24f3771f93d600f0bb40335fdbc"
 raw_size = "512x512"
 raw_bytes = 261280
-out_bytes = 6017
-opaque_pct = 33.3
+out_bytes = 6003
+opaque_pct = 33.2
 bbox = "64x53"
 magenta_residual = 0
 palette_colors = 18
@@ -1933,11 +1933,11 @@ prompt = "A black light (small black light). Features: winged or hovering, flies
 raw_sha256 = "479fb0b2bd26f43dfb18d21fbe8fef8d3a3fcb2d65a0e2c4ac497eaf872e8ae1"
 raw_size = "512x512"
 raw_bytes = 200110
-out_bytes = 5636
-opaque_pct = 25.2
+out_bytes = 5637
+opaque_pct = 25.1
 bbox = "59x60"
 magenta_residual = 0
-palette_colors = 66
+palette_colors = 63
 
 [[art]]
 key = "mon:black naga"
@@ -1948,11 +1948,11 @@ prompt = "A black naga (huge black naga). Features: no limbs, thick armored hide
 raw_sha256 = "689e65dde7d46f1cc722a03a63e5cf1377a77081a8f352e144d115c567382586"
 raw_size = "512x512"
 raw_bytes = 194138
-out_bytes = 3749
-opaque_pct = 20.8
-bbox = "63x43"
+out_bytes = 3667
+opaque_pct = 19.4
+bbox = "62x43"
 magenta_residual = 0
-palette_colors = 27
+palette_colors = 23
 
 [[art]]
 key = "mon:black naga hatchling"
@@ -1963,11 +1963,11 @@ prompt = "A black naga hatchling (large black naga). Features: no limbs, thick a
 raw_sha256 = "f09f62c4d7ba38b5803d14c2c5d9758e138a3c5d78f819134af25926ad096907"
 raw_size = "512x512"
 raw_bytes = 223532
-out_bytes = 5271
-opaque_pct = 26.0
+out_bytes = 5254
+opaque_pct = 25.4
 bbox = "64x53"
 magenta_residual = 2
-palette_colors = 39
+palette_colors = 36
 
 [[art]]
 key = "mon:black pudding"
@@ -1993,11 +1993,11 @@ prompt = "A black unicorn (large black unicorn). Features: no hands. Lore hint: 
 raw_sha256 = "70d0308c7387eb7094eba1a2a3699a04fb4db8933237cfbda761bf41f43b8742"
 raw_size = "512x512"
 raw_bytes = 221167
-out_bytes = 5426
-opaque_pct = 35.5
-bbox = "44x63"
-magenta_residual = 205
-palette_colors = 31
+out_bytes = 4950
+opaque_pct = 27.1
+bbox = "38x62"
+magenta_residual = 2
+palette_colors = 27
 
 [[art]]
 key = "mon:blue dragon"
@@ -2008,11 +2008,11 @@ prompt = "A blue dragon (gigantic blue dragon). Features: winged or hovering, fl
 raw_sha256 = "a413d7a7717d1573114ea0338ff386f02015d98e4321417d5b00f45f34ed5100"
 raw_size = "512x512"
 raw_bytes = 290348
-out_bytes = 8161
-opaque_pct = 38.1
+out_bytes = 8159
+opaque_pct = 38.0
 bbox = "62x62"
 magenta_residual = 0
-palette_colors = 45
+palette_colors = 43
 
 [[art]]
 key = "mon:blue jelly"
@@ -2023,11 +2023,11 @@ prompt = "A blue jelly (medium blue jelly). Features: amorphous body, no limbs, 
 raw_sha256 = "439b4cf834c1cd8557f62f0525c615019d79551c44f93550ed9a7d91cb2d7ea7"
 raw_size = "512x512"
 raw_bytes = 231118
-out_bytes = 7446
-opaque_pct = 51.7
-bbox = "56x64"
+out_bytes = 7172
+opaque_pct = 47.8
+bbox = "50x63"
 magenta_residual = 0
-palette_colors = 22
+palette_colors = 19
 
 [[art]]
 key = "mon:bone devil"
@@ -2038,11 +2038,11 @@ prompt = "A bone devil (large gray demon). Features: demonic. Lore hint: Bone de
 raw_sha256 = "b42e3577642e168bb3e010abb06c24b7eefe68d61a245f2c1c5a5295ad9a48a9"
 raw_size = "512x512"
 raw_bytes = 288802
-out_bytes = 7734
-opaque_pct = 35.9
-bbox = "59x63"
-magenta_residual = 179
-palette_colors = 40
+out_bytes = 7135
+opaque_pct = 27.1
+bbox = "59x62"
+magenta_residual = 0
+palette_colors = 33
 
 [[art]]
 key = "mon:brown mold"
@@ -2068,11 +2068,11 @@ prompt = "A brown pudding (medium brown pudding). Features: amorphous body, no l
 raw_sha256 = "270b31ad217fca290b4efc8761878e9405baf353d2aabe220cca0af132ce12ee"
 raw_size = "512x512"
 raw_bytes = 231677
-out_bytes = 6929
-opaque_pct = 65.8
-bbox = "56x64"
+out_bytes = 6615
+opaque_pct = 61.2
+bbox = "56x62"
 magenta_residual = 2
-palette_colors = 19
+palette_colors = 15
 
 [[art]]
 key = "mon:bugbear"
@@ -2098,11 +2098,11 @@ prompt = "A captain (medium blue human). Features: humanoid build. Lore hint: Th
 raw_sha256 = "4f9fe0f3ae2aeeb10297704ab5be45145471270c2442502521d982afb9d05d66"
 raw_size = "512x512"
 raw_bytes = 287804
-out_bytes = 5746
-opaque_pct = 27.9
-bbox = "38x63"
+out_bytes = 5686
+opaque_pct = 26.4
+bbox = "34x63"
 magenta_residual = 2
-palette_colors = 44
+palette_colors = 42
 
 [[art]]
 key = "mon:carnivorous ape"
@@ -2113,11 +2113,11 @@ prompt = "A carnivorous ape (large black yeti). Features: humanoid build. Lore h
 raw_sha256 = "306f626bc707d785c68483016f93524dbba40670811b494c1fb4326035b8e60a"
 raw_size = "512x512"
 raw_bytes = 255152
-out_bytes = 6043
-opaque_pct = 48.4
-bbox = "50x63"
-magenta_residual = 72
-palette_colors = 41
+out_bytes = 5684
+opaque_pct = 43.5
+bbox = "42x63"
+magenta_residual = 3
+palette_colors = 35
 
 [[art]]
 key = "mon:cave dweller"
@@ -2128,11 +2128,11 @@ prompt = "A cave dweller (medium white human). Features: humanoid build. Lore hi
 raw_sha256 = "21c7d078c9a2c4406b087bd20d7d1e632c7a80c97b9c806609a9e5204cae38e3"
 raw_size = "512x512"
 raw_bytes = 227133
-out_bytes = 5020
-opaque_pct = 21.0
-bbox = "35x64"
+out_bytes = 5006
+opaque_pct = 19.7
+bbox = "25x64"
 magenta_residual = 0
-palette_colors = 35
+palette_colors = 33
 
 [[art]]
 key = "mon:cave spider"
@@ -2143,9 +2143,9 @@ prompt = "A cave spider (tiny gray spider). Features: no hands. Lore hint: Eight
 raw_sha256 = "87b1e0d947dfb4c2f03c6e2bda4f0fd0a0efb1e4ac434da837c8d6ae38a73ddc"
 raw_size = "512x512"
 raw_bytes = 232872
-out_bytes = 7054
-opaque_pct = 30.2
-bbox = "64x49"
+out_bytes = 6979
+opaque_pct = 29.2
+bbox = "62x48"
 magenta_residual = 0
 palette_colors = 27
 
@@ -2158,11 +2158,11 @@ prompt = "A centipede (tiny yellow spider). Features: no hands. Lore hint: I obs
 raw_sha256 = "a536ff03cd82d0b22bf0caf35f64e978f0fd421a1d96aa02d43f0d574fac0158"
 raw_size = "512x512"
 raw_bytes = 203416
-out_bytes = 8206
-opaque_pct = 32.1
+out_bytes = 8205
+opaque_pct = 31.9
 bbox = "64x59"
 magenta_residual = 0
-palette_colors = 80
+palette_colors = 78
 
 [[art]]
 key = "mon:chameleon"
@@ -2173,11 +2173,11 @@ prompt = "A chameleon (tiny brown lizard). Features: no hands. Lore hint: A smal
 raw_sha256 = "f22c1086ea529dc9aa1bc938465a2995ebe6bfff86d9949c8e8dacd9590babd1"
 raw_size = "512x512"
 raw_bytes = 193866
-out_bytes = 4446
-opaque_pct = 38.5
-bbox = "63x55"
+out_bytes = 4190
+opaque_pct = 35.0
+bbox = "55x53"
 magenta_residual = 0
-palette_colors = 36
+palette_colors = 34
 
 [[art]]
 key = "mon:chickatrice"
@@ -2203,11 +2203,11 @@ prompt = "A chieftain (medium white human). Features: humanoid build. Lore hint:
 raw_sha256 = "3d89f074791a97424e5c11f2d98117906ec64f9116c1cdd8d603c363b75a8396"
 raw_size = "512x512"
 raw_bytes = 268768
-out_bytes = 5663
-opaque_pct = 23.1
-bbox = "28x64"
+out_bytes = 5603
+opaque_pct = 22.8
+bbox = "28x63"
 magenta_residual = 0
-palette_colors = 36
+palette_colors = 35
 
 [[art]]
 key = "mon:clay golem"
@@ -2233,11 +2233,11 @@ prompt = "A cleric (medium white human). Features: humanoid build. Lore hint: Fo
 raw_sha256 = "4abb32937101d77bb1a182757903c67829d17233f94edd3d7101203acdb6d2f6"
 raw_size = "512x512"
 raw_bytes = 229858
-out_bytes = 5158
-opaque_pct = 27.7
-bbox = "36x64"
-magenta_residual = 4
-palette_colors = 73
+out_bytes = 5011
+opaque_pct = 25.6
+bbox = "30x63"
+magenta_residual = 1
+palette_colors = 71
 
 [[art]]
 key = "mon:cobra"
@@ -2248,11 +2248,11 @@ prompt = "A cobra (medium blue snake). Features: aquatic, adapted to swim, no li
 raw_sha256 = "3a3d261fbb7bd70c42358723f0853ea625c04ed10012ef8e48a8d4ff1ed6ca83"
 raw_size = "512x512"
 raw_bytes = 222024
-out_bytes = 5469
-opaque_pct = 31.5
-bbox = "64x59"
+out_bytes = 5401
+opaque_pct = 30.0
+bbox = "59x58"
 magenta_residual = 0
-palette_colors = 41
+palette_colors = 40
 
 [[art]]
 key = "mon:cockatrice"
@@ -2263,11 +2263,11 @@ prompt = "A cockatrice (small yellow cockatrice). Features: no hands. Lore hint:
 raw_sha256 = "ee6caed7a084a8f4668bce78c4e1d1173a231e3ec30771c5f15681b554a2ac6d"
 raw_size = "512x512"
 raw_bytes = 188519
-out_bytes = 5587
-opaque_pct = 28.4
-bbox = "47x64"
-magenta_residual = 23
-palette_colors = 44
+out_bytes = 5325
+opaque_pct = 24.3
+bbox = "38x63"
+magenta_residual = 2
+palette_colors = 38
 
 [[art]]
 key = "mon:couatl"
@@ -2278,11 +2278,11 @@ prompt = "A couatl (large green angel). Features: winged or hovering, flies in t
 raw_sha256 = "c85269b47cf6eb85923b773b9562c19e0c12e801a0eb1d6718683b88a19904cd"
 raw_size = "512x512"
 raw_bytes = 308050
-out_bytes = 6413
-opaque_pct = 33.5
-bbox = "63x44"
-magenta_residual = 3
-palette_colors = 40
+out_bytes = 6249
+opaque_pct = 31.5
+bbox = "63x43"
+magenta_residual = 0
+palette_colors = 34
 
 [[art]]
 key = "mon:coyote"
@@ -2308,11 +2308,11 @@ prompt = "A crocodile (large brown lizard). Features: aquatic, adapted to swim, 
 raw_sha256 = "ecd621e1dc98976452f2ea7349f89b81e5789ddc84b931b45d38ba7deabe395c"
 raw_size = "512x512"
 raw_bytes = 249270
-out_bytes = 4770
-opaque_pct = 29.4
+out_bytes = 4632
+opaque_pct = 26.6
 bbox = "64x37"
-magenta_residual = 35
-palette_colors = 61
+magenta_residual = 0
+palette_colors = 56
 
 [[art]]
 key = "mon:demilich"
@@ -2323,11 +2323,11 @@ prompt = "A demilich (medium red lich). Features: humanoid build, undead. Lore h
 raw_sha256 = "3cde3a7f7e100453d321f6acca8151db58313a722bcbde6bf415201115fa9281"
 raw_size = "512x512"
 raw_bytes = 268663
-out_bytes = 6319
-opaque_pct = 27.2
+out_bytes = 6281
+opaque_pct = 26.2
 bbox = "49x63"
 magenta_residual = 0
-palette_colors = 31
+palette_colors = 29
 
 [[art]]
 key = "mon:dingo"
@@ -2353,11 +2353,11 @@ prompt = "A disenchanter (large blue rustmonst). Lore hint: Ask not, what your m
 raw_sha256 = "567ca9042acd5e90defc99a5e7187d415cd00adbda9a42a8f48e149e8423c0f6"
 raw_size = "512x512"
 raw_bytes = 239772
-out_bytes = 6894
-opaque_pct = 37.0
+out_bytes = 6814
+opaque_pct = 34.4
 bbox = "45x63"
 magenta_residual = 0
-palette_colors = 37
+palette_colors = 34
 
 [[art]]
 key = "mon:displacer beast"
@@ -2368,11 +2368,11 @@ prompt = "A displacer beast (large blue feline). Features: no hands. Lore hint: 
 raw_sha256 = "4f900b1fbfe953f30c3f4ad55f9e0520f986d3f07c43cd8d332e2534e14c2ba4"
 raw_size = "512x512"
 raw_bytes = 297101
-out_bytes = 9181
-opaque_pct = 54.9
-bbox = "64x59"
+out_bytes = 8999
+opaque_pct = 51.5
+bbox = "64x58"
 magenta_residual = 0
-palette_colors = 53
+palette_colors = 52
 
 [[art]]
 key = "mon:djinni"
@@ -2413,10 +2413,10 @@ prompt = "A doppelganger (medium white human). Features: humanoid build. Lore hi
 raw_sha256 = "977ca509aae5bf3e5321826676bca84059e5146ff8d16fb9c6539951e2f076a6"
 raw_size = "512x512"
 raw_bytes = 259359
-out_bytes = 7917
-opaque_pct = 33.1
+out_bytes = 7916
+opaque_pct = 32.9
 bbox = "40x64"
-magenta_residual = 18
+magenta_residual = 8
 palette_colors = 22
 
 [[art]]
@@ -2428,11 +2428,11 @@ prompt = "A dust vortex (huge brown vortex). Features: winged or hovering, flies
 raw_sha256 = "589815a609ceea68b183f23add68efdeaf80f93282aa6342a80e75b85d415586"
 raw_size = "512x512"
 raw_bytes = 280522
-out_bytes = 7546
-opaque_pct = 28.9
+out_bytes = 7540
+opaque_pct = 28.7
 bbox = "61x49"
-magenta_residual = 7
-palette_colors = 37
+magenta_residual = 0
+palette_colors = 34
 
 [[art]]
 key = "mon:dwarf"
@@ -2443,8 +2443,8 @@ prompt = "A dwarf (medium red humanoid). Features: humanoid build. Lore hint: Dw
 raw_sha256 = "535133631363fb31f74b1136c55b289d9a6cf942250414d28687fb6939f9fb90"
 raw_size = "512x512"
 raw_bytes = 238493
-out_bytes = 5589
-opaque_pct = 32.9
+out_bytes = 5588
+opaque_pct = 32.8
 bbox = "36x64"
 magenta_residual = 0
 palette_colors = 45
@@ -2458,11 +2458,11 @@ prompt = "A dwarf leader (medium blue humanoid). Features: humanoid build. Lore 
 raw_sha256 = "1365db907ec109b370f55c537d75a3e0d68ea25a669d26b7a6dd1cdbd850af63"
 raw_size = "512x512"
 raw_bytes = 209336
-out_bytes = 6459
-opaque_pct = 38.2
+out_bytes = 6454
+opaque_pct = 37.9
 bbox = "40x64"
 magenta_residual = 0
-palette_colors = 57
+palette_colors = 56
 
 [[art]]
 key = "mon:dwarf mummy"
@@ -2473,11 +2473,11 @@ prompt = "A dwarf mummy (medium red mummy). Features: humanoid build, undead. Lo
 raw_sha256 = "286e2a69536efeeb491a795894f4aeeb5921b521d1ead08f270791abfbaedbfd"
 raw_size = "512x512"
 raw_bytes = 265401
-out_bytes = 6183
-opaque_pct = 24.5
-bbox = "32x64"
+out_bytes = 6145
+opaque_pct = 23.0
+bbox = "30x64"
 magenta_residual = 0
-palette_colors = 43
+palette_colors = 42
 
 [[art]]
 key = "mon:dwarf ruler"
@@ -2488,11 +2488,11 @@ prompt = "A dwarf ruler (medium magenta humanoid). Features: humanoid build. Lor
 raw_sha256 = "24e7dc8300429418a019c9c469cf27f945f9112a5aad492d93c2f500e1f99780"
 raw_size = "512x512"
 raw_bytes = 216080
-out_bytes = 5436
-opaque_pct = 36.1
-bbox = "50x64"
+out_bytes = 5227
+opaque_pct = 32.9
+bbox = "34x63"
 magenta_residual = 0
-palette_colors = 43
+palette_colors = 42
 
 [[art]]
 key = "mon:dwarf zombie"
@@ -2518,11 +2518,11 @@ prompt = "A female dwarf (medium red humanoid). Features: humanoid build. Clearl
 raw_sha256 = "ba8e70c72006ccc1beab170435401cafd2967639d5561adf71de4b6aa3497721"
 raw_size = "512x512"
 raw_bytes = 241684
-out_bytes = 5095
-opaque_pct = 27.9
+out_bytes = 5097
+opaque_pct = 27.8
 bbox = "28x64"
 magenta_residual = 0
-palette_colors = 53
+palette_colors = 52
 
 [[art]]
 key = "mon:earth elemental"
@@ -2533,11 +2533,11 @@ prompt = "A earth elemental (huge brown elemental). Features: no limbs, no separ
 raw_sha256 = "03d189e5dd2d6193c0f028794f14b55b9b572ac82751aa39cdb00a56cd7c3892"
 raw_size = "512x512"
 raw_bytes = 321571
-out_bytes = 8208
-opaque_pct = 44.5
+out_bytes = 8100
+opaque_pct = 42.1
 bbox = "46x64"
 magenta_residual = 7
-palette_colors = 53
+palette_colors = 52
 
 [[art]]
 key = "mon:electric eel"
@@ -2548,11 +2548,11 @@ prompt = "A electric eel (huge bright blue eel). Features: aquatic, adapted to s
 raw_sha256 = "a58fce236c900e7c54cd50731332fbb1f816d5caaa49f9167a8e48b62a78bd8a"
 raw_size = "512x512"
 raw_bytes = 247302
-out_bytes = 5332
-opaque_pct = 28.1
-bbox = "41x64"
+out_bytes = 5225
+opaque_pct = 26.8
+bbox = "41x63"
 magenta_residual = 0
-palette_colors = 23
+palette_colors = 21
 
 [[art]]
 key = "mon:elf"
@@ -2563,8 +2563,8 @@ prompt = "A elf (medium white human). Features: humanoid build. Lore hint: The E
 raw_sha256 = "062d2dc5bf48ca7a383064c2dbd67e73a4639e9140ae921aea06be3ad62e706c"
 raw_size = "512x512"
 raw_bytes = 201437
-out_bytes = 4395
-opaque_pct = 17.2
+out_bytes = 4394
+opaque_pct = 17.1
 bbox = "21x64"
 magenta_residual = 0
 palette_colors = 56
@@ -2593,11 +2593,11 @@ prompt = "A elf zombie (medium green zombie). Features: humanoid build, undead. 
 raw_sha256 = "b5a92eff86121a367f0fb7217f83d17e6e8ef7b9744783ea2aa256b1d58cd176"
 raw_size = "512x512"
 raw_bytes = 237678
-out_bytes = 5203
+out_bytes = 5198
 opaque_pct = 16.1
 bbox = "31x64"
 magenta_residual = 0
-palette_colors = 42
+palette_colors = 40
 
 [[art]]
 key = "mon:elf-noble"
@@ -2608,11 +2608,11 @@ prompt = "A elf-noble (medium bright blue human). Features: humanoid build. Lore
 raw_sha256 = "572057dd84e85cdcb28afe72fae3c418855ef358bfbe0b8d39ac161049a4a329"
 raw_size = "512x512"
 raw_bytes = 248093
-out_bytes = 4979
-opaque_pct = 22.7
-bbox = "37x64"
+out_bytes = 4807
+opaque_pct = 20.2
+bbox = "29x63"
 magenta_residual = 1
-palette_colors = 52
+palette_colors = 50
 
 [[art]]
 key = "mon:elven monarch"
@@ -2638,11 +2638,11 @@ prompt = "A energy vortex (huge bright blue vortex). Features: winged or hoverin
 raw_sha256 = "16e7dcb1b2bc0ade14a7cd20f5347bca7dce08988a5a8413daff1d73e19d62c2"
 raw_size = "512x512"
 raw_bytes = 311737
-out_bytes = 7771
-opaque_pct = 32.3
-bbox = "54x63"
-magenta_residual = 61
-palette_colors = 32
+out_bytes = 7721
+opaque_pct = 31.1
+bbox = "54x62"
+magenta_residual = 13
+palette_colors = 31
 
 [[art]]
 key = "mon:erinys"
@@ -2668,11 +2668,11 @@ prompt = "A ettin (huge brown giant). Features: humanoid build. Lore hint: The t
 raw_sha256 = "fd1f1f6ec4ceb95b0cbdc7829f2ebd1d6d375df0a9f3d55ea1d78aca470d1189"
 raw_size = "512x512"
 raw_bytes = 293420
-out_bytes = 7171
-opaque_pct = 35.7
+out_bytes = 7164
+opaque_pct = 34.6
 bbox = "42x64"
-magenta_residual = 15
-palette_colors = 47
+magenta_residual = 5
+palette_colors = 44
 
 [[art]]
 key = "mon:ettin mummy"
@@ -2683,11 +2683,11 @@ prompt = "A ettin mummy (huge blue mummy). Features: humanoid build, undead. Lor
 raw_sha256 = "c4355add0ef22230a00afa93b85946e42b7fec19ac76ecbb22ab4a89436a1b84"
 raw_size = "512x512"
 raw_bytes = 265382
-out_bytes = 5946
-opaque_pct = 24.6
-bbox = "37x64"
+out_bytes = 5947
+opaque_pct = 24.5
+bbox = "36x64"
 magenta_residual = 0
-palette_colors = 36
+palette_colors = 34
 
 [[art]]
 key = "mon:ettin zombie"
@@ -2698,11 +2698,11 @@ prompt = "A ettin zombie (huge blue zombie). Features: humanoid build, undead. L
 raw_sha256 = "4ba38ec2dd0118a6e63ad07ad8806a669e2ab857356c27d41c6250f40b4083c8"
 raw_size = "512x512"
 raw_bytes = 284030
-out_bytes = 7679
-opaque_pct = 30.1
-bbox = "49x64"
+out_bytes = 7562
+opaque_pct = 27.9
+bbox = "46x64"
 magenta_residual = 4
-palette_colors = 33
+palette_colors = 30
 
 [[art]]
 key = "mon:fire ant"
@@ -2713,11 +2713,11 @@ prompt = "A fire ant (tiny red ant). Features: no hands. Lore hint: This giant v
 raw_sha256 = "a65e764be1fa48a646ce1475155d9f46b5b39befa19b6b1eb2e0654ab6f12eb4"
 raw_size = "512x512"
 raw_bytes = 191830
-out_bytes = 4568
-opaque_pct = 16.4
+out_bytes = 4397
+opaque_pct = 13.5
 bbox = "52x64"
-magenta_residual = 107
-palette_colors = 25
+magenta_residual = 0
+palette_colors = 24
 
 [[art]]
 key = "mon:fire elemental"
@@ -2728,9 +2728,9 @@ prompt = "A fire elemental (huge yellow elemental). Features: no limbs, no separ
 raw_sha256 = "f24baf9aec76e6d94c25830ccefea7c84f7d469d1f2c9900d77c8717b175a0b4"
 raw_size = "512x512"
 raw_bytes = 328780
-out_bytes = 8130
-opaque_pct = 37.1
-bbox = "58x64"
+out_bytes = 8028
+opaque_pct = 35.2
+bbox = "58x63"
 magenta_residual = 0
 palette_colors = 29
 
@@ -2758,9 +2758,9 @@ prompt = "A fire vortex (huge yellow vortex). Features: winged or hovering, flie
 raw_sha256 = "213340931a132dd947d6c2009fc1d50482cc90bd509e2ad0b75a145f59f1d4a7"
 raw_size = "512x512"
 raw_bytes = 333440
-out_bytes = 9295
-opaque_pct = 54.7
-bbox = "60x63"
+out_bytes = 8922
+opaque_pct = 46.4
+bbox = "60x60"
 magenta_residual = 0
 palette_colors = 30
 
@@ -2878,11 +2878,11 @@ prompt = "A frost giant (huge white giant). Features: humanoid build, giant stat
 raw_sha256 = "99d567ce5a6b3783e8aa28414998f2214cf13d2b423c81daf18087352df6840a"
 raw_size = "512x512"
 raw_bytes = 285098
-out_bytes = 7312
-opaque_pct = 38.4
-bbox = "45x64"
+out_bytes = 7136
+opaque_pct = 36.2
+bbox = "38x63"
 magenta_residual = 0
-palette_colors = 14
+palette_colors = 13
 
 [[art]]
 key = "mon:gargoyle"
@@ -2908,11 +2908,11 @@ prompt = "A garter snake (tiny green snake). Features: aquatic, adapted to swim,
 raw_sha256 = "991b8f35bb36cf0210b481f2cae2e015e2e837906d7a7ead46451e17b0681c38"
 raw_size = "512x512"
 raw_bytes = 237453
-out_bytes = 5682
-opaque_pct = 37.1
-bbox = "64x47"
+out_bytes = 5481
+opaque_pct = 34.5
+bbox = "64x46"
 magenta_residual = 0
-palette_colors = 49
+palette_colors = 46
 
 [[art]]
 key = "mon:gas spore"
@@ -2923,11 +2923,11 @@ prompt = "A gas spore (small gray eye). Features: winged or hovering, flies in t
 raw_sha256 = "58c1afae1aa2a02b25000dee55db5c039a3beabe8a533a37630bd9c3bfc29deb"
 raw_size = "512x512"
 raw_bytes = 234013
-out_bytes = 6730
-opaque_pct = 29.7
+out_bytes = 6673
+opaque_pct = 28.6
 bbox = "64x49"
 magenta_residual = 0
-palette_colors = 31
+palette_colors = 30
 
 [[art]]
 key = "mon:gecko"
@@ -2938,11 +2938,11 @@ prompt = "A gecko (tiny green lizard). Features: no hands. Lore hint: Lizards, s
 raw_sha256 = "b566664ac28942dca34e4e6f64bad3cbca6f46c23cacc03844331aa39340af59"
 raw_size = "512x512"
 raw_bytes = 191925
-out_bytes = 7155
-opaque_pct = 43.7
+out_bytes = 6885
+opaque_pct = 37.7
 bbox = "58x64"
-magenta_residual = 24
-palette_colors = 89
+magenta_residual = 0
+palette_colors = 85
 
 [[art]]
 key = "mon:gelatinous cube"
@@ -2953,11 +2953,11 @@ prompt = "A gelatinous cube (large cyan blob). Features: no limbs, no separate h
 raw_sha256 = "ee2e0f05e7bf274d2fb733d57da8a1233e872b6f47094e2bdd7e4f1bf4da38b5"
 raw_size = "512x512"
 raw_bytes = 205295
-out_bytes = 6977
-opaque_pct = 71.9
+out_bytes = 6982
+opaque_pct = 71.8
 bbox = "56x64"
 magenta_residual = 0
-palette_colors = 18
+palette_colors = 17
 
 [[art]]
 key = "mon:genetic engineer"
@@ -2968,11 +2968,11 @@ prompt = "A genetic engineer (medium green quantmech). Features: humanoid build.
 raw_sha256 = "a5ad93a9f411f1a023aa59172c456d4f9a32df6cae094e8f233cde71bd7c8e6a"
 raw_size = "512x512"
 raw_bytes = 264394
-out_bytes = 5359
-opaque_pct = 23.9
+out_bytes = 5292
+opaque_pct = 23.0
 bbox = "31x64"
-magenta_residual = 29
-palette_colors = 46
+magenta_residual = 0
+palette_colors = 37
 
 [[art]]
 key = "mon:ghost"
@@ -2983,11 +2983,11 @@ prompt = "A ghost (medium gray ghost). Features: winged or hovering, flies in th
 raw_sha256 = "d7484e3eaf2e86aad54f9845b690cca1c919e214736f44ae31271b8b4ee63603"
 raw_size = "512x512"
 raw_bytes = 257808
-out_bytes = 6227
-opaque_pct = 28.8
-bbox = "55x64"
+out_bytes = 6171
+opaque_pct = 27.3
+bbox = "55x58"
 magenta_residual = 0
-palette_colors = 24
+palette_colors = 21
 
 [[art]]
 key = "mon:ghoul"
@@ -3013,8 +3013,8 @@ prompt = "A giant (huge red giant). Features: humanoid build, giant stature. Lor
 raw_sha256 = "333d1ebf6c1f4198b6b6a1d3192bfffe7d3572118f3cf17e1d70397689719636"
 raw_size = "512x512"
 raw_bytes = 246846
-out_bytes = 5956
-opaque_pct = 26.2
+out_bytes = 5909
+opaque_pct = 23.4
 bbox = "39x64"
 magenta_residual = 0
 palette_colors = 26
@@ -3058,11 +3058,11 @@ prompt = "A giant beetle (large black ant). Features: no hands. Lore hint: has a
 raw_sha256 = "5c894b3821e00632b11322c95413d582abcaa7a4131be1f44d5971b4ece682fb"
 raw_size = "512x512"
 raw_bytes = 249506
-out_bytes = 6263
-opaque_pct = 39.2
+out_bytes = 6250
+opaque_pct = 39.0
 bbox = "62x62"
 magenta_residual = 0
-palette_colors = 18
+palette_colors = 16
 
 [[art]]
 key = "mon:giant eel"
@@ -3073,11 +3073,11 @@ prompt = "A giant eel (huge cyan eel). Features: aquatic, adapted to swim, amphi
 raw_sha256 = "bfeb07187c4d52f82b3fb2c746d519faf7193b1517cfa7bc062d0fa1eacbd537"
 raw_size = "512x512"
 raw_bytes = 265635
-out_bytes = 5780
-opaque_pct = 31.0
+out_bytes = 5782
+opaque_pct = 30.9
 bbox = "60x64"
 magenta_residual = 0
-palette_colors = 33
+palette_colors = 32
 
 [[art]]
 key = "mon:giant mimic"
@@ -3103,11 +3103,11 @@ prompt = "A giant mummy (huge cyan mummy). Features: humanoid build, undead, gia
 raw_sha256 = "c88c56b0deb9408054d748a6101f0edaf93ffc43d09f5b92262369055c6bf213"
 raw_size = "512x512"
 raw_bytes = 307207
-out_bytes = 6053
-opaque_pct = 24.6
-bbox = "45x63"
+out_bytes = 5999
+opaque_pct = 23.0
+bbox = "27x63"
 magenta_residual = 0
-palette_colors = 32
+palette_colors = 28
 
 [[art]]
 key = "mon:giant rat"
@@ -3118,11 +3118,11 @@ prompt = "A giant rat (tiny brown rodent). Features: no hands. Lore hint: Rats a
 raw_sha256 = "d0de1edf4f0ece9e13768b61de0a1d51276cbb4b904921756d8e3cfa280b829e"
 raw_size = "512x512"
 raw_bytes = 230375
-out_bytes = 6607
-opaque_pct = 45.9
-bbox = "64x58"
+out_bytes = 6470
+opaque_pct = 42.8
+bbox = "57x58"
 magenta_residual = 0
-palette_colors = 37
+palette_colors = 34
 
 [[art]]
 key = "mon:giant spider"
@@ -3148,11 +3148,11 @@ prompt = "A giant zombie (huge cyan zombie). Features: humanoid build, undead, g
 raw_sha256 = "327f6ff294a287840f040534723437f569d7fd75c03e27b50538152101e94d93"
 raw_size = "512x512"
 raw_bytes = 282555
-out_bytes = 6601
-opaque_pct = 26.3
-bbox = "41x64"
-magenta_residual = 214
-palette_colors = 42
+out_bytes = 6300
+opaque_pct = 19.5
+bbox = "40x64"
+magenta_residual = 0
+palette_colors = 33
 
 [[art]]
 key = "mon:glass golem"
@@ -3163,11 +3163,11 @@ prompt = "A glass golem (large cyan golem). Features: humanoid build, thick armo
 raw_sha256 = "420a3e7ce8be83d7b56b92a13ac3f5ff30b17c118eb2a45bc57472cef59b7519"
 raw_size = "512x512"
 raw_bytes = 313046
-out_bytes = 7596
-opaque_pct = 34.1
-bbox = "39x63"
+out_bytes = 7468
+opaque_pct = 32.4
+bbox = "37x62"
 magenta_residual = 0
-palette_colors = 26
+palette_colors = 25
 
 [[art]]
 key = "mon:glass piercer"
@@ -3178,11 +3178,11 @@ prompt = "A glass piercer (medium white piercer). Features: no limbs. Lore hint:
 raw_sha256 = "0b3c917daae247a3a9f037002706654b9d61fbc5b3eabd50fef89c4ef7c1e840"
 raw_size = "512x512"
 raw_bytes = 252462
-out_bytes = 5347
-opaque_pct = 18.6
-bbox = "32x64"
+out_bytes = 5243
+opaque_pct = 16.7
+bbox = "30x57"
 magenta_residual = 0
-palette_colors = 26
+palette_colors = 24
 
 [[art]]
 key = "mon:gnome"
@@ -3193,11 +3193,11 @@ prompt = "A gnome (small brown gnome). Features: humanoid build. Lore hint: And 
 raw_sha256 = "e031eee0b0496d5c9c86fc9f505afb3379283b8ecbdffbc0e409a3b5e8b53eb2"
 raw_size = "512x512"
 raw_bytes = 248624
-out_bytes = 4929
-opaque_pct = 29.7
-bbox = "38x64"
+out_bytes = 4765
+opaque_pct = 27.7
+bbox = "29x63"
 magenta_residual = 0
-palette_colors = 50
+palette_colors = 47
 
 [[art]]
 key = "mon:gnome leader"
@@ -3209,10 +3209,10 @@ raw_sha256 = "a9b8d7db8d1cde05d3626b4b439eec12e357930b15c498e3648c43ea91b19820"
 raw_size = "1024x1024"
 raw_bytes = 1244616
 out_bytes = 6992
-opaque_pct = 35.9
+opaque_pct = 35.5
 bbox = "40x64"
 magenta_residual = 0
-palette_colors = 57
+palette_colors = 56
 
 [[art]]
 key = "mon:gnome mummy"
@@ -3223,11 +3223,11 @@ prompt = "A gnome mummy (small red mummy). Features: humanoid build, undead. Lor
 raw_sha256 = "4f3e203f3fa724abac93df5f018e28cdb0e0ffc879f4568fe01b8d316f7b6ba1"
 raw_size = "512x512"
 raw_bytes = 233797
-out_bytes = 4703
-opaque_pct = 22.2
-bbox = "32x64"
+out_bytes = 4666
+opaque_pct = 20.9
+bbox = "25x64"
 magenta_residual = 0
-palette_colors = 38
+palette_colors = 37
 
 [[art]]
 key = "mon:gnome ruler"
@@ -3268,11 +3268,11 @@ prompt = "A gnomish wizard (small bright blue gnome). Features: humanoid build. 
 raw_sha256 = "d0c6377d9e6ee3cf48fabf67b8ff463aba582f4e09f1fd979395011b69bc93b0"
 raw_size = "512x512"
 raw_bytes = 239070
-out_bytes = 5101
-opaque_pct = 27.4
-bbox = "29x64"
-magenta_residual = 3
-palette_colors = 66
+out_bytes = 5036
+opaque_pct = 26.6
+bbox = "29x63"
+magenta_residual = 0
+palette_colors = 61
 
 [[art]]
 key = "mon:goblin"
@@ -3283,11 +3283,11 @@ prompt = "A goblin (small gray orc). Features: humanoid build. Lore hint: Now go
 raw_sha256 = "4046188c0a887d20d5f1ce917c472c6a87808b172e889302a2255cfc39afc535"
 raw_size = "512x512"
 raw_bytes = 249276
-out_bytes = 7432
-opaque_pct = 40.5
-bbox = "49x64"
+out_bytes = 7221
+opaque_pct = 37.0
+bbox = "47x63"
 magenta_residual = 0
-palette_colors = 47
+palette_colors = 44
 
 [[art]]
 key = "mon:gold dragon"
@@ -3298,11 +3298,11 @@ prompt = "A gold dragon (gigantic yellow dragon). Features: winged or hovering, 
 raw_sha256 = "bddca45bd6d82ef01ceab69ef98b1e22fa05201c4f73ae207262c00045709c00"
 raw_size = "512x512"
 raw_bytes = 338584
-out_bytes = 8167
-opaque_pct = 39.9
-bbox = "62x53"
-magenta_residual = 12
-palette_colors = 50
+out_bytes = 8032
+opaque_pct = 37.1
+bbox = "62x52"
+magenta_residual = 1
+palette_colors = 49
 
 [[art]]
 key = "mon:gold golem"
@@ -3313,11 +3313,11 @@ prompt = "A gold golem (large yellow golem). Features: humanoid build, thick arm
 raw_sha256 = "e8834c29fc96189f14eadefcf813edf4f39c8a10370371791a97ac9d8d048d9a"
 raw_size = "512x512"
 raw_bytes = 359194
-out_bytes = 8383
-opaque_pct = 42.0
-bbox = "42x64"
-magenta_residual = 31
-palette_colors = 51
+out_bytes = 8379
+opaque_pct = 40.6
+bbox = "41x64"
+magenta_residual = 3
+palette_colors = 49
 
 [[art]]
 key = "mon:golden naga"
@@ -3343,11 +3343,11 @@ prompt = "A golden naga hatchling (large yellow naga). Features: no limbs, thick
 raw_sha256 = "253599213b467af66f7c1d0d8b662cdf4cfa1207b9386a29713af0751ae7a11d"
 raw_size = "512x512"
 raw_bytes = 287612
-out_bytes = 6891
-opaque_pct = 44.0
-bbox = "54x64"
+out_bytes = 6752
+opaque_pct = 40.8
+bbox = "48x64"
 magenta_residual = 0
-palette_colors = 51
+palette_colors = 49
 
 [[art]]
 key = "mon:gray dragon"
@@ -3358,11 +3358,11 @@ prompt = "A gray dragon (gigantic gray dragon). Features: winged or hovering, fl
 raw_sha256 = "5f03f1e7804e249670903a38146f55305a48b05a19a88cb96cb837af95d81af7"
 raw_size = "512x512"
 raw_bytes = 306254
-out_bytes = 8108
-opaque_pct = 42.5
+out_bytes = 8044
+opaque_pct = 40.6
 bbox = "62x55"
 magenta_residual = 0
-palette_colors = 26
+palette_colors = 24
 
 [[art]]
 key = "mon:gray ooze"
@@ -3373,11 +3373,11 @@ prompt = "A gray ooze (medium gray pudding). Features: amorphous body, no limbs,
 raw_sha256 = "d1c045362121df19a751778e9ebe74ffd199dcdba3b843b7740d223312020a8a"
 raw_size = "512x512"
 raw_bytes = 205800
-out_bytes = 5667
-opaque_pct = 51.6
-bbox = "64x53"
+out_bytes = 5323
+opaque_pct = 46.7
+bbox = "51x51"
 magenta_residual = 0
-palette_colors = 20
+palette_colors = 17
 
 [[art]]
 key = "mon:gray unicorn"
@@ -3388,11 +3388,11 @@ prompt = "A gray unicorn (large gray unicorn). Features: no hands. Lore hint: Me
 raw_sha256 = "fe6225213f4f4cad32135d6e2a410da54ddf55ae359e6199f3c9b720f3b418a1"
 raw_size = "512x512"
 raw_bytes = 248636
-out_bytes = 6166
-opaque_pct = 29.2
-bbox = "47x63"
+out_bytes = 6096
+opaque_pct = 27.4
+bbox = "40x63"
 magenta_residual = 0
-palette_colors = 32
+palette_colors = 29
 
 [[art]]
 key = "mon:green dragon"
@@ -3403,11 +3403,11 @@ prompt = "A green dragon (gigantic green dragon). Features: winged or hovering, 
 raw_sha256 = "b407fa314e4a566ef4f00186a460c889999c659bd5a66c0c67e6789ca2f2739a"
 raw_size = "512x512"
 raw_bytes = 316585
-out_bytes = 8297
-opaque_pct = 44.7
+out_bytes = 8270
+opaque_pct = 43.6
 bbox = "64x58"
 magenta_residual = 0
-palette_colors = 62
+palette_colors = 61
 
 [[art]]
 key = "mon:green mold"
@@ -3418,11 +3418,11 @@ prompt = "A green mold (small green fungus). Features: no limbs, no separate hea
 raw_sha256 = "fab182e5f0e875e2adbfa7418ab7e48e1663744364e7a41502b3be7e8fa21ea4"
 raw_size = "512x512"
 raw_bytes = 253831
-out_bytes = 6894
-opaque_pct = 46.7
-bbox = "54x64"
+out_bytes = 6640
+opaque_pct = 42.9
+bbox = "52x63"
 magenta_residual = 0
-palette_colors = 36
+palette_colors = 33
 
 [[art]]
 key = "mon:green slime"
@@ -3433,11 +3433,11 @@ prompt = "A green slime (large green pudding). Features: amorphous body, no limb
 raw_sha256 = "8d895e608ee750f1346ac633f58a65a06eadd6bdc065d972092ec5b2d869cfd3"
 raw_size = "512x512"
 raw_bytes = 267185
-out_bytes = 6929
-opaque_pct = 47.0
-bbox = "46x64"
+out_bytes = 6781
+opaque_pct = 44.0
+bbox = "43x64"
 magenta_residual = 0
-palette_colors = 57
+palette_colors = 53
 
 [[art]]
 key = "mon:gremlin"
@@ -3448,11 +3448,11 @@ prompt = "A gremlin (small green gremlin). Features: aquatic, adapted to swim, h
 raw_sha256 = "3e287cceef81a4d3a81b1abe253889d727f19cce4ca3f845605fcf0c5eedad89"
 raw_size = "512x512"
 raw_bytes = 289426
-out_bytes = 7319
-opaque_pct = 42.2
+out_bytes = 7158
+opaque_pct = 37.4
 bbox = "63x57"
-magenta_residual = 32
-palette_colors = 64
+magenta_residual = 4
+palette_colors = 60
 
 [[art]]
 key = "mon:grid bug"
@@ -3478,11 +3478,11 @@ prompt = "A guard (medium blue human). Features: humanoid build. Lore hint: Thes
 raw_sha256 = "6417cdd38394ada57d559d1b852a9bb99fdd09070590091833cf8399790b2576"
 raw_size = "512x512"
 raw_bytes = 251560
-out_bytes = 5388
-opaque_pct = 25.2
-bbox = "34x63"
-magenta_residual = 41
-palette_colors = 57
+out_bytes = 5312
+opaque_pct = 22.1
+bbox = "29x63"
+magenta_residual = 7
+palette_colors = 53
 
 [[art]]
 key = "mon:guardian naga"
@@ -3493,11 +3493,11 @@ prompt = "A guardian naga (huge green naga). Features: no limbs, thick armored h
 raw_sha256 = "f843e7a31f5576bcf4776ef8014b51e95e6ec94a4abf338176046b0421b4b7a7"
 raw_size = "512x512"
 raw_bytes = 240617
-out_bytes = 5677
-opaque_pct = 25.7
-bbox = "52x63"
+out_bytes = 5535
+opaque_pct = 24.2
+bbox = "52x62"
 magenta_residual = 0
-palette_colors = 69
+palette_colors = 65
 
 [[art]]
 key = "mon:guardian naga hatchling"
@@ -3508,11 +3508,11 @@ prompt = "A guardian naga hatchling (large green naga). Features: no limbs, thic
 raw_sha256 = "b8d3868917e5cfe55daf397347d67327c36ece75620979f74c4a7fbf71e43fcc"
 raw_size = "512x512"
 raw_bytes = 235595
-out_bytes = 6860
+out_bytes = 6859
 opaque_pct = 33.0
 bbox = "50x64"
 magenta_residual = 0
-palette_colors = 58
+palette_colors = 57
 
 [[art]]
 key = "mon:guide"
@@ -3523,11 +3523,11 @@ prompt = "A guide (medium white human). Features: humanoid build. Lore hint: \"R
 raw_sha256 = "70cda368f8b530fa3476c77232c1db16afb8b3b005389959e3cd26e4ae39cc42"
 raw_size = "512x512"
 raw_bytes = 233343
-out_bytes = 5278
-opaque_pct = 26.8
-bbox = "37x63"
-magenta_residual = 42
-palette_colors = 83
+out_bytes = 4976
+opaque_pct = 22.1
+bbox = "27x61"
+magenta_residual = 6
+palette_colors = 79
 
 [[art]]
 key = "mon:healer"
@@ -3553,9 +3553,9 @@ prompt = "A hell hound (medium red dog). Features: no hands. Lore hint: But sudd
 raw_sha256 = "f8c73d27336b51840d61ec77a38a067a3ad49784676426fc613eb544f9128ba9"
 raw_size = "512x512"
 raw_bytes = 217754
-out_bytes = 5642
-opaque_pct = 43.0
-bbox = "49x64"
+out_bytes = 5257
+opaque_pct = 35.9
+bbox = "42x62"
 magenta_residual = 0
 palette_colors = 43
 
@@ -3568,11 +3568,11 @@ prompt = "A hell hound pup (small red dog). Features: no hands. Lore hint: But s
 raw_sha256 = "46efd13622c4188f7e546d4c4ccdf331119459a5b7306db5cd3249e6366289d7"
 raw_size = "512x512"
 raw_bytes = 221920
-out_bytes = 6425
-opaque_pct = 43.8
-bbox = "56x64"
-magenta_residual = 1
-palette_colors = 43
+out_bytes = 6277
+opaque_pct = 38.9
+bbox = "53x64"
+magenta_residual = 0
+palette_colors = 41
 
 [[art]]
 key = "mon:hezrou"
@@ -3583,11 +3583,11 @@ prompt = "A hezrou (large green demon). Features: humanoid build, demonic. Lore 
 raw_sha256 = "77cd143ae39163e95e8a1c7a68294c9fdf3a6867c20e4d20260656a8c9651773"
 raw_size = "512x512"
 raw_bytes = 280998
-out_bytes = 7344
-opaque_pct = 36.5
+out_bytes = 7363
+opaque_pct = 36.4
 bbox = "55x63"
 magenta_residual = 0
-palette_colors = 42
+palette_colors = 41
 
 [[art]]
 key = "mon:high cleric"
@@ -3598,8 +3598,8 @@ prompt = "A high cleric (medium white human). Features: humanoid build. Lore hin
 raw_sha256 = "169c74f4d391be7f4c95f9edea0d386ccadc8929732659f417ec02556589232e"
 raw_size = "512x512"
 raw_bytes = 217138
-out_bytes = 4534
-opaque_pct = 22.7
+out_bytes = 4422
+opaque_pct = 21.3
 bbox = "22x63"
 magenta_residual = 0
 palette_colors = 53
@@ -3613,11 +3613,11 @@ prompt = "A hill giant (huge cyan giant). Features: humanoid build, giant statur
 raw_sha256 = "f71bf32972c4255638cceb29e1212685df3cd2875cac15ace13d32b9a086dcef"
 raw_size = "512x512"
 raw_bytes = 281580
-out_bytes = 6604
-opaque_pct = 38.7
+out_bytes = 6370
+opaque_pct = 34.9
 bbox = "45x64"
-magenta_residual = 131
-palette_colors = 31
+magenta_residual = 0
+palette_colors = 24
 
 [[art]]
 key = "mon:hill orc"
@@ -3643,11 +3643,11 @@ prompt = "A hobbit (small green humanoid). Features: humanoid build. Lore hint: 
 raw_sha256 = "9b3b05369bbd3253414119b571a15f882324231e5648d296fb962a4b10fb8f1f"
 raw_size = "512x512"
 raw_bytes = 240586
-out_bytes = 5217
-opaque_pct = 31.2
-bbox = "48x64"
+out_bytes = 5012
+opaque_pct = 28.3
+bbox = "39x63"
 magenta_residual = 0
-palette_colors = 65
+palette_colors = 61
 
 [[art]]
 key = "mon:hobgoblin"
@@ -3658,11 +3658,11 @@ prompt = "A hobgoblin (medium brown orc). Features: humanoid build. Lore hint: H
 raw_sha256 = "314588840f6786691ec066220c7602b2a5247c92b95e234b4ae41e4c7c0318ad"
 raw_size = "512x512"
 raw_bytes = 276603
-out_bytes = 6778
-opaque_pct = 38.6
-bbox = "55x63"
+out_bytes = 6818
+opaque_pct = 37.1
+bbox = "47x63"
 magenta_residual = 2
-palette_colors = 61
+palette_colors = 58
 
 [[art]]
 key = "mon:homunculus"
@@ -3688,11 +3688,11 @@ prompt = "A horned devil (medium brown demon). Features: thick armored hide, dem
 raw_sha256 = "10cec58677296ec82d3cf76f1351f031c46ccb3c8434533d8a3af84a883f0e27"
 raw_size = "512x512"
 raw_bytes = 299478
-out_bytes = 6742
-opaque_pct = 37.0
-bbox = "50x64"
-magenta_residual = 8
-palette_colors = 49
+out_bytes = 6547
+opaque_pct = 34.2
+bbox = "50x63"
+magenta_residual = 5
+palette_colors = 45
 
 [[art]]
 key = "mon:horse"
@@ -3703,11 +3703,11 @@ prompt = "A horse (large brown unicorn). Features: no hands. Lore hint: King Ric
 raw_sha256 = "f4dfce8aed8c902a4fa0c031341f06c48ab0819326460dd3e2a42e15b8f65fa7"
 raw_size = "512x512"
 raw_bytes = 251020
-out_bytes = 6617
-opaque_pct = 33.0
+out_bytes = 6489
+opaque_pct = 30.5
 bbox = "42x63"
 magenta_residual = 0
-palette_colors = 65
+palette_colors = 63
 
 [[art]]
 key = "mon:housecat"
@@ -3733,11 +3733,11 @@ prompt = "A human (medium white human). Features: humanoid build. Lore hint: The
 raw_sha256 = "8a9782374ef57ba6d6e452383730e42e76e1c4a6939a3c21d2f30bb8532122c1"
 raw_size = "512x512"
 raw_bytes = 219576
-out_bytes = 5229
-opaque_pct = 17.9
-bbox = "28x64"
-magenta_residual = 58
-palette_colors = 39
+out_bytes = 5147
+opaque_pct = 15.1
+bbox = "22x64"
+magenta_residual = 6
+palette_colors = 35
 
 [[art]]
 key = "mon:human mummy"
@@ -3748,11 +3748,11 @@ prompt = "A human mummy (medium gray mummy). Features: humanoid build, undead. L
 raw_sha256 = "706b9045515ce58bdda25c2ae6945222d4a51d49ac0b20d729af6dbe22bdc135"
 raw_size = "512x512"
 raw_bytes = 236355
-out_bytes = 5102
-opaque_pct = 21.9
-bbox = "27x64"
-magenta_residual = 65
-palette_colors = 54
+out_bytes = 5001
+opaque_pct = 19.3
+bbox = "21x64"
+magenta_residual = 1
+palette_colors = 49
 
 [[art]]
 key = "mon:human zombie"
@@ -3763,9 +3763,9 @@ prompt = "A human zombie (medium white zombie). Features: humanoid build, undead
 raw_sha256 = "5aa2a46abb1a270f47707c442f6b886c529fa8c97b492cd01c8d429b77a04817"
 raw_size = "512x512"
 raw_bytes = 229274
-out_bytes = 5056
-opaque_pct = 14.7
-bbox = "32x64"
+out_bytes = 4910
+opaque_pct = 12.7
+bbox = "26x63"
 magenta_residual = 0
 palette_colors = 30
 
@@ -3778,11 +3778,11 @@ prompt = "A hunter (medium white human). Features: humanoid build. Lore hint: Wh
 raw_sha256 = "7b243f25a26444955cb32d44ca77e6066e76181afd695d1a7f8f6bc8c15cc70a"
 raw_size = "512x512"
 raw_bytes = 251132
-out_bytes = 5497
-opaque_pct = 24.0
+out_bytes = 5478
+opaque_pct = 23.2
 bbox = "31x64"
 magenta_residual = 0
-palette_colors = 25
+palette_colors = 22
 
 [[art]]
 key = "mon:ice devil"
@@ -3793,11 +3793,11 @@ prompt = "A ice devil (large white demon). Features: demonic. Lore hint: Ice dev
 raw_sha256 = "d0f4c87b3589ecd54149c240fb6cc80f6205879accc5bf7c93bb22711d3d6388"
 raw_size = "512x512"
 raw_bytes = 320893
-out_bytes = 8759
-opaque_pct = 36.5
-bbox = "54x63"
+out_bytes = 8605
+opaque_pct = 34.3
+bbox = "54x62"
 magenta_residual = 0
-palette_colors = 15
+palette_colors = 12
 
 [[art]]
 key = "mon:ice troll"
@@ -3808,11 +3808,11 @@ prompt = "A ice troll (large white troll). Features: humanoid build. Lore hint: 
 raw_sha256 = "a9959bcd507382336689abaff3e7c11ee61f90e3f88b3b0cca962304bcc9158a"
 raw_size = "512x512"
 raw_bytes = 293167
-out_bytes = 8540
-opaque_pct = 47.2
-bbox = "54x64"
+out_bytes = 8294
+opaque_pct = 43.7
+bbox = "48x63"
 magenta_residual = 0
-palette_colors = 20
+palette_colors = 17
 
 [[art]]
 key = "mon:ice vortex"
@@ -3823,11 +3823,11 @@ prompt = "A ice vortex (huge cyan vortex). Features: winged or hovering, flies i
 raw_sha256 = "d5ac304492e0d4ea6efaf98137bfe418d63b1403507f5ec99722c93238a07863"
 raw_size = "512x512"
 raw_bytes = 333344
-out_bytes = 8805
-opaque_pct = 40.1
-bbox = "54x63"
-magenta_residual = 272
-palette_colors = 40
+out_bytes = 8268
+opaque_pct = 31.2
+bbox = "54x62"
+magenta_residual = 5
+palette_colors = 38
 
 [[art]]
 key = "mon:iguana"
@@ -3838,11 +3838,11 @@ prompt = "A iguana (tiny brown lizard). Features: no hands. Lore hint: Lizards, 
 raw_sha256 = "7b06f126c5074a636307eced3960e9327de78f61b839532a557e65446f691856"
 raw_size = "512x512"
 raw_bytes = 206814
-out_bytes = 6511
-opaque_pct = 43.5
-bbox = "52x64"
+out_bytes = 6163
+opaque_pct = 37.7
+bbox = "51x63"
 magenta_residual = 1
-palette_colors = 65
+palette_colors = 64
 
 [[art]]
 key = "mon:imp"
@@ -3853,11 +3853,11 @@ prompt = "A imp (tiny red imp). Lore hint: imps little creatures of two feet hig
 raw_sha256 = "ca9ba5b157ed55a52fabc5d32d9e9ff57c60abf2a721b0c8b35050da7dfcc021"
 raw_size = "512x512"
 raw_bytes = 237360
-out_bytes = 4063
-opaque_pct = 18.1
+out_bytes = 4052
+opaque_pct = 18.0
 bbox = "29x57"
-magenta_residual = 4
-palette_colors = 30
+magenta_residual = 2
+palette_colors = 29
 
 [[art]]
 key = "mon:iron golem"
@@ -3883,11 +3883,11 @@ prompt = "A iron piercer (medium cyan piercer). Features: no limbs. Lore hint: Y
 raw_sha256 = "6d4973650fa2481273ba95f9326e1608c14f480802d6df8cc700f6edfa7553c9"
 raw_size = "512x512"
 raw_bytes = 296784
-out_bytes = 7762
-opaque_pct = 36.8
-bbox = "51x63"
+out_bytes = 7521
+opaque_pct = 33.4
+bbox = "51x61"
 magenta_residual = 2
-palette_colors = 29
+palette_colors = 27
 
 [[art]]
 key = "mon:jabberwock"
@@ -3898,11 +3898,11 @@ prompt = "A jabberwock (large orange jabberwock). Features: winged or hovering, 
 raw_sha256 = "e1109ed1f911f66a97e66b1e74d500f7b4e89c53d56d25b84a9d343982588e4f"
 raw_size = "512x512"
 raw_bytes = 278194
-out_bytes = 7078
-opaque_pct = 30.9
-bbox = "60x62"
-magenta_residual = 50
-palette_colors = 64
+out_bytes = 6834
+opaque_pct = 27.3
+bbox = "60x61"
+magenta_residual = 3
+palette_colors = 61
 
 [[art]]
 key = "mon:jackal"
@@ -3913,11 +3913,11 @@ prompt = "A jackal (small brown dog). Features: no hands.\n\nSingle creature, fr
 raw_sha256 = "e5cfab46f2b73c2f53156a1f9836c8162bb7153a24902e9008ed110e482efed5"
 raw_size = "1024x1024"
 raw_bytes = 1167277
-out_bytes = 6178
-opaque_pct = 26.8
+out_bytes = 6169
+opaque_pct = 26.7
 bbox = "29x64"
 magenta_residual = 0
-palette_colors = 42
+palette_colors = 40
 
 [[art]]
 key = "mon:jaguar"
@@ -3928,8 +3928,8 @@ prompt = "A jaguar (large brown feline). Features: no hands. Lore hint: Large, f
 raw_sha256 = "c02f476d3b6dee9d109fbf3ee4f9092e6f6e3dc1a94ecd3bcedd8c5a31ac36a9"
 raw_size = "512x512"
 raw_bytes = 290496
-out_bytes = 9357
-opaque_pct = 51.1
+out_bytes = 9364
+opaque_pct = 51.0
 bbox = "64x59"
 magenta_residual = 0
 palette_colors = 103
@@ -3958,11 +3958,11 @@ prompt = "A ki-rin (large yellow angel). Features: winged or hovering, flies in 
 raw_sha256 = "7d71ecfea5ee1c12d1297c64fbd821b54a176a86a0f9acb3be7b12411c0961c1"
 raw_size = "512x512"
 raw_bytes = 260380
-out_bytes = 6794
-opaque_pct = 32.5
-bbox = "60x64"
-magenta_residual = 144
-palette_colors = 25
+out_bytes = 6542
+opaque_pct = 27.4
+bbox = "60x63"
+magenta_residual = 0
+palette_colors = 23
 
 [[art]]
 key = "mon:killer bee"
@@ -3973,11 +3973,11 @@ prompt = "A killer bee (tiny yellow ant). Features: winged or hovering, flies in
 raw_sha256 = "a2162088000d24663fcfc05a0c2dce60265b90bee74bb881202fb676bfd41f77"
 raw_size = "512x512"
 raw_bytes = 268074
-out_bytes = 8303
-opaque_pct = 36.5
+out_bytes = 8300
+opaque_pct = 36.4
 bbox = "64x63"
 magenta_residual = 0
-palette_colors = 96
+palette_colors = 95
 
 [[art]]
 key = "mon:kitten"
@@ -3988,11 +3988,11 @@ prompt = "A kitten (small white feline). Features: no hands. Lore hint: Well-kno
 raw_sha256 = "ca50963283778db349734c666c45be909e48eff3d57874be4efce2e481640b3c"
 raw_size = "512x512"
 raw_bytes = 260202
-out_bytes = 7416
-opaque_pct = 48.8
-bbox = "53x64"
+out_bytes = 7201
+opaque_pct = 45.6
+bbox = "49x63"
 magenta_residual = 0
-palette_colors = 43
+palette_colors = 40
 
 [[art]]
 key = "mon:knight"
@@ -4003,9 +4003,9 @@ prompt = "A knight (medium white human). Features: humanoid build. Lore hint: He
 raw_sha256 = "1b01793385c68289c2ee7908a349ca37ddac8c87c056fba8b368a4d347c1174a"
 raw_size = "512x512"
 raw_bytes = 255803
-out_bytes = 6087
+out_bytes = 6090
 opaque_pct = 31.2
-bbox = "43x64"
+bbox = "42x64"
 magenta_residual = 0
 palette_colors = 30
 
@@ -4033,11 +4033,11 @@ prompt = "A kobold leader (small magenta kobold). Features: humanoid build. Lore
 raw_sha256 = "031ca7211e910272f4794d4764f6a1b26cdd8cb74b1b220562c114c00a86e9ca"
 raw_size = "512x512"
 raw_bytes = 199170
-out_bytes = 6283
-opaque_pct = 39.6
+out_bytes = 6228
+opaque_pct = 38.6
 bbox = "52x64"
-magenta_residual = 53
-palette_colors = 52
+magenta_residual = 13
+palette_colors = 50
 
 [[art]]
 key = "mon:kobold mummy"
@@ -4048,11 +4048,11 @@ prompt = "A kobold mummy (small brown mummy). Features: humanoid build, undead. 
 raw_sha256 = "c6fa48c039f28633a0b1aaeb32a0b14a890d376b1e7b8a660b70145334a37001"
 raw_size = "512x512"
 raw_bytes = 252054
-out_bytes = 6615
-opaque_pct = 33.9
-bbox = "57x64"
+out_bytes = 6472
+opaque_pct = 31.0
+bbox = "40x64"
 magenta_residual = 0
-palette_colors = 44
+palette_colors = 43
 
 [[art]]
 key = "mon:kobold shaman"
@@ -4063,11 +4063,11 @@ prompt = "A kobold shaman (small bright blue kobold). Features: humanoid build. 
 raw_sha256 = "1fc664c9b2ef16bb3085ea785a0ac44bb12280682aafad4e9ea8891fe5ce9aa6"
 raw_size = "512x512"
 raw_bytes = 267172
-out_bytes = 7105
-opaque_pct = 34.4
-bbox = "50x63"
+out_bytes = 6950
+opaque_pct = 32.2
+bbox = "50x62"
 magenta_residual = 0
-palette_colors = 60
+palette_colors = 59
 
 [[art]]
 key = "mon:kobold zombie"
@@ -4078,11 +4078,11 @@ prompt = "A kobold zombie (small brown zombie). Features: humanoid build, undead
 raw_sha256 = "4f90d42907816455d40a9834bc4218f1c2e2e6e241fd9688a15e37e5391388bc"
 raw_size = "512x512"
 raw_bytes = 238331
-out_bytes = 6074
-opaque_pct = 25.4
+out_bytes = 6051
+opaque_pct = 24.9
 bbox = "39x64"
 magenta_residual = 0
-palette_colors = 49
+palette_colors = 46
 
 [[art]]
 key = "mon:kraken"
@@ -4093,9 +4093,9 @@ prompt = "A kraken (huge red eel). Features: aquatic, adapted to swim, amphibiou
 raw_sha256 = "3487a39ec7c2db9889fd5d3f5587f4e972b9d3d4a4a069f502e304b77e3d032e"
 raw_size = "512x512"
 raw_bytes = 243082
-out_bytes = 5366
-opaque_pct = 24.9
-bbox = "46x64"
+out_bytes = 5333
+opaque_pct = 24.8
+bbox = "46x63"
 magenta_residual = 0
 palette_colors = 49
 
@@ -4108,11 +4108,11 @@ prompt = "A large cat (small white feline). Features: no hands. Lore hint: Well-
 raw_sha256 = "02631115fc7a4b0e4cd5ffe5135a7efd9e8359e3fb50345d0a8260a2cb8eae92"
 raw_size = "512x512"
 raw_bytes = 230245
-out_bytes = 6407
-opaque_pct = 47.8
+out_bytes = 6286
+opaque_pct = 45.8
 bbox = "64x57"
 magenta_residual = 0
-palette_colors = 31
+palette_colors = 27
 
 [[art]]
 key = "mon:large dog"
@@ -4138,7 +4138,7 @@ prompt = "A large kobold (small red kobold). Features: humanoid build. Lore hint
 raw_sha256 = "b3450fcefa01b16bcda6e980e1fbdf19b5d40c292fff8f998094d0042a8b39e8"
 raw_size = "512x512"
 raw_bytes = 214458
-out_bytes = 6612
+out_bytes = 6613
 opaque_pct = 45.0
 bbox = "44x64"
 magenta_residual = 0
@@ -4168,11 +4168,11 @@ prompt = "A leather golem (large brown golem). Features: humanoid build. Lore hi
 raw_sha256 = "96311c970a46c767a4a100b38559d8dd6c1478229f54e871395c3fa48542b895"
 raw_size = "512x512"
 raw_bytes = 287325
-out_bytes = 6545
-opaque_pct = 39.6
-bbox = "49x64"
-magenta_residual = 49
-palette_colors = 53
+out_bytes = 6311
+opaque_pct = 36.4
+bbox = "49x63"
+magenta_residual = 1
+palette_colors = 45
 
 [[art]]
 key = "mon:lemure"
@@ -4183,11 +4183,11 @@ prompt = "A lemure (medium brown imp). Lore hint: The Larvae (Lemures) are Roman
 raw_sha256 = "6e00efaf3b01388ada665f4104c1ea27a2813ce17547045856c96d391322c553"
 raw_size = "512x512"
 raw_bytes = 294834
-out_bytes = 7829
-opaque_pct = 38.4
-bbox = "54x63"
-magenta_residual = 94
-palette_colors = 59
+out_bytes = 7535
+opaque_pct = 33.1
+bbox = "54x62"
+magenta_residual = 0
+palette_colors = 50
 
 [[art]]
 key = "mon:leocrotta"
@@ -4213,11 +4213,11 @@ prompt = "A leprechaun (tiny green leprechaun). Features: humanoid build. Lore h
 raw_sha256 = "6231240210920a5d58d765daf8c36c90f45313bcf8c4bf1f0ea1972fdad6134b"
 raw_size = "512x512"
 raw_bytes = 259664
-out_bytes = 5765
-opaque_pct = 30.2
-bbox = "46x64"
-magenta_residual = 6
-palette_colors = 83
+out_bytes = 5667
+opaque_pct = 28.0
+bbox = "38x64"
+magenta_residual = 1
+palette_colors = 79
 
 [[art]]
 key = "mon:lich"
@@ -4243,11 +4243,11 @@ prompt = "A lichen (small bright green fungus). Features: no limbs, no separate 
 raw_sha256 = "d0330f3471d10aa2f669f2c5c48192f919d74fc741f3498d06c81c9501f063c6"
 raw_size = "512x512"
 raw_bytes = 222400
-out_bytes = 5064
-opaque_pct = 26.7
-bbox = "45x64"
+out_bytes = 5057
+opaque_pct = 25.2
+bbox = "44x64"
 magenta_residual = 0
-palette_colors = 60
+palette_colors = 57
 
 [[art]]
 key = "mon:lieutenant"
@@ -4273,8 +4273,8 @@ prompt = "A little dog (small white dog). Features: no hands. Lore hint: A domes
 raw_sha256 = "6d1a04ac80592cc939966ab1602712a82dc6e95d474c135a3a26d18741ed5b88"
 raw_size = "512x512"
 raw_bytes = 216206
-out_bytes = 6126
-opaque_pct = 33.4
+out_bytes = 6127
+opaque_pct = 33.3
 bbox = "35x64"
 magenta_residual = 0
 palette_colors = 36
@@ -4288,11 +4288,11 @@ prompt = "A lizard (tiny green lizard). Features: no hands. Lore hint: Lizards, 
 raw_sha256 = "62e1050d93fc27ad98125d7f760cf3fa438687af76630d439f3bedec62684749"
 raw_size = "512x512"
 raw_bytes = 212872
-out_bytes = 6371
-opaque_pct = 38.5
-bbox = "64x60"
-magenta_residual = 11
-palette_colors = 84
+out_bytes = 6131
+opaque_pct = 34.3
+bbox = "63x60"
+magenta_residual = 5
+palette_colors = 82
 
 [[art]]
 key = "mon:long worm"
@@ -4303,11 +4303,11 @@ prompt = "A long worm (gigantic brown worm). Features: no limbs. Lore hint: is m
 raw_sha256 = "cbf81e13479efe2cce04d63e7e66d92ab0ebb453f9469594d1d2330db21ed743"
 raw_size = "512x512"
 raw_bytes = 182038
-out_bytes = 2893
-opaque_pct = 14.6
-bbox = "40x64"
+out_bytes = 2834
+opaque_pct = 13.3
+bbox = "23x64"
 magenta_residual = 0
-palette_colors = 27
+palette_colors = 25
 
 [[art]]
 key = "mon:long worm tail"
@@ -4318,11 +4318,11 @@ prompt = "A long worm tail (tiny brown worm_tail). Lore hint: is manufactured in
 raw_sha256 = "9f1d69537272dd7c545ce5dcaa592a7f4f6d9ed9688a146c7529f76534ec73af"
 raw_size = "512x512"
 raw_bytes = 201793
-out_bytes = 4906
-opaque_pct = 24.9
-bbox = "50x64"
+out_bytes = 4688
+opaque_pct = 21.7
+bbox = "50x63"
 magenta_residual = 0
-palette_colors = 33
+palette_colors = 31
 
 [[art]]
 key = "mon:lurker above"
@@ -4333,11 +4333,11 @@ prompt = "A lurker above (huge gray trapper). Features: winged or hovering, flie
 raw_sha256 = "57d8d1f7e64c7164caf6dc158ca3bc41ff0f02e0ac0110db62c45148bc183d4a"
 raw_size = "512x512"
 raw_bytes = 272725
-out_bytes = 6062
-opaque_pct = 28.1
-bbox = "60x56"
+out_bytes = 5893
+opaque_pct = 24.5
+bbox = "60x43"
 magenta_residual = 0
-palette_colors = 26
+palette_colors = 24
 
 [[art]]
 key = "mon:lynx"
@@ -4348,11 +4348,11 @@ prompt = "A lynx (small cyan feline). Features: no hands. Lore hint: To dream of
 raw_sha256 = "a07f7921a2285829edae56c65a30cc63b7ab98ea8da00157c27810538ff37fed"
 raw_size = "512x512"
 raw_bytes = 281133
-out_bytes = 7816
+out_bytes = 7818
 opaque_pct = 47.2
 bbox = "63x64"
 magenta_residual = 0
-palette_colors = 49
+palette_colors = 48
 
 [[art]]
 key = "mon:mail daemon"
@@ -4367,7 +4367,7 @@ out_bytes = 7752
 opaque_pct = 33.9
 bbox = "61x64"
 magenta_residual = 2
-palette_colors = 20
+palette_colors = 19
 
 [[art]]
 key = "mon:manes"
@@ -4423,10 +4423,10 @@ prompt = "A master mind flayer (medium bright magenta humanoid). Features: human
 raw_sha256 = "0258de12f6370cdb873b279c6ddb0cd58cc91914eb6f153ae1f67cdd758337cf"
 raw_size = "512x512"
 raw_bytes = 243085
-out_bytes = 6391
-opaque_pct = 27.2
+out_bytes = 6375
+opaque_pct = 26.8
 bbox = "60x62"
-magenta_residual = 28
+magenta_residual = 11
 palette_colors = 20
 
 [[art]]
@@ -4438,11 +4438,11 @@ prompt = "A mastodon (large black quadruped). Features: thick armored hide, no h
 raw_sha256 = "7ce28751c8e2eea475adce3ce2fc4ec42403b0b27f3dd8f6aa78408fd6ec3edc"
 raw_size = "512x512"
 raw_bytes = 238225
-out_bytes = 7014
-opaque_pct = 59.6
-bbox = "63x60"
-magenta_residual = 108
-palette_colors = 44
+out_bytes = 6481
+opaque_pct = 52.8
+bbox = "61x60"
+magenta_residual = 0
+palette_colors = 33
 
 [[art]]
 key = "mon:mind flayer"
@@ -4468,11 +4468,11 @@ prompt = "A minotaur (large brown giant). Features: humanoid build. Lore hint: T
 raw_sha256 = "3822759b51826817aad54c8e55ac0a9d4a63fa2b10c4336b97a0b50d0c7387b2"
 raw_size = "512x512"
 raw_bytes = 257257
-out_bytes = 5842
-opaque_pct = 36.7
-bbox = "48x63"
+out_bytes = 5659
+opaque_pct = 33.7
+bbox = "35x62"
 magenta_residual = 0
-palette_colors = 20
+palette_colors = 19
 
 [[art]]
 key = "mon:monk"
@@ -4498,11 +4498,11 @@ prompt = "A monkey (small gray yeti). Features: humanoid build. Lore hint: \"Lis
 raw_sha256 = "acdd5f923e9efdb734474f350f6d476a05baaecef498e333ce1b0285a73223f8"
 raw_size = "512x512"
 raw_bytes = 305314
-out_bytes = 7678
-opaque_pct = 48.9
-bbox = "48x63"
-magenta_residual = 119
-palette_colors = 58
+out_bytes = 7383
+opaque_pct = 42.9
+bbox = "46x63"
+magenta_residual = 0
+palette_colors = 50
 
 [[art]]
 key = "mon:mountain centaur"
@@ -4558,11 +4558,11 @@ prompt = "A nalfeshnee (large red demon). Features: humanoid build, demonic. Lor
 raw_sha256 = "4a191cd4e80f20b8bd95b78fe9a411dd0f911ee6d27a3b5b0359f43de6691856"
 raw_size = "512x512"
 raw_bytes = 280018
-out_bytes = 6549
-opaque_pct = 34.3
+out_bytes = 6550
+opaque_pct = 32.6
 bbox = "43x63"
 magenta_residual = 0
-palette_colors = 29
+palette_colors = 27
 
 [[art]]
 key = "mon:neanderthal"
@@ -4573,11 +4573,11 @@ prompt = "A neanderthal (medium white human). Features: humanoid build. Lore hin
 raw_sha256 = "4ed50579b42cc4459b0aeee1347df173619b615285a7545da4cf79c583d95d8e"
 raw_size = "512x512"
 raw_bytes = 257812
-out_bytes = 6163
-opaque_pct = 25.1
+out_bytes = 6131
+opaque_pct = 23.9
 bbox = "30x64"
 magenta_residual = 0
-palette_colors = 29
+palette_colors = 27
 
 [[art]]
 key = "mon:newt"
@@ -4588,11 +4588,11 @@ prompt = "A newt (tiny yellow lizard). Features: aquatic, adapted to swim, amphi
 raw_sha256 = "9322bf9aa1ccc481ab982c3be3d428c8c23f381526c22c830cac12853411ed6a"
 raw_size = "512x512"
 raw_bytes = 214808
-out_bytes = 8379
-opaque_pct = 55.0
-bbox = "64x60"
+out_bytes = 8235
+opaque_pct = 52.9
+bbox = "63x59"
 magenta_residual = 0
-palette_colors = 107
+palette_colors = 105
 
 [[art]]
 key = "mon:ninja"
@@ -4603,11 +4603,11 @@ prompt = "A ninja (medium white human). Features: humanoid build. Lore hint: The
 raw_sha256 = "0e163ed4ec295cb1d9159ec27796f09d7e82223ef8301acceb17e5d964972536"
 raw_size = "512x512"
 raw_bytes = 245809
-out_bytes = 5295
-opaque_pct = 27.5
-bbox = "35x64"
-magenta_residual = 63
-palette_colors = 54
+out_bytes = 4983
+opaque_pct = 22.8
+bbox = "34x63"
+magenta_residual = 0
+palette_colors = 44
 
 [[art]]
 key = "mon:nurse"
@@ -4618,11 +4618,11 @@ prompt = "A nurse (medium white human). Features: humanoid build. Lore hint: The
 raw_sha256 = "a8478128cd3a53f7d06dc6b7d273d2e0845a47340b18a148a4aaf14558d3598c"
 raw_size = "512x512"
 raw_bytes = 210976
-out_bytes = 4422
-opaque_pct = 19.4
-bbox = "28x64"
-magenta_residual = 94
-palette_colors = 49
+out_bytes = 4266
+opaque_pct = 16.0
+bbox = "19x64"
+magenta_residual = 0
+palette_colors = 43
 
 [[art]]
 key = "mon:ochre jelly"
@@ -4663,11 +4663,11 @@ prompt = "A ogre leader (large red ogre). Features: humanoid build. Lore hint: A
 raw_sha256 = "9b9676b5ee6e58dfb2ac9a6f3207103ad5bb0b19f49c88187a914d621f4179e0"
 raw_size = "512x512"
 raw_bytes = 258223
-out_bytes = 7089
-opaque_pct = 34.6
-bbox = "53x63"
+out_bytes = 6923
+opaque_pct = 31.7
+bbox = "50x62"
 magenta_residual = 0
-palette_colors = 36
+palette_colors = 35
 
 [[art]]
 key = "mon:ogre tyrant"
@@ -4693,8 +4693,8 @@ prompt = "A orange dragon (gigantic orange dragon). Features: winged or hovering
 raw_sha256 = "3f82300624a6068478c8d15939be5d8710b167f2d8f5914f6576aa2695797ed0"
 raw_size = "512x512"
 raw_bytes = 290804
-out_bytes = 6758
-opaque_pct = 33.1
+out_bytes = 6721
+opaque_pct = 31.4
 bbox = "49x64"
 magenta_residual = 0
 palette_colors = 44
@@ -4708,11 +4708,11 @@ prompt = "A orc (medium red orc). Features: humanoid build. Lore hint: Orcs, bip
 raw_sha256 = "54f81ac8af7e61d36e6f5209daa697f697ed800c82a1e6d6c569fb13f493bc2c"
 raw_size = "512x512"
 raw_bytes = 267329
-out_bytes = 7452
-opaque_pct = 41.1
-bbox = "50x63"
-magenta_residual = 30
-palette_colors = 73
+out_bytes = 7456
+opaque_pct = 39.2
+bbox = "47x63"
+magenta_residual = 5
+palette_colors = 71
 
 [[art]]
 key = "mon:orc mummy"
@@ -4738,11 +4738,11 @@ prompt = "A orc shaman (medium bright blue orc). Features: humanoid build. Lore 
 raw_sha256 = "c004a671765ce0e73a498d0f7c69eb1fd3aaa5f8930daa1b6ee0f77aac504772"
 raw_size = "512x512"
 raw_bytes = 300698
-out_bytes = 7299
-opaque_pct = 34.6
-bbox = "45x64"
-magenta_residual = 45
-palette_colors = 119
+out_bytes = 7045
+opaque_pct = 30.9
+bbox = "41x63"
+magenta_residual = 1
+palette_colors = 113
 
 [[art]]
 key = "mon:orc zombie"
@@ -4753,11 +4753,11 @@ prompt = "A orc zombie (medium gray zombie). Features: humanoid build, undead. L
 raw_sha256 = "cd61a1012d20ea21bd515b433ae7d674e92fe06583e40347241fb93001d7caa7"
 raw_size = "512x512"
 raw_bytes = 260945
-out_bytes = 5842
-opaque_pct = 22.0
-bbox = "45x64"
+out_bytes = 5669
+opaque_pct = 20.1
+bbox = "30x63"
 magenta_residual = 0
-palette_colors = 31
+palette_colors = 27
 
 [[art]]
 key = "mon:orc-captain"
@@ -4798,11 +4798,11 @@ prompt = "A page (medium white human). Features: humanoid build. Lore hint: A ma
 raw_sha256 = "be89f26c21198d6872d9e7e2bee2b23965eb2ba605d4571c3eaefe5c7cb6a933"
 raw_size = "512x512"
 raw_bytes = 192330
-out_bytes = 4919
-opaque_pct = 23.3
+out_bytes = 4839
+opaque_pct = 21.0
 bbox = "24x64"
-magenta_residual = 60
-palette_colors = 68
+magenta_residual = 0
+palette_colors = 64
 
 [[art]]
 key = "mon:panther"
@@ -4828,11 +4828,11 @@ prompt = "A paper golem (large white golem). Features: humanoid build. Lore hint
 raw_sha256 = "0837626feb90e17b4bbd19bb4b81cce0e12186362696d1f613dacee4c6a7cf7b"
 raw_size = "512x512"
 raw_bytes = 217683
-out_bytes = 6155
-opaque_pct = 27.9
+out_bytes = 6036
+opaque_pct = 24.1
 bbox = "33x64"
-magenta_residual = 122
-palette_colors = 22
+magenta_residual = 1
+palette_colors = 17
 
 [[art]]
 key = "mon:piranha"
@@ -4843,11 +4843,11 @@ prompt = "A piranha (small red eel). Features: aquatic, adapted to swim, amphibi
 raw_sha256 = "90e8c7f47be1eff7dcb501337c194cf79cb9442a95729cbc648136f7d0afbdcf"
 raw_size = "512x512"
 raw_bytes = 198607
-out_bytes = 3959
-opaque_pct = 26.3
-bbox = "64x45"
+out_bytes = 3744
+opaque_pct = 21.8
+bbox = "64x27"
 magenta_residual = 0
-palette_colors = 52
+palette_colors = 49
 
 [[art]]
 key = "mon:pit fiend"
@@ -4858,8 +4858,8 @@ prompt = "A pit fiend (large red demon). Features: demonic. Lore hint: Pit fiend
 raw_sha256 = "3be9ea72b01027457968311e96fd59019da6bc251eff330ce48904bcda2dae33"
 raw_size = "512x512"
 raw_bytes = 267627
-out_bytes = 7134
-opaque_pct = 34.4
+out_bytes = 7070
+opaque_pct = 32.7
 bbox = "53x63"
 magenta_residual = 0
 palette_colors = 40
@@ -4903,11 +4903,11 @@ prompt = "A pony (medium brown unicorn). Features: no hands. Lore hint: Hey! now
 raw_sha256 = "0c314a2953e53537403c156c9672442bc309c4057dc6d93352ab7e284b92d9c5"
 raw_size = "512x512"
 raw_bytes = 232368
-out_bytes = 6624
-opaque_pct = 40.2
-bbox = "47x64"
-magenta_residual = 154
-palette_colors = 52
+out_bytes = 6168
+opaque_pct = 33.4
+bbox = "45x63"
+magenta_residual = 1
+palette_colors = 43
 
 [[art]]
 key = "mon:prisoner"
@@ -4948,11 +4948,11 @@ prompt = "A pyrolisk (small red cockatrice). Features: no hands. Lore hint: At f
 raw_sha256 = "3cb347d4ce65496e2284f8374465862c2aa8f4199b8fe8ab84818bd1da540504"
 raw_size = "512x512"
 raw_bytes = 205409
-out_bytes = 5406
-opaque_pct = 24.9
-bbox = "48x64"
+out_bytes = 5285
+opaque_pct = 22.9
+bbox = "44x64"
 magenta_residual = 0
-palette_colors = 33
+palette_colors = 29
 
 [[art]]
 key = "mon:python"
@@ -4963,10 +4963,10 @@ prompt = "A python (large magenta snake). Features: aquatic, adapted to swim, no
 raw_sha256 = "f05ceb4b83e003cfcfc54927169529c7621bd640aa0cca26ce303ab40a4a8c18"
 raw_size = "512x512"
 raw_bytes = 262748
-out_bytes = 7098
-opaque_pct = 34.4
+out_bytes = 7087
+opaque_pct = 33.6
 bbox = "64x59"
-magenta_residual = 76
+magenta_residual = 52
 palette_colors = 46
 
 [[art]]
@@ -4978,11 +4978,11 @@ prompt = "A quantum mechanic (medium cyan quantmech). Features: humanoid build. 
 raw_sha256 = "68c6087f66213cdb3ecfd7170eb4ed5a5c3bc92fb40f4471632d956228e45447"
 raw_size = "512x512"
 raw_bytes = 226065
-out_bytes = 4872
-opaque_pct = 18.6
+out_bytes = 4864
+opaque_pct = 18.3
 bbox = "27x62"
 magenta_residual = 0
-palette_colors = 38
+palette_colors = 35
 
 [[art]]
 key = "mon:quasit"
@@ -4993,11 +4993,11 @@ prompt = "A quasit (small blue imp). Lore hint: Quasits are small, evil creature
 raw_sha256 = "16a0399987dc86f9c24dc44b415c124198d140babddde71f9ce6581755364bcb"
 raw_size = "512x512"
 raw_bytes = 224792
-out_bytes = 6685
-opaque_pct = 35.9
-bbox = "42x64"
-magenta_residual = 109
-palette_colors = 42
+out_bytes = 6379
+opaque_pct = 30.5
+bbox = "38x64"
+magenta_residual = 0
+palette_colors = 34
 
 [[art]]
 key = "mon:queen bee"
@@ -5023,11 +5023,11 @@ prompt = "A quivering blob (small white blob). Features: no limbs, no separate h
 raw_sha256 = "ebdcdb521bd839abae207a2cbf32303130e1da004378c545377fcc6ab510af73"
 raw_size = "512x512"
 raw_bytes = 202960
-out_bytes = 6333
-opaque_pct = 60.7
-bbox = "58x64"
+out_bytes = 5892
+opaque_pct = 54.9
+bbox = "52x62"
 magenta_residual = 0
-palette_colors = 29
+palette_colors = 26
 
 [[art]]
 key = "mon:rabid rat"
@@ -5038,9 +5038,9 @@ prompt = "A rabid rat (tiny brown rodent). Features: no hands. Lore hint: Rats a
 raw_sha256 = "e20558822c13c59b8e3a48837f604da44ecaaadc8e0ae1de56fee3caff7a3c84"
 raw_size = "512x512"
 raw_bytes = 232098
-out_bytes = 5838
+out_bytes = 5841
 opaque_pct = 33.4
-bbox = "63x54"
+bbox = "62x54"
 magenta_residual = 0
 palette_colors = 47
 
@@ -5068,8 +5068,8 @@ prompt = "A raven (small black bat). Features: winged or hovering, flies in the 
 raw_sha256 = "9be7b1ebe0ea2cf270c5b1b57dc5f65114a30eaa057ef2fef258d75d0cc28fb4"
 raw_size = "512x512"
 raw_bytes = 208779
-out_bytes = 4968
-opaque_pct = 34.5
+out_bytes = 4964
+opaque_pct = 34.4
 bbox = "57x64"
 magenta_residual = 0
 palette_colors = 30
@@ -5098,11 +5098,11 @@ prompt = "A red mold (small red fungus). Features: no limbs, no separate head. L
 raw_sha256 = "376950ab80b873a09aa40950d0c351731695d3f162997b040758e364943f8c09"
 raw_size = "512x512"
 raw_bytes = 198904
-out_bytes = 4650
-opaque_pct = 16.7
-bbox = "39x64"
+out_bytes = 4550
+opaque_pct = 15.5
+bbox = "39x63"
 magenta_residual = 0
-palette_colors = 29
+palette_colors = 25
 
 [[art]]
 key = "mon:red naga"
@@ -5113,8 +5113,8 @@ prompt = "A red naga (huge red naga). Features: no limbs, thick armored hide. Lo
 raw_sha256 = "7731d6a781a1620f83666660fa85c52df46c8fa232ef3b2967e363a17c63971d"
 raw_size = "512x512"
 raw_bytes = 255936
-out_bytes = 5341
-opaque_pct = 25.6
+out_bytes = 5360
+opaque_pct = 24.5
 bbox = "52x58"
 magenta_residual = 0
 palette_colors = 37
@@ -5128,11 +5128,11 @@ prompt = "A red naga hatchling (large red naga). Features: no limbs, thick armor
 raw_sha256 = "4f085c0eb56e8f82fc1432f66ec4501158137d6b1d69f65888eff4e3d515f5d7"
 raw_size = "512x512"
 raw_bytes = 183398
-out_bytes = 5762
-opaque_pct = 13.8
+out_bytes = 5784
+opaque_pct = 13.4
 bbox = "55x63"
 magenta_residual = 0
-palette_colors = 47
+palette_colors = 46
 
 [[art]]
 key = "mon:rock mole"
@@ -5143,7 +5143,7 @@ prompt = "A rock mole (small gray rodent). Features: no hands. Lore hint: A rock
 raw_sha256 = "26a3501a46883e7a7f4da8e6055c4d4a8e1abe28f39d4683b1a64a7ce9ecc598"
 raw_size = "512x512"
 raw_bytes = 203438
-out_bytes = 5978
+out_bytes = 5979
 opaque_pct = 43.5
 bbox = "36x64"
 magenta_residual = 0
@@ -5173,11 +5173,11 @@ prompt = "A rock troll (large cyan troll). Features: humanoid build. Lore hint: 
 raw_sha256 = "495f61fc7340c3ef6cb31a569d29c5a10701a5f4b4ad778a7d4685a6cc7370a9"
 raw_size = "512x512"
 raw_bytes = 294171
-out_bytes = 8040
-opaque_pct = 45.8
-bbox = "47x64"
-magenta_residual = 23
-palette_colors = 42
+out_bytes = 7911
+opaque_pct = 42.8
+bbox = "43x64"
+magenta_residual = 15
+palette_colors = 41
 
 [[art]]
 key = "mon:rogue"
@@ -5188,11 +5188,11 @@ prompt = "A rogue (medium white human). Features: humanoid build. Lore hint: I u
 raw_sha256 = "5cd84d8f522fe4069442f18774db48e3fb2f78821c6b7988001f4b5fdc43a6e8"
 raw_size = "512x512"
 raw_bytes = 248740
-out_bytes = 4416
-opaque_pct = 22.1
+out_bytes = 4415
+opaque_pct = 22.0
 bbox = "25x64"
 magenta_residual = 0
-palette_colors = 56
+palette_colors = 54
 
 [[art]]
 key = "mon:rope golem"
@@ -5203,11 +5203,11 @@ prompt = "A rope golem (large brown golem). Features: humanoid build. Lore hint:
 raw_sha256 = "11255a7bfde89eeeaf5a3522c1b5e482c338a347208a0261bf04e1403b700c45"
 raw_size = "512x512"
 raw_bytes = 271921
-out_bytes = 5846
-opaque_pct = 26.5
-bbox = "33x64"
+out_bytes = 5843
+opaque_pct = 26.4
+bbox = "32x64"
 magenta_residual = 0
-palette_colors = 59
+palette_colors = 57
 
 [[art]]
 key = "mon:roshi"
@@ -5218,11 +5218,11 @@ prompt = "A roshi (medium white human). Features: humanoid build. Lore hint: Ros
 raw_sha256 = "f4503aa40cefd4c5eeb677012b3bbf73ca17bec71b10fa5084c5b0c2d8db96cf"
 raw_size = "512x512"
 raw_bytes = 211405
-out_bytes = 4797
-opaque_pct = 21.7
-bbox = "32x64"
+out_bytes = 4751
+opaque_pct = 20.3
+bbox = "25x64"
 magenta_residual = 0
-palette_colors = 43
+palette_colors = 41
 
 [[art]]
 key = "mon:rothe"
@@ -5233,11 +5233,11 @@ prompt = "A rothe (large brown quadruped). Features: no hands. Lore hint: The ro
 raw_sha256 = "2be139f14a05152af71894b94aa04f370a0a89462102a576bfde03b1645714ad"
 raw_size = "512x512"
 raw_bytes = 263880
-out_bytes = 7391
-opaque_pct = 55.9
-bbox = "58x64"
-magenta_residual = 135
-palette_colors = 68
+out_bytes = 7068
+opaque_pct = 49.0
+bbox = "57x64"
+magenta_residual = 0
+palette_colors = 59
 
 [[art]]
 key = "mon:rust monster"
@@ -5248,8 +5248,8 @@ prompt = "A rust monster (medium brown rustmonst). Features: aquatic, adapted to
 raw_sha256 = "4c12b58797166a1e5ca1c17abe11b58e2da144db956220a7d43262070db7fd09"
 raw_size = "512x512"
 raw_bytes = 257375
-out_bytes = 6074
-opaque_pct = 27.6
+out_bytes = 6080
+opaque_pct = 27.5
 bbox = "42x59"
 magenta_residual = 0
 palette_colors = 32
@@ -5263,11 +5263,11 @@ prompt = "A salamander (medium orange lizard). Features: humanoid build, thick a
 raw_sha256 = "56269ba4fd130cc89917d046d9caf8a70917ccf297356d9132b8a23174490506"
 raw_size = "512x512"
 raw_bytes = 262038
-out_bytes = 7291
-opaque_pct = 43.5
+out_bytes = 7119
+opaque_pct = 40.1
 bbox = "57x64"
 magenta_residual = 0
-palette_colors = 62
+palette_colors = 59
 
 [[art]]
 key = "mon:samurai"
@@ -5278,10 +5278,10 @@ prompt = "A samurai (medium white human). Features: humanoid build. Lore hint: B
 raw_sha256 = "1ad55381cd8559001217422c5a832cd5bf3e3ebd9a89f5868dd49082dbec005a"
 raw_size = "512x512"
 raw_bytes = 240979
-out_bytes = 5442
-opaque_pct = 29.2
+out_bytes = 5415
+opaque_pct = 28.2
 bbox = "38x64"
-magenta_residual = 49
+magenta_residual = 8
 palette_colors = 67
 
 [[art]]
@@ -5293,11 +5293,11 @@ prompt = "A sandestin (medium gray demon). Features: humanoid build. Lore hint: 
 raw_sha256 = "f2dffe72b5b5c3f339ed743fe272c08798e716d43cd0e2f88f1524152a1f9f1f"
 raw_size = "512x512"
 raw_bytes = 278262
-out_bytes = 7319
-opaque_pct = 34.3
-bbox = "51x62"
+out_bytes = 7187
+opaque_pct = 31.8
+bbox = "51x61"
 magenta_residual = 0
-palette_colors = 30
+palette_colors = 27
 
 [[art]]
 key = "mon:sasquatch"
@@ -5308,11 +5308,11 @@ prompt = "A sasquatch (large gray yeti). Features: humanoid build. Lore hint: Th
 raw_sha256 = "dc10cb01f661836026ef73ed4416808d8f8df8bc9d4e854823a3adb5fbe3ec98"
 raw_size = "512x512"
 raw_bytes = 250219
-out_bytes = 6320
-opaque_pct = 41.6
+out_bytes = 6070
+opaque_pct = 36.8
 bbox = "42x64"
-magenta_residual = 134
-palette_colors = 32
+magenta_residual = 0
+palette_colors = 23
 
 [[art]]
 key = "mon:scorpion"
@@ -5338,7 +5338,7 @@ prompt = "A sergeant (medium red human). Features: humanoid build. Lore hint: Th
 raw_sha256 = "fdfbd456ca225d0dd72e79ee16f30d93e586a8772ff4a4d0bf652efb219b99b6"
 raw_size = "512x512"
 raw_bytes = 249752
-out_bytes = 4584
+out_bytes = 4585
 opaque_pct = 21.6
 bbox = "32x64"
 magenta_residual = 0
@@ -5353,11 +5353,11 @@ prompt = "A sewer rat (tiny brown rodent). Features: no hands. Lore hint: Rats a
 raw_sha256 = "55a1b67d0feb3c0a3f136d0bbe102b70c292e0f2d35a8cd518886f6dbc59752b"
 raw_size = "512x512"
 raw_bytes = 230487
-out_bytes = 7340
-opaque_pct = 53.1
-bbox = "64x62"
+out_bytes = 7146
+opaque_pct = 48.7
+bbox = "60x62"
 magenta_residual = 0
-palette_colors = 49
+palette_colors = 47
 
 [[art]]
 key = "mon:shade"
@@ -5368,11 +5368,11 @@ prompt = "A shade (medium black ghost). Features: winged or hovering, flies in t
 raw_sha256 = "ac67a668d75f4bb0f0c13270822986d0404fd54c9d8bec8ea354cbca93302851"
 raw_size = "512x512"
 raw_bytes = 218072
-out_bytes = 4324
-opaque_pct = 23.7
-bbox = "52x63"
+out_bytes = 4191
+opaque_pct = 21.6
+bbox = "52x62"
 magenta_residual = 0
-palette_colors = 26
+palette_colors = 23
 
 [[art]]
 key = "mon:shark"
@@ -5383,11 +5383,11 @@ prompt = "A shark (large gray eel). Features: aquatic, adapted to swim, amphibio
 raw_sha256 = "cdfc1d1b5b2dedd3f4c8e22c73666e819d9aa95917582ade134da82171e6aa01"
 raw_size = "512x512"
 raw_bytes = 190970
-out_bytes = 5014
-opaque_pct = 30.7
-bbox = "62x64"
+out_bytes = 4823
+opaque_pct = 26.5
+bbox = "57x53"
 magenta_residual = 0
-palette_colors = 33
+palette_colors = 31
 
 [[art]]
 key = "mon:shocking sphere"
@@ -5398,9 +5398,9 @@ prompt = "A shocking sphere (small bright blue eye). Features: winged or hoverin
 raw_sha256 = "71a52a3a83ed2d3a00003c59f35115e5fe605391719b4a76edfd5d16d2af26f4"
 raw_size = "512x512"
 raw_bytes = 200868
-out_bytes = 4477
-opaque_pct = 21.7
-bbox = "62x49"
+out_bytes = 4518
+opaque_pct = 21.4
+bbox = "60x48"
 magenta_residual = 0
 palette_colors = 35
 
@@ -5413,11 +5413,11 @@ prompt = "A shopkeeper (medium white human). Features: humanoid build. Lore hint
 raw_sha256 = "8b8f0c3adc3e374e63743acf59e1958d227d31757d44f4a6d8489dc54e6a2b65"
 raw_size = "512x512"
 raw_bytes = 229509
-out_bytes = 4515
+out_bytes = 4511
 opaque_pct = 22.0
 bbox = "26x64"
 magenta_residual = 0
-palette_colors = 38
+palette_colors = 36
 
 [[art]]
 key = "mon:shrieker"
@@ -5428,11 +5428,11 @@ prompt = "A shrieker (small magenta fungus). Features: no limbs, no separate hea
 raw_sha256 = "8285a2efd722d1dba5d2b3c44042a7be13871af73eac21ed8a24c1ec40e0f5ca"
 raw_size = "512x512"
 raw_bytes = 203585
-out_bytes = 4615
-opaque_pct = 27.6
+out_bytes = 4581
+opaque_pct = 24.8
 bbox = "42x64"
 magenta_residual = 0
-palette_colors = 31
+palette_colors = 30
 
 [[art]]
 key = "mon:silver dragon"
@@ -5443,11 +5443,11 @@ prompt = "A silver dragon (gigantic bright cyan dragon). Features: winged or hov
 raw_sha256 = "a2caebfa69b15f7e96093706da5287c0ac4f8bc162365e4a2b0d1d44286ac36d"
 raw_size = "512x512"
 raw_bytes = 318445
-out_bytes = 8726
-opaque_pct = 40.6
+out_bytes = 8725
+opaque_pct = 40.3
 bbox = "62x61"
-magenta_residual = 12
-palette_colors = 26
+magenta_residual = 0
+palette_colors = 25
 
 [[art]]
 key = "mon:skeleton"
@@ -5458,11 +5458,11 @@ prompt = "A skeleton (medium white zombie). Features: humanoid build, thick armo
 raw_sha256 = "7983b5e7029bf3337182092bfe0bcc6db4a63146973b0bb3a02e635ea4443616"
 raw_size = "512x512"
 raw_bytes = 215694
-out_bytes = 4908
-opaque_pct = 13.6
-bbox = "32x64"
+out_bytes = 4745
+opaque_pct = 11.9
+bbox = "24x63"
 magenta_residual = 0
-palette_colors = 22
+palette_colors = 21
 
 [[art]]
 key = "mon:small mimic"
@@ -5473,11 +5473,11 @@ prompt = "A small mimic (medium brown mimic). Features: amorphous body, no separ
 raw_sha256 = "baeebf613498af8db7b8fa2067bc6a692a879d2600187be7367cc8601fe4fccd"
 raw_size = "512x512"
 raw_bytes = 242580
-out_bytes = 6647
-opaque_pct = 37.2
-bbox = "49x63"
+out_bytes = 6642
+opaque_pct = 36.5
+bbox = "48x63"
 magenta_residual = 1
-palette_colors = 41
+palette_colors = 38
 
 [[art]]
 key = "mon:snake"
@@ -5488,11 +5488,11 @@ prompt = "A snake (small brown snake). Features: aquatic, adapted to swim, no li
 raw_sha256 = "5737c636fed9b753344e1759dec87c11fc430654cd20061184dbf467aa922181"
 raw_size = "512x512"
 raw_bytes = 257431
-out_bytes = 6549
-opaque_pct = 41.4
-bbox = "63x64"
+out_bytes = 6390
+opaque_pct = 38.8
+bbox = "61x63"
 magenta_residual = 0
-palette_colors = 41
+palette_colors = 39
 
 [[art]]
 key = "mon:soldier"
@@ -5503,11 +5503,11 @@ prompt = "A soldier (medium gray human). Features: humanoid build. Lore hint: Th
 raw_sha256 = "331869eb3e7868749f1a5c2fdf8217026ec96a3074f01e0694a7fd79843ddb00"
 raw_size = "512x512"
 raw_bytes = 217106
-out_bytes = 5259
-opaque_pct = 24.6
-bbox = "27x64"
+out_bytes = 5097
+opaque_pct = 21.7
+bbox = "26x63"
 magenta_residual = 2
-palette_colors = 58
+palette_colors = 54
 
 [[art]]
 key = "mon:soldier ant"
@@ -5518,8 +5518,8 @@ prompt = "A soldier ant (tiny blue ant). Features: no hands. Lore hint: This gia
 raw_sha256 = "c7ccd6d06271b286a3d87a71ef20ee742bd6498c1210e4fff6bd938727706b35"
 raw_size = "512x512"
 raw_bytes = 215014
-out_bytes = 5212
-opaque_pct = 16.3
+out_bytes = 5202
+opaque_pct = 16.2
 bbox = "50x63"
 magenta_residual = 0
 palette_colors = 32
@@ -5533,11 +5533,11 @@ prompt = "A spotted jelly (medium green jelly). Features: amorphous body, no lim
 raw_sha256 = "7e578dd567fa1093521cd8a037ae76459d39c9a8e2f1b93c289918538aecf72d"
 raw_size = "512x512"
 raw_bytes = 243175
-out_bytes = 7131
-opaque_pct = 44.0
-bbox = "42x64"
+out_bytes = 6917
+opaque_pct = 40.5
+bbox = "42x62"
 magenta_residual = 0
-palette_colors = 36
+palette_colors = 34
 
 [[art]]
 key = "mon:stalker"
@@ -5548,11 +5548,11 @@ prompt = "A stalker (large white elemental). Features: winged or hovering, flies
 raw_sha256 = "29ee2847963d7cc8066f80ae9a4d659975f02196a54a2542fe52251715db3464"
 raw_size = "512x512"
 raw_bytes = 258099
-out_bytes = 6078
-opaque_pct = 21.2
-bbox = "56x64"
+out_bytes = 5894
+opaque_pct = 19.5
+bbox = "56x62"
 magenta_residual = 0
-palette_colors = 22
+palette_colors = 18
 
 [[art]]
 key = "mon:steam vortex"
@@ -5563,11 +5563,11 @@ prompt = "A steam vortex (huge blue vortex). Features: winged or hovering, flies
 raw_sha256 = "00dadfb7d405e7e6432cad4003e420a593d84124ec52c1fe102473689b4d1de8"
 raw_size = "512x512"
 raw_bytes = 277847
-out_bytes = 8117
-opaque_pct = 38.0
+out_bytes = 8119
+opaque_pct = 37.9
 bbox = "59x64"
 magenta_residual = 1
-palette_colors = 32
+palette_colors = 30
 
 [[art]]
 key = "mon:stone giant"
@@ -5593,11 +5593,11 @@ prompt = "A stone golem (large gray golem). Features: humanoid build, thick armo
 raw_sha256 = "66a7f3f063b03889dd10ce2eb7c6f1e46529efe04ab149150ab89cb0e1f437ed"
 raw_size = "512x512"
 raw_bytes = 288866
-out_bytes = 7306
-opaque_pct = 38.2
-bbox = "42x64"
+out_bytes = 7234
+opaque_pct = 36.8
+bbox = "41x64"
 magenta_residual = 0
-palette_colors = 38
+palette_colors = 35
 
 [[art]]
 key = "mon:storm giant"
@@ -5612,7 +5612,7 @@ out_bytes = 7149
 opaque_pct = 39.5
 bbox = "50x63"
 magenta_residual = 0
-palette_colors = 16
+palette_colors = 15
 
 [[art]]
 key = "mon:straw golem"
@@ -5623,11 +5623,11 @@ prompt = "A straw golem (large yellow golem). Features: humanoid build. Lore hin
 raw_sha256 = "466f0d9af5068c9780f4bd4c429c0e8a4776c21033922edfb3e10de5e46808dd"
 raw_size = "512x512"
 raw_bytes = 294485
-out_bytes = 5819
+out_bytes = 5814
 opaque_pct = 21.1
 bbox = "29x62"
 magenta_residual = 0
-palette_colors = 34
+palette_colors = 33
 
 [[art]]
 key = "mon:student"
@@ -5638,10 +5638,10 @@ prompt = "A student (medium white human). Features: humanoid build. Lore hint: T
 raw_sha256 = "4647f461f1d2ad35cf7c626492b586d3cb736b205b9925ebcf83f401d565cad6"
 raw_size = "512x512"
 raw_bytes = 256702
-out_bytes = 5624
-opaque_pct = 24.0
+out_bytes = 5620
+opaque_pct = 23.6
 bbox = "36x64"
-magenta_residual = 26
+magenta_residual = 10
 palette_colors = 37
 
 [[art]]
@@ -5653,9 +5653,9 @@ prompt = "A tengu (small cyan imp). Lore hint: The tengu was the most troublesom
 raw_sha256 = "3ec6a93e976b2cac7cf804c81d10edbb98e1b9f46cf0155b1c24400d7e6fe2a0"
 raw_size = "512x512"
 raw_bytes = 247278
-out_bytes = 5344
-opaque_pct = 25.4
-bbox = "31x64"
+out_bytes = 5290
+opaque_pct = 24.0
+bbox = "29x64"
 magenta_residual = 0
 palette_colors = 82
 
@@ -5668,11 +5668,11 @@ prompt = "A thug (medium white human). Features: humanoid build. Lore hint: A wo
 raw_sha256 = "1e705bc35312d30bf0cdcd3eee58c20d348eae4ab3e3a2870c55545eb21cae06"
 raw_size = "512x512"
 raw_bytes = 290467
-out_bytes = 6304
-opaque_pct = 28.6
-bbox = "39x63"
-magenta_residual = 38
-palette_colors = 56
+out_bytes = 6295
+opaque_pct = 26.6
+bbox = "37x63"
+magenta_residual = 5
+palette_colors = 52
 
 [[art]]
 key = "mon:tiger"
@@ -5713,11 +5713,11 @@ prompt = "A titanothere (large gray quadruped). Features: thick armored hide, no
 raw_sha256 = "176e76fc5cc79e74d4e9fe5c6b5cb939d0a7d6eb8b2158095d7ab0afc764aa64"
 raw_size = "512x512"
 raw_bytes = 274271
-out_bytes = 7115
-opaque_pct = 48.4
+out_bytes = 7010
+opaque_pct = 46.8
 bbox = "64x48"
-magenta_residual = 12
-palette_colors = 53
+magenta_residual = 0
+palette_colors = 46
 
 [[art]]
 key = "mon:tourist"
@@ -5729,10 +5729,10 @@ raw_sha256 = "04160291dad28c1f1c09a3f0d675a8420e9c1334361be1402b8cb5c07bb25e1c"
 raw_size = "512x512"
 raw_bytes = 262680
 out_bytes = 5080
-opaque_pct = 17.7
+opaque_pct = 17.6
 bbox = "64x47"
 magenta_residual = 0
-palette_colors = 46
+palette_colors = 45
 
 [[art]]
 key = "mon:trapper"
@@ -5758,11 +5758,11 @@ prompt = "A troll (large brown troll). Features: humanoid build. Lore hint: The 
 raw_sha256 = "082a94ab3252302fe4a06a714c5636d6d42a3a05e383742857026508ca860fd6"
 raw_size = "512x512"
 raw_bytes = 263102
-out_bytes = 7190
-opaque_pct = 51.6
-bbox = "48x64"
-magenta_residual = 97
-palette_colors = 67
+out_bytes = 6899
+opaque_pct = 48.1
+bbox = "48x63"
+magenta_residual = 0
+palette_colors = 60
 
 [[art]]
 key = "mon:umber hulk"
@@ -5788,11 +5788,11 @@ prompt = "A valkyrie (medium white human). Features: humanoid build. Lore hint: 
 raw_sha256 = "3dfc2a2c38a8bb58b27e8c67148880d290e9f27cab54e4dcad521a73f85fb5ee"
 raw_size = "512x512"
 raw_bytes = 296701
-out_bytes = 6904
-opaque_pct = 25.7
+out_bytes = 6908
+opaque_pct = 25.2
 bbox = "45x64"
-magenta_residual = 8
-palette_colors = 60
+magenta_residual = 1
+palette_colors = 57
 
 [[art]]
 key = "mon:vampire"
@@ -5833,11 +5833,11 @@ prompt = "A vampire leader (medium blue vampire). Features: winged or hovering, 
 raw_sha256 = "9c5efc7a8f59193aff5922ecadf97be5329ac18045f44b88a7e31a8adf0de010"
 raw_size = "512x512"
 raw_bytes = 238182
-out_bytes = 5158
-opaque_pct = 26.9
+out_bytes = 5090
+opaque_pct = 25.5
 bbox = "60x48"
 magenta_residual = 0
-palette_colors = 28
+palette_colors = 23
 
 [[art]]
 key = "mon:violet fungus"
@@ -5863,11 +5863,11 @@ prompt = "A vrock (large green demon). Features: demonic. Lore hint: The vrock i
 raw_sha256 = "08d48314e5d88f16e057daab4bd532fcc8527cf52674ef961f9d2a3a5d0f450c"
 raw_size = "512x512"
 raw_bytes = 291932
-out_bytes = 8165
-opaque_pct = 39.8
-bbox = "63x64"
+out_bytes = 7942
+opaque_pct = 37.1
+bbox = "63x62"
 magenta_residual = 0
-palette_colors = 58
+palette_colors = 53
 
 [[art]]
 key = "mon:warg"
@@ -5878,9 +5878,9 @@ prompt = "A warg (medium black dog). Features: no hands. Lore hint: Suddenly Ara
 raw_sha256 = "f09329efebd3273775e3198d6e709ee2b1a535a713b9f58bf7ec5bde6b59782f"
 raw_size = "512x512"
 raw_bytes = 223487
-out_bytes = 6252
+out_bytes = 6247
 opaque_pct = 45.7
-bbox = "57x64"
+bbox = "56x64"
 magenta_residual = 0
 palette_colors = 27
 
@@ -5893,11 +5893,11 @@ prompt = "A warhorse (large brown unicorn). Features: no hands. Lore hint: King 
 raw_sha256 = "c6f9b5dcd9153dce706c12fd93edbc5ccb19cb77db404830393cb7cbb1af2447"
 raw_size = "512x512"
 raw_bytes = 233756
-out_bytes = 6297
-opaque_pct = 32.6
-bbox = "46x64"
-magenta_residual = 31
-palette_colors = 55
+out_bytes = 6148
+opaque_pct = 29.6
+bbox = "38x63"
+magenta_residual = 11
+palette_colors = 52
 
 [[art]]
 key = "mon:warrior"
@@ -5908,11 +5908,11 @@ prompt = "A warrior (medium white human). Features: humanoid build. Lore hint: T
 raw_sha256 = "e3f302b6d0c9edd8c2ab031ad916b0635f22f030d08f0a25c362da258bc4c948"
 raw_size = "512x512"
 raw_bytes = 265139
-out_bytes = 5487
-opaque_pct = 22.7
-bbox = "37x63"
+out_bytes = 5284
+opaque_pct = 20.3
+bbox = "30x61"
 magenta_residual = 0
-palette_colors = 38
+palette_colors = 36
 
 [[art]]
 key = "mon:watch captain"
@@ -5938,11 +5938,11 @@ prompt = "A watchman (medium gray human). Features: humanoid build. Lore hint: T
 raw_sha256 = "418bd4dc6c977ff16bdcb4756dfc48eaff9db117a219237431dc9fa771f0ad5e"
 raw_size = "512x512"
 raw_bytes = 243363
-out_bytes = 4478
-opaque_pct = 19.2
+out_bytes = 4453
+opaque_pct = 18.7
 bbox = "23x63"
 magenta_residual = 4
-palette_colors = 35
+palette_colors = 34
 
 [[art]]
 key = "mon:water demon"
@@ -5983,11 +5983,11 @@ prompt = "A water moccasin (small red snake). Features: aquatic, adapted to swim
 raw_sha256 = "7b0386ca94be98d475b74ee03cba38b83e783f6d230fdfd60f3ab1a77faa5ab4"
 raw_size = "512x512"
 raw_bytes = 220632
-out_bytes = 4407
-opaque_pct = 29.3
-bbox = "64x51"
+out_bytes = 4310
+opaque_pct = 27.5
+bbox = "54x51"
 magenta_residual = 0
-palette_colors = 38
+palette_colors = 34
 
 [[art]]
 key = "mon:water nymph"
@@ -5998,11 +5998,11 @@ prompt = "A water nymph (medium blue nymph). Features: humanoid build, aquatic, 
 raw_sha256 = "ef73a349d4db66c392fa1d13943e446dcaea9021cb0738a9e08b929b3bc20758"
 raw_size = "512x512"
 raw_bytes = 244695
-out_bytes = 4753
-opaque_pct = 23.1
+out_bytes = 4754
+opaque_pct = 23.0
 bbox = "24x64"
 magenta_residual = 0
-palette_colors = 46
+palette_colors = 45
 
 [[art]]
 key = "mon:water troll"
@@ -6043,11 +6043,11 @@ prompt = "A wererat (tiny brown rodent). Features: no hands. Lore hint: In 1573,
 raw_sha256 = "f5045b6d7cfee801cbfccec22d29e0d28164917bded4c48c664dba49839ae028"
 raw_size = "512x512"
 raw_bytes = 258037
-out_bytes = 6201
-opaque_pct = 40.9
-bbox = "45x64"
+out_bytes = 5982
+opaque_pct = 37.7
+bbox = "40x63"
 magenta_residual = 0
-palette_colors = 35
+palette_colors = 32
 
 [[art]]
 key = "mon:werewolf"
@@ -6058,11 +6058,11 @@ prompt = "A werewolf (medium gray dog). Features: no hands. Lore hint: In 1573, 
 raw_sha256 = "a0137ce66974f814032ef2df246d15ba53feb779048ebae2d4dda842494342a0"
 raw_size = "512x512"
 raw_bytes = 241131
-out_bytes = 7315
-opaque_pct = 43.3
+out_bytes = 7170
+opaque_pct = 40.4
 bbox = "49x64"
 magenta_residual = 9
-palette_colors = 33
+palette_colors = 32
 
 [[art]]
 key = "mon:white dragon"
@@ -6073,11 +6073,11 @@ prompt = "A white dragon (gigantic white dragon). Features: winged or hovering, 
 raw_sha256 = "cdb191430712cd1e1165ae7d350da819f3c849c6b30eb2a54873cb1ab3d3d8a8"
 raw_size = "512x512"
 raw_bytes = 294108
-out_bytes = 7090
-opaque_pct = 37.5
+out_bytes = 7031
+opaque_pct = 36.0
 bbox = "61x64"
 magenta_residual = 0
-palette_colors = 19
+palette_colors = 16
 
 [[art]]
 key = "mon:white unicorn"
@@ -6118,11 +6118,11 @@ prompt = "A winter wolf (large cyan dog). Features: no hands. Lore hint: The anc
 raw_sha256 = "b92d4fce7994e72f3321ba8d9df137a6eb14ad870f94e0434a6a737761633096"
 raw_size = "512x512"
 raw_bytes = 299300
-out_bytes = 6852
-opaque_pct = 47.1
+out_bytes = 6683
+opaque_pct = 44.5
 bbox = "64x51"
-magenta_residual = 98
-palette_colors = 37
+magenta_residual = 2
+palette_colors = 33
 
 [[art]]
 key = "mon:winter wolf cub"
@@ -6133,11 +6133,11 @@ prompt = "A winter wolf cub (small cyan dog). Features: no hands. Lore hint: The
 raw_sha256 = "5c1a8d62a234f0d266656e0387967a5833b0fa3c47836a72d8d65e771b9a504d"
 raw_size = "512x512"
 raw_bytes = 276318
-out_bytes = 7367
-opaque_pct = 40.3
-bbox = "45x64"
+out_bytes = 7248
+opaque_pct = 37.2
+bbox = "39x64"
 magenta_residual = 0
-palette_colors = 39
+palette_colors = 37
 
 [[art]]
 key = "mon:wizard"
@@ -6163,11 +6163,11 @@ prompt = "A wolf (medium gray dog). Features: no hands. Lore hint: The ancestors
 raw_sha256 = "aaaf722d237f75c629a5772310255b3e99ead111a423f259320b1a7872706604"
 raw_size = "512x512"
 raw_bytes = 258188
-out_bytes = 7716
-opaque_pct = 41.6
+out_bytes = 7692
+opaque_pct = 41.3
 bbox = "54x64"
 magenta_residual = 0
-palette_colors = 32
+palette_colors = 29
 
 [[art]]
 key = "mon:wood golem"
@@ -6178,11 +6178,11 @@ prompt = "A wood golem (large brown golem). Features: humanoid build, thick armo
 raw_sha256 = "3078ced84a06522796d65f2d845efc7d939909463251c8ed8f8e223b62400db2"
 raw_size = "512x512"
 raw_bytes = 291447
-out_bytes = 6527
-opaque_pct = 35.4
+out_bytes = 6524
+opaque_pct = 35.3
 bbox = "38x63"
 magenta_residual = 7
-palette_colors = 48
+palette_colors = 47
 
 [[art]]
 key = "mon:wood nymph"
@@ -6208,11 +6208,11 @@ prompt = "A woodchuck (small brown rodent). Features: no hands, aquatic, adapted
 raw_sha256 = "2ba321f907ab54d511fc8d03f144ad31af84207bebb2db6b9dc992d224fe01bc"
 raw_size = "512x512"
 raw_bytes = 244795
-out_bytes = 6673
-opaque_pct = 52.7
-bbox = "53x64"
+out_bytes = 6498
+opaque_pct = 49.7
+bbox = "41x64"
 magenta_residual = 0
-palette_colors = 63
+palette_colors = 58
 
 [[art]]
 key = "mon:wraith"
@@ -6223,11 +6223,11 @@ prompt = "A wraith (medium black wraith). Features: winged or hovering, flies in
 raw_sha256 = "26f8e022d4d33f7b74afcdca219d14a4fdca25ebbae4c3b5ce7ae98277e998a2"
 raw_size = "512x512"
 raw_bytes = 256166
-out_bytes = 5204
-opaque_pct = 24.2
-bbox = "61x60"
-magenta_residual = 3
-palette_colors = 41
+out_bytes = 5154
+opaque_pct = 23.2
+bbox = "58x59"
+magenta_residual = 0
+palette_colors = 36
 
 [[art]]
 key = "mon:wumpus"
@@ -6238,11 +6238,11 @@ prompt = "A wumpus (large cyan quadruped). Features: no hands. Lore hint: The Wu
 raw_sha256 = "3f3ce5799e359fcf1ce04674dc76f67048fe7ecb455ae43e023715cad33a766e"
 raw_size = "512x512"
 raw_bytes = 242883
-out_bytes = 7734
-opaque_pct = 44.8
-bbox = "58x64"
+out_bytes = 7499
+opaque_pct = 41.2
+bbox = "51x64"
 magenta_residual = 2
-palette_colors = 58
+palette_colors = 52
 
 [[art]]
 key = "mon:xan"
@@ -6253,11 +6253,11 @@ prompt = "A xan (tiny red xan). Features: winged or hovering, flies in the air, 
 raw_sha256 = "3c3dd105778ff2e1f4eef44aa0d869fce9c357a06fe9137e8ad24ef094c8f60b"
 raw_size = "512x512"
 raw_bytes = 223380
-out_bytes = 5309
-opaque_pct = 22.1
+out_bytes = 5249
+opaque_pct = 20.5
 bbox = "64x58"
-magenta_residual = 68
-palette_colors = 41
+magenta_residual = 0
+palette_colors = 40
 
 [[art]]
 key = "mon:xorn"
@@ -6268,11 +6268,11 @@ prompt = "A xorn (medium brown xorn). Features: can pass through stone, thick ar
 raw_sha256 = "0d0865f376a837df3b61ce27aeb13d0529a203b3a51787f408dee14e8ff75b8f"
 raw_size = "512x512"
 raw_bytes = 292633
-out_bytes = 7926
-opaque_pct = 38.7
+out_bytes = 7949
+opaque_pct = 38.4
 bbox = "45x63"
 magenta_residual = 0
-palette_colors = 43
+palette_colors = 42
 
 [[art]]
 key = "mon:yellow dragon"
@@ -6298,7 +6298,7 @@ prompt = "A yellow light (small yellow light). Features: winged or hovering, fli
 raw_sha256 = "57292e803750c2b84f09c13587b61120075978f27a9a88bf8a24416cba6c5618"
 raw_size = "512x512"
 raw_bytes = 221411
-out_bytes = 4807
+out_bytes = 4808
 opaque_pct = 17.0
 bbox = "64x51"
 magenta_residual = 0
@@ -6313,11 +6313,11 @@ prompt = "A yellow mold (small yellow fungus). Features: no limbs, no separate h
 raw_sha256 = "c8539235c49ca915152d34135bcd1d02fb2e02b4fb1c783d2d0be34b65d1ecac"
 raw_size = "512x512"
 raw_bytes = 193435
-out_bytes = 5327
-opaque_pct = 37.8
-bbox = "47x64"
+out_bytes = 5245
+opaque_pct = 36.0
+bbox = "44x64"
 magenta_residual = 0
-palette_colors = 34
+palette_colors = 32
 
 [[art]]
 key = "mon:yeti"
@@ -6328,11 +6328,11 @@ prompt = "A yeti (large white yeti). Features: humanoid build. Lore hint: The Ab
 raw_sha256 = "b66da3976e561f85f4f0b6eba4b44b817cce657196c6c1fa9dd04be57bcc6d22"
 raw_size = "512x512"
 raw_bytes = 269495
-out_bytes = 7759
-opaque_pct = 52.2
-bbox = "56x64"
+out_bytes = 7546
+opaque_pct = 49.1
+bbox = "54x63"
 magenta_residual = 0
-palette_colors = 21
+palette_colors = 20
 
 [[art]]
 key = "mon:zruty"
@@ -6343,11 +6343,11 @@ prompt = "A zruty (large brown zruty). Features: humanoid build. Lore hint: The 
 raw_sha256 = "17220e15249079ef64c81176d455093c2f02f3fe3f8924d4bd10ca3159b07d9d"
 raw_size = "512x512"
 raw_bytes = 288864
-out_bytes = 6899
-opaque_pct = 36.3
+out_bytes = 6868
+opaque_pct = 35.4
 bbox = "43x63"
 magenta_residual = 3
-palette_colors = 46
+palette_colors = 45
 
 [[art]]
 key = "obj:potion:ruby"
