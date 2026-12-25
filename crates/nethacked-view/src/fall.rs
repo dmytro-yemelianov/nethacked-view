@@ -4,6 +4,7 @@
 //! thins into the air.
 //! A fall goes on by itself: the next scene does not cut it.
 
+use crate::death::Death;
 use crate::effects::Queue;
 use crate::motion::{centre, Gliding};
 use crate::render::Camera;
@@ -69,7 +70,7 @@ pub struct Falling {
 }
 
 #[derive(Default)]
-pub struct Falls(Vec<Fall>);
+pub struct Falls(Vec<Fall>, pub Death);
 
 /// The one of `old` that a blow on `at` killed: it stood there, or came
 /// there in its last turn, and `new` has it no more.
@@ -94,6 +95,8 @@ impl Falls {
     /// comes in `queue`; one that is skipped has come. `glide` is where the
     /// creatures of `old` are drawn now.
     pub fn begin(&mut self, old: &Scene, new: &Scene, queue: &Queue, glide: &[Gliding]) {
+        let felled = queue.until_felled(new.hero.at).saturating_mul(1000);
+        self.1.follow(new.hero.dead, felled);
         // Whoever steps there steps over it.
         self.0.retain(|f| f.at != new.hero.at);
         let mut taken = Vec::new();
@@ -123,6 +126,7 @@ impl Falls {
     }
 
     pub fn advance(&mut self, us: u32) {
+        self.1.advance(us);
         for f in &mut self.0 {
             let late = us.saturating_sub(f.wait);
             f.wait = f.wait.saturating_sub(us);
@@ -133,22 +137,30 @@ impl Falls {
 
     /// The blows that were to come are skipped.
     pub fn hurry(&mut self) {
+        self.1.hurry();
         for f in &mut self.0 {
             f.wait = 0;
         }
     }
 
-    pub fn clear(&mut self) {
+    /// Another level, or the `first` scene of all.
+    pub fn arrive(&mut self, new: &Scene, first: bool) {
         self.0.clear();
+        if first {
+            self.1.found(new.hero.dead);
+        } else {
+            self.1.follow(new.hero.dead, 0);
+        }
     }
 
     pub fn done(&self) -> bool {
-        self.0.is_empty()
+        self.0.is_empty() && self.1.done()
     }
 
     /// Puts those who fall into the picture of `sc`. What they leave lies
     /// there once they are down.
     pub fn show(&self, sc: &Scene, cam: &mut Camera) {
+        self.1.show(cam);
         for f in &self.0 {
             let body = body(sc.cell(f.at).and_then(|c| c.objects.as_ref()));
             if f.since < DOWN_US {

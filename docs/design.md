@@ -110,15 +110,16 @@ it.
       the fallback symbols and the HUD's numbers. A symbol outside ASCII
       is drawn as a plain marker.
 
-## The contract: `nethacked-scene`, version 8
+## The contract: `nethacked-scene`, version 9
 
 Version 1 is tagged `scene-v1`; version 2, `scene-v2`, added the hero's hands
 (`Hero.hands`) and the inventory (`Hud.inventory`); version 3 added
 the hero's face (`Hero.face`), and `Hud.hunger`, `Hud.burden` and
 `Hud.conditions`; version 4, a blow that lands (`strike`); version 5,
 the state of an object (`Look.state`); version 6, the hero's kick
-(`kick`); version 7, the hero's blow (`swing`); version 8 (this), a
-creature's blow (`lunge`). Rings (`uleft`,
+(`kick`); version 7, the hero's blow (`swing`); version 8, a
+creature's blow (`lunge`); version 9 (this),
+the hero's death (`Hero.dead`). Rings (`uleft`,
 `uright`) and the light in hand wait for a later version.
 
 The types live in `crates/nethacked-scene/src/` (`scene.rs`, `look.rs`,
@@ -138,7 +139,7 @@ wire form on purpose means a new `CONTRACT` number and a new `wire.json`.
 | `Scene` | `contract`, `seq` (grows), `turn`, `level`, `cells` (row by row), `hero`, `creatures`, `effects`, `hud` | |
 | `Level` | `key` (opaque; a new key cuts every tween), `width`, `height`, `theme` | global.h:382-383 (80 × 21) |
 | `Theme` | `main`, `mines`, `gehennom`, `knox`, `sokoban` | display.h:515-519 (`GLYPH_CMAP_MAIN_OFF` to `GLYPH_CMAP_SOKO_OFF`) |
-| `Hero` | `at`; `engulfed` (a look), `underwater`, `blind`, `hallucinating`, `levitating`, `riding`, `hands`, `face` (a look: `hero:<role>:<race>`, or `mon:<name>` when polymorphed) | decl.h:94-96 (`uwep`, `uarms`, `uswapwep`, `uarmg`); role.c `roles[]`, `races[]`; flag.h:34 (`female`); you.h:554 (`Upolyd`) |
+| `Hero` | `at`; `engulfed` (a look), `underwater`, `blind`, `hallucinating`, `levitating`, `riding`, `dead`, `hands`, `face` (a look: `hero:<role>:<race>`, or `mon:<name>` when polymorphed) | decl.h:94-96 (`uwep`, `uarms`, `uswapwep`, `uarmg`); role.c `roles[]`, `races[]`; flag.h:34 (`female`); you.h:554 (`Upolyd`) |
 | `Hands` | `main` (a look), `off` (a look), `gloves` (a look); each `None` when empty | decl.h:94-96 |
 | `Hud` | `messages`, `status` (lines), `vitals` (hp, pw, ac, xl, depth, gold), `hunger`, `burden`, `conditions` (a list), `inventory` (rows) | botl.h:54-56 (`BL_GOLD`, `BL_ENE`, `BL_XP`, `BL_AC`, `BL_HP`); eat.c:70 (`hu_stat`); botl.c:11 (`enc_stat`), :781 (`conditions[]`) |
 | `InvItem` | `letter`, `text` (as the game words them), `look` | obj.h:71 (`invlet`) |
@@ -330,6 +331,11 @@ They stand on the floor at the scale their art gives.
     motion, and a walk or a turn is one motion.
   - The eye sits at half the wall's height, a little higher when
     levitating (with a slow bob) or riding.
+  - When the hero dies (`death.rs`) the hands drop, the eye falls to the
+    floor in 500 ms from the last blow, and the picture goes dark, with
+    blood at its edges, by 1.1 s. The game's words wait for that, and
+    `View::dying` tells a host to take no key meanwhile. It stays so while
+    the scenes say `dead`.
 - **Creatures** glide by track, as call 7 says.
 - **Effects** play in order before the scene settles:
   - **beam:** runs along the path, about 25 ms a square, and what it leaves

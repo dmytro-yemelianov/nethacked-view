@@ -14,6 +14,14 @@ dark_room 4 8b851f75a6d8e8ee
 dark_room 5 1a710ec29c043a68
 dark_room 6 ca488308405b00c8
 dark_room 7 7f88d2eb56ffc073
+death 0 10f3bd16cd5ec1f2
+death 1 62eb684c0e6ed118
+death 2 bf6e72c475139f5f
+death 3 2b8ab3767b43a582
+death 4 e27dec0c301ff9df
+death 5 9b9b15205dbfdce0
+death 6 7f4f3e88ac7aa232
+death 7 a0015499f6a9461f
 engulfing 0 5ca8e548fc938896
 engulfing 1 5ca8e548fc938896
 engulfing 2 5ca8e548fc938896

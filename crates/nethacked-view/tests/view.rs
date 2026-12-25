@@ -209,7 +209,7 @@ fn a_scene_that_breaks_the_rules_is_refused() {
     let mut v = view_of(a.clone());
     assert!(v.take(a.clone()).is_err(), "seq must grow");
     let mut bad = next(&a);
-    bad.contract = 9;
+    bad.contract = nethacked_scene::CONTRACT + 1;
     assert!(v.take(bad).is_err());
     assert_eq!(v.scene().unwrap().seq, a.seq);
 }

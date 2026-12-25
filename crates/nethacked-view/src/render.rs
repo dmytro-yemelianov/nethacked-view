@@ -1,6 +1,7 @@
 //! `render`: a pure function from a scene, a camera and a time to indexed pixels.
 
 use crate::assets::Assets;
+use crate::death;
 use crate::fall::Falling;
 use crate::flat;
 use crate::foot::{self, Kick};
@@ -73,6 +74,10 @@ pub struct Camera {
     pub unit: Option<usize>,
     /// Half the horizontal field of view, in radians.
     pub half_fov: f32,
+    /// How far the dead hero's hands and eye have dropped, 0 to 1.
+    pub slump: f32,
+    /// How dark death has made the picture, 0 to 1.
+    pub gloom: f32,
     /// How far the hero looks down at the ground underfoot, 0 to 1.
     pub down: f32,
     /// How deep the picture is up to the hero, when the eye stands behind
@@ -103,6 +108,8 @@ impl Camera {
             kick: None,
             unit: None,
             half_fov: HALF_FOV,
+            slump: 0.0,
+            gloom: 0.0,
             down: 0.0,
             behind: 0.0,
             mark: None,
@@ -294,7 +301,13 @@ fn draw_room(fr: &Frame, tall: &mut Tall) -> (Vec<f32>, Vec<Vec<Layer>>) {
 
 /// The hands, `sunk` pixels down, and the leg that kicks: the hands make way
 /// for it.
-fn limbs(c: &mut Canvas, a: &Assets, held: Option<&Hands>, cam: &Camera, sunk: i32) {
+fn limbs(c: &mut Canvas, a: &Assets, held: Option<&Hands>, cam: &Camera) {
+    // The hands go down out of the picture as the eye does.
+    let down = cam.down.max(cam.slump);
+    if down >= 1.0 {
+        return;
+    }
+    let sunk = (down * c.height as f32 * 0.5) as i32;
     let out = cam.kick.as_ref().map_or(0.0, |k| k.out);
     let aside = (out * c.height as f32 * 0.3) as i32;
     hands::draw(c, a, held, cam.unit, sunk + aside, cam.swings);
@@ -310,11 +323,13 @@ pub fn render(scene: &Scene, cam: &Camera, assets: &Assets, time_ms: u32, canvas
     if w < 8 || h < 8 || canvas.pixels.len() < w * h {
         return;
     }
+    let unit = cam.unit.unwrap_or(h / 200).max(1);
     let held = cam.hands.as_ref().or(scene.hero.hands.as_ref());
     if let Some(look) = &scene.hero.engulfed {
         states::engulfed(look, assets, time_ms, canvas);
-        limbs(canvas, assets, held, cam, 0);
+        limbs(canvas, assets, held, cam);
         states::struck(assets, cam, canvas);
+        death::gloom(assets, cam.gloom, unit, canvas);
         return;
     }
     let (cam, horizon) = &cam.leaned(w, h);
@@ -323,14 +338,11 @@ pub fn render(scene: &Scene, cam: &Camera, assets: &Assets, time_ms: u32, canvas
     let (zbuf, masked) = draw_room(&fr, &mut tall);
     sprites::draw_all(&fr, &mut tall, &zbuf, masked);
     tall.lay(canvas);
-    if cam.down == 0.0 {
+    if cam.down.max(cam.slump) == 0.0 {
         underfoot::draw(&fr, canvas);
     }
     gaze::mark(&fr, canvas);
-    if cam.down < 1.0 {
-        // The hands go down out of the picture as the eye does.
-        let sunk = (cam.down * h as f32 * 0.5) as i32;
-        limbs(canvas, assets, held, cam, sunk);
-    }
+    limbs(canvas, assets, held, cam);
     states::finish(&fr, canvas);
+    death::gloom(assets, cam.gloom, unit, canvas);
 }

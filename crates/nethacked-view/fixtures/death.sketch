@@ -1,0 +1,14 @@
+# The hero lies dead before the one who did it.
+map
+############
+#..........#
+#..........#
+#..........#
+#...@......#
+#..........#
+############
+end
+mon 4 3 mon:jackal d 3 track 1
+face hero:samurai:human @ 15
+dead
+vitals 0 15 2 2 4 1 1 0

@@ -187,6 +187,13 @@ impl Queue {
         start.map_or(0, |(s, _, _)| s.saturating_sub(self.elapsed))
     }
 
+    /// How long until the last blow at the hero on `at` lands, in milliseconds.
+    pub fn until_felled(&self, at: Pos) -> u32 {
+        let blow = |e: &Effect| matches!(e, Effect::Strike { at: a, .. } if *a == at);
+        let last = self.items.iter().rev().find(|(_, _, e)| blow(e));
+        last.map_or(0, |(s, _, _)| s.saturating_sub(self.elapsed))
+    }
+
     /// The square of a kick or a blow that plays or will.
     pub fn aim(&self) -> Option<Pos> {
         self.items.iter().find_map(|(_, _, e)| match e {
