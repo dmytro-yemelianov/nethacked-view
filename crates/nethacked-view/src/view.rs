@@ -7,6 +7,7 @@
 use crate::assets::Assets;
 use crate::bar::{Kept, Layout};
 use crate::effects::{self, Queue};
+use crate::fall::Falls;
 use crate::gaze;
 use crate::hall::{self, Open};
 use crate::hud;
@@ -38,6 +39,7 @@ pub struct View {
     sounds: Sounds,
     facing: Dir8,
     motion: Motion,
+    falls: Falls,
     pub(crate) clock: u32,
     /// Microseconds the clock has not counted yet.
     part_ms: u32,
@@ -82,6 +84,7 @@ impl View {
             sounds: Sounds::default(),
             facing: Dir8::N,
             motion: Motion::new(Dir8::N),
+            falls: Falls::default(),
             clock: 0,
             part_ms: 0,
             pal,
@@ -115,7 +118,7 @@ impl View {
             }
         }
         self.finish_effects();
-        let queue = Queue::new(&scene.effects);
+        self.queue = Queue::new(&scene.effects);
         if self.scene.is_some() && scene.effects.iter().any(effects::waits) {
             self.pending = Some(scene);
         } else {
@@ -123,7 +126,6 @@ impl View {
             // nothing up: they play over it.
             self.apply(scene);
         }
-        self.queue = queue;
         self.glance_at_aim();
         self.hear_effects();
         Ok(())
@@ -157,17 +159,25 @@ impl View {
         if same.is_none_or(|o| o.hero.at != new.hero.at) {
             self.look_ahead();
         }
-        self.motion.follow(same, &new);
         match same {
-            Some(old) => self.sounds.change(old, &new),
-            None => self.sounds.leave(),
+            Some(old) => {
+                let glide = self.motion.creatures();
+                self.falls.begin(old, &new, &self.queue, &glide);
+                self.sounds.change(old, &new);
+            }
+            None => {
+                self.falls.clear();
+                self.sounds.leave();
+            }
         }
+        self.motion.follow(same, &new);
         self.sounds.walk(self.motion.steps_ahead());
         self.scene = Some(new);
     }
 
     fn finish_effects(&mut self) {
         self.queue = Queue::default();
+        self.falls.hurry();
         self.end_glance();
         if let Some(p) = self.pending.take() {
             self.apply(p);
@@ -281,6 +291,7 @@ impl View {
             return;
         }
         self.motion.advance(us);
+        self.falls.advance(us);
         self.sounds.walk(self.motion.steps_ahead());
         self.veil = self.veil.saturating_sub(us);
         if let Some(open) = &mut self.hall {
@@ -316,6 +327,7 @@ impl View {
         self.pending.is_some()
             || self.queue.playing()
             || !self.motion.done()
+            || !self.falls.done()
             || hall
             || self.veil > 0
     }
@@ -349,6 +361,7 @@ impl View {
             effects::draw(&self.queue, sc, self.pending.as_ref(), &mut cam);
             cam.hands = self.throwing(sc);
         }
+        self.falls.show(sc, &mut cam);
         cam
     }
 

@@ -64,11 +64,12 @@ pub fn under<'a>(fr: &Frame<'a>, x: usize, y: usize, wall: f32) -> Option<(f32, 
     let hit = |p: &Placed| {
         let (x0, y0, w, h) = bounds(fr, p);
         let (u, v) = ((x as f32 + 0.5 - x0) / w, (y as f32 + 0.5 - y0) / h);
-        let (u, v) = if p.s.lying { (v, 1.0 - u) } else { (u, v) };
         (p.s.nodepth || p.ty < wall + p.s.slack)
             && (0.0..1.0).contains(&u)
             && (0.0..1.0).contains(&v)
-            && p.s.texels().at(u, v) != KEY
+            && p.s
+                .point(u, v)
+                .is_some_and(|(u, v)| p.s.texels().at(u, v) != KEY)
     };
     gather(fr)
         .into_iter()
@@ -105,7 +106,9 @@ fn draw_one(fr: &Frame, tall: &mut Tall, zbuf: &[f32], masked: &mut Masked, p: &
         let col = tall.col(x);
         for (y, out) in col.iter_mut().enumerate().take(yb).skip(ya) {
             let sv = (y as f32 + 0.5 - y0) / hpx;
-            let (u, v) = if s.lying { (sv, 1.0 - su) } else { (su, sv) };
+            let Some((u, v)) = s.point(su, sv) else {
+                continue;
+            };
             let px = texels.at(u, v);
             if px == KEY || (s.dither && (x + y + beat) & 1 == 0) {
                 continue;

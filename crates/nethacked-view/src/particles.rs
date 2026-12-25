@@ -280,7 +280,8 @@ pub fn shield(at: Pos, f: f32) -> Vec<Fx> {
 }
 
 /// A blow that landed on `at`, seen from `eye`: sparks off the near side of
-/// what stands there. One that killed throws more, and dust.
+/// what stands there. One that killed throws more, and dust
+/// off the floor, under what falls (`fall.rs`).
 pub fn strike(at: Pos, lethal: bool, eye: (f32, f32), f: f32) -> Vec<Fx> {
     let (cx, cy) = (at.x as f32 + 0.5, at.y as f32 + 0.5);
     let (dx, dy) = (eye.0 - cx, eye.1 - cy);
@@ -300,7 +301,7 @@ pub fn strike(at: Pos, lethal: bool, eye: (f32, f32), f: f32) -> Vec<Fx> {
                 cx + ux * near - uy * out,
                 cy + uy * near + ux * out,
                 if dust {
-                    0.15 + 0.3 * r(2) + up * 0.3
+                    0.02 + 0.1 * r(2) + r(1) * age * 0.12
                 } else {
                     0.42 + up * 0.7 - age * age * 0.45
                 },
@@ -311,7 +312,7 @@ pub fn strike(at: Pos, lethal: bool, eye: (f32, f32), f: f32) -> Vec<Fx> {
                 cooled(&[RAMP_YELLOW, RAMP_ORANGE, RAMP_RED], age)
             };
             let grains = if dust {
-                2.0 + 2.0 * age
+                1.0 + 1.5 * age
             } else {
                 3.0 - 2.0 * age
             };
