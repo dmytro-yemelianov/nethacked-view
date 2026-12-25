@@ -1,6 +1,7 @@
 //! What the renderer draws with: the palette, the colour maps and the art.
 
-use crate::manifest::{self, ArtMeta, LookMeta, Manifest, ScaleSettings, DEFAULT_SCALES};
+use crate::manifest::{self, ArtMeta, ArtMode, LookMeta, Manifest, ScaleSettings, DEFAULT_SCALES};
+use crate::paint;
 use crate::palette::{self, map, KEY};
 use crate::texture::{self, TexId, Texture, SIZE, TEX_COUNT, THEMES, VARIANTS};
 use nethacked_scene::{AltarAlign, Look, LookKind};
@@ -101,7 +102,11 @@ pub fn rgba_to_texture(
             }
         }
     }
-    Ok(Texture { px, cycle: false })
+    Ok(Texture {
+        px,
+        cycle: false,
+        world: None,
+    })
 }
 
 impl Assets {
@@ -136,9 +141,19 @@ impl Assets {
         rgba: &[u8],
     ) -> Result<(), String> {
         manifest::validate_key(key)?;
-        let tex = rgba_to_texture(&self.palette, width, height, rgba)?;
+        let tex = self.picture(key, width, height, rgba)?;
         self.install_texture(key, tex);
         Ok(())
+    }
+
+    /// The picture of `key`: a sprite of the world is painted at its size.
+    fn picture(&self, key: &str, w: u32, h: u32, rgba: &[u8]) -> Result<Texture, String> {
+        let tex = rgba_to_texture(&self.palette, w, h, rgba)?;
+        let meta = self.meta.get(key).filter(|m| m.mode == ArtMode::Billboard);
+        Ok(match meta.and_then(|m| m.scale) {
+            Some(size) => paint::sprite(&self.palette, (w, rgba), tex, size),
+            None => tex,
+        })
     }
 
     fn install_texture(&mut self, key: &str, tex: Texture) {
@@ -178,18 +193,24 @@ impl Assets {
         let text = std::fs::read_to_string(&manifest_path)
             .map_err(|e| format!("{}: {e}", manifest_path.display()))?;
         let manifest = self.load_manifest_meta(&text)?;
-        let mut decoded: BTreeMap<String, Texture> = BTreeMap::new();
+        let mut decoded = BTreeMap::new();
+        let mut made: BTreeMap<(&str, Option<usize>), Texture> = BTreeMap::new();
         for entry in &manifest.entries {
             let Some(rel) = &entry.file else { continue };
-            if !decoded.contains_key(rel) {
-                let path = root.join(rel);
-                let (w, h, rgba) = manifest::decode_png_rgba(&path)?;
-                let tex = rgba_to_texture(&self.palette, w, h, &rgba)?;
-                decoded.insert(rel.clone(), tex);
-            }
-            if let Some(tex) = decoded.get(rel) {
-                self.install_texture(&entry.key, tex.clone());
-            }
+            let sprite = entry.mode == ArtMode::Billboard;
+            let grid = entry.scale.filter(|_| sprite).map(paint::grid);
+            let tex = match made.get(&(rel.as_str(), grid)) {
+                Some(tex) => tex.clone(),
+                None => {
+                    if !decoded.contains_key(rel) {
+                        decoded.insert(rel, manifest::decode_png_rgba(&root.join(rel))?);
+                    }
+                    let (w, h, rgba) = &decoded[rel];
+                    self.picture(&entry.key, *w, *h, rgba)?
+                }
+            };
+            made.insert((rel, grid), tex.clone());
+            self.install_texture(&entry.key, tex);
         }
         Ok(())
     }

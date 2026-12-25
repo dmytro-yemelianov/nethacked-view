@@ -22,9 +22,9 @@ pub const DEFAULT_SCALES: ScaleSettings = ScaleSettings {
     tiny: 0.3,
     small: 0.5,
     medium: 0.8,
-    large: 1.0,
-    huge: 1.2,
-    gigantic: 1.4,
+    large: 0.9,
+    huge: 0.97,
+    gigantic: 1.0,
     flier_float: 0.22,
     ceiling: 1.0,
 };

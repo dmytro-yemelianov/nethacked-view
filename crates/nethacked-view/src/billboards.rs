@@ -95,7 +95,13 @@ impl<'a> Sprite<'a> {
 
     /// The sprite's own pixels, ready to be read many times.
     pub fn texels(&self) -> Texels<'a> {
-        let own = self.src.texels();
+        let own = match self.src {
+            Src::Art(Texture {
+                world: Some((n, px)),
+                ..
+            }) => Texels::World(*n, px),
+            src => src.texels(),
+        };
         match self.look {
             Some(look) => dress(own, look),
             None => own,
@@ -129,6 +135,8 @@ fn ink(what: u8, color: u8) -> u8 {
 
 pub enum Texels<'a> {
     Art(&'a Texture),
+    /// A picture at the grid of the walls, so many pixels a side.
+    World(usize, &'a [u8]),
     Glyph([u8; 64]),
     /// A symbol with no glyph.
     Diamond(u8),
@@ -150,6 +158,10 @@ impl Texels<'_> {
     pub fn at(&self, u: f32, v: f32) -> u8 {
         match self {
             Texels::Art(t) => t.at((u * 64.0) as i32, (v * 64.0) as i32),
+            Texels::World(n, px) => {
+                let at = |t: f32| ((t * *n as f32) as usize).min(n - 1);
+                px[at(v) * n + at(u)]
+            }
             Texels::Glyph(g) => {
                 // A sprite's last column may round to its very edge.
                 let (x, y) = ((u * 8.0) as usize, (v * 8.0) as usize);

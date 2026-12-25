@@ -15,6 +15,8 @@ pub const VARIANTS: usize = 4;
 pub struct Texture {
     pub px: Vec<u8>,
     pub cycle: bool,
+    /// The same at the grid of the walls (`paint.rs`), so many pixels a side.
+    pub world: Option<(usize, Vec<u8>)>,
 }
 
 impl Texture {
@@ -25,7 +27,11 @@ impl Texture {
                 px.push(f(u, v));
             }
         }
-        Texture { px, cycle }
+        Texture {
+            px,
+            cycle,
+            world: None,
+        }
     }
 
     /// The pixel at (u, v), both taken modulo 64.

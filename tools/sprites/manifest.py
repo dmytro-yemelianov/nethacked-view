@@ -17,20 +17,21 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
+sys.path[:0] = [str(ROOT / "tools"), str(Path(__file__).resolve().parent)]
+from sizes import size_of  # noqa: E402
 from nhdata import check_files, write_rows  # noqa: E402
 
 SCALE_BY_SIZE = {
     "tiny": 0.3,
     "small": 0.5,
     "medium": 0.8,
-    "large": 1.0,
-    "huge": 1.2,
-    "gigantic": 1.4,
+    # no head goes through the ceiling
+    "large": 0.9,
+    "huge": 0.97,
+    "gigantic": 1.0,
 }
 FLIER_FLOAT = 0.22
 CEILING = 1.0
-OBJECT_SCALE = 0.35
 BOULDER_SCALE = 0.9
 BODY_SCALE = 0.7
 DEFAULT_MON_SCALE = 0.8
@@ -93,7 +94,7 @@ def look_defaults(key, looks_by_key):
         return FURNITURE_SCALES[base], 0.0, "billboard"
     if base.startswith("tex:"):
         return 1.0, 0.0, "block"
-    return OBJECT_SCALE, 0.0, "billboard"
+    return size_of(base), 0.0, "billboard"
 
 
 def make_entry(key, file_path, source, looks_by_key):

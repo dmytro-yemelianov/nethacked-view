@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from belongings import BELONGINGS, is_long  # noqa: E402
 from heroes import hero_subject  # noqa: E402
 from items import ITEMS  # noqa: E402
 from nhdata import load_toml  # noqa: E402
@@ -310,6 +311,9 @@ class PromptBuilder:
             obj = self.objects[(cls, app)]
             if cls == "weapon":
                 prompt = f"{WEAPONS[obj['name']]}.\n\n{self.styles['weapon']}"
+            elif (cls, app) in BELONGINGS:
+                style = "long" if is_long(cls, app) else "object"
+                prompt = f"{BELONGINGS[cls, app]}.\n\n{self.styles[style]}"
             elif (cls, obj["name"]) in ITEMS:
                 prompt = f"{ITEMS[cls, obj['name']]}.\n\n{self.styles['object']}"
             else:
