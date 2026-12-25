@@ -6,6 +6,7 @@ use crate::palette::{map, KEY};
 use crate::raycast::Layer;
 use crate::render::{draw_hit, Frame, Tall};
 use crate::stairs;
+use crate::texture::rnd;
 
 struct Placed<'a> {
     s: Sprite<'a>,
@@ -109,6 +110,9 @@ fn draw_one(fr: &Frame, tall: &mut Tall, zbuf: &[f32], masked: &mut Masked, p: &
             let Some((u, v)) = s.point(su, sv) else {
                 continue;
             };
+            if s.thin > 0.0 && rnd((u * 64.0) as i32, (v * 64.0) as i32, 9) < s.thin {
+                continue;
+            }
             let px = texels.at(u, v);
             if px == KEY || (s.dither && (x + y + beat) & 1 == 0) {
                 continue;

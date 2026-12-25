@@ -1,5 +1,7 @@
 //! Creatures that were killed: each stands a moment, falls on its side as a
 //! body lies, and gives way to its body, or is gone where it leaves none.
+//! What has no bones runs out over the floor, and what has no body at all
+//! thins into the air.
 //! A fall goes on by itself: the next scene does not cut it.
 
 use crate::effects::Queue;
@@ -11,6 +13,31 @@ use nethacked_scene::{Creature, Effect, Look, Objects, Pos, Scene, Sense};
 const STAND_US: u32 = 50_000;
 const DOWN_US: u32 = 330_000;
 const GONE_US: u32 = 520_000;
+
+/// How a creature goes.
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub enum Way {
+    /// On its side.
+    Falls,
+    /// Into a puddle.
+    Melts,
+    /// Where it stands, rising a little.
+    Thins,
+}
+
+/// By the class C's symbol names (defsym.h), and for the elementals, one
+/// class of unlike things, by the name.
+fn way(look: &Look) -> Way {
+    match (look.ch, look.key.as_str()) {
+        (_, "mon:water elemental") => Way::Melts,
+        (_, "mon:air elemental" | "mon:fire elemental") => Way::Thins,
+        // Blobs, jellies, puddings and fungi.
+        ('b' | 'j' | 'P' | 'F', _) => Way::Melts,
+        // Ghosts, vortices and lights.
+        (' ' | 'v' | 'y', _) => Way::Thins,
+        _ => Way::Falls,
+    }
+}
 
 struct Fall {
     look: Look,
@@ -34,10 +61,11 @@ pub struct Falling {
     pub y: f32,
     /// How high its feet are.
     pub lift: f32,
+    pub way: Way,
     /// 0 stands, 1 lies.
     pub down: f32,
-    /// It lies, and there is no body to take its place.
-    pub fades: bool,
+    /// How much of it is gone, 0 to 1.
+    pub thin: f32,
 }
 
 #[derive(Default)]
@@ -122,15 +150,22 @@ impl Falls {
     /// there once they are down.
     pub fn show(&self, sc: &Scene, cam: &mut Camera) {
         for f in &self.0 {
-            let fades = f.since >= DOWN_US;
             let body = body(sc.cell(f.at).and_then(|c| c.objects.as_ref()));
-            if !fades {
+            if f.since < DOWN_US {
                 cam.left.push((f.at, f.before.clone()));
             } else if body {
                 continue;
             }
-            let t = f.since.saturating_sub(STAND_US) as f32 / (DOWN_US - STAND_US) as f32;
-            let down = t.min(1.0) * t.min(1.0);
+            let part = |from: u32, to: u32| {
+                (f.since.saturating_sub(from) as f32 / (to - from) as f32).min(1.0)
+            };
+            let t = part(STAND_US, DOWN_US);
+            let way = way(&f.look);
+            let (down, thin) = match way {
+                Way::Falls => (t * t, part(DOWN_US, GONE_US)),
+                Way::Melts => (t * (2.0 - t), part(DOWN_US, GONE_US)),
+                Way::Thins => (t, part(STAND_US, GONE_US)),
+            };
             let (tx, ty) = centre(f.at);
             cam.falling.push(Falling {
                 look: f.look.clone(),
@@ -138,8 +173,9 @@ impl Falls {
                 x: f.from.0 + (tx - f.from.0) * down,
                 y: f.from.1 + (ty - f.from.1) * down,
                 lift: f.lift,
+                way,
                 down,
-                fades,
+                thin,
             });
         }
     }
@@ -192,6 +228,19 @@ impl Lean {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn each_goes_its_own_way() {
+        let of = |key: &str, ch| way(&Look::new(key, ch, 3));
+        assert_eq!(of("mon:jackal", 'd'), Way::Falls);
+        assert_eq!(of("mon:earth elemental", 'E'), Way::Falls);
+        assert_eq!(of("mon:water elemental", 'E'), Way::Melts);
+        assert_eq!(of("mon:lichen", 'F'), Way::Melts);
+        assert_eq!(of("mon:fire vortex", 'v'), Way::Thins);
+        assert_eq!(of("mon:ghost", ' '), Way::Thins);
+        // A rule pack's own kind goes as its class does.
+        assert_eq!(of("mon:lava blob", 'b'), Way::Melts);
+    }
 
     #[test]
     fn a_picture_leans_from_upright_to_its_side() {
