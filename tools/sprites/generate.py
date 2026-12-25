@@ -240,7 +240,8 @@ def upsert_ledger_row(rows, row):
 
 
 def ensure_art_bin():
-    bin_path = ROOT / "target/release/nethacked-view-art"
+    target = Path(os.environ.get("CARGO_TARGET_DIR", ROOT / "target"))
+    bin_path = target / "release/nethacked-view-art"
     if not bin_path.exists():
         subprocess.run(
             ["cargo", "build", "--release", "-p", "nethacked-view", "--bin", "nethacked-view-art"],

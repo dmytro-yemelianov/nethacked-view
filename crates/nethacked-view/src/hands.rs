@@ -207,11 +207,18 @@ fn by_the_end(a: &Assets, look: &Look) -> bool {
     long && a.art_for(look).is_some()
 }
 
+/// The ends of the bows' names; a crossbow is not one.
+const BOWS: [&str; 3] = [":bow", " bow", ":yumi"];
+
 /// Draws `item` in the fist at (`x`, `y`).
 fn held(c: &mut Canvas, a: &Assets, item: &Look, l: &Layout, (x, y): (i32, i32)) {
     if !by_the_end(a, item) {
         // it stands out of the fist by the greater part
-        return holds(c, a, item, x, y + l.side / 4, l.side * 3 / 4);
+        let side = l.side * 3 / 4;
+        // a bow is held by its limb, on the picture's left
+        let limb = BOWS.iter().any(|b| item.key.ends_with(b)) && a.art_for(item).is_some();
+        let x = if limb { x + side / 4 } else { x };
+        return holds(c, a, item, x, y + l.side / 4, side);
     }
     // its end is in the middle of the fist, a sword's guard just out of it
     let side = l.side * 2 / 3;

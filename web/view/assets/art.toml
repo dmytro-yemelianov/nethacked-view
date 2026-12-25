@@ -6365,19 +6365,1069 @@ magenta_residual = 0
 palette_colors = 54
 
 [[art]]
+key = "obj:weapon:aklys"
+file = "assets/art/obj-weapon-aklys.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One short club standing upright, thick studded wooden end at the top, narrow grip with a long leather thong tied at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "f710a61ac4d845df5921cc7968a42387ddc8cdf8b478c9158381cba3d3cdfbf2"
+raw_size = "512x512"
+raw_bytes = 173517
+out_bytes = 3010
+opaque_pct = 9.5
+bbox = "58x62"
+magenta_residual = 0
+palette_colors = 36
+
+[[art]]
+key = "obj:weapon:arrow"
+file = "assets/art/obj-weapon-arrow.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One archery arrow standing upright: small pointed iron arrowhead at the very top, straight brown wooden shaft, three big white and blue feathers at the bottom end.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "10e3a68355e0d65f87262dbc60806447c2f60a3d752c4171b372a282f979bcb9"
+raw_size = "512x512"
+raw_bytes = 164984
+out_bytes = 3567
+opaque_pct = 13.1
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 58
+
+[[art]]
+key = "obj:weapon:athame"
+file = "assets/art/obj-weapon-athame.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One dagger standing upright, long black-handled ritual knife blade engraved with occult signs pointing up, black grip with a crescent guard at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "8b4a8a79f9be20a02cc02a825ba23e165dfeb4acaf8d963db4decb0079470f32"
+raw_size = "512x512"
+raw_bytes = 169622
+out_bytes = 3457
+opaque_pct = 12.1
+bbox = "56x56"
+magenta_residual = 0
+palette_colors = 74
+
+[[art]]
+key = "obj:weapon:axe"
+file = "assets/art/obj-weapon-axe.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One hand axe standing upright, single broad steel blade at the top, brown wooden handle.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "0a4b38abfc7ac5d2b520bd02847cf51d7f0d86ff249234d9ba863ee1ae24f222"
+raw_size = "512x512"
+raw_bytes = 182956
+out_bytes = 3150
+opaque_pct = 11.1
+bbox = "56x56"
+magenta_residual = 0
+palette_colors = 35
+
+[[art]]
+key = "obj:weapon:bardiche"
+file = "assets/art/obj-weapon-bardiche.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One polearm standing upright, thick brown wooden shaft, at the top a very large steel head: one very tall crescent axe blade.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "082b2ac62af234d17d9ba661b5762b223c52fef2e58c04779a19e33690ccdc71"
+raw_size = "512x512"
+raw_bytes = 190769
+out_bytes = 3272
+opaque_pct = 11.1
+bbox = "64x63"
+magenta_residual = 0
+palette_colors = 48
+
+[[art]]
+key = "obj:weapon:battle-axe"
+file = "assets/art/obj-weapon-battle-axe.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One great battle axe standing upright, two large crescent steel blades at the top, long thick wooden handle.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "e6e8c152949648d4adf780f22d0792a2d2e39aa68689ae04927d57e8a028e92c"
+raw_size = "512x512"
+raw_bytes = 188981
+out_bytes = 3905
+opaque_pct = 16.9
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 44
+
+[[art]]
+key = "obj:weapon:bec de corbin"
+file = "assets/art/obj-weapon-bec-de-corbin.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One polearm standing upright, thick brown wooden shaft, at the top a very large steel head: a hammer with a long curved beak behind it, like a crow's.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "812d176220a2fc45b8121e973bc1a9a26e5426fa230324e5d38a326d365988c1"
+raw_size = "512x512"
+raw_bytes = 190845
+out_bytes = 3342
+opaque_pct = 12.8
+bbox = "63x63"
+magenta_residual = 0
+palette_colors = 64
+
+[[art]]
+key = "obj:weapon:bill-guisarme"
+file = "assets/art/obj-weapon-bill-guisarme.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One polearm standing upright, thick brown wooden shaft, at the top a very large steel head: a hooked bill blade with a spike on top and a spur behind.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "b97119857603ad29eb4e6623cb53f02c99f3d64f433c10f3d3861b9cb4c90844"
+raw_size = "512x512"
+raw_bytes = 163178
+out_bytes = 3065
+opaque_pct = 10.3
+bbox = "63x64"
+magenta_residual = 0
+palette_colors = 49
+
+[[art]]
+key = "obj:weapon:boomerang"
+file = "assets/art/obj-weapon-boomerang.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One curved wooden boomerang, V shape, painted with yellow and red bands.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "dca1a5347940d2ed9de6ea3d4340eab4c92994aa63f8937e1f9e07472de1d7e4"
+raw_size = "512x512"
+raw_bytes = 35105
+out_bytes = 3403
+opaque_pct = 13.5
+bbox = "64x45"
+magenta_residual = 0
+palette_colors = 59
+
+[[art]]
+key = "obj:weapon:bow"
+file = "assets/art/obj-weapon-bow.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One hunting bow standing upright, seen from the side, wide D shape, very thick chunky light honey-colored wooden limbs with a red leather grip, taut straight pale string, bright warm light.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "8f5107c63dfa021f02bb39d931f072f8ffed242ced24d35a3016f0859f12ebe9"
+raw_size = "512x512"
+raw_bytes = 37407
+out_bytes = 3370
+opaque_pct = 7.1
+bbox = "34x64"
+magenta_residual = 0
+palette_colors = 40
+
+[[art]]
+key = "obj:weapon:broadsword"
+file = "assets/art/obj-weapon-broadsword.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One knight's broadsword standing upright, wide long double-edged steel blade pointing up, black leather grip with a heavy iron crossguard and round iron pommel at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "22e1461c448b4aaf3011c681f4c52da2ae280c3f196792cd0690e5f576d586e4"
+raw_size = "512x512"
+raw_bytes = 162740
+out_bytes = 3416
+opaque_pct = 12.3
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 28
+
+[[art]]
+key = "obj:weapon:bullwhip"
+file = "assets/art/obj-weapon-bullwhip.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One coiled brown leather bullwhip with a braided handle.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "ad96d1d23233d56a444bee1e8d6876213f5d36df538c02eb66d0fec8092ea758"
+raw_size = "512x512"
+raw_bytes = 194075
+out_bytes = 5935
+opaque_pct = 31.6
+bbox = "62x64"
+magenta_residual = 1
+palette_colors = 53
+
+[[art]]
+key = "obj:weapon:club"
+file = "assets/art/obj-weapon-club.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One wooden club standing upright, thick knotted heavy end at the top, narrower rough grip at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "b258421cf3b7c1b99337bdb17bda46665dd9f839c828d493bf66a447b1f74bdf"
+raw_size = "512x512"
+raw_bytes = 179531
+out_bytes = 3354
+opaque_pct = 13.6
+bbox = "64x62"
+magenta_residual = 0
+palette_colors = 30
+
+[[art]]
+key = "obj:weapon:crossbow"
+file = "assets/art/obj-weapon-crossbow.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One crossbow seen from above, brown wooden stock pointing up, steel bow across the top, taut string.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "af8aa00574cb0c030f98b68d58c9d4b37d28278d1ff8d2d714695d5a4927e07d"
+raw_size = "512x512"
+raw_bytes = 28757
+out_bytes = 2780
+opaque_pct = 7.9
+bbox = "35x64"
+magenta_residual = 0
+palette_colors = 47
+
+[[art]]
+key = "obj:weapon:crossbow bolt"
+file = "assets/art/obj-weapon-crossbow-bolt.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One short arrow standing upright, thick wooden shaft, sharp square steel arrowhead at the top, two stiff brown feathers at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "5db24d8f4e17456a00089bae35058c4c496447bc7dced16357d7f4a27b175df8"
+raw_size = "512x512"
+raw_bytes = 162722
+out_bytes = 2933
+opaque_pct = 10.5
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 43
+
+[[art]]
+key = "obj:weapon:crysknife"
+file = "assets/art/obj-weapon-crysknife.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One dagger standing upright, milky white curved blade carved from a giant tooth pointing up, grip wrapped in blue cord at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "01f4c335f2f94aaaf81434b10aa91ce9444a8e3b59edcf06170ac0ebd46f15c9"
+raw_size = "512x512"
+raw_bytes = 166802
+out_bytes = 3777
+opaque_pct = 16.3
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 55
+
+[[art]]
+key = "obj:weapon:dagger"
+file = "assets/art/obj-weapon-dagger.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One dagger standing upright, broad double-edged steel blade pointing up, brown leather grip with an iron crossguard at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "78c12e9b0b7f4f2d411cd6ba773e13e5af90d092c09e1fa9fbf9031dd5287c58"
+raw_size = "512x512"
+raw_bytes = 155983
+out_bytes = 3504
+opaque_pct = 13.8
+bbox = "60x60"
+magenta_residual = 0
+palette_colors = 34
+
+[[art]]
+key = "obj:weapon:dart"
+file = "assets/art/obj-weapon-dart.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One heavy throwing dart standing upright, iron spike at the top, red wooden body, blue feathers at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "ac0e84dd69dfdcbfc5630c4c9ad594ac90305897edddb11c5c45e6fa8a1dd70d"
+raw_size = "512x512"
+raw_bytes = 164189
+out_bytes = 2617
+opaque_pct = 9.5
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 46
+
+[[art]]
+key = "obj:weapon:dwarvish mattock"
+file = "assets/art/obj-weapon-dwarvish-mattock.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One heavy mattock standing upright, huge iron pick and adze head across the top, thick oak handle.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "67b0dd8a7362ba27cff8f6077952a15710d8a0dc23ad980c3292864398bad4a7"
+raw_size = "512x512"
+raw_bytes = 189241
+out_bytes = 3228
+opaque_pct = 12.0
+bbox = "64x63"
+magenta_residual = 0
+palette_colors = 45
+
+[[art]]
+key = "obj:weapon:dwarvish short sword"
+file = "assets/art/obj-weapon-dwarvish-short-sword.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One heavy sword standing upright, very wide straight steel blade pointing up, oak wood grip with a square bronze crossguard and round bronze pommel at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "c615a14eb1bc823389e02ff58e0c7cc8cbdb238899c6dd7b243f5ec310152939"
+raw_size = "512x512"
+raw_bytes = 161961
+out_bytes = 3373
+opaque_pct = 12.7
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 56
+
+[[art]]
+key = "obj:weapon:dwarvish spear"
+file = "assets/art/obj-weapon-dwarvish-spear.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One short thick spear standing upright, broad heavy steel spearhead at the top, stout short oak shaft with iron bands.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "483707a68c02bb73d38f45532294f4cffaa64abc8266f764fae14439d4337647"
+raw_size = "512x512"
+raw_bytes = 144415
+out_bytes = 2401
+opaque_pct = 6.1
+bbox = "62x62"
+magenta_residual = 0
+palette_colors = 52
+
+[[art]]
+key = "obj:weapon:elven arrow"
+file = "assets/art/obj-weapon-elven-arrow.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One archery arrow standing upright: small pointed slender leaf-shaped arrowhead at the very top, straight pale carved wooden shaft with runes, three big green feathers at the bottom end.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "be168003680d0404c0e9ad0a661dbda22cdaf08ebbba2104c009001c4aa2b306"
+raw_size = "512x512"
+raw_bytes = 180194
+out_bytes = 3338
+opaque_pct = 11.4
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 73
+
+[[art]]
+key = "obj:weapon:elven bow"
+file = "assets/art/obj-weapon-elven-bow.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One elven bow standing upright, seen from the side, wide D shape, very thick chunky graceful recurved pale limbs carved with green leaves and runes, taut straight pale string, bright warm light.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "83bdfa47a3422b16a064739c98184d9eaeb94d6c4c013c14510e153a30c9296c"
+raw_size = "512x512"
+raw_bytes = 38729
+out_bytes = 3571
+opaque_pct = 7.1
+bbox = "34x64"
+magenta_residual = 0
+palette_colors = 39
+
+[[art]]
+key = "obj:weapon:elven broadsword"
+file = "assets/art/obj-weapon-elven-broadsword.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One broadsword standing upright, wide leaf-shaped pale blade with runes pointing up, green grip with a curved golden guard at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "c7b5738f0d49f8910f6421e2beaffd5a78c477ea35c633e5e79c73c7db39fc7a"
+raw_size = "512x512"
+raw_bytes = 181186
+out_bytes = 3957
+opaque_pct = 16.1
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 46
+
+[[art]]
+key = "obj:weapon:elven dagger"
+file = "assets/art/obj-weapon-elven-dagger.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One dagger standing upright, slender leaf-shaped pale blade with runes pointing up, green wrapped grip with a curved guard at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "45fc2ce6847ad650bd3685a5271d05b6926c24d9b8e389ad35b27e7879f594b0"
+raw_size = "512x512"
+raw_bytes = 157103
+out_bytes = 3606
+opaque_pct = 15.2
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 48
+
+[[art]]
+key = "obj:weapon:elven short sword"
+file = "assets/art/obj-weapon-elven-short-sword.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One knight's sword standing upright, slim leaf-shaped pale blue blade pointing up, green leather grip with a curved golden crossguard and round golden pommel at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "ad51ae9f23016745b117b0b25495b61e9097f4f2c63c313b15bd36a80807edad"
+raw_size = "512x512"
+raw_bytes = 37171
+out_bytes = 3882
+opaque_pct = 16.2
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 47
+
+[[art]]
+key = "obj:weapon:elven spear"
+file = "assets/art/obj-weapon-elven-spear.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One short thick spear standing upright, long slender pale spearhead at the top, carved pale wooden shaft with green ribbon and runes.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "490525627149067a6a2900884b61368a11d63e8ae0df34faf1e2b14cd3e35f6e"
+raw_size = "512x512"
+raw_bytes = 179307
+out_bytes = 3120
+opaque_pct = 6.8
+bbox = "56x56"
+magenta_residual = 0
+palette_colors = 65
+
+[[art]]
+key = "obj:weapon:fauchard"
+file = "assets/art/obj-weapon-fauchard.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One polearm standing upright, thick brown wooden shaft, at the top a very large steel head: one curved sickle blade.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "af78b85c7bde2d76e9a3272976a31817cfab3e8511fa8686352fb2f8dd928f39"
+raw_size = "512x512"
+raw_bytes = 171580
+out_bytes = 2908
+opaque_pct = 9.2
+bbox = "62x64"
+magenta_residual = 0
+palette_colors = 40
+
+[[art]]
+key = "obj:weapon:flail"
+file = "assets/art/obj-weapon-flail.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One flail standing upright, thick brown wooden handle at the bottom, short iron chain and a spiked iron ball at the top.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "3756a0111cfeaea2ffde7ef52e2548712cc3a98d7cd4a8ed38909f1ba71cee66"
+raw_size = "512x512"
+raw_bytes = 182049
+out_bytes = 3030
+opaque_pct = 10.9
+bbox = "64x63"
+magenta_residual = 0
+palette_colors = 65
+
+[[art]]
+key = "obj:weapon:glaive"
+file = "assets/art/obj-weapon-glaive.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One polearm standing upright, thick brown wooden shaft, at the top a very large steel head: one long single-edged curved knife blade.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "99b952257e6b082ab74a543a34f9f9888ba71ec409ac703f1578808bd64ebc81"
+raw_size = "512x512"
+raw_bytes = 160133
+out_bytes = 2580
+opaque_pct = 6.1
+bbox = "52x56"
+magenta_residual = 0
+palette_colors = 48
+
+[[art]]
+key = "obj:weapon:guisarme"
+file = "assets/art/obj-weapon-guisarme.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One polearm standing upright, thick brown wooden shaft, at the top a very large steel head: a blade with a long hook curving back.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "ac360dfeb56a9066c7732e8350175237f6af0d26ae02155a71c0b48a10ae7a8a"
+raw_size = "512x512"
+raw_bytes = 166838
+out_bytes = 2825
+opaque_pct = 6.7
+bbox = "57x58"
+magenta_residual = 0
+palette_colors = 39
+
+[[art]]
+key = "obj:weapon:halberd"
+file = "assets/art/obj-weapon-halberd.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One polearm standing upright, thick brown wooden shaft, at the top a very large steel head: an axe blade on one side, a hook on the other and a spike on top.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "23041ff7e0435fd30288eadf970dc017f724e27f96dbec080b91a9312e99110a"
+raw_size = "512x512"
+raw_bytes = 173314
+out_bytes = 3260
+opaque_pct = 11.2
+bbox = "62x64"
+magenta_residual = 0
+palette_colors = 42
+
+[[art]]
+key = "obj:weapon:javelin"
+file = "assets/art/obj-weapon-javelin.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One short thick spear standing upright, small narrow iron spearhead at the top, slim light wooden shaft with a cord grip.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "380ced4a6dad57c88f9a13b4757d994b82607e71f955ee858b93150e5d09cf72"
+raw_size = "512x512"
+raw_bytes = 143883
+out_bytes = 2367
+opaque_pct = 5.3
+bbox = "61x58"
+magenta_residual = 0
+palette_colors = 46
+
+[[art]]
+key = "obj:weapon:katana"
+file = "assets/art/obj-weapon-katana.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One katana standing upright, long slightly curved single-edged steel blade pointing up, grip wrapped in black cord with a round guard at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "0b18d64fa041832bb3a97fa4b1bd7ea8740f7b54b97ad4f254035df8d8873b99"
+raw_size = "512x512"
+raw_bytes = 148265
+out_bytes = 2661
+opaque_pct = 7.8
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 55
+
+[[art]]
+key = "obj:weapon:knife"
+file = "assets/art/obj-weapon-knife.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One plain kitchen knife standing upright, single-edged steel blade pointing up, simple brown wooden handle at the bottom, no guard.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "1f8b8ebcf92ddb9c3dafc3a1f9c0c4611c066755e4777e1672b48cb4cf9b200a"
+raw_size = "512x512"
+raw_bytes = 162403
+out_bytes = 3293
+opaque_pct = 17.9
+bbox = "64x61"
+magenta_residual = 0
+palette_colors = 33
+
+[[art]]
+key = "obj:weapon:lance"
+file = "assets/art/obj-weapon-lance.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One jousting lance standing upright, long tapering grey steel cone, sharp point at the top, round flared handguard and grip at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "eb1965c04748965e73adfafaefbc647cef859a4391dab819ae2eb60075a5ea1b"
+raw_size = "512x512"
+raw_bytes = 149191
+out_bytes = 2478
+opaque_pct = 5.6
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 40
+
+[[art]]
 key = "obj:weapon:long sword"
 file = "assets/art/obj-weapon-long-sword.png"
 model = "mflux:schnell-q4"
-date = "2026-12-21"
-prompt = "A long sword, a cyan iron medieval fantasy weapon, vertical upright view.\n\nSingle item, front view, centered, floating cleanly with clear silhouette.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no pedestal, no cast shadow on the background."
-raw_sha256 = "727d45d1444dd9a14429fc43f92d5b99a1267d3ca985c12f0c91d14f725ebd04"
+date = "2026-12-25"
+prompt = "One knight's long sword standing upright, long straight double-edged steel blade pointing up, red leather grip with a brass crossguard and round pommel at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "d63afda4907b856821f6b166f0c7e5abe2eb88fc67d4ee42c7c381fad2048cc8"
 raw_size = "512x512"
-raw_bytes = 165767
-out_bytes = 2339
-opaque_pct = 5.6
-bbox = "11x64"
+raw_bytes = 159217
+out_bytes = 3348
+opaque_pct = 12.2
+bbox = "64x64"
 magenta_residual = 0
-palette_colors = 24
+palette_colors = 42
+
+[[art]]
+key = "obj:weapon:lucern hammer"
+file = "assets/art/obj-weapon-lucern-hammer.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One polearm standing upright, thick brown wooden shaft, at the top a very large steel head: a four-pronged hammer with a long spike on top.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "33c01d60cbe4caca85347622147901d43141d2757ba2c37ad017c843dbc02f3e"
+raw_size = "512x512"
+raw_bytes = 180083
+out_bytes = 3062
+opaque_pct = 10.0
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 53
+
+[[art]]
+key = "obj:weapon:mace"
+file = "assets/art/obj-weapon-mace.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One medieval flanged mace, not a hammer standing upright, round pear-shaped iron head made of six vertical flanges at the top, thick iron shaft with a brown leather grip.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "44007bd4039e8130ee032ae5cf92f673d232a9c74b3a27470e3022b118c8c448"
+raw_size = "512x512"
+raw_bytes = 179421
+out_bytes = 3425
+opaque_pct = 17.9
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 58
+
+[[art]]
+key = "obj:weapon:morning star"
+file = "assets/art/obj-weapon-morning-star.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One morning star standing upright, round iron ball covered in long spikes at the top, thick brown wooden shaft.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "115df21322775ccbd9185034722d83d81f0556ff0ac4d2aea73844e61055bbe8"
+raw_size = "512x512"
+raw_bytes = 238335
+out_bytes = 5967
+opaque_pct = 27.1
+bbox = "63x63"
+magenta_residual = 0
+palette_colors = 61
+
+[[art]]
+key = "obj:weapon:orcish arrow"
+file = "assets/art/obj-weapon-orcish-arrow.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One archery arrow standing upright: small pointed crude jagged black iron arrowhead at the very top, straight rough dark wooden shaft, three big ragged dark red feathers at the bottom end.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "4434f463eb0b5b0e46d1ed029ba6c0aa9eb24769d3d9772d43b20ee75beabef0"
+raw_size = "512x512"
+raw_bytes = 179837
+out_bytes = 2933
+opaque_pct = 10.9
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 54
+
+[[art]]
+key = "obj:weapon:orcish bow"
+file = "assets/art/obj-weapon-orcish-bow.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One crude bow standing upright, seen from the side, wide D shape, very thick chunky rough grey-brown wooden limbs bound with white bone and yellow rope, taut straight pale string, bright warm light.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "084860c5c641197fcbf82f6c222fa9bb70de8b4fdfd31b198988c645355d281b"
+raw_size = "512x512"
+raw_bytes = 38410
+out_bytes = 3513
+opaque_pct = 7.1
+bbox = "34x64"
+magenta_residual = 0
+palette_colors = 50
+
+[[art]]
+key = "obj:weapon:orcish dagger"
+file = "assets/art/obj-weapon-orcish-dagger.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One crude dagger standing upright, short jagged dark iron blade pointing up, grey rag-wrapped grip with a small iron crossguard and round pommel at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "88430882344459ae03834ad1db600060a6de6e1b462f28c09bb0cb4ce0786f18"
+raw_size = "512x512"
+raw_bytes = 153098
+out_bytes = 3365
+opaque_pct = 11.7
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 68
+
+[[art]]
+key = "obj:weapon:orcish short sword"
+file = "assets/art/obj-weapon-orcish-short-sword.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One crude sword standing upright, jagged dark rusty iron blade pointing up, grey rag-wrapped grip with a rough iron crossguard and round pommel at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "36babbad5aeea50cb18fcf1df2df5bc242b90881a94394de9d57083cbe633cbb"
+raw_size = "512x512"
+raw_bytes = 176867
+out_bytes = 3613
+opaque_pct = 14.2
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 41
+
+[[art]]
+key = "obj:weapon:orcish spear"
+file = "assets/art/obj-weapon-orcish-spear.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One short thick spear standing upright, crude jagged black iron spearhead at the top, rough dark wooden shaft bound with dirty rope.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "30fad9264aa8ace23de81c0509cbfe58d4182ae646957e3fa9ea0e53e4a2ed61"
+raw_size = "512x512"
+raw_bytes = 172411
+out_bytes = 2721
+opaque_pct = 8.9
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 50
+
+[[art]]
+key = "obj:weapon:partisan"
+file = "assets/art/obj-weapon-partisan.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One polearm standing upright, thick brown wooden shaft, at the top a very large steel head: a broad triangular blade with two small side wings.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "0d03235712c970425081b09c8a42ad9ddabe74d2246b9c6c362193897daa8601"
+raw_size = "512x512"
+raw_bytes = 191028
+out_bytes = 3217
+opaque_pct = 10.4
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 48
+
+[[art]]
+key = "obj:weapon:quarterstaff"
+file = "assets/art/obj-weapon-quarterstaff.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One thick straight wooden quarterstaff standing upright, iron caps at both ends, leather binding in the middle.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "d981e9d7e98ebe3f1505e9ce48d772024d1a1c6297d4838d708286d73692cafe"
+raw_size = "512x512"
+raw_bytes = 161108
+out_bytes = 2673
+opaque_pct = 8.8
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 50
+
+[[art]]
+key = "obj:weapon:ranseur"
+file = "assets/art/obj-weapon-ranseur.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One polearm standing upright, thick brown wooden shaft, at the top a very large steel head: a long central spike with two upturned crescent side prongs.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "f8dd582c90c574f9924d7ef2a0e7f120415e621c95c5658e50e91b8773129f71"
+raw_size = "512x512"
+raw_bytes = 193544
+out_bytes = 3436
+opaque_pct = 11.3
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 42
+
+[[art]]
+key = "obj:weapon:rubber hose"
+file = "assets/art/obj-weapon-rubber-hose.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One piece of green rubber hose bent in an S shape.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "1e2c458e6d025920bc10dbb341383d18cc1f6eaa522783326d45949dd0882ff1"
+raw_size = "512x512"
+raw_bytes = 103490
+out_bytes = 5998
+opaque_pct = 32.4
+bbox = "59x64"
+magenta_residual = 0
+palette_colors = 18
+
+[[art]]
+key = "obj:weapon:runesword"
+file = "assets/art/obj-weapon-runesword.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One black sword standing upright, long wide black iron blade with glowing blue runes pointing up, black grip with a winged guard at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "514f810ffc9260eaac53836e336b8633cd025091b20996aa78698cfd8bf9c5a3"
+raw_size = "512x512"
+raw_bytes = 183191
+out_bytes = 3561
+opaque_pct = 14.7
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 37
+
+[[art]]
+key = "obj:weapon:scalpel"
+file = "assets/art/obj-weapon-scalpel.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One surgeon's scalpel standing upright, small sharp steel blade at the top, long thin ridged steel handle at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "d39911779aeaeb37e704a126298a906947a4529879e5b83c1c2bb7b9ee2bd00f"
+raw_size = "512x512"
+raw_bytes = 163324
+out_bytes = 3273
+opaque_pct = 9.8
+bbox = "61x60"
+magenta_residual = 0
+palette_colors = 33
+
+[[art]]
+key = "obj:weapon:scimitar"
+file = "assets/art/obj-weapon-scimitar.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One scimitar standing upright, broad curved steel blade pointing up, brown grip with a brass guard at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "4274a59b37c94cbdbf30623c065cd5a85ffff0c41ee1149f0a8ffbe8f5158d7a"
+raw_size = "512x512"
+raw_bytes = 176181
+out_bytes = 3611
+opaque_pct = 15.6
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 52
+
+[[art]]
+key = "obj:weapon:short sword"
+file = "assets/art/obj-weapon-short-sword.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One knight's arming sword standing upright, wide straight double-edged steel blade pointing up, brown leather grip with an iron crossguard and round iron pommel at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "97c9c20ebdb6bd070d7a77fb1e69ff2e2642f98b1f0850ce0e3fedca66bc6a96"
+raw_size = "512x512"
+raw_bytes = 165238
+out_bytes = 3833
+opaque_pct = 13.3
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 29
+
+[[art]]
+key = "obj:weapon:shuriken"
+file = "assets/art/obj-weapon-shuriken.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One steel four-pointed throwing star, flat, seen from the front, a round hole in the middle, sharp dark edges.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "22b697a618ba40b63bcc14eb4fa66c06648cdcb519c817c60c7955c24d7a0923"
+raw_size = "512x512"
+raw_bytes = 249293
+out_bytes = 6030
+opaque_pct = 31.8
+bbox = "61x62"
+magenta_residual = 0
+palette_colors = 28
+
+[[art]]
+key = "obj:weapon:silver arrow"
+file = "assets/art/obj-weapon-silver-arrow.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One archery arrow standing upright: small pointed shining silver arrowhead at the very top, straight polished silver shaft, three big white feathers at the bottom end.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "722ba67b23f7025958348747fe8db5d693821136c87ffdb205abbf21ab0c20ce"
+raw_size = "512x512"
+raw_bytes = 148828
+out_bytes = 2592
+opaque_pct = 6.9
+bbox = "59x59"
+magenta_residual = 0
+palette_colors = 22
+
+[[art]]
+key = "obj:weapon:silver dagger"
+file = "assets/art/obj-weapon-silver-dagger.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One dagger standing upright, shining silver blade pointing up, dark blue grip with a silver crossguard at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "ba16c3965992072c6120056174462d0245dbba10db380e9d1fb99b9defff3360"
+raw_size = "512x512"
+raw_bytes = 154522
+out_bytes = 3330
+opaque_pct = 13.3
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 34
+
+[[art]]
+key = "obj:weapon:silver mace"
+file = "assets/art/obj-weapon-silver-mace.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One medieval flanged mace, not a hammer standing upright, round pear-shaped shining silver head made of six vertical flanges at the top, silver shaft with a dark blue grip.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "6bb895ef1b5314a5c71851d1e775502fdce2b3c68497b81f705dcaec88a48062"
+raw_size = "512x512"
+raw_bytes = 172024
+out_bytes = 4532
+opaque_pct = 23.7
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 32
+
+[[art]]
+key = "obj:weapon:silver saber"
+file = "assets/art/obj-weapon-silver-saber.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One cavalry saber standing upright, slim curved shining silver blade pointing up, black grip with a silver knuckle guard at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "648eadff9caf8ea0f46e7f0363625d2681b598d185f6ec6607c6a7196efb2688"
+raw_size = "512x512"
+raw_bytes = 143408
+out_bytes = 3058
+opaque_pct = 9.9
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 19
+
+[[art]]
+key = "obj:weapon:silver spear"
+file = "assets/art/obj-weapon-silver-spear.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One short thick spear standing upright, shining silver spearhead at the top, grey steel shaft with silver bands.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "cff720efdecd71e8abc920b1a6253f9b87b5cea724bb7da90457d91d90348231"
+raw_size = "512x512"
+raw_bytes = 146753
+out_bytes = 2527
+opaque_pct = 6.3
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 38
+
+[[art]]
+key = "obj:weapon:sling"
+file = "assets/art/obj-weapon-sling.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One shepherd's sling, a wide brown leather pouch cradling a round grey stone, hanging from two long braided cords that meet at the top.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "c4bc19a7dd330b03e344617fed5e6db1694d950dbafdf2e240770f404a6d7eb5"
+raw_size = "512x512"
+raw_bytes = 188391
+out_bytes = 2873
+opaque_pct = 9.8
+bbox = "17x64"
+magenta_residual = 0
+palette_colors = 37
+
+[[art]]
+key = "obj:weapon:spear"
+file = "assets/art/obj-weapon-spear.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One short thick spear standing upright, iron leaf-shaped spearhead at the top, brown wooden shaft bound with leather.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "43ccafced81e7814c97e1576b8ba869ca715f092f610b91fe6750b9975bcf866"
+raw_size = "512x512"
+raw_bytes = 151919
+out_bytes = 2451
+opaque_pct = 7.6
+bbox = "59x59"
+magenta_residual = 0
+palette_colors = 48
+
+[[art]]
+key = "obj:weapon:spetum"
+file = "assets/art/obj-weapon-spetum.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One polearm standing upright, thick brown wooden shaft, at the top a very large steel head: a long spike with two backswept side blades, like a fork.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "48f5a9ef190f6962169ca56a39b7f6515da0d6fa2a8b58c5cf2eb19bea0f1f29"
+raw_size = "512x512"
+raw_bytes = 173693
+out_bytes = 2837
+opaque_pct = 6.9
+bbox = "56x57"
+magenta_residual = 0
+palette_colors = 42
+
+[[art]]
+key = "obj:weapon:stiletto"
+file = "assets/art/obj-weapon-stiletto.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One slender dagger standing upright, very narrow straight steel blade pointing up, black leather grip with a small steel crossguard and round pommel at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "e398e5b78e1813b42145d78ac072b239845f3ca0a8da6cba9ff95116bee89272"
+raw_size = "512x512"
+raw_bytes = 158366
+out_bytes = 3402
+opaque_pct = 14.0
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 25
+
+[[art]]
+key = "obj:weapon:trident"
+file = "assets/art/obj-weapon-trident.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One trident standing upright, three barbed steel prongs at the top, thick brown wooden shaft.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "0ae53473e82a3ecac32c1c2625976380ba4f76503da6e8f8784d4d15f536e62a"
+raw_size = "512x512"
+raw_bytes = 172160
+out_bytes = 2968
+opaque_pct = 6.9
+bbox = "55x55"
+magenta_residual = 0
+palette_colors = 33
+
+[[art]]
+key = "obj:weapon:tsurugi"
+file = "assets/art/obj-weapon-tsurugi.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One ancient Japanese great sword standing upright, very long straight double-edged steel blade pointing up, long grip wrapped in white and red cord with a round golden guard at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "53fb013b31e038e68dfd3f4b230eb14ea7c4e605264e23ee8b89d3cb6522cb87"
+raw_size = "512x512"
+raw_bytes = 166214
+out_bytes = 2763
+opaque_pct = 7.1
+bbox = "56x57"
+magenta_residual = 0
+palette_colors = 39
+
+[[art]]
+key = "obj:weapon:two-handed sword"
+file = "assets/art/obj-weapon-two-handed-sword.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One huge two-handed sword standing upright, enormous long wide steel blade pointing up, long dark leather grip with a wide crossguard at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "63bbf94fa8e125041104e92b6e47dfbe9135211ce723f1dd2e063f1c8c009dff"
+raw_size = "512x512"
+raw_bytes = 171638
+out_bytes = 3402
+opaque_pct = 12.7
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 51
+
+[[art]]
+key = "obj:weapon:voulge"
+file = "assets/art/obj-weapon-voulge.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One polearm standing upright, thick brown wooden shaft, at the top a very large steel head: one heavy cleaver blade.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "b48d3dffdf90262285d616f2225ce774c653cd96d74688a76bde45924dde9376"
+raw_size = "512x512"
+raw_bytes = 175766
+out_bytes = 2917
+opaque_pct = 8.9
+bbox = "53x57"
+magenta_residual = 0
+palette_colors = 37
+
+[[art]]
+key = "obj:weapon:war hammer"
+file = "assets/art/obj-weapon-war-hammer.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One war hammer standing upright, big square steel hammer head with a spike behind at the top, thick brown wooden handle.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "2a2574df15dc48b0e2e8ea912aa810e3d323d23e9c589ade42b2352d1bf6a506"
+raw_size = "512x512"
+raw_bytes = 165861
+out_bytes = 3792
+opaque_pct = 16.9
+bbox = "64x64"
+magenta_residual = 0
+palette_colors = 39
+
+[[art]]
+key = "obj:weapon:worm tooth"
+file = "assets/art/obj-weapon-worm-tooth.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One huge curved ivory fang standing upright, sharp point at the top, broken yellowed root at the bottom.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "285f8878d919c1749bc5b7ea894c91505059946ff1324d7c0a20f57a8745e816"
+raw_size = "512x512"
+raw_bytes = 162919
+out_bytes = 3310
+opaque_pct = 13.7
+bbox = "63x63"
+magenta_residual = 0
+palette_colors = 33
+
+[[art]]
+key = "obj:weapon:ya"
+file = "assets/art/obj-weapon-ya.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One archery arrow standing upright: small pointed narrow steel arrowhead at the very top, straight yellow bamboo shaft with joints, three big black and white feathers at the bottom end.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "d209ada716d8534d6c7ea6f68c2e2884281196847a3a6e9f2fb7c02839c42a52"
+raw_size = "512x512"
+raw_bytes = 185613
+out_bytes = 3895
+opaque_pct = 13.0
+bbox = "63x64"
+magenta_residual = 0
+palette_colors = 66
+
+[[art]]
+key = "obj:weapon:yumi"
+file = "assets/art/obj-weapon-yumi.png"
+model = "mflux:schnell-q4"
+date = "2026-12-25"
+prompt = "One very tall Japanese longbow standing upright, seen from the side, wide D shape, very thick chunky asymmetric bright red lacquered limbs with white binding, taut straight pale string, bright warm light.\n\nSingle weapon, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.\nPainted pixel-art item sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.\nPlain flat solid magenta background (#FF00FF), completely empty behind the weapon.\nNo hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item."
+raw_sha256 = "005beaa8ce6d66e953204b722d0f6e93f34bd2513465fe16ada8f0617b68bd14"
+raw_size = "512x512"
+raw_bytes = 35144
+out_bytes = 3187
+opaque_pct = 7.1
+bbox = "34x64"
+magenta_residual = 0
+palette_colors = 20
 
 [[art]]
 key = "tex:altar:chaotic"

@@ -8,11 +8,18 @@ turned by `TURN` degrees clockwise unless `TURNS` says otherwise.
 
 TURN = 45
 # Drawn upside down by the model, or no long thing at all.
+# These pictures are made of others with `retouch.py`: the bows of the orcish
+# bow (bow 1.35 1.05 0.7, elven bow 0.95 1.5 1.0, yumi 1.5 0.5 0.45), the elven
+# short sword of the elven broadsword (0.72 1.05 1.12); the orcish dagger is a
+# second drawing of the orcish short sword. The boomerang, the rubber hose and
+# the crossbow are washed.
 TURNS = {
     "shuriken": 0,
     "boomerang": 0,
     "bullwhip": 0,
     "sling": 0,
+    # drawn with the point down
+    "athame": 225,
     "rubber hose": 0,
     "crossbow": 0,
     "bow": 0,
@@ -35,7 +42,7 @@ WEAPONS = {
     "orcish arrow": ARROW.format(head="crude jagged black iron", shaft="rough dark wooden shaft", fletch="ragged dark red"),
     "silver arrow": ARROW.format(head="shining silver", shaft="polished silver shaft", fletch="white"),
     "ya": ARROW.format(head="narrow steel", shaft="yellow bamboo shaft with joints", fletch="black and white"),
-    "crossbow bolt": "One short thick crossbow bolt standing upright, square iron point at the top, stubby brown wooden shaft, two small leather vanes at the bottom",
+    "crossbow bolt": "One short arrow standing upright, thick wooden shaft, sharp square steel arrowhead at the top, two stiff brown feathers at the bottom",
     "dart": "One heavy throwing dart standing upright, iron spike at the top, red wooden body, blue feathers at the bottom",
     "shuriken": "One steel four-pointed throwing star, flat, seen from the front, a round hole in the middle, sharp dark edges",
     "boomerang": "One curved wooden boomerang, V shape, painted with yellow and red bands",
@@ -48,23 +55,23 @@ WEAPONS = {
     "trident": "One trident standing upright, three barbed steel prongs at the top, thick brown wooden shaft",
     "dagger": DAGGER.format(blade="broad double-edged steel blade", hilt="brown leather grip with an iron crossguard"),
     "elven dagger": DAGGER.format(blade="slender leaf-shaped pale blade with runes", hilt="green wrapped grip with a curved guard"),
-    "orcish dagger": DAGGER.format(blade="crude jagged black iron blade", hilt="grip wrapped in dirty rags"),
+    "orcish dagger": SWORD.format(kind="crude dagger", blade="short jagged dark iron blade", hilt="grey rag-wrapped grip with a small iron crossguard and round pommel"),
     "silver dagger": DAGGER.format(blade="shining silver blade", hilt="dark blue grip with a silver crossguard"),
     "athame": DAGGER.format(blade="long black-handled ritual knife blade engraved with occult signs", hilt="black grip with a crescent guard"),
     "scalpel": "One surgeon's scalpel standing upright, small sharp steel blade at the top, long thin ridged steel handle at the bottom",
     "knife": "One plain kitchen knife standing upright, single-edged steel blade pointing up, simple brown wooden handle at the bottom, no guard",
-    "stiletto": DAGGER.format(blade="very narrow needle-like steel blade", hilt="slim black grip with a small round pommel"),
+    "stiletto": SWORD.format(kind="slender dagger", blade="very narrow straight steel blade", hilt="black leather grip with a small steel crossguard and round pommel"),
     "worm tooth": "One huge curved ivory fang standing upright, sharp point at the top, broken yellowed root at the bottom",
     "crysknife": DAGGER.format(blade="milky white curved blade carved from a giant tooth", hilt="grip wrapped in blue cord"),
     "axe": "One hand axe standing upright, single broad steel blade at the top, brown wooden handle",
     "battle-axe": "One great battle axe standing upright, two large crescent steel blades at the top, long thick wooden handle",
-    "short sword": SWORD.format(kind="short sword", blade="short broad steel blade", hilt="brown leather grip with a straight iron crossguard"),
-    "elven short sword": SWORD.format(kind="short sword", blade="short leaf-shaped pale blade with runes", hilt="green grip with a curved golden guard"),
-    "orcish short sword": SWORD.format(kind="short sword", blade="short crude notched black iron blade", hilt="grip wrapped in dirty rags"),
-    "dwarvish short sword": SWORD.format(kind="short sword", blade="very broad heavy short steel blade", hilt="thick oak grip with a square iron guard"),
+    "short sword": SWORD.format(kind="knight's arming sword", blade="wide straight double-edged steel blade", hilt="brown leather grip with an iron crossguard and round iron pommel"),
+    "elven short sword": SWORD.format(kind="knight's sword", blade="slim leaf-shaped pale blue blade", hilt="green leather grip with a curved golden crossguard and round golden pommel"),
+    "orcish short sword": SWORD.format(kind="crude sword", blade="jagged dark rusty iron blade", hilt="grey rag-wrapped grip with a rough iron crossguard and round pommel"),
+    "dwarvish short sword": SWORD.format(kind="heavy sword", blade="very wide straight steel blade", hilt="oak wood grip with a square bronze crossguard and round bronze pommel"),
     "scimitar": SWORD.format(kind="scimitar", blade="broad curved steel blade", hilt="brown grip with a brass guard"),
     "silver saber": SWORD.format(kind="cavalry saber", blade="slim curved shining silver blade", hilt="black grip with a silver knuckle guard"),
-    "broadsword": SWORD.format(kind="broadsword", blade="wide straight steel blade", hilt="brown grip with a heavy iron crossguard"),
+    "broadsword": SWORD.format(kind="knight's broadsword", blade="wide long double-edged steel blade", hilt="black leather grip with a heavy iron crossguard and round iron pommel"),
     "elven broadsword": SWORD.format(kind="broadsword", blade="wide leaf-shaped pale blade with runes", hilt="green grip with a curved golden guard"),
     "long sword": SWORD.format(kind="knight's long sword", blade="long straight double-edged steel blade", hilt="red leather grip with a brass crossguard and round pommel"),
     "two-handed sword": SWORD.format(kind="huge two-handed sword", blade="enormous long wide steel blade", hilt="long dark leather grip with a wide crossguard"),
@@ -99,7 +106,7 @@ WEAPONS = {
     "elven bow": BOW.format(kind="elven bow", limbs="graceful recurved pale limbs carved with green leaves and runes"),
     "orcish bow": BOW.format(kind="crude bow", limbs="rough grey-brown wooden limbs bound with white bone and yellow rope"),
     "yumi": BOW.format(kind="very tall Japanese longbow", limbs="asymmetric bright red lacquered limbs with white binding"),
-    "sling": "One leather sling, a pouch holding a grey stone, two long brown cords",
+    "sling": "One shepherd's sling, a wide brown leather pouch cradling a round grey stone, hanging from two long braided cords that meet at the top",
     "crossbow": "One crossbow seen from above, brown wooden stock pointing up, steel bow across the top, taut string",
 }
 
