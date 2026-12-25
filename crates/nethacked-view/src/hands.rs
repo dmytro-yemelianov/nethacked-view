@@ -15,17 +15,6 @@ use crate::swing::{self, Pose, Swings};
 use nethacked_scene::Hands;
 use nethacked_scene::Look;
 
-/// A shade of a ramp: palette index `ramp * 16 + shade` (palette.rs:3).
-fn shade(ramp: u8, s: u8) -> u8 {
-    ramp * 16 + s.min(15)
-}
-
-/// The hand's material: the palette ramp it is drawn in and its middle shade.
-pub(crate) struct Style {
-    pub ramp: u8,
-    pub base: u8,
-}
-
 /// Bare skin, or the gloves the look names: steel for gauntlets (C's
 /// `obj:armor:*` whose name says "gauntlet"), leather for any other glove.
 fn cover(gloves: Option<&Look>) -> Cover {
@@ -39,19 +28,6 @@ fn cover(gloves: Option<&Look>) -> Cover {
 /// How far an arm goes on below the frame, in squares of the grid: a blow
 /// brings it up.
 const BELOW: i32 = 75;
-
-/// The palette entry for a letter of the art.
-pub(crate) fn ink(st: &Style, ch: u8) -> Option<u8> {
-    let off: i32 = match ch {
-        b'o' => -7,
-        b'2' => -3,
-        b'3' => 0,
-        b'4' => 2,
-        b'5' => 4,
-        _ => return None,
-    };
-    Some(shade(st.ramp, (st.base as i32 + off).clamp(1, 15) as u8))
-}
 
 /// Where the hands go, in pixels.
 struct Layout {

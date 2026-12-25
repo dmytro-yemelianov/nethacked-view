@@ -313,7 +313,7 @@ fn limbs(c: &mut Canvas, a: &Assets, held: Option<&Hands>, cam: &Camera, whose: 
     let aside = (out * c.height as f32 * 0.3) as i32;
     hands::draw(c, a, held, cam.unit, sunk + aside, cam.swings, whose);
     if let Some(kick) = &cam.kick {
-        foot::draw(c, kick, cam.unit, whose.ramp());
+        foot::draw(c, kick, cam.unit, whose);
     }
 }
 
