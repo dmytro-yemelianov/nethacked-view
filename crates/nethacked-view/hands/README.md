@@ -47,3 +47,28 @@ Seed 3, options `--mirror --fist 266,142 --turn -22 --cover steel --light 1.0`.
 Seed 3, options `--mirror --fist 276,183 --turn -36 --scale 0.145 --cover leather`.
 
 > Clenched armored fist, power symbol, dark steel plate gauntlet with rivets, knuckle plates, vertical forearm in the middle of the picture. Realistic painted video game sprite, smooth volumetric shading, warm light from above, deep shadows. Plain flat dark green background, empty.
+
+# The hero's feet
+
+`tools/sprites/feet.py` makes the foot of a kick from three pictures of a
+standing leg: it turns the toes up, bends the leg at the ankle, and gives the
+bare foot every race's skin (`<race>[-f]-foot.hand`). `shoe.hand` is the low
+part of `boot.hand`. The middle of these pictures is the ankle.
+
+## foot-bare
+
+Seed 3.
+
+> One man's bare right foot and lower leg standing upright, side view, toes pointing left, five toes, ankle bone, muscular calf going up out of the picture. Natural tan skin, anatomically correct. Realistic painted video game sprite for a 1990s first-person fantasy game, smooth volumetric shading, warm light from above, deep shadows. Plain flat solid green background (#00FF00), completely empty. No text, no border, no second leg.
+
+## foot-boot
+
+Seed 11.
+
+> One old brown leather knight's boot in side view, kicking to the left: thick sole facing left, toe pointing up, heel down, tall boot shaft with straps and buckles going right to the edge of the picture. Realistic painted video game sprite for a 1990s first-person fantasy game, smooth volumetric shading, warm light from above, deep shadows. Plain flat solid green background (#00FF00), completely empty. No text, no border, no second leg.
+
+## foot-steel
+
+Seed 11.
+
+> One medieval steel sabaton and greave, armored foot and shin in side view, standing upright, toe pointing left, articulated foot plates, polished iron, shin plate going up out of the picture. Realistic painted video game sprite for a 1990s first-person fantasy game, smooth volumetric shading, warm light from above, deep shadows. Plain flat solid green background (#00FF00), completely empty. No text, no border, no second leg.

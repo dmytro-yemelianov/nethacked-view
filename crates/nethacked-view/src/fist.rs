@@ -71,6 +71,22 @@ static SKINS: [[&[u8]; 2]; 10] = skins!(
     "human", "human-f", "elf", "elf-f", "dwarf", "dwarf-f", "gnome", "gnome-f", "orc", "orc-f"
 );
 
+macro_rules! feet {
+    ($($name:literal),*) => {
+        [$(include_bytes!(concat!("../hands/", $name, "-foot.hand")) as &[u8]),*]
+    };
+}
+
+/// Bare feet, in the order of `SKINS`; the middle of each is its ankle.
+static FEET: [&[u8]; 10] = feet!(
+    "human", "human-f", "elf", "elf-f", "dwarf", "dwarf-f", "gnome", "gnome-f", "orc", "orc-f"
+);
+
+/// The bare right foot's picture, as it kicks.
+pub(crate) fn foot(whose: Whose) -> &'static [u8] {
+    FEET[whose.race * 2 + whose.female as usize]
+}
+
 /// The right hand's picture.
 pub(crate) fn picture(whose: Whose, cover: Cover, side: Side) -> &'static [u8] {
     match (cover, side) {
