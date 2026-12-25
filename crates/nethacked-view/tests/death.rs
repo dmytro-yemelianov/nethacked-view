@@ -46,10 +46,10 @@ fn the_words_wait_until_the_hero_is_down() {
         let (mut v, b) = last_turn();
         v.take(b).unwrap();
         v.set_words(said(words));
-        // The lunge lands after 90 ms; the hero dies by it, not before.
+        // The lunge lands after 140 ms; the hero dies by it, not before.
         v.tick(600);
         let falling = (shot(&mut v), v.dying());
-        v.tick(600);
+        v.tick(700);
         assert!(!v.dying() && !v.busy());
         (falling, shot(&mut v))
     };

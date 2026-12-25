@@ -360,6 +360,7 @@ impl View {
         };
         cam.down = self.motion.down().0;
         cam.mark = self.mark;
+        cam.sway = self.motion.sway();
         cam.doors = self.motion.doors();
         cam.glide = self.motion.creatures();
         if self.queue.playing() {

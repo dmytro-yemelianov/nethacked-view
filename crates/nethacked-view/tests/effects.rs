@@ -371,7 +371,7 @@ fn it_hurts_when_the_creature_is_there() {
     let mut v = view_of(calm);
     v.take(b).unwrap();
     v.take_sounds();
-    v.tick(80);
+    v.tick(130);
     assert!(v.take_sounds().is_empty());
     v.tick(20);
     let keys: Vec<_> = v.take_sounds().iter().map(|h| h.key).collect();
@@ -393,9 +393,9 @@ fn a_flurry_goes_no_further_than_a_blow() {
         seen(&v)
     };
     // The second is there, the first half way home.
-    assert!(at(vec![one.clone(); 2], 190) == at(vec![one.clone()], 100));
+    assert!(at(vec![one.clone(); 2], 290) == at(vec![one.clone()], 150));
     let other = Effect::Lunge { track: 2, at: hero };
-    assert!(at(vec![other], 100) != at(vec![one], 100));
+    assert!(at(vec![other], 150) != at(vec![one], 150));
 }
 
 /// How many of the picture's pixels a blow reddens at the left, the right,
@@ -412,7 +412,7 @@ fn reddened(facing: Dir8, told: bool) -> [usize; 4] {
         let mut v = view_of(calm);
         v.set_facing(facing);
         v.take(b).unwrap();
-        v.tick(100);
+        v.tick(150);
         seen(&v)
     };
     let (calm, hurt) = if told {

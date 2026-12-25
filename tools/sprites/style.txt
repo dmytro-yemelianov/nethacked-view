@@ -6,6 +6,14 @@ Plain flat solid magenta background (#FF00FF), completely empty behind the subje
 No text, no labels, no frame, no border, no floor, no cast shadow on the background.
 Drawn non-sexually: clothed or covered as its nature allows, neutral ready stance, no suggestive pose.
 
+[creature]
+Single creature, whole body from head to feet inside the picture, seen from the front at eye level, asymmetric living pose caught in motion.
+Hand painted low resolution game sprite made from a clay model, 1990s first-person dungeon crawler.
+Few flat colors, natural earthy muted tones, large simple shapes, heavy shadow on one side, light from the upper left, dirty and worn.
+Plain flat solid magenta background (#FF00FF), completely empty behind the subject.
+No symmetry, no ornament, no glow, no text, no frame, no border, no floor, no cast shadow.
+Clothed or covered as its nature allows, not suggestive.
+
 [portrait]
 Head and shoulders portrait, hands out of frame, collar plain, face centered, large, filling the frame, looking straight at the viewer, stern calm expression.
 Painted pixel-art portrait for a 1990s first-person dungeon crawler status bar.
@@ -26,6 +34,13 @@ Single weapon, whole and complete from end to end, nothing cut off, perfectly ve
 Painted pixel-art item sprite for a 1990s first-person dungeon crawler.
 Hard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.
 Plain flat solid magenta background (#FF00FF), completely empty behind the weapon.
+No hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item.
+
+[long]
+Single item, whole and complete from end to end, nothing cut off, perfectly vertical, centered, flat side view, thick chunky proportions.
+Painted pixel-art item sprite for a 1990s first-person dungeon crawler.
+Hard crisp edges, limited palette, strong readable silhouette, bright metal highlights, natural material colors.
+Plain flat solid magenta background (#FF00FF), completely empty behind the item.
 No hands, no text, no labels, no frame, no border, no stand, no cast shadow, no second item.
 
 [texture]

@@ -15,6 +15,17 @@ pub const VARIANTS: usize = 4;
 pub struct Texture {
     pub px: Vec<u8>,
     pub cycle: bool,
+    /// The same at the grid of the world (`paint.rs`).
+    pub world: Option<World>,
+}
+
+/// A picture at the grid of the world: `n` pixels a side, the first row that
+/// is not clear being `top`.
+#[derive(Clone, Debug)]
+pub struct World {
+    pub n: usize,
+    pub px: Vec<u8>,
+    pub top: usize,
 }
 
 impl Texture {
@@ -25,7 +36,11 @@ impl Texture {
                 px.push(f(u, v));
             }
         }
-        Texture { px, cycle }
+        Texture {
+            px,
+            cycle,
+            world: None,
+        }
     }
 
     /// The pixel at (u, v), both taken modulo 64.

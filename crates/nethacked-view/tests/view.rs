@@ -129,7 +129,7 @@ fn creatures_glide_only_by_track() {
 }
 
 #[test]
-fn a_door_swings_in_150_ms() {
+fn a_door_swings_in_300_ms() {
     let mut a = fixture("lit_room");
     let door = Pos::new(19, 5);
     assert!(matches!(
@@ -144,7 +144,7 @@ fn a_door_swings_in_150_ms() {
     let mut v = view_of(a);
     v.take(b).unwrap();
     assert!(v.busy());
-    v.tick(149);
+    v.tick(299);
     assert!(v.busy());
     v.tick(1);
     assert!(!v.busy());

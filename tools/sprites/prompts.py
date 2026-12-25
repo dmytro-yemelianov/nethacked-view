@@ -13,9 +13,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from belongings import BELONGINGS, is_long  # noqa: E402
 from heroes import hero_subject  # noqa: E402
 from items import ITEMS  # noqa: E402
 from nhdata import load_toml  # noqa: E402
+from poses import POSES, pose_subject  # noqa: E402
 from weapons import WEAPONS  # noqa: E402
 
 STYLE_PATH = Path(__file__).resolve().parent / "style.txt"
@@ -300,16 +302,20 @@ class PromptBuilder:
         elif key.startswith("hero:"):
             prompt = f"{hero_subject(key)}\n\n{self.styles['portrait']}"
         elif key.startswith("mon:"):
-            base = key[:-2] if key.endswith("#f") else key
-            name = base[4:]
-            mon = self.monsters[name]
-            subject = monster_subject(key, mon, self.db)
-            prompt = f"{subject}\n\n{self.styles['sprite']}"
+            name, _, which = key[4:].partition("#")
+            if name in POSES and which != "f":
+                prompt = f"{pose_subject(name, which == 'blow')}\n\n{self.styles['creature']}"
+            else:
+                subject = monster_subject(key, self.monsters[name], self.db)
+                prompt = f"{subject}\n\n{self.styles['sprite']}"
         elif key.startswith("obj:"):
             _, cls, app = key.split(":", 2)
             obj = self.objects[(cls, app)]
             if cls == "weapon":
                 prompt = f"{WEAPONS[obj['name']]}.\n\n{self.styles['weapon']}"
+            elif (cls, app) in BELONGINGS:
+                style = "long" if is_long(cls, app) else "object"
+                prompt = f"{BELONGINGS[cls, app]}.\n\n{self.styles[style]}"
             elif (cls, obj["name"]) in ITEMS:
                 prompt = f"{ITEMS[cls, obj['name']]}.\n\n{self.styles['object']}"
             else:

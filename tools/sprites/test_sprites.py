@@ -198,12 +198,13 @@ class SpritePipelineTests(unittest.TestCase):
         self.assertEqual(art["obj:armor:red-eyed shield"], {"file": "x"})
         self.assertEqual(len(art), 3)
 
-    def test_every_shield_and_food_has_its_words(self):
+    def test_every_thing_drawn_has_its_words(self):
+        from belongings import BELONGINGS
         from items import ITEMS
 
         with open(ROOT / "glyphs/tiles.toml", "rb") as f:
             looks = set(tomllib.load(f))
-        for (cls, name), words in ITEMS.items():
+        for (cls, name), words in (ITEMS | BELONGINGS).items():
             self.assertIn(f"obj:{cls}:{name}", looks)
             check_prompt(words, key=name)
 

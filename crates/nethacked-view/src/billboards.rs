@@ -1,5 +1,6 @@
 //! What the scene puts on billboards: things, creatures, furniture, traps.
 
+use crate::acts::{self, Act, Gait, Posed};
 use crate::assets::Assets;
 use crate::dress::{dress, Dressed};
 use crate::fall::{Falling, Lean, Way};
@@ -45,6 +46,8 @@ pub struct Sprite<'a> {
     /// The look whose state is painted over the picture.
     pub look: Option<&'a Look>,
     pub tint: Tint,
+    /// What a creature does; a thing stands.
+    pub act: (Act, Gait),
     /// Laid on its side.
     pub lying: bool,
     /// On its way down to its side.
@@ -73,6 +76,7 @@ impl<'a> Sprite<'a> {
             src,
             look: None,
             tint,
+            act: (Act::Stands(0), Gait::Walks),
             lying: false,
             lean: None,
             nodepth: false,
@@ -95,7 +99,16 @@ impl<'a> Sprite<'a> {
 
     /// The sprite's own pixels, ready to be read many times.
     pub fn texels(&self) -> Texels<'a> {
-        let own = self.src.texels();
+        let own = match self.src {
+            Src::Art(Texture {
+                world: Some(of), ..
+            }) => Texels::World(Posed {
+                of,
+                act: self.act.0,
+                gait: self.act.1,
+            }),
+            src => src.texels(),
+        };
         match self.look {
             Some(look) => dress(own, look),
             None => own,
@@ -129,6 +142,8 @@ fn ink(what: u8, color: u8) -> u8 {
 
 pub enum Texels<'a> {
     Art(&'a Texture),
+    /// A picture at the grid of the world, in what its creature does.
+    World(Posed<'a>),
     Glyph([u8; 64]),
     /// A symbol with no glyph.
     Diamond(u8),
@@ -150,6 +165,7 @@ impl Texels<'_> {
     pub fn at(&self, u: f32, v: f32) -> u8 {
         match self {
             Texels::Art(t) => t.at((u * 64.0) as i32, (v * 64.0) as i32),
+            Texels::World(p) => p.at(u, v),
             Texels::Glyph(g) => {
                 // A sprite's last column may round to its very edge.
                 let (x, y) = ((u * 8.0) as usize, (v * 8.0) as usize);
@@ -293,7 +309,18 @@ fn creature<'a>(fr: &Frame<'a>, i: usize, out: &mut Vec<Sprite<'a>>) {
     };
     match (c.sense, &c.look) {
         (Sense::Seen, Some(look)) => {
-            out.push(look_sprite(a, look, x, y, tint));
+            let mut s = look_sprite(a, look, x, y, tint);
+            let glide = fr.cam.glide.iter().find(|g| g.index == i);
+            let told = fr.cam.acts.iter().find(|(who, _)| *who == i);
+            let act = told.map_or_else(|| acts::unhurried(c, glide, fr.time), |t| t.1);
+            let flies = look_scale(a, look.key.trim_start_matches("mon:"), 0.8).1;
+            s.act = (act, acts::gait(look, flies));
+            // its own picture of the blow, where there is one
+            if let Some(t) = a.blow_of(look).filter(|_| act == Act::Strikes) {
+                s.src = Src::Art(t);
+                s.act.0 = Act::Stands(0);
+            }
+            out.push(s);
             if c.pet {
                 let mut m = Sprite::new(x, y, 0.16, Src::Glyph('\u{2665}', a.c16[1]), Tint::Bright);
                 m.float = 0.85;

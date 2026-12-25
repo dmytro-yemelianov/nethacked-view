@@ -11,6 +11,7 @@ use crate::fist::{self, Cover, Side, Whose};
 use crate::font;
 use crate::palette::{KEY, RAMP_FLESH};
 use crate::render::Canvas;
+use crate::shield::{self, Within};
 use crate::swing::{self, Pose, Swings};
 use nethacked_scene::Hands;
 use nethacked_scene::Look;
@@ -157,6 +158,8 @@ fn holds(c: &mut Canvas, a: &Assets, look: &Look, cx: i32, bottom: i32, side: i3
     }
 }
 
+/// Tools that are, and are drawn as weapons (`tools/sprites/belongings.py`).
+const LONG_TOOLS: [&str; 3] = ["pick-axe", "grappling hook", "unicorn horn"];
 /// Weapons that are no long thing: the hand takes them by the middle.
 const BY_THE_MIDDLE: [&str; 14] = [
     "shuriken",
@@ -175,30 +178,23 @@ const BY_THE_MIDDLE: [&str; 14] = [
     "long bow",
 ];
 
-/// Whether the hand takes `look` by its lower left end: the art of a weapon
-/// lies from there to the upper right (`tools/sprites/weapons.py`).
+/// Whether the hand takes `look` by its lower left end: the art of a weapon,
+/// a wand or a long tool lies from there to the upper right (`tools/sprites/weapons.py`).
 fn by_the_end(a: &Assets, look: &Look) -> bool {
-    let name = look.key.strip_prefix("obj:weapon:");
-    let long = name.is_some_and(|n| !BY_THE_MIDDLE.contains(&n));
+    let long = match look.key.splitn(3, ':').collect::<Vec<_>>()[..] {
+        ["obj", "weapon", name] => !BY_THE_MIDDLE.contains(&name),
+        ["obj", "wand", _] => true,
+        ["obj", "tool", name] => LONG_TOOLS.contains(&name),
+        _ => false,
+    };
     long && a.art_for(look).is_some()
 }
 
 /// The ends of the bows' names; a crossbow is not one.
 const BOWS: [&str; 3] = [":bow", " bow", ":yumi"];
 
-/// A shield is on the arm: it hides the hand.
-fn is_shield(item: &Look) -> bool {
-    item.key
-        .strip_prefix("obj:armor:")
-        .is_some_and(|n| n.contains("shield"))
-}
-
 /// Draws `item` in the fist at (`x`, `y`).
 fn held(c: &mut Canvas, a: &Assets, item: &Look, l: &Layout, (x, y): (i32, i32)) {
-    if is_shield(item) {
-        let side = l.side * 7 / 8;
-        return holds(c, a, item, x, y + side * 5 / 8, side);
-    }
     if !by_the_end(a, item) {
         // it stands out of the fist by the greater part
         let side = l.side * 3 / 4;
@@ -208,7 +204,8 @@ fn held(c: &mut Canvas, a: &Assets, item: &Look, l: &Layout, (x, y): (i32, i32))
         return holds(c, a, item, x, y + l.side / 4, side);
     }
     // its end is in the middle of the fist, a sword's guard just out of it
-    let side = l.side * 2 / 3;
+    let wand = item.key.starts_with("obj:wand:");
+    let side = if wand { l.side / 2 } else { l.side * 2 / 3 };
     holds(c, a, item, x + side / 2, y, side);
 }
 
@@ -228,35 +225,43 @@ fn arm(c: &mut Canvas, (hands, whose): (&Hands, Whose), holds: bool, l: &Layout,
 /// Draws the hands of the scene over the picture; nothing when the scene
 /// does not know of them. The main hand is always there. The off hand shows
 /// only with `hands.off`, or when it strikes. All of it is `sunk` pixels
-/// lower than at rest.
+/// lower than at rest, and `aside`.
 pub fn draw(
     c: &mut Canvas,
     a: &Assets,
     hands: Option<&Hands>,
     unit: Option<usize>,
-    sunk: i32,
+    (aside, sunk): (i32, i32),
     swings: Swings,
     whose: Whose,
 ) {
     let Some(hands) = hands else { return };
     let mut l = layout(c.width, c.height, unit);
-    l.main.1 += sunk;
-    l.off.1 += sunk;
+    for at in [&mut l.main, &mut l.off] {
+        *at = (at.0 + aside, at.1 + sunk);
+    }
     let mut show = |t: Option<u32>, left: bool| {
         let item = if left { &hands.off } else { &hands.main }.as_ref();
         let at = l.fist(left);
+        // on the arm, seen from within
+        let shield = item.and_then(|item| {
+            let name = shield::name(item)?;
+            Some(Within::new(name, a.art_for(item), at, l.side * 7 / 8))
+        });
         let thing = |c: &mut Canvas| {
-            if let Some(item) = item {
+            if let Some(shield) = &shield {
+                shield.draw(c);
+            } else if let Some(item) = item {
                 held(c, a, item, &l, at);
             }
         };
-        let hand = |c: &mut Canvas| arm(c, (hands, whose), item.is_some(), &l, left);
-        let shield = item.is_some_and(is_shield);
-        let Some(t) = t else {
-            if shield {
-                hand(c);
-                return thing(c);
+        let hand = |c: &mut Canvas| {
+            arm(c, (hands, whose), item.is_some(), &l, left);
+            if let Some(shield) = &shield {
+                shield.strap(c);
             }
+        };
+        let Some(t) = t else {
             thing(c);
             return hand(c);
         };
@@ -274,13 +279,8 @@ pub fn draw(
             draw(&mut rest);
             swing::lay(c, &rest, pose, at, grid, left);
         };
-        if shield {
-            lay(pose.of_the_arm(), &hand);
-            lay(pose, &thing);
-        } else {
-            lay(pose, &thing);
-            lay(pose.of_the_arm(), &hand);
-        }
+        lay(pose, &thing);
+        lay(pose.of_the_arm(), &hand);
     };
     show(swings.main, false);
     if hands.off.is_some() || swings.off.is_some() {
@@ -366,9 +366,9 @@ mod tests {
         }
     }
 
-    /// A shield is before the hand: what the hand wears is not seen there.
+    /// A shield is seen from within: the fist is before it, in its glove.
     #[test]
-    fn a_shield_hides_the_hand() {
+    fn a_shield_is_behind_the_hand() {
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
         let mut a = Assets::builtin();
         a.load_dir(&root).unwrap();
@@ -387,12 +387,12 @@ mod tests {
                 pixels: &mut pixels,
             };
             let (none, whose) = (Swings::default(), Whose::default());
-            draw(&mut c, &a, Some(&hands), None, 0, none, whose);
+            draw(&mut c, &a, Some(&hands), None, (0, 0), none, whose);
             pixels[at.1 as usize * W + at.0 as usize]
         };
         let steel = Some("obj:armor:gauntlets of power");
         let (shield, dagger) = ("obj:armor:small shield", "obj:weapon:dagger");
-        assert_eq!(there(shield, None), there(shield, steel));
+        assert_ne!(there(shield, None), there(shield, steel));
         assert_ne!(there(dagger, None), there(dagger, steel));
     }
 

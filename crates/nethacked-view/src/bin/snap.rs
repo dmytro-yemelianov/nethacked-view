@@ -4,6 +4,8 @@
 //!
 //! `--tick MS` advances the view's clock first, to catch an effect midway.
 //!
+//! `--from SKETCH` shows that scene first, to catch a step between the two.
+//!
 //! `--hud overlay|bar` picks the HUD's layout (bar by default).
 //!
 //! `--inventory [N]` opens the inventory modal with row N selected.
@@ -83,6 +85,7 @@ fn run() -> Result<(), String> {
     let mut it = std::env::args().skip(1).peekable();
     let (mut input, mut out, mut face, mut json) = (None, None, Dir8::N, false);
     let mut said = String::new();
+    let mut from = None::<String>;
     let (mut tick, mut assets_dir) = (0u32, None::<String>);
     let mut inventory = None::<usize>;
     let mut pick = None::<usize>;
@@ -114,6 +117,7 @@ fn run() -> Result<(), String> {
             }
             // What the game says, on its scroll.
             "--say" => said = val()?,
+            "--from" => from = Some(val()?),
             "--json" => json = true,
             "--tick" => tick = val()?.parse().map_err(|_| "bad tick")?,
             "--pick" => pick = Some(val()?.parse().map_err(|_| "bad --pick")?),
@@ -149,6 +153,11 @@ fn run() -> Result<(), String> {
     }
     let mut view = View::new(assets);
     view.set_hud(hud);
+    if let Some(first) = from {
+        let mut first = load(&first)?;
+        first.seq = scene.seq.saturating_sub(1);
+        view.take(first).map_err(|e| format!("{e:?}"))?;
+    }
     view.take(scene).map_err(|e| format!("{e:?}"))?;
     view.set_facing(face);
     if down {
