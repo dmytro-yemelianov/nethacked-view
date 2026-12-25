@@ -57,7 +57,7 @@ mod wire;
 
 pub use assets::Assets;
 pub use bar::{viewport, Layout};
-pub use fall::Falling;
+pub use fall::{Falling, Way};
 pub use foot::Kick;
 pub use hall::{Hall, HallHero};
 pub use manifest::{ScaleSettings, DEFAULT_SCALES};

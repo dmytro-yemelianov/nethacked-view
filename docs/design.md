@@ -363,6 +363,10 @@ They stand on the floor at the scale their art gives.
     `lethal` strike took from the scene stands 50 ms, falls on its side by
     330 ms, and only then what it leaves lies there. With no body it fades by
     520 ms. A fall goes on over the next scene; a new level ends it.
+    Blobs, jellies, puddings, fungi and water elementals run out into a
+    puddle instead; ghosts, vortices, lights and the elementals of air and
+    fire thin into the air where they stand. The class tells which (the
+    look's `ch`), so a rule pack's own creatures go as their class does.
 
   Effects are worked out, not drawn by hand (`particles.rs`): blocks on a
   grid of 1/64 of a square, a texel of the walls, in the palette's own

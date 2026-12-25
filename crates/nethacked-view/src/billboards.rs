@@ -2,7 +2,7 @@
 
 use crate::assets::Assets;
 use crate::dress::{dress, Dressed};
-use crate::fall::{Falling, Lean};
+use crate::fall::{Falling, Lean, Way};
 use crate::font;
 use crate::ground::trap_decal;
 use crate::manifest::Anchor;
@@ -52,6 +52,8 @@ pub struct Sprite<'a> {
     /// Drawn through walls.
     pub nodepth: bool,
     pub dither: bool,
+    /// How much of the picture is gone, 0 to 1, a point here and a point there.
+    pub thin: f32,
     /// How much nearer than its own centre a column's depth may be and
     /// still let this sprite show: it stands inside a block (unknown ground,
     /// a wall) whose near face is in front of it.
@@ -75,6 +77,7 @@ impl<'a> Sprite<'a> {
             lean: None,
             nodepth: false,
             dither: false,
+            thin: 0.0,
             slack: 0.0,
             anchor: Anchor::BottomCenter,
             clip_ceil: false,
@@ -336,13 +339,25 @@ fn creature<'a>(fr: &Frame<'a>, i: usize, out: &mut Vec<Sprite<'a>>) {
 /// One who falls, on its way to lie as its body does.
 fn fallen<'a>(fr: &Frame<'a>, f: &'a Falling) -> Sprite<'a> {
     let mut s = look_sprite(fr.assets, &f.look, f.x, f.y, Tint::At(f.at));
-    let lies = (s.h.min(BODY.0), s.h.min(BODY.1));
-    let lean = Lean::new((s.w, s.h), lies, f.down);
-    (s.w, s.h) = lean.size();
-    s.lean = Some(lean);
     s.anchor = Anchor::BottomCenter;
-    s.float = s.float * (1.0 - f.down) + f.lift;
-    s.dither = f.fades;
+    let falls = s.float * (1.0 - f.down);
+    match f.way {
+        Way::Falls => {
+            let lies = (s.h.min(BODY.0), s.h.min(BODY.1));
+            let lean = Lean::new((s.w, s.h), lies, f.down);
+            (s.w, s.h) = lean.size();
+            s.lean = Some(lean);
+            s.float = falls;
+        }
+        Way::Melts => {
+            s.w *= 1.0 + 0.4 * f.down;
+            s.h *= 1.0 - 0.86 * f.down;
+            s.float = falls;
+        }
+        Way::Thins => s.float += 0.12 * f.down,
+    }
+    s.float += f.lift;
+    s.thin = f.thin;
     s.slack = own_block(fr, f.at);
     s
 }
