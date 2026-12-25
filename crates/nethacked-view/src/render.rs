@@ -1,6 +1,7 @@
 //! `render`: a pure function from a scene, a camera and a time to indexed pixels.
 
 use crate::assets::Assets;
+use crate::fall::Falling;
 use crate::flat;
 use crate::foot::{self, Kick};
 use crate::gaze;
@@ -52,6 +53,8 @@ pub struct Camera {
     /// The blocks of the effects that play.
     pub fx: Vec<Fx>,
     pub flying: Option<Flying>,
+    /// The killed on their way down.
+    pub falling: Vec<Falling>,
     /// What squares have instead of what the scene says lies there.
     pub left: Vec<(Pos, Option<Objects>)>,
     /// A white flare, 0 to 1.
@@ -91,6 +94,7 @@ impl Camera {
             glide: Vec::new(),
             fx: Vec::new(),
             flying: None,
+            falling: Vec::new(),
             left: Vec::new(),
             flash: 0.0,
             hurt: Hurt::default(),

@@ -2,6 +2,7 @@
 
 use crate::assets::Assets;
 use crate::dress::{dress, Dressed};
+use crate::fall::{Falling, Lean};
 use crate::font;
 use crate::ground::trap_decal;
 use crate::manifest::Anchor;
@@ -46,6 +47,8 @@ pub struct Sprite<'a> {
     pub tint: Tint,
     /// Laid on its side.
     pub lying: bool,
+    /// On its way down to its side.
+    pub lean: Option<Lean>,
     /// Drawn through walls.
     pub nodepth: bool,
     pub dither: bool,
@@ -69,11 +72,21 @@ impl<'a> Sprite<'a> {
             look: None,
             tint,
             lying: false,
+            lean: None,
             nodepth: false,
             dither: false,
             slack: 0.0,
             anchor: Anchor::BottomCenter,
             clip_ceil: false,
+        }
+    }
+
+    /// The point of its picture at (`u`, `v`) of the box it is drawn in.
+    pub fn point(&self, u: f32, v: f32) -> Option<(f32, f32)> {
+        match self.lean {
+            Some(l) => l.at(u, v),
+            None if self.lying => Some((v, 1.0 - u)),
+            None => Some((u, v)),
         }
     }
 
@@ -159,6 +172,9 @@ impl Texels<'_> {
     }
 }
 
+/// How long a body lies, and how high.
+const BODY: (f32, f32) = (0.7, 0.28);
+
 fn tex<'a>(a: &'a Assets, id: TexId) -> Src<'a> {
     Src::Art(a.tex(id))
 }
@@ -207,9 +223,9 @@ fn look_sprite<'a>(a: &'a Assets, look: &'a Look, x: f32, y: f32, tint: Tint) ->
             sp
         }
         Some(LookKind::Body(_)) => {
-            let w = meta.and_then(|m| m.scale).unwrap_or(0.7);
+            let w = meta.and_then(|m| m.scale).unwrap_or(BODY.0);
             let mut sp = Sprite::new(x, y, w, glyph, Tint::Fixed(map::DARK));
-            sp.h = 0.28;
+            sp.h = BODY.1;
             sp.float = meta.and_then(|m| m.float).unwrap_or(0.0);
             sp.lying = true;
             sp
@@ -317,6 +333,20 @@ fn creature<'a>(fr: &Frame<'a>, i: usize, out: &mut Vec<Sprite<'a>>) {
     }
 }
 
+/// One who falls, on its way to lie as its body does.
+fn fallen<'a>(fr: &Frame<'a>, f: &'a Falling) -> Sprite<'a> {
+    let mut s = look_sprite(fr.assets, &f.look, f.x, f.y, Tint::At(f.at));
+    let lies = (s.h.min(BODY.0), s.h.min(BODY.1));
+    let lean = Lean::new((s.w, s.h), lies, f.down);
+    (s.w, s.h) = lean.size();
+    s.lean = Some(lean);
+    s.anchor = Anchor::BottomCenter;
+    s.float = s.float * (1.0 - f.down) + f.lift;
+    s.dither = f.fades;
+    s.slack = own_block(fr, f.at);
+    s
+}
+
 /// Slack for sprites on `p`: a block (unknown ground or a sight blocker)
 /// shows its near face in front of whatever stands inside it.
 fn own_block(fr: &Frame, p: Pos) -> f32 {
@@ -393,6 +423,7 @@ pub fn gather<'a>(fr: &Frame<'a>) -> Vec<Sprite<'a>> {
     for i in 0..s.creatures.len() {
         creature(fr, i, &mut out);
     }
+    out.extend(fr.cam.falling.iter().map(|f| fallen(fr, f)));
     if let Some(f) = &fr.cam.flying {
         let mut sp = look_sprite(fr.assets, &f.look, f.x, f.y, Tint::Bright);
         match f.float {

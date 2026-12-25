@@ -17,6 +17,7 @@ mod compass;
 mod corner;
 mod dress;
 mod effects;
+mod fall;
 mod flat;
 mod flight;
 pub mod font;
@@ -56,6 +57,7 @@ mod wire;
 
 pub use assets::Assets;
 pub use bar::{viewport, Layout};
+pub use fall::Falling;
 pub use foot::Kick;
 pub use hall::{Hall, HallHero};
 pub use manifest::{ScaleSettings, DEFAULT_SCALES};

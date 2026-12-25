@@ -180,6 +180,13 @@ impl Queue {
         self.elapsed >= self.shows
     }
 
+    /// How long until the blow that kills on `at` comes, in milliseconds.
+    pub fn until_killed(&self, at: Pos) -> u32 {
+        let blow = Effect::Strike { at, lethal: true };
+        let start = self.items.iter().find(|(_, _, e)| *e == blow);
+        start.map_or(0, |(s, _, _)| s.saturating_sub(self.elapsed))
+    }
+
     /// The square of a kick or a blow that plays or will.
     pub fn aim(&self) -> Option<Pos> {
         self.items.iter().find_map(|(_, _, e)| match e {
