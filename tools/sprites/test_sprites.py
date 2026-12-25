@@ -188,6 +188,25 @@ class SpritePipelineTests(unittest.TestCase):
         self.assertIn("obj:weapon:runed dagger", art)
         self.assertEqual(len(art), 3)
 
+    def test_a_shield_looks_the_same_known_or_not(self):
+        import manifest
+
+        tiles = {"obj:armor:orcish shield": "a.png", "obj:armor:red-eyed shield": "a.png",
+                 "obj:armor:old gloves": "b.png", "obj:armor:gauntlets of power": "b.png"}
+        art = {"obj:armor:orcish shield": {"file": "x"}, "obj:armor:old gloves": {"file": "y"}}
+        manifest.share_tiles(art, tiles)
+        self.assertEqual(art["obj:armor:red-eyed shield"], {"file": "x"})
+        self.assertEqual(len(art), 3)
+
+    def test_every_shield_and_food_has_its_words(self):
+        from items import ITEMS
+
+        with open(ROOT / "glyphs/tiles.toml", "rb") as f:
+            looks = set(tomllib.load(f))
+        for (cls, name), words in ITEMS.items():
+            self.assertIn(f"obj:{cls}:{name}", looks)
+            check_prompt(words, key=name)
+
     def test_every_weapon_has_its_words(self):
         from weapons import TURNS, WEAPONS
 

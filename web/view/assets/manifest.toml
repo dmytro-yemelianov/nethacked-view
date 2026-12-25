@@ -15492,129 +15492,129 @@ source = "c-tile"
 
 [[entry]]
 key = "obj:armor:small shield"
-file = "glyphs/tiles/obj-wooden-shield-small-shield.png"
+file = "assets/art/obj-armor-small-shield.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:9a9894007360"
 
 [[entry]]
 key = "obj:armor:wooden shield"
-file = "glyphs/tiles/obj-wooden-shield-small-shield.png"
+file = "assets/art/obj-armor-small-shield.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:9a9894007360"
 
 [[entry]]
 key = "obj:armor:shield of drain resistance"
-file = "glyphs/tiles/obj-wooden-shield-shield-of-drain-resistance.png"
+file = "assets/art/obj-armor-shield-of-drain-resistance.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:ab67b1c2e20b"
 
 [[entry]]
 key = "obj:armor:shield of shock resistance"
-file = "glyphs/tiles/obj-wooden-shield-shield-of-shock-resistance.png"
+file = "assets/art/obj-armor-shield-of-shock-resistance.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:f4ffcbb69b97"
 
 [[entry]]
 key = "obj:armor:elven shield"
-file = "glyphs/tiles/obj-blue-and-green-shield-elven-shield.png"
+file = "assets/art/obj-armor-elven-shield.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:a633df2ee967"
 
 [[entry]]
 key = "obj:armor:blue and green shield"
-file = "glyphs/tiles/obj-blue-and-green-shield-elven-shield.png"
+file = "assets/art/obj-armor-elven-shield.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:a633df2ee967"
 
 [[entry]]
 key = "obj:armor:Uruk-hai shield"
-file = "glyphs/tiles/obj-white-handed-shield-uruk-hai-shield.png"
+file = "assets/art/obj-armor-uruk-hai-shield.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:174e27e2294d"
 
 [[entry]]
 key = "obj:armor:white-handed shield"
-file = "glyphs/tiles/obj-white-handed-shield-uruk-hai-shield.png"
+file = "assets/art/obj-armor-uruk-hai-shield.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:174e27e2294d"
 
 [[entry]]
 key = "obj:armor:orcish shield"
-file = "glyphs/tiles/obj-red-eyed-shield-orcish-shield.png"
+file = "assets/art/obj-armor-orcish-shield.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:83cbc634158a"
 
 [[entry]]
 key = "obj:armor:red-eyed shield"
-file = "glyphs/tiles/obj-red-eyed-shield-orcish-shield.png"
+file = "assets/art/obj-armor-orcish-shield.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:83cbc634158a"
 
 [[entry]]
 key = "obj:armor:large shield"
-file = "glyphs/tiles/obj-large-shield.png"
+file = "assets/art/obj-armor-large-shield.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:9fadeb1d0f5f"
 
 [[entry]]
 key = "obj:armor:dwarvish roundshield"
-file = "glyphs/tiles/obj-large-round-shield-dwarvish-roundshield.png"
+file = "assets/art/obj-armor-dwarvish-roundshield.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:a95f8570f42a"
 
 [[entry]]
 key = "obj:armor:large round shield"
-file = "glyphs/tiles/obj-large-round-shield-dwarvish-roundshield.png"
+file = "assets/art/obj-armor-dwarvish-roundshield.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:a95f8570f42a"
 
 [[entry]]
 key = "obj:armor:shield of reflection"
-file = "glyphs/tiles/obj-polished-silver-shield-shield-of-reflection.png"
+file = "assets/art/obj-armor-shield-of-reflection.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:1d35bb4937f9"
 
 [[entry]]
 key = "obj:armor:polished silver shield"
@@ -17166,12 +17166,12 @@ source = "c-tile"
 
 [[entry]]
 key = "obj:food:tripe ration"
-file = "glyphs/tiles/obj-tripe-ration.png"
+file = "assets/art/obj-food-tripe-ration.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:7cdc7dfaf891"
 
 [[entry]]
 key = "body:giant ant"
@@ -20604,282 +20604,282 @@ source = "c-tile"
 
 [[entry]]
 key = "obj:food:egg"
-file = "glyphs/tiles/obj-egg.png"
+file = "assets/art/obj-food-egg.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:67f3288e0c71"
 
 [[entry]]
 key = "obj:food:meatball"
-file = "glyphs/tiles/obj-meatball.png"
+file = "assets/art/obj-food-meatball.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:23fe8d071c0e"
 
 [[entry]]
 key = "obj:food:meat stick"
-file = "glyphs/tiles/obj-meat-stick.png"
+file = "assets/art/obj-food-meat-stick.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:1fb2e7804f99"
 
 [[entry]]
 key = "obj:food:enormous meatball"
-file = "glyphs/tiles/obj-enormous-meatball.png"
+file = "assets/art/obj-food-enormous-meatball.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:914c89c46463"
 
 [[entry]]
 key = "obj:food:meat ring"
-file = "glyphs/tiles/obj-meat-ring.png"
+file = "assets/art/obj-food-meat-ring.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:d72c8a76426a"
 
 [[entry]]
 key = "obj:food:glob of gray ooze"
-file = "glyphs/tiles/obj-glob-of-gray-ooze.png"
+file = "assets/art/obj-food-glob-of-gray-ooze.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:85ff1ff76632"
 
 [[entry]]
 key = "obj:food:glob of brown pudding"
-file = "glyphs/tiles/obj-glob-of-brown-pudding.png"
+file = "assets/art/obj-food-glob-of-brown-pudding.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:0e5d10f525cd"
 
 [[entry]]
 key = "obj:food:glob of green slime"
-file = "glyphs/tiles/obj-glob-of-green-slime.png"
+file = "assets/art/obj-food-glob-of-green-slime.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:bfb7c1782cb6"
 
 [[entry]]
 key = "obj:food:glob of black pudding"
-file = "glyphs/tiles/obj-glob-of-black-pudding.png"
+file = "assets/art/obj-food-glob-of-black-pudding.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:6989b59e39ed"
 
 [[entry]]
 key = "obj:food:kelp frond"
-file = "glyphs/tiles/obj-kelp-frond.png"
+file = "assets/art/obj-food-kelp-frond.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:684d368fed0f"
 
 [[entry]]
 key = "obj:food:eucalyptus leaf"
-file = "glyphs/tiles/obj-eucalyptus-leaf.png"
+file = "assets/art/obj-food-eucalyptus-leaf.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:1228c23ffe50"
 
 [[entry]]
 key = "obj:food:apple"
-file = "glyphs/tiles/obj-apple.png"
+file = "assets/art/obj-food-apple.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:716c2458d8fa"
 
 [[entry]]
 key = "obj:food:orange"
-file = "glyphs/tiles/obj-orange.png"
+file = "assets/art/obj-food-orange.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:82d0abffb9ad"
 
 [[entry]]
 key = "obj:food:pear"
-file = "glyphs/tiles/obj-pear.png"
+file = "assets/art/obj-food-pear.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:50853fb44407"
 
 [[entry]]
 key = "obj:food:melon"
-file = "glyphs/tiles/obj-melon.png"
+file = "assets/art/obj-food-melon.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:b8764e2de3f5"
 
 [[entry]]
 key = "obj:food:banana"
-file = "glyphs/tiles/obj-banana.png"
+file = "assets/art/obj-food-banana.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:d2f71c886d10"
 
 [[entry]]
 key = "obj:food:carrot"
-file = "glyphs/tiles/obj-carrot.png"
+file = "assets/art/obj-food-carrot.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:36ce1f22bb8d"
 
 [[entry]]
 key = "obj:food:sprig of wolfsbane"
-file = "glyphs/tiles/obj-sprig-of-wolfsbane.png"
+file = "assets/art/obj-food-sprig-of-wolfsbane.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:803ba50ee641"
 
 [[entry]]
 key = "obj:food:clove of garlic"
-file = "glyphs/tiles/obj-clove-of-garlic.png"
+file = "assets/art/obj-food-clove-of-garlic.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:2a0d012fff2b"
 
 [[entry]]
 key = "obj:food:slime mold"
-file = "glyphs/tiles/obj-slime-mold.png"
+file = "assets/art/obj-food-slime-mold.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:4adac2cb9ae8"
 
 [[entry]]
 key = "obj:food:lump of royal jelly"
-file = "glyphs/tiles/obj-lump-of-royal-jelly.png"
+file = "assets/art/obj-food-lump-of-royal-jelly.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:7bcdda9a0008"
 
 [[entry]]
 key = "obj:food:cream pie"
-file = "glyphs/tiles/obj-cream-pie.png"
+file = "assets/art/obj-food-cream-pie.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:72b0f36b611e"
 
 [[entry]]
 key = "obj:food:candy bar"
-file = "glyphs/tiles/obj-candy-bar.png"
+file = "assets/art/obj-food-candy-bar.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:33637bd9a925"
 
 [[entry]]
 key = "obj:food:fortune cookie"
-file = "glyphs/tiles/obj-fortune-cookie.png"
+file = "assets/art/obj-food-fortune-cookie.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:35ecdd0b67ec"
 
 [[entry]]
 key = "obj:food:pancake"
-file = "glyphs/tiles/obj-pancake.png"
+file = "assets/art/obj-food-pancake.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:6e9366c6b7b6"
 
 [[entry]]
 key = "obj:food:lembas wafer"
-file = "glyphs/tiles/obj-lembas-wafer.png"
+file = "assets/art/obj-food-lembas-wafer.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:06ee177456ac"
 
 [[entry]]
 key = "obj:food:cram ration"
-file = "glyphs/tiles/obj-cram-ration.png"
+file = "assets/art/obj-food-cram-ration.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:68c76e1cfe32"
 
 [[entry]]
 key = "obj:food:food ration"
-file = "glyphs/tiles/obj-food-ration.png"
+file = "assets/art/obj-food-food-ration.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:76a68e007aad"
 
 [[entry]]
 key = "obj:food:K-ration"
-file = "glyphs/tiles/obj-k-ration.png"
+file = "assets/art/obj-food-k-ration.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:696243498169"
 
 [[entry]]
 key = "obj:food:C-ration"
-file = "glyphs/tiles/obj-c-ration.png"
+file = "assets/art/obj-food-c-ration.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:e72310f24f3a"
 
 [[entry]]
 key = "obj:food:tin"
-file = "glyphs/tiles/obj-tin.png"
+file = "assets/art/obj-food-tin.png"
 anchor = "bottom_center"
 scale = 0.35
 float = 0.0
 mode = "billboard"
-source = "c-tile"
+source = "mflux:schnell-q4:afd903f853f0"
 
 [[entry]]
 key = "obj:potion:gain ability"

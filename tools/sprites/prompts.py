@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from heroes import hero_subject  # noqa: E402
+from items import ITEMS  # noqa: E402
 from nhdata import load_toml  # noqa: E402
 from weapons import WEAPONS  # noqa: E402
 
@@ -309,6 +310,8 @@ class PromptBuilder:
             obj = self.objects[(cls, app)]
             if cls == "weapon":
                 prompt = f"{WEAPONS[obj['name']]}.\n\n{self.styles['weapon']}"
+            elif (cls, obj["name"]) in ITEMS:
+                prompt = f"{ITEMS[cls, obj['name']]}.\n\n{self.styles['object']}"
             else:
                 subject = object_subject(key, obj, self.db)
                 prompt = f"{subject}\n\n{self.styles['object']}"
