@@ -15,8 +15,17 @@ pub const VARIANTS: usize = 4;
 pub struct Texture {
     pub px: Vec<u8>,
     pub cycle: bool,
-    /// The same at the grid of the walls (`paint.rs`), so many pixels a side.
-    pub world: Option<(usize, Vec<u8>)>,
+    /// The same at the grid of the world (`paint.rs`).
+    pub world: Option<World>,
+}
+
+/// A picture at the grid of the world: `n` pixels a side, the first row that
+/// is not clear being `top`.
+#[derive(Clone, Debug)]
+pub struct World {
+    pub n: usize,
+    pub px: Vec<u8>,
+    pub top: usize,
 }
 
 impl Texture {

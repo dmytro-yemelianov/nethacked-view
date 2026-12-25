@@ -225,20 +225,21 @@ fn arm(c: &mut Canvas, (hands, whose): (&Hands, Whose), holds: bool, l: &Layout,
 /// Draws the hands of the scene over the picture; nothing when the scene
 /// does not know of them. The main hand is always there. The off hand shows
 /// only with `hands.off`, or when it strikes. All of it is `sunk` pixels
-/// lower than at rest.
+/// lower than at rest, and `aside`.
 pub fn draw(
     c: &mut Canvas,
     a: &Assets,
     hands: Option<&Hands>,
     unit: Option<usize>,
-    sunk: i32,
+    (aside, sunk): (i32, i32),
     swings: Swings,
     whose: Whose,
 ) {
     let Some(hands) = hands else { return };
     let mut l = layout(c.width, c.height, unit);
-    l.main.1 += sunk;
-    l.off.1 += sunk;
+    for at in [&mut l.main, &mut l.off] {
+        *at = (at.0 + aside, at.1 + sunk);
+    }
     let mut show = |t: Option<u32>, left: bool| {
         let item = if left { &hands.off } else { &hands.main }.as_ref();
         let at = l.fist(left);
@@ -386,7 +387,7 @@ mod tests {
                 pixels: &mut pixels,
             };
             let (none, whose) = (Swings::default(), Whose::default());
-            draw(&mut c, &a, Some(&hands), None, 0, none, whose);
+            draw(&mut c, &a, Some(&hands), None, (0, 0), none, whose);
             pixels[at.1 as usize * W + at.0 as usize]
         };
         let steel = Some("obj:armor:gauntlets of power");

@@ -2288,16 +2288,16 @@ palette_colors = 34
 key = "mon:coyote"
 file = "assets/art/mon-coyote.png"
 model = "mflux:schnell-q4"
-date = "2026-12-21"
-prompt = "A coyote (small brown dog). Features: no hands. Lore hint: This carnivore is known for its voracious appetite and inflated view of its own intelligence.\n\nSingle creature, front view, full body, standing, centered.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no floor, no cast shadow on the background.\nDrawn non-sexually: clothed or covered as its nature allows, neutral ready stance, no suggestive pose."
-raw_sha256 = "40f7c06b3c8602b1e2f6b56c87bc0b8146b401c0c1b0a57a2f2a171cb21dc1fc"
+date = "2026-12-26"
+prompt = "A scruffy grey brown coyote, prowling toward the viewer in three-quarter view, one forepaw lifted, head low.\n\nSingle creature, whole body from head to feet inside the picture, seen from the front at eye level, asymmetric living pose caught in motion.\nHand painted low resolution game sprite made from a clay model, 1990s first-person dungeon crawler.\nFew flat colors, natural earthy muted tones, large simple shapes, heavy shadow on one side, light from the upper left, dirty and worn.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo symmetry, no ornament, no glow, no text, no frame, no border, no floor, no cast shadow.\nClothed or covered as its nature allows, not suggestive."
+raw_sha256 = "a715c64c9de29cb4e3ff8a97f935867f7115d94c39d8622e84139d54dffe66e2"
 raw_size = "512x512"
-raw_bytes = 222951
-out_bytes = 5218
-opaque_pct = 26.7
-bbox = "27x64"
+raw_bytes = 126593
+out_bytes = 8632
+opaque_pct = 46.2
+bbox = "64x62"
 magenta_residual = 0
-palette_colors = 41
+palette_colors = 83
 
 [[art]]
 key = "mon:crocodile"
@@ -2843,16 +2843,31 @@ palette_colors = 28
 key = "mon:fox"
 file = "assets/art/mon-fox.png"
 model = "mflux:schnell-q4"
-date = "2026-12-21"
-prompt = "A fox (small red dog). Features: no hands. Lore hint: One hot summer's day a Fox was strolling through an orchard till he came to a bunch of Grapes just ripening on a vine which had been trained over a lofty branch. \"Just the thing to quench my thirst,\" quoth he.\n\nSingle creature, front view, full body, standing, centered.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no floor, no cast shadow on the background.\nDrawn non-sexually: clothed or covered as its nature allows, neutral ready stance, no suggestive pose."
-raw_sha256 = "278e867ec2a5a27f6a8145bee54bbce008e074f66a14a2a2bed7bb9a0512031d"
+date = "2026-12-26"
+prompt = "A small rusty red fox with a white throat and a bushy tail, prowling toward the viewer in three-quarter view, one forepaw lifted, head low.\n\nSingle creature, whole body from head to feet inside the picture, seen from the front at eye level, asymmetric living pose caught in motion.\nHand painted low resolution game sprite made from a clay model, 1990s first-person dungeon crawler.\nFew flat colors, natural earthy muted tones, large simple shapes, heavy shadow on one side, light from the upper left, dirty and worn.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo symmetry, no ornament, no glow, no text, no frame, no border, no floor, no cast shadow.\nClothed or covered as its nature allows, not suggestive."
+raw_sha256 = "4ee9af5dc9c42c2dd7b3f744764fedf4b1c9ed2bec7309cef94418192f7fbb99"
 raw_size = "512x512"
-raw_bytes = 255126
-out_bytes = 5627
-opaque_pct = 29.8
-bbox = "36x64"
-magenta_residual = 1
-palette_colors = 107
+raw_bytes = 112864
+out_bytes = 7288
+opaque_pct = 43.3
+bbox = "64x60"
+magenta_residual = 0
+palette_colors = 91
+
+[[art]]
+key = "mon:fox#blow"
+file = "assets/art/mon-fox-blow.png"
+model = "mflux:schnell-q4"
+date = "2026-12-26"
+prompt = "A small rusty red fox with a white throat and a bushy tail, lunging at the viewer, jaws wide open, front paws off the ground.\n\nSingle creature, whole body from head to feet inside the picture, seen from the front at eye level, asymmetric living pose caught in motion.\nHand painted low resolution game sprite made from a clay model, 1990s first-person dungeon crawler.\nFew flat colors, natural earthy muted tones, large simple shapes, heavy shadow on one side, light from the upper left, dirty and worn.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo symmetry, no ornament, no glow, no text, no frame, no border, no floor, no cast shadow.\nClothed or covered as its nature allows, not suggestive."
+raw_sha256 = "e563bb48a3a5ca2b6d278bd5650c3ff7ed5dc3e9ece1325154d4a8805a475ced"
+raw_size = "512x512"
+raw_bytes = 116522
+out_bytes = 7029
+opaque_pct = 40.0
+bbox = "52x64"
+magenta_residual = 0
+palette_colors = 105
 
 [[art]]
 key = "mon:freezing sphere"
@@ -3608,16 +3623,31 @@ palette_colors = 53
 key = "mon:hill giant"
 file = "assets/art/mon-hill-giant.png"
 model = "mflux:schnell-q4"
-date = "2026-12-21"
-prompt = "A hill giant (huge cyan giant). Features: humanoid build, giant stature. Lore hint: Giants have always walked the earth, though they are rare in these times. They range in size from little over nine feet to a towering twenty feet or more.\n\nSingle creature, front view, full body, standing, centered.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no floor, no cast shadow on the background.\nDrawn non-sexually: clothed or covered as its nature allows, neutral ready stance, no suggestive pose."
-raw_sha256 = "f71bf32972c4255638cceb29e1212685df3cd2875cac15ace13d32b9a086dcef"
+date = "2026-12-26"
+prompt = "A huge hairy giant with weathered tan skin, a brown beard and a fur loincloth, dragging a club, advancing toward the viewer in three-quarter view, knees bent, shoulders hunched, weight on the front leg.\n\nSingle creature, whole body from head to feet inside the picture, seen from the front at eye level, asymmetric living pose caught in motion.\nHand painted low resolution game sprite made from a clay model, 1990s first-person dungeon crawler.\nFew flat colors, natural earthy muted tones, large simple shapes, heavy shadow on one side, light from the upper left, dirty and worn.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo symmetry, no ornament, no glow, no text, no frame, no border, no floor, no cast shadow.\nClothed or covered as its nature allows, not suggestive."
+raw_sha256 = "1b7a370269fa7f5e3b3a432fc1437444adb6403e1bda4a30d560c899667f5d1e"
 raw_size = "512x512"
-raw_bytes = 281580
-out_bytes = 6370
-opaque_pct = 34.9
-bbox = "45x64"
+raw_bytes = 195133
+out_bytes = 7933
+opaque_pct = 42.6
+bbox = "49x64"
 magenta_residual = 0
-palette_colors = 24
+palette_colors = 67
+
+[[art]]
+key = "mon:hill giant#blow"
+file = "assets/art/mon-hill-giant-blow.png"
+model = "mflux:schnell-q4"
+date = "2026-12-26"
+prompt = "A huge hairy giant with weathered tan skin, a brown beard and a fur loincloth, dragging a club, swinging a huge club down at the viewer, arm raised high, mouth open in a shout.\n\nSingle creature, whole body from head to feet inside the picture, seen from the front at eye level, asymmetric living pose caught in motion.\nHand painted low resolution game sprite made from a clay model, 1990s first-person dungeon crawler.\nFew flat colors, natural earthy muted tones, large simple shapes, heavy shadow on one side, light from the upper left, dirty and worn.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo symmetry, no ornament, no glow, no text, no frame, no border, no floor, no cast shadow.\nClothed or covered as its nature allows, not suggestive."
+raw_sha256 = "277cf6493a6f46e919859dc856fe4309d18611df6fdff7d7ee85bca582cfcbc8"
+raw_size = "512x512"
+raw_bytes = 186735
+out_bytes = 7334
+opaque_pct = 38.3
+bbox = "44x64"
+magenta_residual = 0
+palette_colors = 73
 
 [[art]]
 key = "mon:hill orc"
@@ -3907,17 +3937,32 @@ palette_colors = 61
 [[art]]
 key = "mon:jackal"
 file = "assets/art/mon-jackal.png"
-model = "nano-banana"
-date = "2026-12-20"
-prompt = "A jackal (small brown dog). Features: no hands.\n\nSingle creature, front view, full body, standing, centered.\nPainted pixel-art sprite for a 1990s first-person dungeon crawler.\nHard crisp edges, limited palette, strong readable silhouette, dark-fantasy lighting from above.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo text, no labels, no frame, no border, no floor, no cast shadow on the background.\nDrawn non-sexually: clothed or covered as its nature allows, neutral ready stance, no suggestive pose."
-raw_sha256 = "e5cfab46f2b73c2f53156a1f9836c8162bb7153a24902e9008ed110e482efed5"
-raw_size = "1024x1024"
-raw_bytes = 1167277
-out_bytes = 6169
-opaque_pct = 26.7
-bbox = "29x64"
+model = "mflux:schnell-q4"
+date = "2026-12-26"
+prompt = "A lean sandy brown jackal with a dark back and big ears, prowling toward the viewer in three-quarter view, one forepaw lifted, head low.\n\nSingle creature, whole body from head to feet inside the picture, seen from the front at eye level, asymmetric living pose caught in motion.\nHand painted low resolution game sprite made from a clay model, 1990s first-person dungeon crawler.\nFew flat colors, natural earthy muted tones, large simple shapes, heavy shadow on one side, light from the upper left, dirty and worn.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo symmetry, no ornament, no glow, no text, no frame, no border, no floor, no cast shadow.\nClothed or covered as its nature allows, not suggestive."
+raw_sha256 = "484ebb3e2940a0537264dd8e0d06fb673f39eb062c958fca09553ce336773578"
+raw_size = "512x512"
+raw_bytes = 115874
+out_bytes = 8297
+opaque_pct = 41.3
+bbox = "64x63"
 magenta_residual = 0
-palette_colors = 40
+palette_colors = 91
+
+[[art]]
+key = "mon:jackal#blow"
+file = "assets/art/mon-jackal-blow.png"
+model = "mflux:schnell-q4"
+date = "2026-12-26"
+prompt = "A lean sandy brown jackal with a dark back and big ears, lunging at the viewer, jaws wide open, front paws off the ground.\n\nSingle creature, whole body from head to feet inside the picture, seen from the front at eye level, asymmetric living pose caught in motion.\nHand painted low resolution game sprite made from a clay model, 1990s first-person dungeon crawler.\nFew flat colors, natural earthy muted tones, large simple shapes, heavy shadow on one side, light from the upper left, dirty and worn.\nPlain flat solid magenta background (#FF00FF), completely empty behind the subject.\nNo symmetry, no ornament, no glow, no text, no frame, no border, no floor, no cast shadow.\nClothed or covered as its nature allows, not suggestive."
+raw_sha256 = "95b4f7294d3e5cab16c805599c4c6b0d9e727dc02b80e637bae130ce25537655"
+raw_size = "512x512"
+raw_bytes = 115678
+out_bytes = 6096
+opaque_pct = 26.9
+bbox = "34x64"
+magenta_residual = 0
+palette_colors = 83
 
 [[art]]
 key = "mon:jaguar"

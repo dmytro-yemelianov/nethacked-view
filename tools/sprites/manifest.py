@@ -72,7 +72,7 @@ def gen_source(row):
 
 
 def look_defaults(key, looks_by_key):
-    base = key[:-2] if key.endswith("#f") else key
+    base = key.partition("#")[0]
     if base.startswith("mon:"):
         meta = looks_by_key.get(base)
         scale = SCALE_BY_SIZE.get(meta.get("size"), DEFAULT_MON_SCALE) if meta else DEFAULT_MON_SCALE

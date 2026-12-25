@@ -557,7 +557,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "nano-banana:37810aa618c7"
+source = "mflux:schnell-q4:a34a4ff19108"
 
 [[entry]]
 key = "statue:jackal"
@@ -566,7 +566,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "nano-banana:37810aa618c7"
+source = "mflux:schnell-q4:a34a4ff19108"
 
 [[entry]]
 key = "mon:jackal#f"
@@ -575,7 +575,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "nano-banana:37810aa618c7"
+source = "mflux:schnell-q4:a34a4ff19108"
 
 [[entry]]
 key = "statue:jackal#f"
@@ -584,7 +584,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "nano-banana:37810aa618c7"
+source = "mflux:schnell-q4:a34a4ff19108"
 
 [[entry]]
 key = "mon:fox"
@@ -593,7 +593,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:87969559dbf3"
+source = "mflux:schnell-q4:82a80b65c53c"
 
 [[entry]]
 key = "statue:fox"
@@ -602,7 +602,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:87969559dbf3"
+source = "mflux:schnell-q4:82a80b65c53c"
 
 [[entry]]
 key = "mon:fox#f"
@@ -611,7 +611,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:87969559dbf3"
+source = "mflux:schnell-q4:82a80b65c53c"
 
 [[entry]]
 key = "statue:fox#f"
@@ -620,7 +620,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:87969559dbf3"
+source = "mflux:schnell-q4:82a80b65c53c"
 
 [[entry]]
 key = "mon:coyote"
@@ -629,7 +629,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:8f76a40dfbb0"
+source = "mflux:schnell-q4:a03af8d1d83e"
 
 [[entry]]
 key = "statue:coyote"
@@ -638,7 +638,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:8f76a40dfbb0"
+source = "mflux:schnell-q4:a03af8d1d83e"
 
 [[entry]]
 key = "mon:coyote#f"
@@ -647,7 +647,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:8f76a40dfbb0"
+source = "mflux:schnell-q4:a03af8d1d83e"
 
 [[entry]]
 key = "statue:coyote#f"
@@ -656,7 +656,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:8f76a40dfbb0"
+source = "mflux:schnell-q4:a03af8d1d83e"
 
 [[entry]]
 key = "mon:werejackal"
@@ -6281,7 +6281,7 @@ anchor = "bottom_center"
 scale = 0.97
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:3a2a9c564658"
+source = "mflux:schnell-q4:44a4c65a864f"
 
 [[entry]]
 key = "statue:hill giant"
@@ -6290,7 +6290,7 @@ anchor = "bottom_center"
 scale = 0.97
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:3a2a9c564658"
+source = "mflux:schnell-q4:44a4c65a864f"
 
 [[entry]]
 key = "mon:hill giant#f"
@@ -6299,7 +6299,7 @@ anchor = "bottom_center"
 scale = 0.97
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:3a2a9c564658"
+source = "mflux:schnell-q4:44a4c65a864f"
 
 [[entry]]
 key = "statue:hill giant#f"
@@ -6308,7 +6308,7 @@ anchor = "bottom_center"
 scale = 0.97
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:3a2a9c564658"
+source = "mflux:schnell-q4:44a4c65a864f"
 
 [[entry]]
 key = "mon:fire giant"
@@ -24336,3 +24336,30 @@ scale = 1.0
 float = 0.0
 mode = "block"
 source = "mflux:schnell-q4:ba753b602609"
+
+[[entry]]
+key = "mon:fox#blow"
+file = "assets/art/mon-fox-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:9717ecc4e9df"
+
+[[entry]]
+key = "mon:hill giant#blow"
+file = "assets/art/mon-hill-giant-blow.png"
+anchor = "bottom_center"
+scale = 0.97
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:71bee55f6017"
+
+[[entry]]
+key = "mon:jackal#blow"
+file = "assets/art/mon-jackal-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:63116eed910a"

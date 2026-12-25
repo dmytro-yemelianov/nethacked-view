@@ -254,6 +254,15 @@ impl Assets {
         None
     }
 
+    /// A creature's picture as it strikes. One whose own picture is of her
+    /// sex strikes in that.
+    pub fn blow_of(&self, look: &Look) -> Option<&Texture> {
+        if look.female && self.art.contains_key(&format!("{}#f", look.key)) {
+            return None;
+        }
+        self.art.get(&format!("{}#blow", look.key))
+    }
+
     pub fn tex(&self, id: TexId) -> &Texture {
         &self.tex[id.index()][0]
     }

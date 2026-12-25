@@ -141,7 +141,7 @@ flies = true
 "#;
     a.load_looks_toml(looks_toml).unwrap();
     assert_eq!(DEFAULT_SCALES.tiny, 0.3);
-    assert_eq!(DEFAULT_SCALES.gigantic, 1.4);
+    assert_eq!(DEFAULT_SCALES.gigantic, 1.0);
 
     let count_diff = |sc: &Scene, assets: &Assets| {
         let p0 = draw(&sc_empty, Dir8::N, assets);

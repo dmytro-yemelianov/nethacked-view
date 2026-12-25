@@ -1,5 +1,6 @@
 //! `render`: a pure function from a scene, a camera and a time to indexed pixels.
 
+use crate::acts::Act;
 use crate::assets::Assets;
 use crate::death;
 use crate::fall::Falling;
@@ -52,6 +53,10 @@ pub struct Camera {
     pub doors: Vec<(Pos, f32)>,
     /// Creatures drawn off their square: on their way to it.
     pub glide: Vec<crate::motion::Gliding>,
+    /// What creatures do that are in a blow, by their place in the scene.
+    pub acts: Vec<(usize, Act)>,
+    /// How the hands swing with the hero's step: aside and down.
+    pub sway: (f32, f32),
     /// The blocks of the effects that play.
     pub fx: Vec<Fx>,
     pub flying: Option<Flying>,
@@ -98,6 +103,8 @@ impl Camera {
             eye: 0.5,
             doors: Vec::new(),
             glide: Vec::new(),
+            acts: Vec::new(),
+            sway: (0.0, 0.0),
             fx: Vec::new(),
             flying: None,
             falling: Vec::new(),
@@ -311,7 +318,11 @@ fn limbs(c: &mut Canvas, a: &Assets, held: Option<&Hands>, cam: &Camera, whose: 
     let sunk = (down * c.height as f32 * 0.5) as i32;
     let out = cam.kick.as_ref().map_or(0.0, |k| k.out);
     let aside = (out * c.height as f32 * 0.3) as i32;
-    hands::draw(c, a, held, cam.unit, sunk + aside, cam.swings, whose);
+    // whole pixels of the hands' own grid
+    let grid = hands::cell(c.height, cam.unit);
+    let sway = |s: f32, by: f32| (s * by) as i32 * grid;
+    let at = (sway(cam.sway.0, 2.9), sunk + aside + sway(cam.sway.1, 3.9));
+    hands::draw(c, a, held, cam.unit, at, cam.swings, whose);
     if let Some(kick) = &cam.kick {
         foot::draw(c, kick, cam.unit, whose);
     }

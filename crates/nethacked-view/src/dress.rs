@@ -410,6 +410,11 @@ impl Dressed<'_> {
 
     /// The raw index at (u, v), 0 to 1, or the key colour.
     pub fn at(&self, u: f32, v: f32) -> u8 {
+        // On the picture's own grid, not a finer one.
+        let (u, v) = match &*self.base {
+            Texels::World(p) => p.middle(u, v),
+            _ => (u, v),
+        };
         self.pixel((u * N as f32) as i32, (v * N as f32) as i32)
     }
 }

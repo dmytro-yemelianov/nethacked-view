@@ -5,6 +5,7 @@
 //! Blows hold nothing up: they overlap, and play over the scene they made.
 //! All together they take at most [`CAP_MS`]; a longer queue is sped up.
 
+use crate::acts::{self, Act, PAIN_MS};
 use crate::foot::Kick;
 use crate::hurt::{self, Origin};
 use crate::motion;
@@ -12,7 +13,7 @@ use crate::particles;
 use crate::render::{Camera, Flying};
 use crate::swing::{SWING_LANDS_MS, SWING_MS};
 use nethacked_scene::trig;
-use nethacked_scene::{Effect, Look, Objects, Pos, Scene};
+use nethacked_scene::{Creature, Effect, Look, Objects, Pos, Scene};
 
 pub const CAP_MS: u32 = 1500;
 const BEAM_MS: u32 = 25;
@@ -32,9 +33,11 @@ const KICK_LANDS_MS: u32 = 130;
 const KICK_BACK_MS: u32 = 190;
 /// A creature's blow: there, a moment there, and back; and how far it comes,
 /// in squares.
-const LUNGE_MS: u32 = 260;
-const LUNGE_LANDS_MS: u32 = 90;
-const LUNGE_BACK_MS: u32 = 120;
+const LUNGE_MS: u32 = 400;
+const LUNGE_LANDS_MS: u32 = 140;
+/// It gathers itself so long before it strikes.
+const LUNGE_DRAWS_MS: u32 = 100;
+const LUNGE_BACK_MS: u32 = 220;
 const LUNGE_FAR: f32 = 0.38;
 /// What a beam leaves behind lives this long.
 const FADE_MS: u32 = 240;
@@ -277,6 +280,26 @@ fn lunges(q: &Queue, sc: &Scene, cam: &mut Camera) {
             Some(o) if o.2 >= far => {}
             Some(o) => *o = (who, *at, far),
             None => out.push((who, *at, far)),
+        }
+    }
+    for (e, t, _) in q.current() {
+        let place = |c: &dyn Fn(&Creature) -> bool| sc.creatures.iter().position(c);
+        let act = match e {
+            Effect::Lunge { track, .. } => {
+                let on = t >= LUNGE_DRAWS_MS;
+                let act = if on { Act::Strikes } else { Act::Draws };
+                place(&|c| c.track == Some(*track)).map(|who| (who, act))
+            }
+            Effect::Strike { at, .. } if t < PAIN_MS => {
+                let who = place(&|c| c.at == *at && !c.ridden);
+                who.map(|who| (who, acts::thrown(*at, sc.turn as u32)))
+            }
+            _ => None,
+        };
+        // the last that is told of one counts: pain cuts a blow short
+        if let Some(act) = act {
+            cam.acts.retain(|(who, _)| *who != act.0);
+            cam.acts.push(act);
         }
     }
     for (who, at, far) in out {

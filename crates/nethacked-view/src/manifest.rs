@@ -268,6 +268,11 @@ pub fn validate_key(key: &str) -> Result<(), String> {
     if tex_id_from_name(key).is_some() {
         return Ok(());
     }
+    // a monster's second picture, of its blow
+    let key = match key.strip_suffix("#blow") {
+        Some(k) if k.starts_with("mon:") => k,
+        _ => key,
+    };
     let (base, female) = match key.strip_suffix("#f") {
         Some(b) => (b, true),
         None => (key, false),

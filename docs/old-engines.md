@@ -76,15 +76,23 @@ Wolf3D has no bob: four pictures of 6 tics, the hit on the second or third.
   fades by itself.
 - Columns and pixels are taken as they are: nothing is smoothed.
 
-## What we do about it
+## What we took
 
-1. One pixel, true sizes, few paints (`paint.rs`). Done with this document.
-2. A machine of states for every creature: stands, steps, strikes, hurts,
-   dies; times of the order above; the phase from its track number, so that
-   the same scene still gives the same pixels.
-3. Pictures for it: drawn ones where there are, else made from the one
-   picture on the world's own grid.
-4. The way between two squares: even, no easing for creatures.
-5. The hands bob with a step. A door takes longer.
-6. Later: eight sides. C does not tell which way a monster faces; the side
-   would be the way of its last step.
+1. One pixel, true sizes, few paints (`paint.rs`).
+2. A creature is always in a state (`acts.rs`): it stands in two pictures,
+   290 ms each, steps in four, two to a square, draws itself together for
+   100 ms, strikes, and is thrown aside for 170 ms when it is hit, which cuts
+   its blow short. When it breathes depends on its track, so no two are in
+   step and the same scene still gives the same pixels.
+3. A picture of the blow where one is drawn (`mon:<name>#blow` in the
+   manifest). The others are made from the one picture, pixel by pixel.
+4. A blow takes 400 ms, not 260, and lands at 140: still sooner than in the
+   old games, as here a turn waits for it. A door takes 300 ms, not 150.
+5. The hands swing with a step, to one side and then to the other.
+
+## What we did not
+
+- The way between two squares stays eased: a turn is one jerk, not a run.
+- Eight sides. C does not tell which way a monster faces; it could be the way
+  of its last step.
+- Drawn deaths, lights that flicker, a torch that burns on the wall.

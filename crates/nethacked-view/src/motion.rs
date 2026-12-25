@@ -4,9 +4,10 @@
 use crate::gaze::nearest;
 use crate::stairs;
 use crate::tween::Glide;
+use nethacked_scene::trig;
 use nethacked_scene::{Cell, Dir8, Pos, Scene, Terrain};
 use std::collections::VecDeque;
-use std::f32::consts::{FRAC_PI_4, TAU};
+use std::f32::consts::{FRAC_PI_4, PI, TAU};
 
 /// A step and a turn last longer than the time a held key takes to repeat
 /// (a page lets one through every 80 ms or more), so that each next one takes over
@@ -15,7 +16,7 @@ pub const HERO_MS: u32 = 180;
 pub const TURN_MS: u32 = 180;
 /// Down to what lies underfoot, or up again.
 pub const LOOK_MS: u32 = 240;
-pub const DOOR_MS: u32 = 150;
+pub const DOOR_MS: u32 = 300;
 pub const CREATURE_MS: u32 = 180;
 /// How high a creature leaps for each square it lunges.
 const LEAP: f32 = 0.4;
@@ -125,6 +126,8 @@ pub struct Gliding {
     pub lift: f32,
     /// How much of a lit square's light falls on it, 0 to 1.
     pub lit: f32,
+    /// How much of its step is still before it, 1 to 0.
+    pub left: f32,
 }
 
 impl Gliding {
@@ -138,6 +141,7 @@ impl Gliding {
             y,
             lift,
             lit,
+            left: 0.0,
         }
     }
 }
@@ -315,6 +319,16 @@ impl Motion {
         self.walk.ahead()
     }
 
+    /// How far the hands swing with a step, -1 to 1 aside, and how low they
+    /// are, 0 to 1: aside to one hand's side and with the next step to the
+    /// other's.
+    pub fn sway(&self) -> (f32, f32) {
+        let low = trig::sin(self.walk.along.value().clamp(0.0, 1.0) * PI);
+        let (x, y) = self.walk.way[0];
+        let odd = (x as i32 + y as i32) & 1 == 1;
+        (if odd { low } else { -low }, low)
+    }
+
     /// Where the eye is: x, y (in squares) and the angle.
     pub fn eye(&self) -> (f32, f32, f32) {
         let (x, y) = self.walk.eye();
@@ -332,6 +346,7 @@ impl Motion {
             y: c.y.value(),
             lift: c.lift.value(),
             lit: c.lit.value(),
+            left: c.x.left().max(c.y.left()),
         };
         self.creatures.iter().map(shown).collect()
     }

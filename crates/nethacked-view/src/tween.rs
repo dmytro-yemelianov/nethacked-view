@@ -78,6 +78,11 @@ impl Glide {
         self.from + (self.to - self.from) * f * f * (3.0 - 2.0 * f) + self.run * f * rest * rest
     }
 
+    /// How far the end still is.
+    pub fn left(&self) -> f32 {
+        (self.to - self.value()).abs()
+    }
+
     /// The speed now, in units a microsecond.
     fn speed(&self) -> f32 {
         if self.done() {

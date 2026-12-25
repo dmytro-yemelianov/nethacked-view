@@ -2,13 +2,15 @@
 //! from dark to light, and not the nearest colour of each pixel on its own,
 //! which makes one shadow brown here and red there.
 //!
-//! In the world a picture has the grid of the walls, 64 pixels to a square,
-//! so that an apple is a few pixels and a pixel is as big as the next thing's.
+//! In the world all pictures have one grid, `DENSE` pixels to a square, so
+//! that an apple is a few pixels and a pixel is as big as the next thing's.
 
 use crate::palette::{luma, KEY, RAMP_LAVA, RAMP_WATER};
-use crate::texture::{Texture, SIZE};
+use crate::texture::{Texture, World, SIZE};
 
 const N: i32 = SIZE as i32;
+/// Half as fine again as the walls: a jackal's face is to be known.
+const DENSE: f32 = 96.0;
 /// Of so few colours is a tile, drawn by hand: they are kept.
 const TILE_COLOURS: usize = 40;
 /// Darker than this a pixel has no hue of its own.
@@ -183,7 +185,7 @@ fn shrunk(px: &[u8], n: usize) -> Vec<u8> {
 
 /// How many pixels a picture `size` squares big has a side.
 pub fn grid(size: f32) -> usize {
-    ((size * SIZE as f32 + 0.5) as usize).clamp(8, SIZE)
+    ((size * DENSE + 0.5) as usize).clamp(8, SIZE)
 }
 
 /// A thing's or a creature's picture, `size` squares big in the world, and
@@ -211,8 +213,13 @@ pub fn sprite(
         near.px
     };
     let n = grid(size);
+    let small = shrunk(&px, n);
     Texture {
-        world: Some((n, shrunk(&px, n))),
+        world: Some(World {
+            n,
+            top: small.iter().position(|p| *p != KEY).unwrap_or(0) / n,
+            px: small,
+        }),
         px,
         cycle: false,
     }
@@ -257,11 +264,11 @@ mod tests {
         assert_eq!(ramps.len(), 1, "{ramps:?}");
     }
 
-    /// A small thing has fewer pixels, not smaller ones.
+    /// And not smaller ones.
     #[test]
-    fn a_things_grid_is_the_walls() {
-        for (size, n) in [(0.25, 16), (0.5, 32), (1.0, 64)] {
-            let (side, px) = made(&ball(), size).world.unwrap();
+    fn a_small_thing_has_fewer_pixels() {
+        for (size, n) in [(0.25, 24), (0.5, 48), (1.0, 64)] {
+            let World { n: side, px, .. } = made(&ball(), size).world.unwrap();
             assert_eq!((side, px.len()), (n, n * n));
             assert!(px.iter().any(|p| *p != KEY));
         }

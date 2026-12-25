@@ -7,6 +7,7 @@
 //! input gives the same pixels everywhere. It depends on the contract and on
 //! small pure crates only, never on the game.
 
+mod acts;
 mod art;
 pub mod art_hand;
 pub mod art_key;
