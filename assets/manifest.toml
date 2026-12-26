@@ -125,7 +125,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:793a6028d6d0"
+source = "mflux:schnell-q4:98a845590f92"
 
 [[entry]]
 key = "statue:giant ant"
@@ -134,7 +134,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:793a6028d6d0"
+source = "mflux:schnell-q4:98a845590f92"
 
 [[entry]]
 key = "mon:giant ant#f"
@@ -143,7 +143,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:793a6028d6d0"
+source = "mflux:schnell-q4:98a845590f92"
 
 [[entry]]
 key = "statue:giant ant#f"
@@ -152,7 +152,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:793a6028d6d0"
+source = "mflux:schnell-q4:98a845590f92"
 
 [[entry]]
 key = "mon:killer bee"
@@ -161,7 +161,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.22
 mode = "billboard"
-source = "mflux:schnell-q4:2f8873749ca8"
+source = "mflux:schnell-q4:7d394256f3da"
 
 [[entry]]
 key = "statue:killer bee"
@@ -170,7 +170,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:2f8873749ca8"
+source = "mflux:schnell-q4:7d394256f3da"
 
 [[entry]]
 key = "mon:killer bee#f"
@@ -179,7 +179,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.22
 mode = "billboard"
-source = "mflux:schnell-q4:2f8873749ca8"
+source = "mflux:schnell-q4:7d394256f3da"
 
 [[entry]]
 key = "statue:killer bee#f"
@@ -188,7 +188,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:2f8873749ca8"
+source = "mflux:schnell-q4:7d394256f3da"
 
 [[entry]]
 key = "mon:soldier ant"
@@ -197,7 +197,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:1a52f1cb7d95"
+source = "mflux:schnell-q4:878cb03c5ea1"
 
 [[entry]]
 key = "statue:soldier ant"
@@ -206,7 +206,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:1a52f1cb7d95"
+source = "mflux:schnell-q4:878cb03c5ea1"
 
 [[entry]]
 key = "mon:soldier ant#f"
@@ -215,7 +215,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:1a52f1cb7d95"
+source = "mflux:schnell-q4:878cb03c5ea1"
 
 [[entry]]
 key = "statue:soldier ant#f"
@@ -224,7 +224,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:1a52f1cb7d95"
+source = "mflux:schnell-q4:878cb03c5ea1"
 
 [[entry]]
 key = "mon:fire ant"
@@ -269,7 +269,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:4b3bad583a61"
+source = "mflux:schnell-q4:eb7c068735b7"
 
 [[entry]]
 key = "statue:giant beetle"
@@ -278,7 +278,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:4b3bad583a61"
+source = "mflux:schnell-q4:eb7c068735b7"
 
 [[entry]]
 key = "mon:giant beetle#f"
@@ -287,7 +287,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:4b3bad583a61"
+source = "mflux:schnell-q4:eb7c068735b7"
 
 [[entry]]
 key = "statue:giant beetle#f"
@@ -296,7 +296,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:4b3bad583a61"
+source = "mflux:schnell-q4:eb7c068735b7"
 
 [[entry]]
 key = "mon:queen bee"
@@ -341,7 +341,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:16e730b2aeef"
+source = "mflux:schnell-q4:c897cd8d9f6d"
 
 [[entry]]
 key = "statue:acid blob"
@@ -350,7 +350,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:16e730b2aeef"
+source = "mflux:schnell-q4:c897cd8d9f6d"
 
 [[entry]]
 key = "mon:acid blob#f"
@@ -359,7 +359,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:16e730b2aeef"
+source = "mflux:schnell-q4:c897cd8d9f6d"
 
 [[entry]]
 key = "statue:acid blob#f"
@@ -368,7 +368,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:16e730b2aeef"
+source = "mflux:schnell-q4:c897cd8d9f6d"
 
 [[entry]]
 key = "mon:quivering blob"
@@ -485,7 +485,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:274f1ffb6847"
+source = "mflux:schnell-q4:76e36f97e9ce"
 
 [[entry]]
 key = "statue:cockatrice"
@@ -494,7 +494,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:274f1ffb6847"
+source = "mflux:schnell-q4:76e36f97e9ce"
 
 [[entry]]
 key = "mon:cockatrice#f"
@@ -503,7 +503,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:274f1ffb6847"
+source = "mflux:schnell-q4:76e36f97e9ce"
 
 [[entry]]
 key = "statue:cockatrice#f"
@@ -512,7 +512,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:274f1ffb6847"
+source = "mflux:schnell-q4:76e36f97e9ce"
 
 [[entry]]
 key = "mon:pyrolisk"
@@ -665,7 +665,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:a8a783b55d7f"
+source = "mflux:schnell-q4:fc7726433fb2"
 
 [[entry]]
 key = "statue:werejackal"
@@ -674,7 +674,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:a8a783b55d7f"
+source = "mflux:schnell-q4:fc7726433fb2"
 
 [[entry]]
 key = "mon:werejackal#f"
@@ -683,7 +683,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:a8a783b55d7f"
+source = "mflux:schnell-q4:fc7726433fb2"
 
 [[entry]]
 key = "statue:werejackal#f"
@@ -692,7 +692,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:a8a783b55d7f"
+source = "mflux:schnell-q4:fc7726433fb2"
 
 [[entry]]
 key = "mon:little dog"
@@ -701,7 +701,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:efe5ab8e0578"
+source = "mflux:schnell-q4:31ef8a9286ec"
 
 [[entry]]
 key = "statue:little dog"
@@ -710,7 +710,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:efe5ab8e0578"
+source = "mflux:schnell-q4:31ef8a9286ec"
 
 [[entry]]
 key = "mon:little dog#f"
@@ -719,7 +719,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:efe5ab8e0578"
+source = "mflux:schnell-q4:31ef8a9286ec"
 
 [[entry]]
 key = "statue:little dog#f"
@@ -728,7 +728,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:efe5ab8e0578"
+source = "mflux:schnell-q4:31ef8a9286ec"
 
 [[entry]]
 key = "mon:dingo"
@@ -737,7 +737,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:711e67fcaef1"
+source = "mflux:schnell-q4:ca77165a06c1"
 
 [[entry]]
 key = "statue:dingo"
@@ -746,7 +746,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:711e67fcaef1"
+source = "mflux:schnell-q4:ca77165a06c1"
 
 [[entry]]
 key = "mon:dingo#f"
@@ -755,7 +755,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:711e67fcaef1"
+source = "mflux:schnell-q4:ca77165a06c1"
 
 [[entry]]
 key = "statue:dingo#f"
@@ -764,7 +764,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:711e67fcaef1"
+source = "mflux:schnell-q4:ca77165a06c1"
 
 [[entry]]
 key = "mon:dog"
@@ -773,7 +773,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:9fa688c04424"
+source = "mflux:schnell-q4:e87bd7685ff1"
 
 [[entry]]
 key = "statue:dog"
@@ -782,7 +782,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:9fa688c04424"
+source = "mflux:schnell-q4:e87bd7685ff1"
 
 [[entry]]
 key = "mon:dog#f"
@@ -791,7 +791,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:9fa688c04424"
+source = "mflux:schnell-q4:e87bd7685ff1"
 
 [[entry]]
 key = "statue:dog#f"
@@ -800,7 +800,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:9fa688c04424"
+source = "mflux:schnell-q4:e87bd7685ff1"
 
 [[entry]]
 key = "mon:large dog"
@@ -809,7 +809,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:f2ecdb0d437e"
+source = "mflux:schnell-q4:16505bd4f0d4"
 
 [[entry]]
 key = "statue:large dog"
@@ -818,7 +818,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:f2ecdb0d437e"
+source = "mflux:schnell-q4:16505bd4f0d4"
 
 [[entry]]
 key = "mon:large dog#f"
@@ -827,7 +827,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:f2ecdb0d437e"
+source = "mflux:schnell-q4:16505bd4f0d4"
 
 [[entry]]
 key = "statue:large dog#f"
@@ -836,7 +836,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:f2ecdb0d437e"
+source = "mflux:schnell-q4:16505bd4f0d4"
 
 [[entry]]
 key = "mon:wolf"
@@ -845,7 +845,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:54c95ade96b1"
+source = "mflux:schnell-q4:831729718da0"
 
 [[entry]]
 key = "statue:wolf"
@@ -854,7 +854,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:54c95ade96b1"
+source = "mflux:schnell-q4:831729718da0"
 
 [[entry]]
 key = "mon:wolf#f"
@@ -863,7 +863,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:54c95ade96b1"
+source = "mflux:schnell-q4:831729718da0"
 
 [[entry]]
 key = "statue:wolf#f"
@@ -872,7 +872,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:54c95ade96b1"
+source = "mflux:schnell-q4:831729718da0"
 
 [[entry]]
 key = "mon:werewolf"
@@ -1097,7 +1097,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.22
 mode = "billboard"
-source = "mflux:schnell-q4:bd6024def59e"
+source = "mflux:schnell-q4:5d0fa0e3c7da"
 
 [[entry]]
 key = "statue:gas spore"
@@ -1106,7 +1106,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:bd6024def59e"
+source = "mflux:schnell-q4:5d0fa0e3c7da"
 
 [[entry]]
 key = "mon:gas spore#f"
@@ -1115,7 +1115,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.22
 mode = "billboard"
-source = "mflux:schnell-q4:bd6024def59e"
+source = "mflux:schnell-q4:5d0fa0e3c7da"
 
 [[entry]]
 key = "statue:gas spore#f"
@@ -1124,7 +1124,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:bd6024def59e"
+source = "mflux:schnell-q4:5d0fa0e3c7da"
 
 [[entry]]
 key = "mon:floating eye"
@@ -1133,7 +1133,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.22
 mode = "billboard"
-source = "mflux:schnell-q4:13b200d5da99"
+source = "mflux:schnell-q4:a394060bbf65"
 
 [[entry]]
 key = "statue:floating eye"
@@ -1142,7 +1142,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:13b200d5da99"
+source = "mflux:schnell-q4:a394060bbf65"
 
 [[entry]]
 key = "mon:floating eye#f"
@@ -1151,7 +1151,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.22
 mode = "billboard"
-source = "mflux:schnell-q4:13b200d5da99"
+source = "mflux:schnell-q4:a394060bbf65"
 
 [[entry]]
 key = "statue:floating eye#f"
@@ -1160,7 +1160,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:13b200d5da99"
+source = "mflux:schnell-q4:a394060bbf65"
 
 [[entry]]
 key = "mon:freezing sphere"
@@ -1277,7 +1277,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:a61af9fea5bf"
+source = "mflux:schnell-q4:f4748c93276d"
 
 [[entry]]
 key = "statue:kitten"
@@ -1286,7 +1286,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:a61af9fea5bf"
+source = "mflux:schnell-q4:f4748c93276d"
 
 [[entry]]
 key = "mon:kitten#f"
@@ -1295,7 +1295,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:a61af9fea5bf"
+source = "mflux:schnell-q4:f4748c93276d"
 
 [[entry]]
 key = "statue:kitten#f"
@@ -1304,7 +1304,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:a61af9fea5bf"
+source = "mflux:schnell-q4:f4748c93276d"
 
 [[entry]]
 key = "mon:housecat"
@@ -1313,7 +1313,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:5df991754491"
+source = "mflux:schnell-q4:2d6d8a1b80a1"
 
 [[entry]]
 key = "statue:housecat"
@@ -1322,7 +1322,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:5df991754491"
+source = "mflux:schnell-q4:2d6d8a1b80a1"
 
 [[entry]]
 key = "mon:housecat#f"
@@ -1331,7 +1331,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:5df991754491"
+source = "mflux:schnell-q4:2d6d8a1b80a1"
 
 [[entry]]
 key = "statue:housecat#f"
@@ -1340,7 +1340,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:5df991754491"
+source = "mflux:schnell-q4:2d6d8a1b80a1"
 
 [[entry]]
 key = "mon:jaguar"
@@ -1457,7 +1457,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:a378d2d7a098"
+source = "mflux:schnell-q4:5a8a5a2dc83a"
 
 [[entry]]
 key = "statue:large cat"
@@ -1466,7 +1466,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:a378d2d7a098"
+source = "mflux:schnell-q4:5a8a5a2dc83a"
 
 [[entry]]
 key = "mon:large cat#f"
@@ -1475,7 +1475,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:a378d2d7a098"
+source = "mflux:schnell-q4:5a8a5a2dc83a"
 
 [[entry]]
 key = "statue:large cat#f"
@@ -1484,7 +1484,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:a378d2d7a098"
+source = "mflux:schnell-q4:5a8a5a2dc83a"
 
 [[entry]]
 key = "mon:tiger"
@@ -1673,7 +1673,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:20fefdc33363"
+source = "mflux:schnell-q4:18f1e481ad04"
 
 [[entry]]
 key = "statue:hobbit"
@@ -1682,7 +1682,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:20fefdc33363"
+source = "mflux:schnell-q4:18f1e481ad04"
 
 [[entry]]
 key = "mon:hobbit#f"
@@ -1691,7 +1691,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:20fefdc33363"
+source = "mflux:schnell-q4:18f1e481ad04"
 
 [[entry]]
 key = "statue:hobbit#f"
@@ -1700,7 +1700,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:20fefdc33363"
+source = "mflux:schnell-q4:18f1e481ad04"
 
 [[entry]]
 key = "mon:dwarf"
@@ -1709,7 +1709,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:f9110498dcaa"
+source = "mflux:schnell-q4:865b71cbd9de"
 
 [[entry]]
 key = "statue:dwarf"
@@ -1718,7 +1718,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:f9110498dcaa"
+source = "mflux:schnell-q4:865b71cbd9de"
 
 [[entry]]
 key = "mon:dwarf#f"
@@ -1781,7 +1781,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:5954f405b8d2"
+source = "mflux:schnell-q4:d9b5236f291b"
 
 [[entry]]
 key = "statue:dwarf leader"
@@ -1790,7 +1790,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:5954f405b8d2"
+source = "mflux:schnell-q4:d9b5236f291b"
 
 [[entry]]
 key = "mon:dwarf leader#f"
@@ -1799,7 +1799,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:5954f405b8d2"
+source = "mflux:schnell-q4:d9b5236f291b"
 
 [[entry]]
 key = "statue:dwarf leader#f"
@@ -1808,7 +1808,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:5954f405b8d2"
+source = "mflux:schnell-q4:d9b5236f291b"
 
 [[entry]]
 key = "mon:dwarf ruler"
@@ -1961,7 +1961,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.22
 mode = "billboard"
-source = "mflux:schnell-q4:5974c1141406"
+source = "mflux:schnell-q4:da59735f4ce8"
 
 [[entry]]
 key = "statue:homunculus"
@@ -1970,7 +1970,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:5974c1141406"
+source = "mflux:schnell-q4:da59735f4ce8"
 
 [[entry]]
 key = "mon:homunculus#f"
@@ -1979,7 +1979,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.22
 mode = "billboard"
-source = "mflux:schnell-q4:5974c1141406"
+source = "mflux:schnell-q4:da59735f4ce8"
 
 [[entry]]
 key = "statue:homunculus#f"
@@ -1988,7 +1988,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:5974c1141406"
+source = "mflux:schnell-q4:da59735f4ce8"
 
 [[entry]]
 key = "mon:imp"
@@ -1997,7 +1997,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:25078d68f39c"
+source = "mflux:schnell-q4:6e0953c9cf5e"
 
 [[entry]]
 key = "statue:imp"
@@ -2006,7 +2006,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:25078d68f39c"
+source = "mflux:schnell-q4:6e0953c9cf5e"
 
 [[entry]]
 key = "mon:imp#f"
@@ -2015,7 +2015,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:25078d68f39c"
+source = "mflux:schnell-q4:6e0953c9cf5e"
 
 [[entry]]
 key = "statue:imp#f"
@@ -2024,7 +2024,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:25078d68f39c"
+source = "mflux:schnell-q4:6e0953c9cf5e"
 
 [[entry]]
 key = "mon:lemure"
@@ -2249,7 +2249,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:7fc4f834c6b5"
+source = "mflux:schnell-q4:963274678b0c"
 
 [[entry]]
 key = "statue:kobold"
@@ -2258,7 +2258,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:7fc4f834c6b5"
+source = "mflux:schnell-q4:963274678b0c"
 
 [[entry]]
 key = "mon:kobold#f"
@@ -2267,7 +2267,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:7fc4f834c6b5"
+source = "mflux:schnell-q4:963274678b0c"
 
 [[entry]]
 key = "statue:kobold#f"
@@ -2276,7 +2276,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:7fc4f834c6b5"
+source = "mflux:schnell-q4:963274678b0c"
 
 [[entry]]
 key = "mon:large kobold"
@@ -2285,7 +2285,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:e31ee13371a5"
+source = "mflux:schnell-q4:0b2d6f49e097"
 
 [[entry]]
 key = "statue:large kobold"
@@ -2294,7 +2294,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:e31ee13371a5"
+source = "mflux:schnell-q4:0b2d6f49e097"
 
 [[entry]]
 key = "mon:large kobold#f"
@@ -2303,7 +2303,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:e31ee13371a5"
+source = "mflux:schnell-q4:0b2d6f49e097"
 
 [[entry]]
 key = "statue:large kobold#f"
@@ -2312,7 +2312,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:e31ee13371a5"
+source = "mflux:schnell-q4:0b2d6f49e097"
 
 [[entry]]
 key = "mon:kobold leader"
@@ -2321,7 +2321,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:53e4463d688b"
+source = "mflux:schnell-q4:3928caf019e3"
 
 [[entry]]
 key = "statue:kobold leader"
@@ -2330,7 +2330,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:53e4463d688b"
+source = "mflux:schnell-q4:3928caf019e3"
 
 [[entry]]
 key = "mon:kobold leader#f"
@@ -2339,7 +2339,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:53e4463d688b"
+source = "mflux:schnell-q4:3928caf019e3"
 
 [[entry]]
 key = "statue:kobold leader#f"
@@ -2348,7 +2348,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:53e4463d688b"
+source = "mflux:schnell-q4:3928caf019e3"
 
 [[entry]]
 key = "mon:kobold shaman"
@@ -2393,7 +2393,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:0f595cf92345"
+source = "mflux:schnell-q4:3ddd425492b3"
 
 [[entry]]
 key = "statue:leprechaun"
@@ -2402,7 +2402,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:0f595cf92345"
+source = "mflux:schnell-q4:3ddd425492b3"
 
 [[entry]]
 key = "mon:leprechaun#f"
@@ -2411,7 +2411,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:0f595cf92345"
+source = "mflux:schnell-q4:3ddd425492b3"
 
 [[entry]]
 key = "statue:leprechaun#f"
@@ -2420,7 +2420,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:0f595cf92345"
+source = "mflux:schnell-q4:3ddd425492b3"
 
 [[entry]]
 key = "mon:small mimic"
@@ -2537,7 +2537,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:506cd5009ea5"
+source = "mflux:schnell-q4:ec2a3865d917"
 
 [[entry]]
 key = "statue:wood nymph"
@@ -2546,7 +2546,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:506cd5009ea5"
+source = "mflux:schnell-q4:ec2a3865d917"
 
 [[entry]]
 key = "mon:wood nymph#f"
@@ -2555,7 +2555,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:506cd5009ea5"
+source = "mflux:schnell-q4:ec2a3865d917"
 
 [[entry]]
 key = "statue:wood nymph#f"
@@ -2564,7 +2564,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:506cd5009ea5"
+source = "mflux:schnell-q4:ec2a3865d917"
 
 [[entry]]
 key = "mon:water nymph"
@@ -2573,7 +2573,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:01d30aacf249"
+source = "mflux:schnell-q4:217f5844f6e3"
 
 [[entry]]
 key = "statue:water nymph"
@@ -2582,7 +2582,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:01d30aacf249"
+source = "mflux:schnell-q4:217f5844f6e3"
 
 [[entry]]
 key = "mon:water nymph#f"
@@ -2591,7 +2591,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:01d30aacf249"
+source = "mflux:schnell-q4:217f5844f6e3"
 
 [[entry]]
 key = "statue:water nymph#f"
@@ -2600,7 +2600,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:01d30aacf249"
+source = "mflux:schnell-q4:217f5844f6e3"
 
 [[entry]]
 key = "mon:mountain nymph"
@@ -2717,7 +2717,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:d8230f0dc307"
+source = "mflux:schnell-q4:e0ecc1da7f92"
 
 [[entry]]
 key = "statue:orc"
@@ -2726,7 +2726,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:d8230f0dc307"
+source = "mflux:schnell-q4:e0ecc1da7f92"
 
 [[entry]]
 key = "mon:orc#f"
@@ -2735,7 +2735,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:d8230f0dc307"
+source = "mflux:schnell-q4:e0ecc1da7f92"
 
 [[entry]]
 key = "statue:orc#f"
@@ -2744,7 +2744,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:d8230f0dc307"
+source = "mflux:schnell-q4:e0ecc1da7f92"
 
 [[entry]]
 key = "mon:hill orc"
@@ -2753,7 +2753,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:6827a896bd15"
+source = "mflux:schnell-q4:2eb522fd2f26"
 
 [[entry]]
 key = "statue:hill orc"
@@ -2762,7 +2762,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:6827a896bd15"
+source = "mflux:schnell-q4:2eb522fd2f26"
 
 [[entry]]
 key = "mon:hill orc#f"
@@ -2771,7 +2771,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:6827a896bd15"
+source = "mflux:schnell-q4:2eb522fd2f26"
 
 [[entry]]
 key = "statue:hill orc#f"
@@ -2780,7 +2780,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:6827a896bd15"
+source = "mflux:schnell-q4:2eb522fd2f26"
 
 [[entry]]
 key = "mon:Mordor orc"
@@ -2789,7 +2789,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:14d8ca20b181"
+source = "mflux:schnell-q4:7bdaecca6595"
 
 [[entry]]
 key = "statue:Mordor orc"
@@ -2798,7 +2798,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:14d8ca20b181"
+source = "mflux:schnell-q4:7bdaecca6595"
 
 [[entry]]
 key = "mon:Mordor orc#f"
@@ -2807,7 +2807,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:14d8ca20b181"
+source = "mflux:schnell-q4:7bdaecca6595"
 
 [[entry]]
 key = "statue:Mordor orc#f"
@@ -2816,7 +2816,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:14d8ca20b181"
+source = "mflux:schnell-q4:7bdaecca6595"
 
 [[entry]]
 key = "mon:Uruk-hai"
@@ -2825,7 +2825,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:2f3c18877aee"
+source = "mflux:schnell-q4:7a3086ec8862"
 
 [[entry]]
 key = "statue:Uruk-hai"
@@ -2834,7 +2834,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:2f3c18877aee"
+source = "mflux:schnell-q4:7a3086ec8862"
 
 [[entry]]
 key = "mon:Uruk-hai#f"
@@ -2843,7 +2843,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:2f3c18877aee"
+source = "mflux:schnell-q4:7a3086ec8862"
 
 [[entry]]
 key = "statue:Uruk-hai#f"
@@ -2852,7 +2852,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:2f3c18877aee"
+source = "mflux:schnell-q4:7a3086ec8862"
 
 [[entry]]
 key = "mon:orc shaman"
@@ -2933,7 +2933,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:85397341c925"
+source = "mflux:schnell-q4:5ed2c2eecc56"
 
 [[entry]]
 key = "statue:rock piercer"
@@ -2942,7 +2942,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:85397341c925"
+source = "mflux:schnell-q4:5ed2c2eecc56"
 
 [[entry]]
 key = "mon:rock piercer#f"
@@ -2951,7 +2951,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:85397341c925"
+source = "mflux:schnell-q4:5ed2c2eecc56"
 
 [[entry]]
 key = "statue:rock piercer#f"
@@ -2960,7 +2960,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:85397341c925"
+source = "mflux:schnell-q4:5ed2c2eecc56"
 
 [[entry]]
 key = "mon:iron piercer"
@@ -3293,7 +3293,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:4a2839c4964e"
+source = "mflux:schnell-q4:582ae3203d20"
 
 [[entry]]
 key = "statue:sewer rat"
@@ -3302,7 +3302,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:4a2839c4964e"
+source = "mflux:schnell-q4:582ae3203d20"
 
 [[entry]]
 key = "mon:sewer rat#f"
@@ -3311,7 +3311,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:4a2839c4964e"
+source = "mflux:schnell-q4:582ae3203d20"
 
 [[entry]]
 key = "statue:sewer rat#f"
@@ -3320,7 +3320,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:4a2839c4964e"
+source = "mflux:schnell-q4:582ae3203d20"
 
 [[entry]]
 key = "mon:giant rat"
@@ -3329,7 +3329,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:cb0cfe4cb6fd"
+source = "mflux:schnell-q4:a4d9584249b5"
 
 [[entry]]
 key = "statue:giant rat"
@@ -3338,7 +3338,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:cb0cfe4cb6fd"
+source = "mflux:schnell-q4:a4d9584249b5"
 
 [[entry]]
 key = "mon:giant rat#f"
@@ -3347,7 +3347,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:cb0cfe4cb6fd"
+source = "mflux:schnell-q4:a4d9584249b5"
 
 [[entry]]
 key = "statue:giant rat#f"
@@ -3356,7 +3356,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:cb0cfe4cb6fd"
+source = "mflux:schnell-q4:a4d9584249b5"
 
 [[entry]]
 key = "mon:rabid rat"
@@ -3401,7 +3401,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:b9b5fcd08fad"
+source = "mflux:schnell-q4:a28bce67e3e7"
 
 [[entry]]
 key = "statue:wererat"
@@ -3410,7 +3410,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:b9b5fcd08fad"
+source = "mflux:schnell-q4:a28bce67e3e7"
 
 [[entry]]
 key = "mon:wererat#f"
@@ -3419,7 +3419,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:b9b5fcd08fad"
+source = "mflux:schnell-q4:a28bce67e3e7"
 
 [[entry]]
 key = "statue:wererat#f"
@@ -3428,7 +3428,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:b9b5fcd08fad"
+source = "mflux:schnell-q4:a28bce67e3e7"
 
 [[entry]]
 key = "mon:rock mole"
@@ -3509,7 +3509,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:6408149584bf"
+source = "mflux:schnell-q4:0f5340cd7442"
 
 [[entry]]
 key = "statue:cave spider"
@@ -3518,7 +3518,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:6408149584bf"
+source = "mflux:schnell-q4:0f5340cd7442"
 
 [[entry]]
 key = "mon:cave spider#f"
@@ -3527,7 +3527,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:6408149584bf"
+source = "mflux:schnell-q4:0f5340cd7442"
 
 [[entry]]
 key = "statue:cave spider#f"
@@ -3536,7 +3536,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:6408149584bf"
+source = "mflux:schnell-q4:0f5340cd7442"
 
 [[entry]]
 key = "mon:centipede"
@@ -3545,7 +3545,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:2b4039cbedb4"
+source = "mflux:schnell-q4:3ffe8a9db40e"
 
 [[entry]]
 key = "statue:centipede"
@@ -3554,7 +3554,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:2b4039cbedb4"
+source = "mflux:schnell-q4:3ffe8a9db40e"
 
 [[entry]]
 key = "mon:centipede#f"
@@ -3563,7 +3563,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:2b4039cbedb4"
+source = "mflux:schnell-q4:3ffe8a9db40e"
 
 [[entry]]
 key = "statue:centipede#f"
@@ -3572,7 +3572,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:2b4039cbedb4"
+source = "mflux:schnell-q4:3ffe8a9db40e"
 
 [[entry]]
 key = "mon:giant spider"
@@ -3581,7 +3581,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:5c0faf55ed1a"
+source = "mflux:schnell-q4:858ccd6627b3"
 
 [[entry]]
 key = "statue:giant spider"
@@ -3590,7 +3590,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:5c0faf55ed1a"
+source = "mflux:schnell-q4:858ccd6627b3"
 
 [[entry]]
 key = "mon:giant spider#f"
@@ -3599,7 +3599,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:5c0faf55ed1a"
+source = "mflux:schnell-q4:858ccd6627b3"
 
 [[entry]]
 key = "statue:giant spider#f"
@@ -3608,7 +3608,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:5c0faf55ed1a"
+source = "mflux:schnell-q4:858ccd6627b3"
 
 [[entry]]
 key = "mon:scorpion"
@@ -3725,7 +3725,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:05293defd925"
+source = "mflux:schnell-q4:9b8322993599"
 
 [[entry]]
 key = "statue:pony"
@@ -3734,7 +3734,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:05293defd925"
+source = "mflux:schnell-q4:9b8322993599"
 
 [[entry]]
 key = "mon:pony#f"
@@ -3743,7 +3743,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:05293defd925"
+source = "mflux:schnell-q4:9b8322993599"
 
 [[entry]]
 key = "statue:pony#f"
@@ -3752,7 +3752,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:05293defd925"
+source = "mflux:schnell-q4:9b8322993599"
 
 [[entry]]
 key = "mon:white unicorn"
@@ -4301,7 +4301,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:2a0b22cdd209"
+source = "mflux:schnell-q4:3547dcaccd0f"
 
 [[entry]]
 key = "statue:grid bug"
@@ -4310,7 +4310,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:2a0b22cdd209"
+source = "mflux:schnell-q4:3547dcaccd0f"
 
 [[entry]]
 key = "mon:grid bug#f"
@@ -4319,7 +4319,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:2a0b22cdd209"
+source = "mflux:schnell-q4:3547dcaccd0f"
 
 [[entry]]
 key = "statue:grid bug#f"
@@ -4328,7 +4328,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:2a0b22cdd209"
+source = "mflux:schnell-q4:3547dcaccd0f"
 
 [[entry]]
 key = "mon:xan"
@@ -4661,7 +4661,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.22
 mode = "billboard"
-source = "mflux:schnell-q4:c210e140090f"
+source = "mflux:schnell-q4:3de6cd658178"
 
 [[entry]]
 key = "statue:bat"
@@ -4670,7 +4670,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:c210e140090f"
+source = "mflux:schnell-q4:3de6cd658178"
 
 [[entry]]
 key = "mon:bat#f"
@@ -4679,7 +4679,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.22
 mode = "billboard"
-source = "mflux:schnell-q4:c210e140090f"
+source = "mflux:schnell-q4:3de6cd658178"
 
 [[entry]]
 key = "statue:bat#f"
@@ -4688,7 +4688,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:c210e140090f"
+source = "mflux:schnell-q4:3de6cd658178"
 
 [[entry]]
 key = "mon:giant bat"
@@ -4697,7 +4697,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.22
 mode = "billboard"
-source = "mflux:schnell-q4:ddadb46d71fa"
+source = "mflux:schnell-q4:469ffd048a84"
 
 [[entry]]
 key = "statue:giant bat"
@@ -4706,7 +4706,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:ddadb46d71fa"
+source = "mflux:schnell-q4:469ffd048a84"
 
 [[entry]]
 key = "mon:giant bat#f"
@@ -4715,7 +4715,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.22
 mode = "billboard"
-source = "mflux:schnell-q4:ddadb46d71fa"
+source = "mflux:schnell-q4:469ffd048a84"
 
 [[entry]]
 key = "statue:giant bat#f"
@@ -4724,7 +4724,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:ddadb46d71fa"
+source = "mflux:schnell-q4:469ffd048a84"
 
 [[entry]]
 key = "mon:raven"
@@ -5813,7 +5813,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:48f8935ce9fd"
+source = "mflux:schnell-q4:7a5c440069e3"
 
 [[entry]]
 key = "statue:lichen"
@@ -5822,7 +5822,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:48f8935ce9fd"
+source = "mflux:schnell-q4:7a5c440069e3"
 
 [[entry]]
 key = "mon:lichen#f"
@@ -5831,7 +5831,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:48f8935ce9fd"
+source = "mflux:schnell-q4:7a5c440069e3"
 
 [[entry]]
 key = "statue:lichen#f"
@@ -5840,7 +5840,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:48f8935ce9fd"
+source = "mflux:schnell-q4:7a5c440069e3"
 
 [[entry]]
 key = "mon:brown mold"
@@ -5849,7 +5849,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:41183f1a40d3"
+source = "mflux:schnell-q4:80ddd00d93bd"
 
 [[entry]]
 key = "statue:brown mold"
@@ -5858,7 +5858,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:41183f1a40d3"
+source = "mflux:schnell-q4:80ddd00d93bd"
 
 [[entry]]
 key = "mon:brown mold#f"
@@ -5867,7 +5867,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:41183f1a40d3"
+source = "mflux:schnell-q4:80ddd00d93bd"
 
 [[entry]]
 key = "statue:brown mold#f"
@@ -5876,7 +5876,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:41183f1a40d3"
+source = "mflux:schnell-q4:80ddd00d93bd"
 
 [[entry]]
 key = "mon:yellow mold"
@@ -5885,7 +5885,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:77313c7f8d3b"
+source = "mflux:schnell-q4:be7ee83403ba"
 
 [[entry]]
 key = "statue:yellow mold"
@@ -5894,7 +5894,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:77313c7f8d3b"
+source = "mflux:schnell-q4:be7ee83403ba"
 
 [[entry]]
 key = "mon:yellow mold#f"
@@ -5903,7 +5903,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:77313c7f8d3b"
+source = "mflux:schnell-q4:be7ee83403ba"
 
 [[entry]]
 key = "statue:yellow mold#f"
@@ -5912,7 +5912,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:77313c7f8d3b"
+source = "mflux:schnell-q4:be7ee83403ba"
 
 [[entry]]
 key = "mon:green mold"
@@ -5921,7 +5921,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:edd1b60be01d"
+source = "mflux:schnell-q4:0af269a238c1"
 
 [[entry]]
 key = "statue:green mold"
@@ -5930,7 +5930,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:edd1b60be01d"
+source = "mflux:schnell-q4:0af269a238c1"
 
 [[entry]]
 key = "mon:green mold#f"
@@ -5939,7 +5939,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:edd1b60be01d"
+source = "mflux:schnell-q4:0af269a238c1"
 
 [[entry]]
 key = "statue:green mold#f"
@@ -5948,7 +5948,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:edd1b60be01d"
+source = "mflux:schnell-q4:0af269a238c1"
 
 [[entry]]
 key = "mon:red mold"
@@ -5957,7 +5957,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:3fd6fdddd004"
+source = "mflux:schnell-q4:ec1af75904f0"
 
 [[entry]]
 key = "statue:red mold"
@@ -5966,7 +5966,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:3fd6fdddd004"
+source = "mflux:schnell-q4:ec1af75904f0"
 
 [[entry]]
 key = "mon:red mold#f"
@@ -5975,7 +5975,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:3fd6fdddd004"
+source = "mflux:schnell-q4:ec1af75904f0"
 
 [[entry]]
 key = "statue:red mold#f"
@@ -5984,7 +5984,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:3fd6fdddd004"
+source = "mflux:schnell-q4:ec1af75904f0"
 
 [[entry]]
 key = "mon:shrieker"
@@ -6029,7 +6029,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:38b71502a099"
+source = "mflux:schnell-q4:51d4b7fedaac"
 
 [[entry]]
 key = "statue:violet fungus"
@@ -6038,7 +6038,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:38b71502a099"
+source = "mflux:schnell-q4:51d4b7fedaac"
 
 [[entry]]
 key = "mon:violet fungus#f"
@@ -6047,7 +6047,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:38b71502a099"
+source = "mflux:schnell-q4:51d4b7fedaac"
 
 [[entry]]
 key = "statue:violet fungus#f"
@@ -6056,7 +6056,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:38b71502a099"
+source = "mflux:schnell-q4:51d4b7fedaac"
 
 [[entry]]
 key = "mon:gnome"
@@ -6065,7 +6065,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:d9a9dfe98e05"
+source = "mflux:schnell-q4:5d8ca2a67405"
 
 [[entry]]
 key = "statue:gnome"
@@ -6074,7 +6074,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:d9a9dfe98e05"
+source = "mflux:schnell-q4:5d8ca2a67405"
 
 [[entry]]
 key = "mon:gnome#f"
@@ -6083,7 +6083,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:d9a9dfe98e05"
+source = "mflux:schnell-q4:5d8ca2a67405"
 
 [[entry]]
 key = "statue:gnome#f"
@@ -6092,7 +6092,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:d9a9dfe98e05"
+source = "mflux:schnell-q4:5d8ca2a67405"
 
 [[entry]]
 key = "mon:gnome leader"
@@ -6101,7 +6101,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "nano-banana:d577fc9164ec"
+source = "mflux:schnell-q4:f3e891a79cea"
 
 [[entry]]
 key = "statue:gnome leader"
@@ -6110,7 +6110,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "nano-banana:d577fc9164ec"
+source = "mflux:schnell-q4:f3e891a79cea"
 
 [[entry]]
 key = "mon:gnome leader#f"
@@ -6119,7 +6119,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "nano-banana:d577fc9164ec"
+source = "mflux:schnell-q4:f3e891a79cea"
 
 [[entry]]
 key = "statue:gnome leader#f"
@@ -6128,7 +6128,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "nano-banana:d577fc9164ec"
+source = "mflux:schnell-q4:f3e891a79cea"
 
 [[entry]]
 key = "mon:gnomish wizard"
@@ -6173,7 +6173,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:70c5444bbd14"
+source = "mflux:schnell-q4:d5db18e53072"
 
 [[entry]]
 key = "statue:gnome ruler"
@@ -6182,7 +6182,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:70c5444bbd14"
+source = "mflux:schnell-q4:d5db18e53072"
 
 [[entry]]
 key = "mon:gnome ruler#f"
@@ -6191,7 +6191,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:70c5444bbd14"
+source = "mflux:schnell-q4:d5db18e53072"
 
 [[entry]]
 key = "statue:gnome ruler#f"
@@ -6200,7 +6200,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:70c5444bbd14"
+source = "mflux:schnell-q4:d5db18e53072"
 
 [[entry]]
 key = "mon:giant"
@@ -6245,7 +6245,7 @@ anchor = "bottom_center"
 scale = 0.97
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:02f7b4099140"
+source = "mflux:schnell-q4:39b78d1005b5"
 
 [[entry]]
 key = "statue:stone giant"
@@ -6254,7 +6254,7 @@ anchor = "bottom_center"
 scale = 0.97
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:02f7b4099140"
+source = "mflux:schnell-q4:39b78d1005b5"
 
 [[entry]]
 key = "mon:stone giant#f"
@@ -6263,7 +6263,7 @@ anchor = "bottom_center"
 scale = 0.97
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:02f7b4099140"
+source = "mflux:schnell-q4:39b78d1005b5"
 
 [[entry]]
 key = "statue:stone giant#f"
@@ -6272,7 +6272,7 @@ anchor = "bottom_center"
 scale = 0.97
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:02f7b4099140"
+source = "mflux:schnell-q4:39b78d1005b5"
 
 [[entry]]
 key = "mon:hill giant"
@@ -6893,7 +6893,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:3f61d403fce8"
+source = "mflux:schnell-q4:8c4a4660ad94"
 
 [[entry]]
 key = "statue:gnome mummy"
@@ -6902,7 +6902,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:3f61d403fce8"
+source = "mflux:schnell-q4:8c4a4660ad94"
 
 [[entry]]
 key = "mon:gnome mummy#f"
@@ -6911,7 +6911,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:3f61d403fce8"
+source = "mflux:schnell-q4:8c4a4660ad94"
 
 [[entry]]
 key = "statue:gnome mummy#f"
@@ -6920,7 +6920,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:3f61d403fce8"
+source = "mflux:schnell-q4:8c4a4660ad94"
 
 [[entry]]
 key = "mon:orc mummy"
@@ -7037,7 +7037,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:7e927f584b75"
+source = "mflux:schnell-q4:8e5ae9e7b82c"
 
 [[entry]]
 key = "statue:human mummy"
@@ -7046,7 +7046,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:7e927f584b75"
+source = "mflux:schnell-q4:8e5ae9e7b82c"
 
 [[entry]]
 key = "mon:human mummy#f"
@@ -7055,7 +7055,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:7e927f584b75"
+source = "mflux:schnell-q4:8e5ae9e7b82c"
 
 [[entry]]
 key = "statue:human mummy#f"
@@ -7064,7 +7064,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:7e927f584b75"
+source = "mflux:schnell-q4:8e5ae9e7b82c"
 
 [[entry]]
 key = "mon:ettin mummy"
@@ -7433,7 +7433,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:1a7fa9996fa7"
+source = "mflux:schnell-q4:37c4f612736c"
 
 [[entry]]
 key = "statue:ogre"
@@ -7442,7 +7442,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:1a7fa9996fa7"
+source = "mflux:schnell-q4:37c4f612736c"
 
 [[entry]]
 key = "mon:ogre#f"
@@ -7451,7 +7451,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:1a7fa9996fa7"
+source = "mflux:schnell-q4:37c4f612736c"
 
 [[entry]]
 key = "statue:ogre#f"
@@ -7460,7 +7460,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:1a7fa9996fa7"
+source = "mflux:schnell-q4:37c4f612736c"
 
 [[entry]]
 key = "mon:ogre leader"
@@ -7541,7 +7541,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:448ca29703ae"
+source = "mflux:schnell-q4:fcff33158c16"
 
 [[entry]]
 key = "statue:gray ooze"
@@ -7550,7 +7550,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:448ca29703ae"
+source = "mflux:schnell-q4:fcff33158c16"
 
 [[entry]]
 key = "mon:gray ooze#f"
@@ -7559,7 +7559,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:448ca29703ae"
+source = "mflux:schnell-q4:fcff33158c16"
 
 [[entry]]
 key = "statue:gray ooze#f"
@@ -7568,7 +7568,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:448ca29703ae"
+source = "mflux:schnell-q4:fcff33158c16"
 
 [[entry]]
 key = "mon:brown pudding"
@@ -7865,7 +7865,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:1bcc9b7757d0"
+source = "mflux:schnell-q4:2a0cd12eef66"
 
 [[entry]]
 key = "statue:snake"
@@ -7874,7 +7874,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:1bcc9b7757d0"
+source = "mflux:schnell-q4:2a0cd12eef66"
 
 [[entry]]
 key = "mon:snake#f"
@@ -7883,7 +7883,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:1bcc9b7757d0"
+source = "mflux:schnell-q4:2a0cd12eef66"
 
 [[entry]]
 key = "statue:snake#f"
@@ -7892,7 +7892,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:1bcc9b7757d0"
+source = "mflux:schnell-q4:2a0cd12eef66"
 
 [[entry]]
 key = "mon:water moccasin"
@@ -7901,7 +7901,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:4afb00f433eb"
+source = "mflux:schnell-q4:cb9a3259db17"
 
 [[entry]]
 key = "statue:water moccasin"
@@ -7910,7 +7910,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:4afb00f433eb"
+source = "mflux:schnell-q4:cb9a3259db17"
 
 [[entry]]
 key = "mon:water moccasin#f"
@@ -7919,7 +7919,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:4afb00f433eb"
+source = "mflux:schnell-q4:cb9a3259db17"
 
 [[entry]]
 key = "statue:water moccasin#f"
@@ -7928,7 +7928,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:4afb00f433eb"
+source = "mflux:schnell-q4:cb9a3259db17"
 
 [[entry]]
 key = "mon:python"
@@ -8045,7 +8045,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:d171f54068eb"
+source = "mflux:schnell-q4:9f2e06160156"
 
 [[entry]]
 key = "statue:troll"
@@ -8054,7 +8054,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:d171f54068eb"
+source = "mflux:schnell-q4:9f2e06160156"
 
 [[entry]]
 key = "mon:troll#f"
@@ -8063,7 +8063,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:d171f54068eb"
+source = "mflux:schnell-q4:9f2e06160156"
 
 [[entry]]
 key = "statue:troll#f"
@@ -8072,7 +8072,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:d171f54068eb"
+source = "mflux:schnell-q4:9f2e06160156"
 
 [[entry]]
 key = "mon:ice troll"
@@ -8549,7 +8549,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:3a6828192e51"
+source = "mflux:schnell-q4:58df161c826d"
 
 [[entry]]
 key = "statue:ape"
@@ -8558,7 +8558,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:3a6828192e51"
+source = "mflux:schnell-q4:58df161c826d"
 
 [[entry]]
 key = "mon:ape#f"
@@ -8567,7 +8567,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:3a6828192e51"
+source = "mflux:schnell-q4:58df161c826d"
 
 [[entry]]
 key = "statue:ape#f"
@@ -8576,7 +8576,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:3a6828192e51"
+source = "mflux:schnell-q4:58df161c826d"
 
 [[entry]]
 key = "mon:owlbear"
@@ -8585,7 +8585,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:be0646be5153"
+source = "mflux:schnell-q4:06479ab69df7"
 
 [[entry]]
 key = "statue:owlbear"
@@ -8594,7 +8594,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:be0646be5153"
+source = "mflux:schnell-q4:06479ab69df7"
 
 [[entry]]
 key = "mon:owlbear#f"
@@ -8603,7 +8603,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:be0646be5153"
+source = "mflux:schnell-q4:06479ab69df7"
 
 [[entry]]
 key = "statue:owlbear#f"
@@ -8612,7 +8612,7 @@ anchor = "bottom_center"
 scale = 0.9
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:be0646be5153"
+source = "mflux:schnell-q4:06479ab69df7"
 
 [[entry]]
 key = "mon:yeti"
@@ -8729,7 +8729,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:8fa448f1d47b"
+source = "mflux:schnell-q4:b5a1ed79c504"
 
 [[entry]]
 key = "statue:kobold zombie"
@@ -8738,7 +8738,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:8fa448f1d47b"
+source = "mflux:schnell-q4:b5a1ed79c504"
 
 [[entry]]
 key = "mon:kobold zombie#f"
@@ -8747,7 +8747,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:8fa448f1d47b"
+source = "mflux:schnell-q4:b5a1ed79c504"
 
 [[entry]]
 key = "statue:kobold zombie#f"
@@ -8756,7 +8756,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:8fa448f1d47b"
+source = "mflux:schnell-q4:b5a1ed79c504"
 
 [[entry]]
 key = "mon:gnome zombie"
@@ -8765,7 +8765,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:b3ae2ddddd4c"
+source = "mflux:schnell-q4:8f33dd0a5ff5"
 
 [[entry]]
 key = "statue:gnome zombie"
@@ -8774,7 +8774,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:b3ae2ddddd4c"
+source = "mflux:schnell-q4:8f33dd0a5ff5"
 
 [[entry]]
 key = "mon:gnome zombie#f"
@@ -8783,7 +8783,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:b3ae2ddddd4c"
+source = "mflux:schnell-q4:8f33dd0a5ff5"
 
 [[entry]]
 key = "statue:gnome zombie#f"
@@ -8792,7 +8792,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:b3ae2ddddd4c"
+source = "mflux:schnell-q4:8f33dd0a5ff5"
 
 [[entry]]
 key = "mon:orc zombie"
@@ -8801,7 +8801,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:19e929735be2"
+source = "mflux:schnell-q4:ee5118e4367d"
 
 [[entry]]
 key = "statue:orc zombie"
@@ -8810,7 +8810,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:19e929735be2"
+source = "mflux:schnell-q4:ee5118e4367d"
 
 [[entry]]
 key = "mon:orc zombie#f"
@@ -8819,7 +8819,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:19e929735be2"
+source = "mflux:schnell-q4:ee5118e4367d"
 
 [[entry]]
 key = "statue:orc zombie#f"
@@ -8828,7 +8828,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:19e929735be2"
+source = "mflux:schnell-q4:ee5118e4367d"
 
 [[entry]]
 key = "mon:dwarf zombie"
@@ -8837,7 +8837,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:71b35e794130"
+source = "mflux:schnell-q4:b713e848bbca"
 
 [[entry]]
 key = "statue:dwarf zombie"
@@ -8846,7 +8846,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:71b35e794130"
+source = "mflux:schnell-q4:b713e848bbca"
 
 [[entry]]
 key = "mon:dwarf zombie#f"
@@ -8855,7 +8855,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:71b35e794130"
+source = "mflux:schnell-q4:b713e848bbca"
 
 [[entry]]
 key = "statue:dwarf zombie#f"
@@ -8864,7 +8864,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:71b35e794130"
+source = "mflux:schnell-q4:b713e848bbca"
 
 [[entry]]
 key = "mon:elf zombie"
@@ -8909,7 +8909,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:7785eac7596b"
+source = "mflux:schnell-q4:6c3e65f85da7"
 
 [[entry]]
 key = "statue:human zombie"
@@ -8918,7 +8918,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:7785eac7596b"
+source = "mflux:schnell-q4:6c3e65f85da7"
 
 [[entry]]
 key = "mon:human zombie#f"
@@ -8927,7 +8927,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:7785eac7596b"
+source = "mflux:schnell-q4:6c3e65f85da7"
 
 [[entry]]
 key = "statue:human zombie#f"
@@ -8936,7 +8936,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:7785eac7596b"
+source = "mflux:schnell-q4:6c3e65f85da7"
 
 [[entry]]
 key = "mon:ettin zombie"
@@ -8981,7 +8981,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:73f1ed559674"
+source = "mflux:schnell-q4:142c5aa55820"
 
 [[entry]]
 key = "statue:ghoul"
@@ -8990,7 +8990,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:73f1ed559674"
+source = "mflux:schnell-q4:142c5aa55820"
 
 [[entry]]
 key = "mon:ghoul#f"
@@ -8999,7 +8999,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:73f1ed559674"
+source = "mflux:schnell-q4:142c5aa55820"
 
 [[entry]]
 key = "statue:ghoul#f"
@@ -9008,7 +9008,7 @@ anchor = "bottom_center"
 scale = 0.5
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:73f1ed559674"
+source = "mflux:schnell-q4:142c5aa55820"
 
 [[entry]]
 key = "mon:giant zombie"
@@ -9773,7 +9773,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:e65472497c8e"
+source = "mflux:schnell-q4:36ce722007aa"
 
 [[entry]]
 key = "statue:shopkeeper"
@@ -9782,7 +9782,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:e65472497c8e"
+source = "mflux:schnell-q4:36ce722007aa"
 
 [[entry]]
 key = "mon:shopkeeper#f"
@@ -9791,7 +9791,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:e65472497c8e"
+source = "mflux:schnell-q4:36ce722007aa"
 
 [[entry]]
 key = "statue:shopkeeper#f"
@@ -9800,7 +9800,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:e65472497c8e"
+source = "mflux:schnell-q4:36ce722007aa"
 
 [[entry]]
 key = "mon:guard"
@@ -9989,7 +9989,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:bb324246c340"
+source = "mflux:schnell-q4:cd34e0ff7f5d"
 
 [[entry]]
 key = "statue:soldier"
@@ -9998,7 +9998,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:bb324246c340"
+source = "mflux:schnell-q4:cd34e0ff7f5d"
 
 [[entry]]
 key = "mon:soldier#f"
@@ -10007,7 +10007,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:bb324246c340"
+source = "mflux:schnell-q4:cd34e0ff7f5d"
 
 [[entry]]
 key = "statue:soldier#f"
@@ -10016,7 +10016,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:bb324246c340"
+source = "mflux:schnell-q4:cd34e0ff7f5d"
 
 [[entry]]
 key = "mon:sergeant"
@@ -10169,7 +10169,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:ed8f68acd776"
+source = "mflux:schnell-q4:5175a2fbfeb2"
 
 [[entry]]
 key = "statue:watchman"
@@ -10178,7 +10178,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:ed8f68acd776"
+source = "mflux:schnell-q4:5175a2fbfeb2"
 
 [[entry]]
 key = "mon:watchman#f"
@@ -10187,7 +10187,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:ed8f68acd776"
+source = "mflux:schnell-q4:5175a2fbfeb2"
 
 [[entry]]
 key = "statue:watchman#f"
@@ -10196,7 +10196,7 @@ anchor = "bottom_center"
 scale = 0.8
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:ed8f68acd776"
+source = "mflux:schnell-q4:5175a2fbfeb2"
 
 [[entry]]
 key = "mon:watch captain"
@@ -11609,7 +11609,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:40a98a66f769"
+source = "mflux:schnell-q4:aebe286fa588"
 
 [[entry]]
 key = "statue:newt"
@@ -11618,7 +11618,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:40a98a66f769"
+source = "mflux:schnell-q4:aebe286fa588"
 
 [[entry]]
 key = "mon:newt#f"
@@ -11627,7 +11627,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:40a98a66f769"
+source = "mflux:schnell-q4:aebe286fa588"
 
 [[entry]]
 key = "statue:newt#f"
@@ -11636,7 +11636,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:40a98a66f769"
+source = "mflux:schnell-q4:aebe286fa588"
 
 [[entry]]
 key = "mon:gecko"
@@ -11645,7 +11645,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:8bdab3f75a0c"
+source = "mflux:schnell-q4:10cf01e56ec0"
 
 [[entry]]
 key = "statue:gecko"
@@ -11654,7 +11654,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:8bdab3f75a0c"
+source = "mflux:schnell-q4:10cf01e56ec0"
 
 [[entry]]
 key = "mon:gecko#f"
@@ -11663,7 +11663,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:8bdab3f75a0c"
+source = "mflux:schnell-q4:10cf01e56ec0"
 
 [[entry]]
 key = "statue:gecko#f"
@@ -11672,7 +11672,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:8bdab3f75a0c"
+source = "mflux:schnell-q4:10cf01e56ec0"
 
 [[entry]]
 key = "mon:iguana"
@@ -11681,7 +11681,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:98e62cb4f4d7"
+source = "mflux:schnell-q4:e5437709e6b3"
 
 [[entry]]
 key = "statue:iguana"
@@ -11690,7 +11690,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:98e62cb4f4d7"
+source = "mflux:schnell-q4:e5437709e6b3"
 
 [[entry]]
 key = "mon:iguana#f"
@@ -11699,7 +11699,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:98e62cb4f4d7"
+source = "mflux:schnell-q4:e5437709e6b3"
 
 [[entry]]
 key = "statue:iguana#f"
@@ -11708,7 +11708,7 @@ anchor = "bottom_center"
 scale = 0.3
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:98e62cb4f4d7"
+source = "mflux:schnell-q4:e5437709e6b3"
 
 [[entry]]
 key = "mon:baby crocodile"
@@ -14291,7 +14291,7 @@ anchor = "bottom_center"
 scale = 0.55
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:3e9fd349661f"
+source = "mflux:schnell-q4:d4e62f1599dc"
 
 [[entry]]
 key = "obj:weapon:samurai sword"
@@ -14300,7 +14300,7 @@ anchor = "bottom_center"
 scale = 0.55
 float = 0.0
 mode = "billboard"
-source = "mflux:schnell-q4:3e9fd349661f"
+source = "mflux:schnell-q4:d4e62f1599dc"
 
 [[entry]]
 key = "obj:weapon:tsurugi"
@@ -24338,6 +24338,150 @@ mode = "block"
 source = "mflux:schnell-q4:ba753b602609"
 
 [[entry]]
+key = "mon:Mordor orc#blow"
+file = "assets/art/mon-mordor-orc-blow.png"
+anchor = "bottom_center"
+scale = 0.8
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:a90eb99f35c3"
+
+[[entry]]
+key = "mon:Uruk-hai#blow"
+file = "assets/art/mon-uruk-hai-blow.png"
+anchor = "bottom_center"
+scale = 0.8
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:e06a6558a101"
+
+[[entry]]
+key = "mon:acid blob#blow"
+file = "assets/art/mon-acid-blob-blow.png"
+anchor = "bottom_center"
+scale = 0.3
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:448d38817eb9"
+
+[[entry]]
+key = "mon:ape#blow"
+file = "assets/art/mon-ape-blow.png"
+anchor = "bottom_center"
+scale = 0.9
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:f23bd7c28f24"
+
+[[entry]]
+key = "mon:bat#blow"
+file = "assets/art/mon-bat-blow.png"
+anchor = "bottom_center"
+scale = 0.3
+float = 0.22
+mode = "billboard"
+source = "mflux:schnell-q4:73d8fc1fd3d3"
+
+[[entry]]
+key = "mon:brown mold#blow"
+file = "assets/art/mon-brown-mold-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:00e34067cb92"
+
+[[entry]]
+key = "mon:cave spider#blow"
+file = "assets/art/mon-cave-spider-blow.png"
+anchor = "bottom_center"
+scale = 0.3
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:04584ee288d6"
+
+[[entry]]
+key = "mon:centipede#blow"
+file = "assets/art/mon-centipede-blow.png"
+anchor = "bottom_center"
+scale = 0.3
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:2c722cd056fc"
+
+[[entry]]
+key = "mon:cockatrice#blow"
+file = "assets/art/mon-cockatrice-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:396cac256771"
+
+[[entry]]
+key = "mon:coyote#blow"
+file = "assets/art/mon-coyote-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:979862fbaaa8"
+
+[[entry]]
+key = "mon:dingo#blow"
+file = "assets/art/mon-dingo-blow.png"
+anchor = "bottom_center"
+scale = 0.8
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:e7206300dc91"
+
+[[entry]]
+key = "mon:dog#blow"
+file = "assets/art/mon-dog-blow.png"
+anchor = "bottom_center"
+scale = 0.8
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:12de4ccbd1eb"
+
+[[entry]]
+key = "mon:dwarf leader#blow"
+file = "assets/art/mon-dwarf-leader-blow.png"
+anchor = "bottom_center"
+scale = 0.8
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:b132169137e5"
+
+[[entry]]
+key = "mon:dwarf zombie#blow"
+file = "assets/art/mon-dwarf-zombie-blow.png"
+anchor = "bottom_center"
+scale = 0.8
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:ab889ebeeec2"
+
+[[entry]]
+key = "mon:dwarf#blow"
+file = "assets/art/mon-dwarf-blow.png"
+anchor = "bottom_center"
+scale = 0.8
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:a15f39af0779"
+
+[[entry]]
+key = "mon:floating eye#blow"
+file = "assets/art/mon-floating-eye-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.22
+mode = "billboard"
+source = "mflux:schnell-q4:fd2bc9c7d1af"
+
+[[entry]]
 key = "mon:fox#blow"
 file = "assets/art/mon-fox-blow.png"
 anchor = "bottom_center"
@@ -24345,6 +24489,150 @@ scale = 0.5
 float = 0.0
 mode = "billboard"
 source = "mflux:schnell-q4:9717ecc4e9df"
+
+[[entry]]
+key = "mon:gas spore#blow"
+file = "assets/art/mon-gas-spore-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.22
+mode = "billboard"
+source = "mflux:schnell-q4:214fea3c0ff0"
+
+[[entry]]
+key = "mon:gecko#blow"
+file = "assets/art/mon-gecko-blow.png"
+anchor = "bottom_center"
+scale = 0.3
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:e79717c6c47a"
+
+[[entry]]
+key = "mon:ghoul#blow"
+file = "assets/art/mon-ghoul-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:cafe97616ccf"
+
+[[entry]]
+key = "mon:giant ant#blow"
+file = "assets/art/mon-giant-ant-blow.png"
+anchor = "bottom_center"
+scale = 0.3
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:460be672384c"
+
+[[entry]]
+key = "mon:giant bat#blow"
+file = "assets/art/mon-giant-bat-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.22
+mode = "billboard"
+source = "mflux:schnell-q4:a11a0da85efa"
+
+[[entry]]
+key = "mon:giant beetle#blow"
+file = "assets/art/mon-giant-beetle-blow.png"
+anchor = "bottom_center"
+scale = 0.9
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:afedd663af29"
+
+[[entry]]
+key = "mon:giant rat#blow"
+file = "assets/art/mon-giant-rat-blow.png"
+anchor = "bottom_center"
+scale = 0.3
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:b3fb9bf5de1d"
+
+[[entry]]
+key = "mon:giant spider#blow"
+file = "assets/art/mon-giant-spider-blow.png"
+anchor = "bottom_center"
+scale = 0.9
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:cf46bebad86e"
+
+[[entry]]
+key = "mon:gnome leader#blow"
+file = "assets/art/mon-gnome-leader-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:3f08bd50b5a1"
+
+[[entry]]
+key = "mon:gnome mummy#blow"
+file = "assets/art/mon-gnome-mummy-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:859b4b6cc635"
+
+[[entry]]
+key = "mon:gnome ruler#blow"
+file = "assets/art/mon-gnome-ruler-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:7f2b27184ca9"
+
+[[entry]]
+key = "mon:gnome zombie#blow"
+file = "assets/art/mon-gnome-zombie-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:841e9f0dec8a"
+
+[[entry]]
+key = "mon:gnome#blow"
+file = "assets/art/mon-gnome-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:7ff0757ff1b4"
+
+[[entry]]
+key = "mon:gray ooze#blow"
+file = "assets/art/mon-gray-ooze-blow.png"
+anchor = "bottom_center"
+scale = 0.8
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:0f966252c278"
+
+[[entry]]
+key = "mon:green mold#blow"
+file = "assets/art/mon-green-mold-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:94381077f42b"
+
+[[entry]]
+key = "mon:grid bug#blow"
+file = "assets/art/mon-grid-bug-blow.png"
+anchor = "bottom_center"
+scale = 0.3
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:9b1c6141959e"
 
 [[entry]]
 key = "mon:hill giant#blow"
@@ -24356,6 +24644,78 @@ mode = "billboard"
 source = "mflux:schnell-q4:71bee55f6017"
 
 [[entry]]
+key = "mon:hill orc#blow"
+file = "assets/art/mon-hill-orc-blow.png"
+anchor = "bottom_center"
+scale = 0.8
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:0209bacd2d0e"
+
+[[entry]]
+key = "mon:hobbit#blow"
+file = "assets/art/mon-hobbit-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:e383efe70233"
+
+[[entry]]
+key = "mon:homunculus#blow"
+file = "assets/art/mon-homunculus-blow.png"
+anchor = "bottom_center"
+scale = 0.3
+float = 0.22
+mode = "billboard"
+source = "mflux:schnell-q4:603a82d23aa5"
+
+[[entry]]
+key = "mon:housecat#blow"
+file = "assets/art/mon-housecat-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:901aacc64e2d"
+
+[[entry]]
+key = "mon:human mummy#blow"
+file = "assets/art/mon-human-mummy-blow.png"
+anchor = "bottom_center"
+scale = 0.8
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:aabc309a3277"
+
+[[entry]]
+key = "mon:human zombie#blow"
+file = "assets/art/mon-human-zombie-blow.png"
+anchor = "bottom_center"
+scale = 0.8
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:0d3fccd0d618"
+
+[[entry]]
+key = "mon:iguana#blow"
+file = "assets/art/mon-iguana-blow.png"
+anchor = "bottom_center"
+scale = 0.3
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:fc7f7cebce6c"
+
+[[entry]]
+key = "mon:imp#blow"
+file = "assets/art/mon-imp-blow.png"
+anchor = "bottom_center"
+scale = 0.3
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:bdf0f86a3812"
+
+[[entry]]
 key = "mon:jackal#blow"
 file = "assets/art/mon-jackal-blow.png"
 anchor = "bottom_center"
@@ -24363,3 +24723,318 @@ scale = 0.5
 float = 0.0
 mode = "billboard"
 source = "mflux:schnell-q4:63116eed910a"
+
+[[entry]]
+key = "mon:killer bee#blow"
+file = "assets/art/mon-killer-bee-blow.png"
+anchor = "bottom_center"
+scale = 0.3
+float = 0.22
+mode = "billboard"
+source = "mflux:schnell-q4:e4ea6009adaa"
+
+[[entry]]
+key = "mon:kitten#blow"
+file = "assets/art/mon-kitten-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:02522c1250f4"
+
+[[entry]]
+key = "mon:kobold leader#blow"
+file = "assets/art/mon-kobold-leader-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:f6274309bceb"
+
+[[entry]]
+key = "mon:kobold zombie#blow"
+file = "assets/art/mon-kobold-zombie-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:daa18db574f5"
+
+[[entry]]
+key = "mon:kobold#blow"
+file = "assets/art/mon-kobold-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:00a60d31efaf"
+
+[[entry]]
+key = "mon:large cat#blow"
+file = "assets/art/mon-large-cat-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:5c314ab4bc4e"
+
+[[entry]]
+key = "mon:large dog#blow"
+file = "assets/art/mon-large-dog-blow.png"
+anchor = "bottom_center"
+scale = 0.8
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:6cd784e59788"
+
+[[entry]]
+key = "mon:large kobold#blow"
+file = "assets/art/mon-large-kobold-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:fa9f7741345d"
+
+[[entry]]
+key = "mon:leprechaun#blow"
+file = "assets/art/mon-leprechaun-blow.png"
+anchor = "bottom_center"
+scale = 0.3
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:7dec014d7cf7"
+
+[[entry]]
+key = "mon:lichen#blow"
+file = "assets/art/mon-lichen-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:f39399702234"
+
+[[entry]]
+key = "mon:little dog#blow"
+file = "assets/art/mon-little-dog-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:bf99df57e0d9"
+
+[[entry]]
+key = "mon:newt#blow"
+file = "assets/art/mon-newt-blow.png"
+anchor = "bottom_center"
+scale = 0.3
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:9291bc47e5f7"
+
+[[entry]]
+key = "mon:ogre#blow"
+file = "assets/art/mon-ogre-blow.png"
+anchor = "bottom_center"
+scale = 0.9
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:1f8e879cc837"
+
+[[entry]]
+key = "mon:orc zombie#blow"
+file = "assets/art/mon-orc-zombie-blow.png"
+anchor = "bottom_center"
+scale = 0.8
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:0be5396ee2d3"
+
+[[entry]]
+key = "mon:orc#blow"
+file = "assets/art/mon-orc-blow.png"
+anchor = "bottom_center"
+scale = 0.8
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:8a1fc39c05da"
+
+[[entry]]
+key = "mon:owlbear#blow"
+file = "assets/art/mon-owlbear-blow.png"
+anchor = "bottom_center"
+scale = 0.9
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:ec025ef85334"
+
+[[entry]]
+key = "mon:pony#blow"
+file = "assets/art/mon-pony-blow.png"
+anchor = "bottom_center"
+scale = 0.8
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:1f17caf56ed2"
+
+[[entry]]
+key = "mon:red mold#blow"
+file = "assets/art/mon-red-mold-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:629979b1b4cf"
+
+[[entry]]
+key = "mon:rock piercer#blow"
+file = "assets/art/mon-rock-piercer-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:c72cc2982f6a"
+
+[[entry]]
+key = "mon:sewer rat#blow"
+file = "assets/art/mon-sewer-rat-blow.png"
+anchor = "bottom_center"
+scale = 0.3
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:d97381f413ee"
+
+[[entry]]
+key = "mon:shopkeeper#blow"
+file = "assets/art/mon-shopkeeper-blow.png"
+anchor = "bottom_center"
+scale = 0.8
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:075fe6e949aa"
+
+[[entry]]
+key = "mon:snake#blow"
+file = "assets/art/mon-snake-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:89a5371a96b3"
+
+[[entry]]
+key = "mon:soldier ant#blow"
+file = "assets/art/mon-soldier-ant-blow.png"
+anchor = "bottom_center"
+scale = 0.3
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:cefc522a3da5"
+
+[[entry]]
+key = "mon:soldier#blow"
+file = "assets/art/mon-soldier-blow.png"
+anchor = "bottom_center"
+scale = 0.8
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:bf34bcd6d678"
+
+[[entry]]
+key = "mon:stone giant#blow"
+file = "assets/art/mon-stone-giant-blow.png"
+anchor = "bottom_center"
+scale = 0.97
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:ea4507776a90"
+
+[[entry]]
+key = "mon:troll#blow"
+file = "assets/art/mon-troll-blow.png"
+anchor = "bottom_center"
+scale = 0.9
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:856152a09a4f"
+
+[[entry]]
+key = "mon:violet fungus#blow"
+file = "assets/art/mon-violet-fungus-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:ed63229eea2b"
+
+[[entry]]
+key = "mon:watchman#blow"
+file = "assets/art/mon-watchman-blow.png"
+anchor = "bottom_center"
+scale = 0.8
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:ab82150a071b"
+
+[[entry]]
+key = "mon:water moccasin#blow"
+file = "assets/art/mon-water-moccasin-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:79cbbd454d9a"
+
+[[entry]]
+key = "mon:water nymph#blow"
+file = "assets/art/mon-water-nymph-blow.png"
+anchor = "bottom_center"
+scale = 0.8
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:15d253b5ad1e"
+
+[[entry]]
+key = "mon:werejackal#blow"
+file = "assets/art/mon-werejackal-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:dd657a13824a"
+
+[[entry]]
+key = "mon:wererat#blow"
+file = "assets/art/mon-wererat-blow.png"
+anchor = "bottom_center"
+scale = 0.3
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:ee5e5845195a"
+
+[[entry]]
+key = "mon:wolf#blow"
+file = "assets/art/mon-wolf-blow.png"
+anchor = "bottom_center"
+scale = 0.8
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:846fe8cb935b"
+
+[[entry]]
+key = "mon:wood nymph#blow"
+file = "assets/art/mon-wood-nymph-blow.png"
+anchor = "bottom_center"
+scale = 0.8
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:cf0fba0bceab"
+
+[[entry]]
+key = "mon:yellow mold#blow"
+file = "assets/art/mon-yellow-mold-blow.png"
+anchor = "bottom_center"
+scale = 0.5
+float = 0.0
+mode = "billboard"
+source = "mflux:schnell-q4:1191ea826cfd"

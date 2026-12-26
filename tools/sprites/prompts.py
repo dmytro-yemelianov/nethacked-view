@@ -17,7 +17,7 @@ from belongings import BELONGINGS, is_long  # noqa: E402
 from heroes import hero_subject  # noqa: E402
 from items import ITEMS  # noqa: E402
 from nhdata import load_toml  # noqa: E402
-from poses import POSES, pose_subject  # noqa: E402
+from poses import GROWTHS, POSES, pose_subject  # noqa: E402
 from weapons import WEAPONS  # noqa: E402
 
 STYLE_PATH = Path(__file__).resolve().parent / "style.txt"
@@ -304,7 +304,8 @@ class PromptBuilder:
         elif key.startswith("mon:"):
             name, _, which = key[4:].partition("#")
             if name in POSES and which != "f":
-                prompt = f"{pose_subject(name, which == 'blow')}\n\n{self.styles['creature']}"
+                style = "growth" if name in GROWTHS else "creature"
+                prompt = f"{pose_subject(name, which == 'blow')}\n\n{self.styles[style]}"
             else:
                 subject = monster_subject(key, self.monsters[name], self.db)
                 prompt = f"{subject}\n\n{self.styles['sprite']}"

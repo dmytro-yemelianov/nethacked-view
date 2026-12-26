@@ -27,6 +27,8 @@ export function sceneKeys(scene) {
     if (!look) return;
     if (look.female) keys.add(`${look.key}#f`);
     keys.add(look.key);
+    // A creature that strikes has a picture of the blow, if one is drawn.
+    if (look.key.startsWith('mon:')) keys.add(`${look.key}#blow`);
     if (look.key.startsWith('statue:')) {
       const m = `mon:${look.key.slice(7)}`;
       if (look.female) keys.add(`${m}#f`);

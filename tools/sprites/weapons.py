@@ -75,7 +75,8 @@ WEAPONS = {
     "elven broadsword": SWORD.format(kind="broadsword", blade="wide leaf-shaped pale blade with runes", hilt="green grip with a curved golden guard"),
     "long sword": SWORD.format(kind="knight's long sword", blade="long straight double-edged steel blade", hilt="red leather grip with a brass crossguard and round pommel"),
     "two-handed sword": SWORD.format(kind="huge two-handed sword", blade="enormous long wide steel blade", hilt="long dark leather grip with a wide crossguard"),
-    "katana": SWORD.format(kind="katana", blade="long slightly curved single-edged steel blade", hilt="grip wrapped in black cord with a round guard"),
+    # Said shorter, it is drawn half in its sheath.
+    "katana": "One bare katana sword without its sheath, standing upright, the whole long slightly curved blade is bright polished steel up to the tip, a small round brass guard, short grip wrapped in dark blue cord at the bottom.",
     "tsurugi": SWORD.format(kind="ancient Japanese great sword", blade="very long straight double-edged steel blade", hilt="long grip wrapped in white and red cord with a round golden guard"),
     "runesword": SWORD.format(kind="black sword", blade="long wide black iron blade with glowing blue runes", hilt="black grip with a winged guard"),
     "partisan": POLE.format(head="a broad triangular blade with two small side wings"),

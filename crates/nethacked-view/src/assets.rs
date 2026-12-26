@@ -257,7 +257,10 @@ impl Assets {
     /// A creature's picture as it strikes. One whose own picture is of her
     /// sex strikes in that.
     pub fn blow_of(&self, look: &Look) -> Option<&Texture> {
-        if look.female && self.art.contains_key(&format!("{}#f", look.key)) {
+        // Most have one picture for both sexes, under two keys.
+        let own = self.art.get(&format!("{}#f", look.key));
+        let common = self.art.get(&look.key);
+        if look.female && own.is_some_and(|f| common.is_none_or(|c| f.px != c.px)) {
             return None;
         }
         self.art.get(&format!("{}#blow", look.key))
@@ -292,6 +295,28 @@ mod tests {
             );
         }
         assert_eq!(all_ids().len(), TEX_COUNT);
+    }
+
+    /// The page adds a creature's one picture under both keys.
+    #[test]
+    fn a_female_strikes_in_the_common_picture_and_not_out_of_her_own() {
+        let text = "map\n###\n#.#\n###\nend\nhero 1 1\nmon 1 1 mon:jackal d 3\n";
+        let mut look = crate::sketch::parse(text).unwrap().creatures[0]
+            .look
+            .clone()
+            .unwrap();
+        look.female = true;
+        let flat = |v: u8| [v, v, v, 255].repeat(SIZE * SIZE);
+        let mut a = Assets::builtin();
+        let mut add = |key: &str, v: u8| {
+            let (w, h) = (SIZE as u32, SIZE as u32);
+            a.add_art(key, w, h, &flat(v)).unwrap();
+            a.blow_of(&look).is_some()
+        };
+        add("mon:jackal", 90);
+        add("mon:jackal#blow", 200);
+        assert!(add("mon:jackal#f", 90));
+        assert!(!add("mon:jackal#f", 150));
     }
 
     #[test]
