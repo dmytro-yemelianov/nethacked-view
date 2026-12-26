@@ -2,6 +2,7 @@
 import { litShare as litOf } from './present.js';
 import { REPEAT_MS } from './keys.js';
 import { firstPerson } from './embed.js';
+import { sceneKeys } from './art.js';
 import { fit } from './size.js';
 import { Ears } from './sound.js';
 
@@ -353,6 +354,7 @@ export async function selftest(app, page) {
   app.hudSelect.onchange();
   setLines(app, 'auto');
   await nextFrames(app, 2);
+  expect(sceneKeys({ creatures: [{ look: { key: 'mon:jackal' } }] }).has('mon:jackal#blow'), 'the picture of a blow is not asked for');
   await embedded();
   await sounds(app);
   const lines = [`PRESENT ${app.presenter.backend}`];

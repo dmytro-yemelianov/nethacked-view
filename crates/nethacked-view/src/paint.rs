@@ -5,7 +5,7 @@
 //! In the world all pictures have one grid, `DENSE` pixels to a square, so
 //! that an apple is a few pixels and a pixel is as big as the next thing's.
 
-use crate::palette::{luma, KEY, RAMP_LAVA, RAMP_WATER};
+use crate::palette::{luma, KEY, RAMP_BLUE, RAMP_GREEN, RAMP_LAVA, RAMP_MAGENTA, RAMP_WATER};
 use crate::texture::{Texture, World, SIZE};
 
 const N: i32 = SIZE as i32;
@@ -33,6 +33,39 @@ fn ramps() -> impl Iterator<Item = u8> {
 fn hue(c: Rgb) -> Rgb {
     let l = luma(c).max(1.0);
     c.map(|v| v / l)
+}
+
+/// A dull green or olive, and not a yellow.
+fn green([r, g, b]: Rgb) -> bool {
+    g > r * 0.96 && g > b && b > g * 0.35
+}
+
+fn violet([r, g, b]: Rgb) -> bool {
+    b > r * 0.96 && r > g * 1.05
+}
+
+/// The hue a painter takes for it. A dull green is nearer to sand or to grey
+/// than to any green there is, and a dull violet to slate; but a green mold is
+/// not a brown one. So these two are taken for twice as strong.
+fn meant(c: Rgb) -> Rgb {
+    let own = hue(c);
+    if green(c) || violet(c) {
+        own.map(|v| (2.0 * v - 1.0).max(0.0))
+    } else {
+        own
+    }
+}
+
+/// Whether a ramp may paint the colour: no dull green is painted with a warm
+/// one or the brightest green, and no dull violet with pink or blue.
+fn suits(c: Rgb, ramp: u8, h: Rgb) -> bool {
+    if green(c) {
+        h[0] <= h[1] && ramp != RAMP_GREEN
+    } else if violet(c) {
+        ramp != RAMP_MAGENTA && ramp != RAMP_BLUE
+    } else {
+        true
+    }
 }
 
 fn far(a: Rgb, b: Rgb) -> f32 {
@@ -87,12 +120,13 @@ fn most(votes: &[f32; 16]) -> Option<u8> {
 /// The picture of 64 × 64 pixels in the palette, each part in one ramp.
 pub fn painted(pal: &[[u8; 3]; 256], rgba: &[u8]) -> Vec<u8> {
     let there = cleared(rgba);
-    let full = |r: u8| pal[r as usize * 16 + 15].map(|v| v as f32);
+    // The last shade of the last ramp is the key and no colour.
+    let full = |r: u8| pal[r as usize * 16 + 14].map(|v| v as f32 * 1.08);
     let hues: Vec<(u8, Rgb)> = ramps().map(|r| (r, hue(full(r)))).collect();
     let nearest = |c: Rgb, of: &dyn Fn(u8) -> bool| {
-        let own = hue(c);
+        let own = meant(c);
         hues.iter()
-            .filter(|(r, _)| of(*r))
+            .filter(|(r, h)| of(*r) && suits(c, *r, *h))
             .min_by(|a, b| far(a.1, own).total_cmp(&far(b.1, own)))
             .map_or(0, |(r, _)| *r)
     };
@@ -132,7 +166,7 @@ pub fn painted(pal: &[[u8; 3]; 256], rgba: &[u8]) -> Vec<u8> {
             let ramp = smooth(i).unwrap_or(0);
             let l = luma(at(rgba, i));
             let l = (l + (l - 80.0) * (CONTRAST - 1.0)).max(0.0);
-            ramp * 16 + shade(l / luma(full(ramp)))
+            (ramp * 16 + shade(l / luma(full(ramp)))).min(KEY - 1)
         })
         .collect()
 }
@@ -228,6 +262,24 @@ pub fn sprite(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_dull_green_is_painted_green_and_a_grey_is_not() {
+        let pal = crate::palette::palette();
+        let ramp = |c: [u8; 3]| {
+            let rgba: Vec<u8> = (0..SIZE * SIZE)
+                .flat_map(|_| [c[0], c[1], c[2], 255])
+                .collect();
+            painted(&pal, &rgba)[SIZE * 32 + 32] >> 4
+        };
+        for dull in [[95, 100, 60], [90, 100, 80], [70, 80, 50], [110, 108, 65]] {
+            assert_eq!(ramp(dull), crate::palette::RAMP_MOSS, "{dull:?}");
+        }
+        assert_eq!(ramp([100, 102, 99]), crate::palette::RAMP_GRAY);
+        assert_eq!(ramp([190, 165, 125]), crate::palette::RAMP_TAN);
+        assert_eq!(ramp([240, 235, 60]), crate::palette::RAMP_YELLOW);
+        assert_eq!(ramp([75, 55, 130]), crate::palette::RAMP_PURPLE);
+    }
     use crate::palette::{nearest, palette};
 
     /// A ball of one brown, lit from above, on clear ground.
